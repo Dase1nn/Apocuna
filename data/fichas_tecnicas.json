@@ -1,7 +1,12 @@
 [
   {
     "id": "inei_microdatos_enaho_endes",
-    "aliases": ["card_pol_2_1", "f_005", "f_032", "f_034"],
+    "aliases": [
+      "card_pol_2_1",
+      "f_005",
+      "f_032",
+      "f_034"
+    ],
     "nombre": "Portal Integrado de Microdatos INEI (ENAHO, ENDES y ENAPRES)",
     "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
     "categoria": "MICRODATOS Y ENCUESTAS NACIONALES",
@@ -17,7 +22,12 @@
         "ENDES (Encuesta Demográfica y de Salud Familiar): Fecundidad, salud materna, mortalidad infantil, antropometría y pruebas de hemoglobina (anemia y desnutrición crónica).",
         "ENAPRES (Encuesta Nacional de Programas Presupuestales): Acceso a agua clorada, saneamiento, seguridad ciudadana (victimización y percepción) y gestión municipal."
       ],
-      "formatos": ["SPSS (.sav)", "Stata (.dta)", "Valores separados por comas (.csv)", "Diccionarios de variables y Diseño Muestral (PDF)"]
+      "formatos": [
+        "SPSS (.sav)",
+        "Stata (.dta)",
+        "Valores separados por comas (.csv)",
+        "Diccionarios de variables y Diseño Muestral (PDF)"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Vivienda particular, hogar, persona residente habitual y niños menores de 5 años / mujeres en edad fértil (ENDES).",
@@ -57,18 +67,29 @@
         "uso_especifico": "Estudios econométricos sobre anemia (ENDES), victimización (ENAPRES) e informalidad laboral (ENAHO) en departamentos del Perú.",
         "url": "https://cies.org.pe/investigaciones/"
       }
+    ],
+    "guia_acceso": [
+      "En la barra superior azul del Portal de Microdatos INEI, haz clic en la pestaña 'Consulta por Encuestas'.",
+      "En el desplegable 'Encuesta', elige la operación estadística (p. ej. ENAHO Metodología Actualizada, ENDES, ENAPRES o RENAMU).",
+      "Selecciona 'Condiciones de Vida y Pobreza - ENAHO' (o el módulo equivalente), luego elige el 'Año' y el 'Periodo' (Anual o Trimestral).",
+      "En la tabla inferior aparecen todos los módulos (01 Características de la Vivienda, 02 Miembros del Hogar, 03 Educación, 05 Empleo, 34 Sumaria, etc.): haz clic en los iconos de descarga SPSS, Stata o CSV y descarga también el PDF de 'Documentación' (cuestionario y diccionario)."
     ]
   },
   {
     "id": "inei_indice_tematico",
-    "aliases": ["f_006", "f_030", "f_031", "f_033"],
+    "aliases": [
+      "f_006",
+      "f_030",
+      "f_031",
+      "f_033"
+    ],
     "nombre": "Índice Temático de Estadísticas e Indicadores Nacionales (INEI)",
     "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
     "categoria": "SERIES AGREGADAS E INDICADORES OFICIALES",
     "tipo_insumo": "Tabulados estadísticos (.XLSX, .CSV) e Informes Técnicos",
     "frecuencia": "Mensual / Trimestral / Anual",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://www.inei.gob.pe/estadisticas/indice-tematico/",
+    "url_oficial": "https://m.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
     "resumen_ejecutivo": "Repositorio centralizado de series agregadas oficiales del Perú en demografía, cuentas nacionales, precios (IPC), empleo, TIC en hogares y estructura empresarial.",
     "contenido_variables": {
       "descripcion": "Compendia cuadros estadísticos listos para análisis macroeconómico, regional y sectorial sin requerir procesamiento previo de microdatos.",
@@ -77,7 +98,10 @@
         "Población y Vivienda: Proyecciones poblacionales oficiales por distrito/edad/sexo, Censos Nacionales 2017 y tabulados temáticos.",
         "Social y Medio Ambiente: Pobreza, cobertura de TIC e internet en hogares, indicadores ambientales y brechas territoriales."
       ],
-      "formatos": ["Excel (.xlsx / .xls)", "PDF (Informes Técnicos Trimestrales)"]
+      "formatos": [
+        "Excel (.xlsx / .xls)",
+        "PDF (Informes Técnicos Trimestrales)"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Agregados nacionales, departamentales, provinciales y distritales (en proyecciones censales).",
@@ -109,18 +133,34 @@
         "uso_especifico": "Construcción de series reales regionales combinando Cuentas Nacionales y proyecciones demográficas del INEI.",
         "url": "https://ipe.org.pe/nuestras-publicaciones/"
       }
+    ],
+    "guia_acceso": [
+      "El enlace abre directamente el Índice Temático clásico del INEI (evitando la redirección a la portada general de gob.pe/inei).",
+      "En la esquina superior derecha del listado, haz clic en el botón negro desplegable 'ÍNDICES DE PRECIOS ▾' para cambiar de eje temático.",
+      "En el menú desplegable podrás elegir entre: Programas Presupuestales, Indicadores de Género, Seguridad Ciudadana, TIC, Medio Ambiente, Sociales, Empleo, Población y Vivienda, o Economía.",
+      "Haz clic en cualquiera de los cuadros estadísticos listados para abrir o descargar las series históricas en Excel."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/inei_indice_tematico.png",
+        "pie": "Botón desplegable superior derecho ('ÍNDICES DE PRECIOS ▾') que permite navegar entre todas las categorías del Índice Temático del INEI."
+      }
     ]
   },
   {
     "id": "minedu_escale",
-    "aliases": ["card_pol_2_2", "f_007", "f_008"],
+    "aliases": [
+      "card_pol_2_2",
+      "f_007",
+      "f_008"
+    ],
     "nombre": "ESCALE — Estadística de la Calidad Educativa y Censo Escolar",
     "institucion": "Ministerio de Educación (MINEDU)",
     "categoria": "ESTADÍSTICAS SECTORIALES Y CENSO ESCOLAR",
     "tipo_insumo": "Microdatos censales (.DBF/.DTA/.CSV), Padrón II.EE. y Tabulados",
     "frecuencia": "Anual",
     "acceso": "Acceso abierto gratuito (sin registro)",
-    "url_oficial": "https://escale.minedu.gob.pe/censo-escolar",
+    "url_oficial": "https://escale.minedu.gob.pe/uee/",
     "resumen_ejecutivo": "Censo anual universal de todas las instituciones educativas públicas y privadas del país, con datos georreferenciados de matrícula, docentes, infraestructura y deserción.",
     "contenido_variables": {
       "descripcion": "Registra a nivel de código modular y código de local escolar información censal exhaustiva del sistema educativo peruano (Educación Básica Regular, Especial, Alternativa, Técnico-Productiva y Superior No Universitaria).",
@@ -129,7 +169,11 @@
         "Censo Educativo (Matrícula, Docentes y Recursos): Alumnos matriculados por grado/edad/sexo, docentes por condición laboral y equipamiento TIC.",
         "Local Escolar e Infraestructura: Estado físico de aulas, acceso a agua potable, desagüe, electricidad, internet y cerco perimétrico."
       ],
-      "formatos": ["Bases comprimidas (.zip con .dbf / .csv)", "Diccionarios de datos", "Consultor interactivo en línea"]
+      "formatos": [
+        "Bases comprimidas (.zip con .dbf / .csv)",
+        "Diccionarios de datos",
+        "Consultor interactivo en línea"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Código Modular (servicio educativo) y Código de Local Escolar (infraestructura física).",
@@ -161,18 +205,33 @@
         "uso_especifico": "Seguimiento oficial de brechas de cierre, tasa neta de matrícula y estado de locales escolares.",
         "url": "https://escale.minedu.gob.pe/"
       }
+    ],
+    "guia_acceso": [
+      "El enlace directo abre el 'Archivo de Datos' de la Unidad de Estadística Educativa (UE) de ESCALE, sin pasar por la portada.",
+      "Selecciona la carpeta principal según el microdato que necesites: 'A. Censo Educativo' (matrícula, docentes, locales por año), 'B. Padrón de Servicios Educativos' (llave COD_MOD y coordenadas), 'H. ENDO' (Encuesta Nacional a Docentes) o 'I. SIAGIE'.",
+      "Dentro de la carpeta del año elegido, haz clic en cada archivo ZIP (formato DBF/CSV) y descarga la ficha técnica y el diccionario de variables incluidos en la misma carpeta."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/minedu_escale_uee.png",
+        "pie": "Archivo de Datos (UE) de ESCALE con acceso directo a las 9 carpetas de microdatos educativos descargables."
+      }
     ]
   },
   {
     "id": "ipe_incore",
-    "aliases": ["card_pol_2_3", "f_019"],
+    "aliases": [
+      "card_pol_2_3",
+      "f_019",
+      "f_041"
+    ],
     "nombre": "INCORE — Índice de Competitividad Regional e Informes Económicos",
     "institucion": "Instituto Peruano de Economía (IPE)",
     "categoria": "ÍNDICES COMPUESTOS SUBNACIONALES",
     "tipo_insumo": "Tablas de puntajes estandarizados, rankings e informes regionales",
     "frecuencia": "Anual (INCORE) / Mensual (análisis económicos)",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://incoreperu.pe",
+    "url_oficial": "https://incoreperu.pe/recursos/banco-datos",
     "resumen_ejecutivo": "Índice compuesto que cuantifica anualmente el desempeño relativo de las 25 regiones del Perú en 6 pilares y más de 40 indicadores oficiales estandarizados.",
     "contenido_variables": {
       "descripcion": "Estandariza indicadores provenientes de INEI, BCRP, MEF, MINSA, MINEDU, MTC y Osinergmin en una escala comparativa (0 a 10) por región.",
@@ -181,7 +240,10 @@
         "Infraestructura y Salud: Acceso a servicios básicos, red vial pavimentada, cobertura de internet fijo, esperanza de vida y anemia.",
         "Educación, Laboral e Instituciones: Rendimiento escolar, informalidad laboral, conflictividad social, resolución de expedientes y percepción de gestión regional."
       ],
-      "formatos": ["Portal interactivo con descarga de bases históricas (.xlsx/.csv)", "Informes regionales PDF"]
+      "formatos": [
+        "Portal interactivo con descarga de bases históricas (.xlsx/.csv)",
+        "Informes regionales PDF"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Departamento / Región (24 departamentos + Callao; en algunas ediciones Lima Metropolitana y Lima Provincias diferenciadas).",
@@ -211,11 +273,27 @@
         "uso_especifico": "Cruces entre conflictividad, inversión minera y desempeño social departamental.",
         "url": "https://ipe.org.pe/nuestras-publicaciones/"
       }
+    ],
+    "guia_acceso": [
+      "El enlace dirige directamente al 'Banco de Datos' de INCORE (IPE), evitando la portada de noticias.",
+      "Desplázate ligeramente hacia abajo para ver las tarjetas de descarga directa en Excel de INCORE (Índice de Competitividad Regional), IRBG (Brechas de Género) e IRESA (Sostenibilidad Ambiental).",
+      "La base de datos de la edición vigente consolida la serie histórica recalculada con metodología homogénea para todas las regiones."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/ipe_incore.png",
+        "pie": "Sección 'Banco de Datos' de INCORE Perú (IPE) con acceso a las bases históricas descargables."
+      }
     ]
   },
   {
     "id": "cepal_cepalstat",
-    "aliases": ["card_pol_2_4", "f_021", "f_022", "f_023"],
+    "aliases": [
+      "card_pol_2_4",
+      "f_021",
+      "f_022",
+      "f_023"
+    ],
     "nombre": "CEPALSTAT — Portal, API y Repositorio Estadístico de América Latina y el Caribe",
     "institucion": "Comisión Económica para América Latina y el Caribe (CEPAL / ONU)",
     "categoria": "SERIES COMPARADAS MULTILATERALES Y API REST",
@@ -231,7 +309,11 @@
         "Económico y Fiscal: Cuentas nacionales en dólares corrientes y constantes, deuda pública, balanza de pagos, IED y recaudación tributaria.",
         "Ambiental y ODS: Emisiones, cobertura forestal, indicadores de seguimiento de los Objetivos de Desarrollo Sostenible (ODS) y desastres."
       ],
-      "formatos": ["API REST JSON/XML (`api-cepalstat.cepal.org`)", "CSV / Excel (.xlsx)", "Perfiles nacionales PDF"]
+      "formatos": [
+        "API REST JSON/XML (`api-cepalstat.cepal.org`)",
+        "CSV / Excel (.xlsx)",
+        "Perfiles nacionales PDF"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "País-año (y en indicadores seleccionados, sexo, área urbana/rural o grupo etario).",
@@ -258,14 +340,17 @@
   },
   {
     "id": "pcm_datos_abiertos",
-    "aliases": ["f_001", "f_002", "fen_impact_2"],
+    "aliases": [
+      "f_001",
+      "fen_impact_2"
+    ],
     "nombre": "Plataforma Nacional de Datos Abiertos del Perú (PNDA — PCM / SGTD)",
     "institucion": "Presidencia del Consejo de Ministros (PCM) — Secretaría de Gobierno y Transformación Digital",
     "categoria": "PORTAL NACIONAL DE DATOS ABIERTOS (CKAN)",
     "tipo_insumo": "Datasets abiertos (.CSV, .JSON, .SHP) + API CKAN + Diccionarios de Datos",
     "frecuencia": "Continua (según entidad publicadora)",
     "acceso": "Acceso abierto gratuito (Licencia Open Data Perú)",
-    "url_oficial": "https://www.datosabiertos.gob.pe",
+    "url_oficial": "https://www.datosabiertos.gob.pe/search/type/dataset",
     "resumen_ejecutivo": "Catálogo oficial unificado del Estado peruano donde ministerios, organismos públicos, municipalidades y agencias (INDECI/SINPAD, OSCE, SUSALUD, MIDAGRI, etc.) publican bases de datos granulares descargables.",
     "contenido_variables": {
       "descripcion": "Aloja miles de conjuntos de datos estructurados acompañados de su diccionario de datos, metadatos de actualización y fecha de corte.",
@@ -274,7 +359,13 @@
         "Contrataciones, Salud y Economía: Licitaciones, ejecución de inversiones, establecimientos de salud (IPRESS), denuncias y movilidad.",
         "Gobierno Digital y Transparencia: Estándar nacional de interoperabilidad y gobernanza de datos abiertos (`gob.pe/datosabiertos`)."
       ],
-      "formatos": ["CSV", "JSON", "Excel (.xlsx)", "GeoJSON / Shapefile", "API CKAN (`package_search`, `datastore_search`)"]
+      "formatos": [
+        "CSV",
+        "JSON",
+        "Excel (.xlsx)",
+        "GeoJSON / Shapefile",
+        "API CKAN (`package_search`, `datastore_search`)"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Variable según dataset: registro administrativo individual (emergencia, establecimiento, contrato, beneficiario) o serie distrital.",
@@ -306,11 +397,24 @@
         "uso_especifico": "Explotación de datos abiertos de contrataciones, inversiones CUI y emergencias para análisis de brechas y control público.",
         "url": "https://videnzainstituto.org/"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa directamente al Catálogo de Datasets (el enlace oficial evita la portada general y abre los +3,600 conjuntos de datos).",
+      "En la columna izquierda, filtra por 'Categorías' (p. ej. Gobierno y gestión pública, Economía, Educación, Salud) o usa la barra 'Search' para buscar por tema o entidad.",
+      "Haz clic en el título del dataset de tu interés y desplázate hasta los botones de descarga (CSV, XLSX o JSON) y su diccionario de datos."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/pnda_datasets.png",
+        "pie": "Catálogo directo de Datasets de la PNDA con filtros por categoría, buscador y etiquetas de formato CSV/XLSX."
+      }
     ]
   },
   {
     "id": "minsa_reunis",
-    "aliases": ["f_003"],
+    "aliases": [
+      "f_003"
+    ],
     "nombre": "REUNIS — Repositorio Único Nacional de Información en Salud",
     "institucion": "Ministerio de Salud (MINSA) — OGTI",
     "categoria": "SISTEMA INTEGRADO DE INFORMACIÓN EN SALUD",
@@ -326,7 +430,11 @@
         "Recursos y Capacidad Instalada (RENIPRESS / INFORHUS): Número de establecimientos de salud por categoría (I-1 a III-2), camas y personal médico por distrito.",
         "Salud Materno-Infantil y Anemia: Seguimiento operativo de tamizaje, suplementación de hierro, control CRED e inmunizaciones."
       ],
-      "formatos": ["Tableros PowerBI / Web", "Descarga de tablas CSV / Excel", "Fichas técnicas de indicadores"]
+      "formatos": [
+        "Tableros PowerBI / Web",
+        "Descarga de tablas CSV / Excel",
+        "Fichas técnicas de indicadores"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Establecimiento de salud (código RENAES/IPRESS), distrito, provincia, DIRESA/GERESA.",
@@ -351,18 +459,27 @@
         "uso_especifico": "Seguimiento oficial de brechas de recursos humanos, cobertura de inmunizaciones, mortalidad y capacidad hospitalaria.",
         "url": "https://www.minsa.gob.pe/reunis/"
       }
+    ],
+    "guia_acceso": [
+      "Al ingresar a REUNIS, ubica la barra de menú superior o los bloques centrales por eje: 'Población', 'Indicadores de Salud', 'Estrategias Sanitarias' o 'Establecimientos de Salud'.",
+      "Selecciona el tablero de interés (p. ej. Anemia, Inmunizaciones, Padrón Nominal o Morbilidad HIS); la mayoría carga paneles interactivos en Tableau/Power BI.",
+      "Usa los filtros de Departamento, Provincia, Distrito y Año en la parte superior del tablero y emplea el botón de descarga ('Exportar' / 'Descargar datos' o icono de tabla) en la esquina inferior derecha del visor."
     ]
   },
   {
     "id": "minsa_cdc_peru",
-    "aliases": ["f_004", "fen_impact_4", "fen_tool_16"],
+    "aliases": [
+      "f_004",
+      "fen_impact_4",
+      "fen_tool_16"
+    ],
     "nombre": "CDC Perú — Portal de Vigilancia Epidemiológica y Salas Situacionales (Dengue / FEN)",
     "institucion": "Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (CDC Perú — MINSA)",
     "categoria": "VIGILANCIA EPIDEMIOLÓGICA EN SALUD PÚBLICA",
     "tipo_insumo": "Salas situacionales semanales, boletines epidemiológicos y series por semana epidemiológica (SE)",
     "frecuencia": "Semanal (por Semana Epidemiológica)",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://www.dge.gob.pe/portalnuevo/",
+    "url_oficial": "https://www.datosabiertos.gob.pe/search/field_tags/cdc-peru-1539",
     "resumen_ejecutivo": "Fuente oficial de vigilancia epidemiológica del Perú para detectar brotes de enfermedades sujetas a notificación obligatoria, clave para medir impactos sanitarios de olas de calor y lluvias del Fenómeno El Niño.",
     "contenido_variables": {
       "descripcion": "Registra casos notificados (confirmados, probables), incidencia acumulada, letalidad y defunciones por distrito y semana epidemiológica.",
@@ -371,7 +488,11 @@
         "Enfermedades Diarreicas Agudas (EDAs) e Infecciones Respiratorias (IRAs): Vigilancia por grupo etario en periodos de anomalías térmicas e inundaciones.",
         "Alertas Epidemiológicas y Boletines: Reportes semanales oficiales ante incrementos anómalos de casos o cambios de serotipo."
       ],
-      "formatos": ["Salas situacionales interactivas", "Boletines Epidemiológicos PDF", "Tablas exportables / Datasets epidemiológicos en Datos Abiertos"]
+      "formatos": [
+        "Salas situacionales interactivas",
+        "Boletines Epidemiológicos PDF",
+        "Tablas exportables / Datasets epidemiológicos en Datos Abiertos"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Caso notificado agregado por Semana Epidemiológica (SE 1–52), grupo de edad y distrito de procedencia.",
@@ -403,18 +524,33 @@
         "uso_especifico": "Análisis retrospectivo de brotes de arbovirosis vinculados al Fenómeno El Niño y asignación de gasto sanitario de emergencia.",
         "url": "https://cies.org.pe/investigaciones/"
       }
+    ],
+    "guia_acceso": [
+      "El enlace directo abre los datasets oficiales etiquetados bajo 'CDC PERU' en la Plataforma Nacional de Datos Abiertos, evitando la portada institucional.",
+      "En la columna izquierda puedes filtrar por etiqueta específica ('dengue', 'IRA', 'malaria', 'zoonosis').",
+      "Abre el dataset deseado y descarga el archivo CSV consolidado junto con el diccionario de variables (incluye UBIGEO, semana epidemiológica, grupo etario y tipo de diagnóstico)."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/cdc_datos_abiertos.png",
+        "pie": "Vista filtrada de datasets abiertos del CDC Perú listos para descarga en formato CSV."
+      }
     ]
   },
   {
     "id": "mef_consulta_amigable",
-    "aliases": ["fen_impact_1", "fen_tool_15"],
+    "aliases": [
+      "fen_impact_1",
+      "fen_tool_15",
+      "f_044"
+    ],
     "nombre": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal y PP 0068 (PREVAED)",
     "institucion": "Ministerio de Economía y Finanzas (MEF)",
     "categoria": "FINANZAS PÚBLICAS Y PRESUPUESTO POR RESULTADOS",
     "tipo_insumo": "Consultor en tiempo real del SIAF-RP (.CSV / .XLSX)",
     "frecuencia": "Diaria",
     "acceso": "Acceso abierto gratuito (descarga directa de cuadros)",
-    "url_oficial": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable",
+    "url_oficial": "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx",
     "resumen_ejecutivo": "Sistema de transparencia fiscal diaria del Estado peruano que registra al sol cada etapa del gasto público (PIA, PIM, Certificado, Compromiso, Devengado y Girado) por nivel de gobierno, pliego y proyecto.",
     "contenido_variables": {
       "descripcion": "Permite desagregar el presupuesto público de ingresos y gastos desde nivel nacional hasta municipalidad distrital y proyecto de inversión específico (CUI).",
@@ -423,7 +559,10 @@
         "Niveles de Gobierno y Pliegos: Gobierno Nacional (ministerios/ANIN), Gobiernos Regionales y 1,890+ Municipalidades Provinciales y Distritales.",
         "Financiamiento de Emergencias: Transferencias del FONDES y partidas extraordinarias por Decretos de Urgencia ante el Fenómeno El Niño."
       ],
-      "formatos": ["Tablas web exportables a Excel / CSV", "Datasets masivos en Datos Abiertos MEF"]
+      "formatos": [
+        "Tablas web exportables a Excel / CSV",
+        "Datasets masivos en Datos Abiertos MEF"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Pliego / Unidad Ejecutora / Proyecto (CUI) / Genérica de gasto / Actividad.",
@@ -455,11 +594,25 @@
         "uso_especifico": "Cruce de datos SIAF (Consulta Amigable) con indicadores de brechas sociales (INEI) y reportes de control de Contraloría.",
         "url": "https://videnzainstituto.org/"
       }
+    ],
+    "guia_acceso": [
+      "El enlace abre directamente el Navegador de Ejecución del Gasto del SIAF (Consulta Amigable).",
+      "En la esquina superior derecha selecciona el 'Año' fiscal y si deseas analizar 'Actividades/Proyectos' o solo 'Proyectos' (inversión pública).",
+      "Haz clic en los botones superiores para desagregar de forma jerárquica: 'Nivel de Gobierno' (Nacional, Regional, Local), 'Categoría Presupuestal' (p. ej. PP 0068 PREVAED), 'Función', 'Departamento' o 'Mes'.",
+      "Una vez construida tu tabla, pulsa el botón 'Exportar' (icono de Excel, esquina superior izquierda) para descargar la matriz lista para análisis."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/mef_consulta_amigable.png",
+        "pie": "Navegador directo de Consulta Amigable (SIAF) mostrando selectores de Año, Nivel de Gobierno, Categoría Presupuestal y botón Exportar."
+      }
     ]
   },
   {
     "id": "el_peruano_normas",
-    "aliases": ["card_pol_1_1"],
+    "aliases": [
+      "card_pol_1_1"
+    ],
     "nombre": "Boletines de Normas Legales del Diario Oficial El Peruano",
     "institucion": "Editora Perú / Presidencia del Consejo de Ministros (PCM)",
     "categoria": "REGISTRO OFICIAL NORMATIVO (POLITY & POLICY)",
@@ -475,7 +628,10 @@
         "Metadatos Jurídicos: Número de norma, entidad emisora, fecha de publicación, sumilla oficial y número de operación (`OP`).",
         "Anexos y Separatas Especiales: Reglamentos técnicos, presupuestos institucionales y lineamientos de Políticas Nacionales."
       ],
-      "formatos": ["Buscador web HTML", "Cuadernillo PDF oficial por fecha y norma individual"]
+      "formatos": [
+        "Buscador web HTML",
+        "Cuadernillo PDF oficial por fecha y norma individual"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Dispositivo legal individual (identificado por fecha, rango, número y número de orden OP).",
@@ -502,7 +658,9 @@
   },
   {
     "id": "pcm_gestion_publica",
-    "aliases": ["card_pol_1_2"],
+    "aliases": [
+      "card_pol_1_2"
+    ],
     "nombre": "Portal Temático de Gestión Pública (PCM / gob.pe)",
     "institucion": "Presidencia del Consejo de Ministros (PCM) — Secretaría de Gestión Pública",
     "categoria": "ARQUITECTURA DEL ESTADO Y MODERNIZACIÓN",
@@ -517,7 +675,10 @@
         "Modernización y Calidad Regulatoria: Guías de Análisis de Impacto Regulatorio y eliminación de barreras burocráticas.",
         "Estructura y Funcionamiento Estatal: Reglamentos de Organización y Funciones y modelos de articulación territorial."
       ],
-      "formatos": ["Fichas web estructuradas (gob.pe)", "Documentos PDF de guías y lineamientos"]
+      "formatos": [
+        "Fichas web estructuradas (gob.pe)",
+        "Documentos PDF de guías y lineamientos"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Instrumentos rectores de gestión pública aplicables a todas las entidades del Poder Ejecutivo, GORES y Municipalidades.",
@@ -544,7 +705,14 @@
   },
   {
     "id": "contraloria_control",
-    "aliases": ["card_pol_1_3", "f_011", "f_012", "f_037", "f_038", "fen_impact_3"],
+    "aliases": [
+      "card_pol_1_3",
+      "f_011",
+      "f_012",
+      "f_037",
+      "f_038",
+      "fen_impact_3"
+    ],
     "nombre": "Contraloría General de la República — Control Gubernamental, Hitos de Control y OECE",
     "institucion": "Contraloría General de la República (CGR) / OECE",
     "categoria": "CONTROL GUBERNAMENTAL Y FISCALIZACIÓN DE OBRAS",
@@ -560,7 +728,11 @@
         "Obras Paralizadas y Auditoría de Cumplimiento: Diagnósticos nacionales de proyectos trabados por entidad, departamento y causal.",
         "Contrataciones de Emergencia (OECE / ex-OSCE): Seguimiento de adjudicaciones directas por peligro inminente."
       ],
-      "formatos": ["Buscador de informes PDF", "Notas oficiales de alertas de control", "Portales de transparencia CGR/OECE"]
+      "formatos": [
+        "Buscador de informes PDF",
+        "Notas oficiales de alertas de control",
+        "Portales de transparencia CGR/OECE"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Informe de Control / Obra pública (CUI) / Entidad auditada.",
@@ -587,7 +759,11 @@
   },
   {
     "id": "iep_opinion_repositorio",
-    "aliases": ["card_pol_3_1", "f_014", "f_015"],
+    "aliases": [
+      "card_pol_3_1",
+      "f_014",
+      "f_015"
+    ],
     "nombre": "Encuestas de Opinión y Repositorio Institucional IEP",
     "institucion": "Instituto de Estudios Peruanos (IEP)",
     "categoria": "OPINIÓN PÚBLICA Y CIENCIA POLÍTICA EMPÍRICA",
@@ -603,7 +779,10 @@
         "Cultura Política e Institucionalidad: Confianza en poderes del Estado, tolerancia autoritaria y prioridades percibidas.",
         "Repositorio IEP (`repositorio.iep.org.pe`): Libros, documentos de trabajo y estudios históricos/sociopolíticos en acceso abierto."
       ],
-      "formatos": ["Informes PDF con tablas desagregadas y márgenes de error", "Documentos de trabajo OAI/DSpace"]
+      "formatos": [
+        "Informes PDF con tablas desagregadas y márgenes de error",
+        "Documentos de trabajo OAI/DSpace"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Población mayor de 18 años con acceso a telefonía en el Perú (muestras nacionales típicas ~1,200 casos).",
@@ -637,7 +816,11 @@
   },
   {
     "id": "defensoria_conflictos",
-    "aliases": ["card_pol_3_2", "f_009", "f_010"],
+    "aliases": [
+      "card_pol_3_2",
+      "f_009",
+      "f_010"
+    ],
     "nombre": "Reportes de Conflictos Sociales y Reportes Defensoriales",
     "institucion": "Defensoría del Pueblo del Perú — Adjuntía para la Prevención de Conflictos Sociales",
     "categoria": "CONFLICTIVIDAD SOCIAL Y DERECHOS HUMANOS",
@@ -653,7 +836,10 @@
         "Acciones Colectivas y Diálogo: Número mensual de protestas, heridos/fallecidos y mesas de diálogo con presencia estatal.",
         "Reportes Defensoriales Temáticos (`categorias_de_documentos/reportes`): Evaluaciones especiales de servicios públicos, gestión ambiental y derechos."
       ],
-      "formatos": ["Reportes Mensuales PDF con cuadros estadísticos comparativos", "Fichas por caso"]
+      "formatos": [
+        "Reportes Mensuales PDF con cuadros estadísticos comparativos",
+        "Fichas por caso"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Caso de conflicto social identificado (por departamento/provincia/distrito) y mes-año.",
@@ -680,7 +866,12 @@
   },
   {
     "id": "grade_evidencia",
-    "aliases": ["card_pol_3_3", "f_016", "f_017", "f_018"],
+    "aliases": [
+      "card_pol_3_3",
+      "f_016",
+      "f_017",
+      "f_018"
+    ],
     "nombre": "GRADE — Investigaciones Aplicadas y Documentos de Política (Policy Briefs)",
     "institucion": "Grupo de Análisis para el Desarrollo (GRADE)",
     "categoria": "THINK TANK / INVESTIGACIÓN EMPÍRICA APLICADA",
@@ -696,7 +887,10 @@
         "Pobreza, Protección Social y Trabajo: Evaluaciones de impacto de transferencias condicionadas, informalidad y género.",
         "Documentos de Política: Síntesis ejecutivas orientadas a tomadores de decisión y reforma institucional."
       ],
-      "formatos": ["PDF de acceso abierto", "Referencias bibliográficas y anexos metodológicos"]
+      "formatos": [
+        "PDF de acceso abierto",
+        "Referencias bibliográficas y anexos metodológicos"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Estudios nacionales y subnacionales (cohortes Niños del Milenio, hogares, escuelas y distritos).",
@@ -723,7 +917,11 @@
   },
   {
     "id": "pnud_peru",
-    "aliases": ["card_pol_3_4", "f_025", "f_036"],
+    "aliases": [
+      "card_pol_3_4",
+      "f_025",
+      "f_036"
+    ],
     "nombre": "PNUD Perú — Informes de Desarrollo Humano, Gobernabilidad e Integridad",
     "institucion": "Programa de las Naciones Unidas para el Desarrollo (PNUD Perú)",
     "categoria": "DESARROLLO HUMANO Y GOBERNABILIDAD",
@@ -738,7 +936,10 @@
         "Desarrollo Humano Territorial: Cálculos de IDH por distrito/provincia (esperanza de vida, escolaridad e ingreso familiar).",
         "Gobernabilidad Democrática e Integridad Electoral: Diagnósticos recientes sobre desinformación e integridad en procesos electorales (ej. Elecciones 2026)."
       ],
-      "formatos": ["Informes PDF", "Anexos estadísticos descargables en ediciones del IDH"]
+      "formatos": [
+        "Informes PDF",
+        "Anexos estadísticos descargables en ediciones del IDH"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Distrito / Provincia / Departamento (en IDH Perú) o análisis institucional nacional.",
@@ -765,7 +966,10 @@
   },
   {
     "id": "cies_investigaciones",
-    "aliases": ["card_pol_4_1", "f_013"],
+    "aliases": [
+      "card_pol_4_1",
+      "f_013"
+    ],
     "nombre": "CIES — Investigaciones Económicas y Sociales Basadas en Evidencia",
     "institucion": "Consorcio de Investigación Económica y Social (CIES)",
     "categoria": "CONSORCIO ACADÉMICO Y EVALUACIÓN DE POLÍTICAS",
@@ -780,7 +984,10 @@
         "Concurso Anual de Investigación: Proyectos empíricos regionales y nacionales con metodología cuantitativa/mixta explícita.",
         "Elecciones y Políticas Públicas: Documentos de propuesta orientados a reformas concretas del Estado."
       ],
-      "formatos": ["PDF completos", "Resúmenes ejecutivos de política"]
+      "formatos": [
+        "PDF completos",
+        "Resúmenes ejecutivos de política"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Estudios de cobertura nacional y regional en todo el Perú (incluyendo investigación descentralizada).",
@@ -807,7 +1014,10 @@
   },
   {
     "id": "banco_mundial_okr",
-    "aliases": ["card_pol_4_2", "f_028"],
+    "aliases": [
+      "card_pol_4_2",
+      "f_028"
+    ],
     "nombre": "Open Knowledge Repository (OKR) — Banco Mundial",
     "institucion": "Banco Mundial (World Bank Group)",
     "categoria": "REPOSITORIO MULTILATERAL DE EVIDENCIA",
@@ -822,7 +1032,10 @@
         "Revisiones de Gasto Público y Pobreza (PER / Poverty Assessment Peru): Evaluaciones del sistema fiscal, protección social y productividad.",
         "Policy Research Working Papers & Manuales Metodológicos: Literatura técnica con DOI persistente y datos de réplica en casos seleccionados."
       ],
-      "formatos": ["PDF open access", "Metadatos DOI y citas estandarizadas"]
+      "formatos": [
+        "PDF open access",
+        "Metadatos DOI y citas estandarizadas"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Publicaciones por país (`Peru`), región (`LAC`) o sector de política.",
@@ -849,7 +1062,10 @@
   },
   {
     "id": "bid_publicaciones",
-    "aliases": ["card_pol_4_3", "f_029"],
+    "aliases": [
+      "card_pol_4_3",
+      "f_029"
+    ],
     "nombre": "Repositorio de Publicaciones del Banco Interamericano de Desarrollo (BID)",
     "institucion": "Banco Interamericano de Desarrollo (BID)",
     "categoria": "REPOSITORIO MULTILATERAL DE POLÍTICAS",
@@ -864,7 +1080,10 @@
         "Gestión Pública y Reforma del Estado: Índices comparativos de servicio civil, presupuesto por resultados y gobierno digital.",
         "Economía del Cambio Climático y Riesgos: Metodologías de evaluación económica de desastres y resiliencia fiscal."
       ],
-      "formatos": ["PDF descargables", "Metadatos bibliográficos y DOI"]
+      "formatos": [
+        "PDF descargables",
+        "Metadatos bibliográficos y DOI"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Documento técnico por país (`Perú`), sector y tipo de publicación.",
@@ -891,7 +1110,11 @@
   },
   {
     "id": "unicef_peru",
-    "aliases": ["card_pol_4_4", "f_024", "f_035"],
+    "aliases": [
+      "card_pol_4_4",
+      "f_024",
+      "f_035"
+    ],
     "nombre": "UNICEF Perú — Estudios sobre Niñez, Adolescencia y Cierre de Brechas",
     "institucion": "Fondo de las Naciones Unidas para la Infancia (UNICEF Perú)",
     "categoria": "POLÍTICAS SOCIALES E INFANCIA",
@@ -906,7 +1129,10 @@
         "Estado de la Niñez Indígena y Afroperuana: Indicadores desagregados por autoidentificación étnica y lengua materna.",
         "Análisis del Presupuesto Público en Niñez: Cuantificación del gasto nacional y regional orientado a primera infancia y adolescencia."
       ],
-      "formatos": ["Informes PDF con tabulados técnicos", "Resúmenes gráficos"]
+      "formatos": [
+        "Informes PDF con tabulados técnicos",
+        "Resúmenes gráficos"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Población menor de 18 años en el Perú (con cortes por edad, sexo, región y etnicidad).",
@@ -933,7 +1159,9 @@
   },
   {
     "id": "videnza_gestion",
-    "aliases": ["f_020"],
+    "aliases": [
+      "f_020"
+    ],
     "nombre": "Videnza Instituto — Publicaciones y Análisis de Gestión Pública",
     "institucion": "Videnza Instituto",
     "categoria": "THINK TANK DE GESTIÓN PÚBLICA",
@@ -948,7 +1176,10 @@
         "Gestión de Inversiones y Descentralización: Análisis de calidad del gasto municipal y regional.",
         "Salud, Minería Responsable y Desarrollo Territorial: Estudios sobre brechas sectoriales y ejecución de obras por impuestos."
       ],
-      "formatos": ["Informes PDF", "Observatorios temáticos web"]
+      "formatos": [
+        "Informes PDF",
+        "Observatorios temáticos web"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Gobiernos regionales, municipalidades y sectores del Poder Ejecutivo.",
@@ -974,7 +1205,10 @@
   },
   {
     "id": "oit_ilostat",
-    "aliases": ["f_026", "f_027"],
+    "aliases": [
+      "f_026",
+      "f_027"
+    ],
     "nombre": "OIT Países Andinos & ILOSTAT Data — Estadísticas Laborales Comparadas",
     "institucion": "Organización Internacional del Trabajo (OIT)",
     "categoria": "ESTADÍSTICAS LABORALES INTERNACIONALES",
@@ -989,7 +1223,10 @@
         "ILOSTAT Bulk Download / Explorer: Indicadores laborales por país, sexo, tramo de edad, rama de actividad (ISIC) y nivel educativo.",
         "Panorama Laboral / Oficina OIT Países Andinos: Reportes regionales con foco en Perú, Colombia, Ecuador y Bolivia."
       ],
-      "formatos": ["CSV / Excel / SPSS / Stata / R (`Rilostat`) vía ILOSTAT", "PDF de informes regionales"]
+      "formatos": [
+        "CSV / Excel / SPSS / Stata / R (`Rilostat`) vía ILOSTAT",
+        "PDF de informes regionales"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "País-año o país-trimestre (con desagregaciones demográficas y por sector económico).",
@@ -1016,7 +1253,9 @@
   },
   {
     "id": "cideu_urbano",
-    "aliases": ["f_039"],
+    "aliases": [
+      "f_039"
+    ],
     "nombre": "CIDEU — Observatorio de Pensamiento Estratégico Urbano",
     "institucion": "Centro Iberoamericano de Desarrollo Estratégico Urbano (CIDEU)",
     "categoria": "PLANIFICACIÓN URBANA Y GOBERNANZA MUNICIPAL",
@@ -1031,7 +1270,10 @@
         "Estrategia Urbana y Gobernanza Local: Manuales de planeamiento estratégico participativo y desarrollo urbano sostenible.",
         "Banco de Proyectos y Casos Iberoamericanos: Soluciones municipales replicables en movilidad, ambiente y regeneración urbana."
       ],
-      "formatos": ["Guías y cuadernos PDF", "Fichas de experiencias urbanas"]
+      "formatos": [
+        "Guías y cuadernos PDF",
+        "Fichas de experiencias urbanas"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Ciudad / Gobierno local miembro y proyectos urbanos estratégicos.",
@@ -1058,7 +1300,9 @@
   },
   {
     "id": "senamhi_goes19",
-    "aliases": ["fen_tool_1"],
+    "aliases": [
+      "fen_tool_1"
+    ],
     "nombre": "Imágenes Satelitales GOES-19 (Canal Infrarrojo y Vapor de Agua) — SENAMHI",
     "institucion": "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)",
     "categoria": "MONITOREO SATELITAL EN TIEMPO REAL (FEN)",
@@ -1073,7 +1317,9 @@
         "Banda Infrarroja (IR 10.3 µm): Identifica núcleos convectivos profundos (topes muy fríos < -60 °C) asociados a precipitaciones intensas.",
         "Banda Vapor de Agua y Visible (RGB GeoColor): Flujos de humedad troposférica desde la Amazonía hacia la sierra y costa norte."
       ],
-      "formatos": ["Visor web interactivo con secuencias horarias"]
+      "formatos": [
+        "Visor web interactivo con secuencias horarias"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Grilla espacial satelital geoestacionaria (resolución ~2 km en IR sobre Sudamérica).",
@@ -1100,7 +1346,9 @@
   },
   {
     "id": "senamhi_avisos",
-    "aliases": ["fen_tool_2"],
+    "aliases": [
+      "fen_tool_2"
+    ],
     "nombre": "Avisos Meteorológicos de Corto Plazo y Activación de Quebradas — SENAMHI",
     "institucion": "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)",
     "categoria": "ALERTA TEMPRANA METEOROLÓGICA (FEN)",
@@ -1115,7 +1363,11 @@
         "Avisos Meteorológicos Numerados: Número de aviso, ventana de vigencia, nivel de peligro (Amarillo/Naranja/Rojo), provincias comprendidas y acumulados esperados (mm/día).",
         "Aviso de Activación de Quebradas (24h): Nivel de peligrosidad (moderado, fuerte, extremo) basado en lluvias registradas en los últimos 7 días y pronóstico a 24h."
       ],
-      "formatos": ["Polígonos web georreferenciados", "Listados de departamentos y provincias afectadas", "Boletines PDF"]
+      "formatos": [
+        "Polígonos web georreferenciados",
+        "Listados de departamentos y provincias afectadas",
+        "Boletines PDF"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Aviso emitido por ventana horaria y provincia / distrito afectado.",
@@ -1142,7 +1394,9 @@
   },
   {
     "id": "senamhi_hidrologia",
-    "aliases": ["fen_tool_3"],
+    "aliases": [
+      "fen_tool_3"
+    ],
     "nombre": "Monitoreo Hidrológico y Umbrales de Caudales de Ríos — SENAMHI",
     "institucion": "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)",
     "categoria": "HIDROMETRÍA Y DESBORDES FLUVIALES (FEN)",
@@ -1157,7 +1411,9 @@
         "Caudal Observado (m³/s) y Nivel de Agua (m): Mediciones en ríos críticos (Tumbes, Piura, Chira, Rímac, Santa, Chillón, Huallaga, Marañón, Amazonas).",
         "Anomalía Hidrológica (%): Desviación porcentual respecto a la normal climática de cada estación."
       ],
-      "formatos": ["Tablas en línea, hidrogramas interactivos y avisos hidrológicos"]
+      "formatos": [
+        "Tablas en línea, hidrogramas interactivos y avisos hidrológicos"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Estación hidrométrica puntual (coordenadas GPS, cuenca y río).",
@@ -1184,7 +1440,9 @@
   },
   {
     "id": "windy_ecmwf_gfs",
-    "aliases": ["fen_tool_4"],
+    "aliases": [
+      "fen_tool_4"
+    ],
     "nombre": "Windy.com — Modelos Numéricos Globales ECMWF y GFS (Foco Perú / Pacífico)",
     "institucion": "Windy / ECMWF / NOAA GFS",
     "categoria": "MODELACIÓN NUMÉRICA ATMOSFÉRICA (FEN)",
@@ -1199,7 +1457,9 @@
         "Vientos en Superficie y Altura (850 hPa / 200 hPa): Detección de pulsos de viento oeste ecuatorial y debilitamiento del Anticiclón del Pacífico Sur.",
         "Lluvia Acumulada (3h, 24h, 5d, 10d) y Anomalía de Temperatura del Mar: Pronóstico espacial comparando ECMWF (~9 km) frente a GFS (~22 km)."
       ],
-      "formatos": ["Mapa interactivo WebGL con meteogramas puntuales por coordenada GPS"]
+      "formatos": [
+        "Mapa interactivo WebGL con meteogramas puntuales por coordenada GPS"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Celda de grilla de modelo numérico global (9 km ECMWF / 22 km GFS).",
@@ -1226,7 +1486,9 @@
   },
   {
     "id": "enfen_imarpe",
-    "aliases": ["fen_tool_5"],
+    "aliases": [
+      "fen_tool_5"
+    ],
     "nombre": "Portal Oficial ENFEN — Índice Costero El Niño (ICEN) y Comunicados Multisectoriales",
     "institucion": "Comisión Multisectorial ENFEN / Instituto del Mar del Perú (IMARPE)",
     "categoria": "SISTEMA OFICIAL DE ALERTA EL NIÑO COSTERO",
@@ -1242,7 +1504,10 @@
         "Estado del Sistema de Alerta: Clasificación oficial ('No activo', 'Vigilancia', 'Alerta de El Niño Costero' o 'La Niña Costera') con probabilidades estacionales por magnitud (débil, moderado, fuerte, extraordinario).",
         "Diagnóstico de Ondas Kelvin y Pesquería: Monitoreo de ondas Kelvin cálidas/frías ecuatoriales, termoclina y recursos pelágicos (anchoveta)."
       ],
-      "formatos": ["Comunicados Oficiales PDF (numerados)", "Series numéricas ICEN descargables (.txt/.csv)"]
+      "formatos": [
+        "Comunicados Oficiales PDF (numerados)",
+        "Series numéricas ICEN descargables (.txt/.csv)"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Mes / trimestre móvil sobre región Niño 1+2 (0°–10°S, 90°W–80°W) y litoral peruano.",
@@ -1269,7 +1534,9 @@
   },
   {
     "id": "noaa_cpc_enso",
-    "aliases": ["fen_tool_6"],
+    "aliases": [
+      "fen_tool_6"
+    ],
     "nombre": "NOAA Climate Prediction Center — ENSO Diagnostic Discussion & Índice ONI",
     "institucion": "NOAA / National Weather Service (Climate Prediction Center, EE. UU.)",
     "categoria": "MONITOREO ENSO GLOBAL (NIÑO 3.4)",
@@ -1284,7 +1551,10 @@
         "Oceanic Niño Index (ONI): Media móvil trimestral de anomalías de TSM en Niño 3.4 (base climatológica centrada móvil de 30 años, ERSSTv5).",
         "Pluma de Modelos IRI/CPC: Probabilidades mensuales por estación de El Niño, Neutro o La Niña a 9 meses vista."
       ],
-      "formatos": ["Tablas ASCII/CSV directas de acceso público", "Boletines técnicos semanales y mensuales PDF"]
+      "formatos": [
+        "Tablas ASCII/CSV directas de acceso público",
+        "Boletines técnicos semanales y mensuales PDF"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Regiones oceánicas ecuatoriales Niño 1+2, 3, 3.4, 4 y trimestres móviles (DJF, JFM, ...).",
@@ -1311,7 +1581,9 @@
   },
   {
     "id": "dhn_oceanografia",
-    "aliases": ["fen_tool_7"],
+    "aliases": [
+      "fen_tool_7"
+    ],
     "nombre": "Dirección de Hidrografía y Navegación (DHN) — Estaciones Mareográficas y Oceanografía",
     "institucion": "Dirección de Hidrografía y Navegación — Marina de Guerra del Perú",
     "categoria": "OCEANOGRAFÍA COSTERA IN SITU (FEN)",
@@ -1326,7 +1598,10 @@
         "Nivel Medio del Mar y Anomalías (cm): Indicador físico directo de expansión térmica y paso de ondas Kelvin ecuatoriales frente al Perú.",
         "Temperatura Superficial del Mar en Muelle (°C) y Avisos de Oleajes Anómalos (cierres de puertos)."
       ],
-      "formatos": ["Boletines oceanográficos diarios/mensuales PDF", "Reportes de avisos de oleaje y estaciones costeras"]
+      "formatos": [
+        "Boletines oceanográficos diarios/mensuales PDF",
+        "Reportes de avisos de oleaje y estaciones costeras"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Estación mareográfica portuaria (Talara, Paita, Lobos de Afuera, Chimbote, Callao, San Juan de Marcona, Matarani, Ilo).",
@@ -1353,7 +1628,9 @@
   },
   {
     "id": "copernicus_cmems",
-    "aliases": ["fen_tool_8"],
+    "aliases": [
+      "fen_tool_8"
+    ],
     "nombre": "Copernicus Marine Service (CMEMS) — Anomalías SST y Altimetría Oceánica",
     "institucion": "Unión Europea / Copernicus Marine Environment Monitoring Service",
     "categoria": "DATOS SATELITALES OCEÁNICOS DE ALTA RESOLUCIÓN",
@@ -1368,7 +1645,10 @@
         "Sea Surface Temperature Anomaly (SST): Detalle fino de lenguas de agua cálida frente a Tumbes, Piura y Lambayeque.",
         "Sea Level Anomaly (SLA) & Corrientes Geostróficas: Seguimiento espacial continuo de propagación de ondas Kelvin desde el Pacífico central hasta Sudamérica."
       ],
-      "formatos": ["NetCDF-4 (.nc) descargable vía Python (`copernicusmarine`)", "Visor web interactivo MyOcean"]
+      "formatos": [
+        "NetCDF-4 (.nc) descargable vía Python (`copernicusmarine`)",
+        "Visor web interactivo MyOcean"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Celda de grilla espacial (hasta 0.05° / ~5 km en SST global L4 y 0.25° en altimetría).",
@@ -1395,7 +1675,9 @@
   },
   {
     "id": "sunass_cami_yaku",
-    "aliases": ["fen_tool_9"],
+    "aliases": [
+      "fen_tool_9"
+    ],
     "nombre": "CAMI Yaku — Centro de Análisis y Monitoreo Hidroclimático para Saneamiento",
     "institucion": "Superintendencia Nacional de Servicios de Saneamiento (SUNASS)",
     "categoria": "VULNERABILIDAD HÍDRICA Y AGUA POTABLE (FEN)",
@@ -1410,7 +1692,9 @@
         "Monitoreo de Cuencas de Aporte a EPS: Fuentes superficiales y subterráneas que abastecen a ciudades peruanas.",
         "Indicadores de Vulnerabilidad y Planes de Contingencia: Nivel de exposición de plantas de tratamiento (PTAP) e infraestructura sanitaria."
       ],
-      "formatos": ["Portal informativo, mapas temáticos y reportes técnicos PDF"]
+      "formatos": [
+        "Portal informativo, mapas temáticos y reportes técnicos PDF"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Empresa Prestadora de Servicios de Saneamiento (EPS) y cuenca de aporte asociada.",
@@ -1437,7 +1721,9 @@
   },
   {
     "id": "ana_snirh",
-    "aliases": ["fen_tool_10"],
+    "aliases": [
+      "fen_tool_10"
+    ],
     "nombre": "SNIRH — Sistema Nacional de Información de Recursos Hídricos y Reservorios",
     "institucion": "Autoridad Nacional del Agua (ANA / MIDAGRI)",
     "categoria": "RECURSOS HÍDRICOS, REPRESAS Y CUENCAS (FEN)",
@@ -1453,7 +1739,9 @@
         "Puntos Críticos ante Desbordes e Inundaciones: Identificación georreferenciada de tramos fluviales vulnerables que requieren descolmatación o defensas ribereñas.",
         "Codificación Pfafstetter de Cuencas y Fajas Marginales: Capas oficiales de unidades hidrográficas."
       ],
-      "formatos": ["Tableros SNIRH, visores geoespaciales y descargas tabulares/shapefile"]
+      "formatos": [
+        "Tableros SNIRH, visores geoespaciales y descargas tabulares/shapefile"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Unidad hidrográfica (cuenca), reservorio específico o punto crítico fluvial.",
@@ -1480,7 +1768,9 @@
   },
   {
     "id": "cenepred_sigrid",
-    "aliases": ["fen_tool_11"],
+    "aliases": [
+      "fen_tool_11"
+    ],
     "nombre": "SIGRID v3 — Sistema de Información para la Gestión del Riesgo de Desastres",
     "institucion": "Centro Nacional de Estimación, Prevención y Reducción del Riesgo de Desastres (CENEPRED)",
     "categoria": "GEOESPACIAL Y ESCENARIOS DE RIESGO (FEN)",
@@ -1495,7 +1785,11 @@
         "Escenarios de Riesgo FEN: Cálculo por distrito de población, viviendas, instituciones educativas (MINEDU), centros de salud (MINSA) y vías expuestas en niveles Muy Alto, Alto, Medio y Bajo.",
         "Cartografía de Susceptibilidad: Mapas de susceptibilidad a inundaciones y movimientos en masa (huaicos/deslizamientos INGEMMET/CENEPRED) y estudios EVAR."
       ],
-      "formatos": ["Visor Web GIS", "Tablas Excel/PDF de Escenarios de Riesgo por distrito", "Servicios interoperables OGC (WMS/REST ArcGIS)"]
+      "formatos": [
+        "Visor Web GIS",
+        "Tablas Excel/PDF de Escenarios de Riesgo por distrito",
+        "Servicios interoperables OGC (WMS/REST ArcGIS)"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Manzana censal / centro poblado / distrito / infraestructura puntual expuesta.",
@@ -1522,7 +1816,9 @@
   },
   {
     "id": "indeci_coen_sinpad",
-    "aliases": ["fen_tool_12"],
+    "aliases": [
+      "fen_tool_12"
+    ],
     "nombre": "INDECI / COEN — Reportes Operativos de Emergencias y Base SINPAD",
     "institucion": "Instituto Nacional de Defensa Civil (INDECI) — COEN",
     "categoria": "REGISTRO DE DAÑOS Y EMERGENCIAS (SINPAD)",
@@ -1537,7 +1833,10 @@
         "Registro de Daños SINPAD: Tipo de peligro (lluvias intensas, huaico, inundación, deslizamiento), fallecidos, damnificados, afectados, viviendas destruidas/inhabitables y hectáreas de cultivo perdidas.",
         "Boletines e Informes de Emergencia COEN: Seguimiento hora a hora de eventos activos, carreteras bloqueadas y ayuda humanitaria entregada."
       ],
-      "formatos": ["Boletines PDF COEN", "Datasets descargables SINPAD en Datos Abiertos PCM (.CSV)"]
+      "formatos": [
+        "Boletines PDF COEN",
+        "Datasets descargables SINPAD en Datos Abiertos PCM (.CSV)"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Evento de emergencia registrado (código SINPAD) con fecha y UBIGEO distrital exacto.",
@@ -1564,7 +1863,9 @@
   },
   {
     "id": "igp_censis_huaicos",
-    "aliases": ["fen_tool_13"],
+    "aliases": [
+      "fen_tool_13"
+    ],
     "nombre": "IGP — Investigación Climática y Monitoreo Geofísico de Huaicos",
     "institucion": "Instituto Geofísico del Perú (IGP)",
     "categoria": "GEOFÍSICA, HUAICOS Y CIENCIA CLIMÁTICA (FEN)",
@@ -1579,7 +1880,10 @@
         "Boletín Científico El Niño (IGP): Notas de divulgación técnica y resultados de investigación sobre ondas Kelvin, teleconexiones y lluvias extremas.",
         "Monitoreo de Quebradas Instrumentadas y CENSIS: Detección temprana de vibraciones del terreno generadas por flujos de detritos (huaicos)."
       ],
-      "formatos": ["Boletines científicos PDF", "Portales y visores operativos del IGP"]
+      "formatos": [
+        "Boletines científicos PDF",
+        "Portales y visores operativos del IGP"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Cuenca / quebrada instrumentada y escalas espaciales regionales del Pacífico y Andes.",
@@ -1606,7 +1910,9 @@
   },
   {
     "id": "anin_infraestructura",
-    "aliases": ["fen_tool_14"],
+    "aliases": [
+      "fen_tool_14"
+    ],
     "nombre": "ANIN — Cartera de Proyectos Integrales de Prevención y Drenaje Pluvial",
     "institucion": "Autoridad Nacional de Infraestructura (ANIN)",
     "categoria": "INFRAESTRUCTURA RESILIENTE DE GRAN ESCALA (FEN)",
@@ -1621,7 +1927,10 @@
         "Soluciones Integrales de Ríos y Quebradas: Paquetes de diques, gaviones, reservorios laminadores y encauzamiento en cuencas críticas.",
         "Sistemas de Drenaje Pluvial Urbano: Proyectos integrales para ciudades vulnerables de la costa norte y centro."
       ],
-      "formatos": ["Fichas y notas de avance en portal institucional gob.pe/anin", "Trazabilidad de CUI en Consulta Amigable/Invierte.pe"]
+      "formatos": [
+        "Fichas y notas de avance en portal institucional gob.pe/anin",
+        "Trazabilidad de CUI en Consulta Amigable/Invierte.pe"
+      ]
     },
     "alcance_cobertura": {
       "unidad_analisis": "Proyecto Integral / Paquete de intervención por cuenca o ciudad.",
@@ -1643,6 +1952,253 @@
         "anio": "2024–2026",
         "uso_especifico": "Seguimiento institucional de la ejecución y entrega de megaobras preventivas frente a eventos climáticos extremos en cuencas críticas del Perú.",
         "url": "https://www.gob.pe/anin"
+      }
+    ]
+  },
+  {
+    "id": "mef_datos_abiertos",
+    "aliases": [
+      "f_043"
+    ],
+    "nombre": "Portal de Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+    "institucion": "Ministerio de Economía y Finanzas (MEF)",
+    "categoria": "DATOS ABIERTOS Y MICRODATOS",
+    "tipo_insumo": "Datasets Masivos en CSV (Gasto, Inversión Pública y Planillas)",
+    "frecuencia": "Mensual / Anual",
+    "acceso": "Acceso abierto sin registro",
+    "url_oficial": "https://datosabiertos.mef.gob.pe/dataset",
+    "resumen_ejecutivo": "Repositorio oficial del MEF con más de 75 conjuntos de datos abiertos en formato CSV puro sobre presupuesto público, contabilidad gubernamental, cartera de inversiones (Invierte.pe), recursos humanos (AIRHSP) y abastecimiento (SIGA).",
+    "guia_acceso": [
+      "El enlace abre directamente el catálogo de 'Conjuntos de Datos' del MEF (evitando la pantalla de bienvenida).",
+      "En el panel izquierdo 'Categorías', filtra por Presupuesto Público, Inversión Pública, Contabilidad Pública o Recursos Humanos (AIRHSP).",
+      "Haz clic en el conjunto de datos de tu interés y descarga los archivos CSV por año junto con su diccionario de campos (incluye códigos de pliego, ejecutora, CUI y UBIGEO)."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/mef_datos_abiertos.png",
+        "pie": "Catálogo directo de Conjuntos de Datos del MEF con filtros por categoría presupuestal, inversión pública y etiquetas CSV."
+      }
+    ],
+    "contenido_variables": {
+      "descripcion": "Archivos planos en CSV a nivel de registro detallado (mucho más granulares que las tablas agregadas de Consulta Amigable), ideales para procesamiento reproducible en Python, R o SQL.",
+      "modulos_principales": [
+        "Ejecución presupuestal de gastos e ingresos por pliego, unidad ejecutora y fuente de financiamiento.",
+        "Cartera de Proyectos de Inversión Pública (Invierte.pe) con Código Único de Inversiones (CUI), costo actualizado y devengado acumulado.",
+        "Cargos estructurales y plazas del Aplicativo Informático AIRHSP (Recursos Humanos del Sector Público).",
+        "Balances constructivos de gobiernos nacionales, regionales, locales y empresas del Estado."
+      ],
+      "formatos": [
+        "CSV",
+        "Diccionario PDF/XLSX"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Proyecto de inversión (CUI), unidad ejecutora, partida presupuestal o plaza AIRHSP.",
+      "cobertura_geografica": "Nacional (Gobierno Nacional, 26 Gobiernos Regionales y +1,890 Gobiernos Locales).",
+      "cobertura_temporal": "Series anuales multianuales (principalmente 2012–2026 según dataset).",
+      "llaves_cruce": "CUI / UBIGEO / SEC_EJEC / COD_PLIEGO"
+    },
+    "usos_aplicaciones": [
+      "Cruzar ejecución de inversión pública (CUI) con brechas sociales de ENAHO/ESCALE por distrito (UBIGEO).",
+      "Auditar la calidad y oportunidad del gasto en gobiernos subnacionales sin scrapear Consulta Amigable.",
+      "Estudiar la estructura del empleo público y brechas de personal en el Estado mediante registros AIRHSP."
+    ],
+    "precauciones_metodologicas": [
+      "Los archivos CSV anuales de gasto público pueden superar varios cientos de MB; se recomienda leerlos con DuckDB, Polars o pandas por bloques.",
+      "Verificar si los montos están expresados en soles corrientes (nominales) antes de comparar varios años; deflactar con IPC del BCRP/INEI."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Eficiencia del gasto público subnacional y ejecución de inversiones en el Perú",
+        "autores": "Consejo Fiscal / MEF",
+        "anio": "2024",
+        "uso_especifico": "Emplea las bases de ejecución presupuestal e Invierte.pe para medir subejecución y atomización de proyectos locales.",
+        "url": "https://datosabiertos.mef.gob.pe/dataset"
+      }
+    ]
+  },
+  {
+    "id": "bcrp_series",
+    "aliases": [
+      "f_045"
+    ],
+    "nombre": "BCRPData — Base de Datos de Series Estadísticas",
+    "institucion": "Banco Central de Reserva del Perú (BCRP)",
+    "categoria": "SERIES ESTADÍSTICAS Y API",
+    "tipo_insumo": "Series Temporales Macroeconómicas, Fiscales y Financieras (+17,000 series)",
+    "frecuencia": "Diaria / Mensual / Trimestral / Anual",
+    "acceso": "Acceso abierto y API pública REST sin clave",
+    "url_oficial": "https://estadisticas.bcrp.gob.pe/estadisticas/series/",
+    "resumen_ejecutivo": "Sistema oficial de estadísticas del BCRP con más de 17,000 series históricas de PBI sectorial, inflación (IPC), tipo de cambio, finanzas públicas, balanza de pagos, empleo y expectativas macroeconómicas.",
+    "guia_acceso": [
+      "Ingresa directamente al directorio de Categorías de BCRPData (17,083 series organizadas en 8 grandes bloques).",
+      "Haz clic en una subcategoría (p. ej. 'Finanzas Públicas → Gastos' o 'PBI y Mercado Laboral → PBI por sectores') y marca las casillas de las series que necesites.",
+      "Selecciona el rango de fechas y pulsa 'Ver cuadros' o descarga directamente en Excel/CSV; también puedes copiar el código de serie (p. ej. PN01270PM) para consultarlo desde Python/R usando el enlace 'API para Desarrolladores' del menú izquierdo."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/bcrp_series.png",
+        "pie": "Directorio principal de categorías de BCRPData y menú izquierdo con acceso directo a la API para Desarrolladores y Add-In para Excel."
+      }
+    ],
+    "contenido_variables": {
+      "descripcion": "Series de tiempo oficiales curadas por la Gerencia Central de Estudios Económicos con códigos únicos estandarizados y metadatos de metodología.",
+      "modulos_principales": [
+        "Finanzas Públicas (ingresos tributarios, gastos corrientes y de capital, resultado económico y deuda pública).",
+        "PBI por sectores productivos, PBI por tipo de gasto y mercado laboral.",
+        "Precios (IPC Lima y Nacional, inflación subyacente), tipo de cambio y tasas de interés.",
+        "Encuesta de Expectativas Macroeconómicas y balanza de pagos."
+      ],
+      "formatos": [
+        "CSV",
+        "XLSX",
+        "API JSON/XML",
+        "Add-In Excel"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Serie temporal agregada nacional (y desagregaciones sectoriales/regionales seleccionadas).",
+      "cobertura_geografica": "Nacional (con series regionales específicas en actividad económica e indicadores financieros).",
+      "cobertura_temporal": "Series históricas extensas (muchas desde 1950/1980 hasta el último mes publicado).",
+      "llaves_cruce": "CODIGO_SERIE_BCRP / PERIODO (YYYY-MM / YYYY-Q)"
+    },
+    "usos_aplicaciones": [
+      "Deflactar series de gasto público del MEF o ingresos de la ENAHO a soles constantes usando el IPC oficial.",
+      "Modelar el impacto fiscal y macroeconómico de choques climáticos (El Niño) o precios de materias primas.",
+      "Automatizar tableros reproducibles en Python/R mediante la API REST abierta del BCRP."
+    ],
+    "precauciones_metodologicas": [
+      "Algunas series cambian de año base (p. ej. IPC base 2009 vs. base diciembre 2021); revisar el código y la nota metodológica antes de empalmar.",
+      "Las cifras recientes de PBI y cuentas fiscales son preliminares y pueden revisarse en publicaciones trimestrales posteriores."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Reporte de Inflación y Series Estadísticas Históricas del Perú",
+        "autores": "Banco Central de Reserva del Perú (BCRP)",
+        "anio": "2026",
+        "uso_especifico": "Base empírica oficial para proyecciones macroeconómicas, análisis de política fiscal y monitoreo de coyuntura.",
+        "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/"
+      }
+    ]
+  },
+  {
+    "id": "jne_infogob",
+    "aliases": [
+      "f_046"
+    ],
+    "nombre": "Infogob — Base de Datos Electorales y Gobernabilidad (JNE)",
+    "institucion": "Jurado Nacional de Elecciones (JNE)",
+    "categoria": "MICRODATOS POLÍTICOS Y ELECTORALES",
+    "tipo_insumo": "Bases de Datos Electorales, Padrones y Autoridades Electas",
+    "frecuencia": "Por proceso electoral",
+    "acceso": "Acceso abierto (selección en bandeja de descargas)",
+    "url_oficial": "https://infogob.jne.gob.pe/BaseDatos",
+    "resumen_ejecutivo": "Repositorio oficial del Observatorio para la Gobernabilidad (Infogob) del JNE que permite descargar bases de datos de resultados electorales, participación ciudadana, ausentismo, organizaciones políticas y autoridades electas a nivel nacional, regional y distrital.",
+    "guia_acceso": [
+      "El enlace abre directamente la sección 'BASE DE DATOS' de Infogob (evitando la portada general).",
+      "En el recuadro 'ELIGE EL PROCESO ELECTORAL DE TU INTERÉS', selecciona primero el 'Tipo de Proceso' (Presidencial, Congresal, Regional, Municipal, Revocatoria) y luego la 'Elección' específica por año.",
+      "Agrega las bases que necesites (Resultados, Candidatos, Padrón o Autoridades) a la 'Bandeja de descargas' de la derecha y descarga el paquete comprimido en Excel/CSV."
+    ],
+    "capturas_acceso": [
+      {
+        "ruta": "assets/fichas_guias/jne_infogob_bd.png",
+        "pie": "Pantalla directa 'BASE DE DATOS' de Infogob con selector de proceso electoral y Bandeja de descargas."
+      }
+    ],
+    "contenido_variables": {
+      "descripcion": "Bases electorales oficiales sistematizadas por circunscripción (departamento, provincia y distrito) y organización política.",
+      "modulos_principales": [
+        "Resultados electorales por distrito, provincia y región (votos válidos, blancos, nulos y porcentajes).",
+        "Participación electoral, ausentismo y composición del padrón por sexo y grupo etario.",
+        "Listas de candidatos, organizaciones políticas participantes y autoridades electas.",
+        "Histórico de procesos de revocatoria y consultas populares."
+      ],
+      "formatos": [
+        "XLSX",
+        "CSV",
+        "ZIP"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Distrito / Provincia / Región / Candidato / Organización política.",
+      "cobertura_geografica": "Nacional (todas las circunscripciones del Perú y voto en el extranjero).",
+      "cobertura_temporal": "Procesos electorales históricos desde 1931 hasta los comicios más recientes.",
+      "llaves_cruce": "UBIGEO_JNE (equivalente a UBIGEO INEI) / PROCESO_ELECTORAL / ORGANIZACION_POLITICA"
+    },
+    "usos_aplicaciones": [
+      "Medir fragmentación partidaria, volatilidad electoral y competitividad subnacional en ciencia política.",
+      "Cruzar resultados electorales y revocatorias con indicadores de ejecución presupuestal (MEF) o pobreza (INEI) a nivel distrital.",
+      "Analizar representación política de mujeres y jóvenes en gobiernos regionales y municipales."
+    ],
+    "precauciones_metodologicas": [
+      "El código UBIGEO usado históricamente por JNE/RENIEC difiere del UBIGEO INEI en algunos distritos; utilizar siempre una tabla de equivalencia oficial antes de cruzar con ENAHO o MEF.",
+      "Considerar la creación de nuevos distritos al construir paneles electorales entre dos o más elecciones."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Observatorio para la Gobernabilidad — Reportes y Análisis Electoral",
+        "autores": "Jurado Nacional de Elecciones (JNE / DNEF)",
+        "anio": "2024",
+        "uso_especifico": "Analiza participación, representación subnacional y desempeño de movimientos regionales en el Perú.",
+        "url": "https://infogob.jne.gob.pe/Eleccion"
+      }
+    ]
+  },
+  {
+    "id": "inei_redatam_censo2017",
+    "aliases": [
+      "f_047"
+    ],
+    "nombre": "INEI REDATAM — Microdatos de los Censos Nacionales 2017",
+    "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
+    "categoria": "MICRODATOS CENSALES",
+    "tipo_insumo": "Motor de Consulta y Cruce de Microdatos Censales (Población, Vivienda y Comunidades)",
+    "frecuencia": "Censal (2017 — referencia estructural vigente)",
+    "acceso": "Acceso abierto en línea",
+    "url_oficial": "https://censos2017.inei.gob.pe/redatam/",
+    "resumen_ejecutivo": "Sistema oficial REDATAM del INEI que permite procesar en línea los microdatos completos de los Censos Nacionales 2017 (XII de Población, VII de Vivienda y III de Comunidades Indígenas) sin requerir muestreo, llegando a nivel de distrito y centro poblado.",
+    "guia_acceso": [
+      "Ingresa al enlace del sistema REDATAM Censos 2017 (si el portal solicita elegir base, selecciona 'Censos Nacionales 2017: XII de Población, VII de Vivienda y III de Comunidades Indígenas').",
+      "En el menú izquierdo elige 'Procesador Estadístico' → 'Frecuencias' (una variable) o 'Cruce de Variables' (tablas de contingencia).",
+      "Selecciona la entidad y variable de fila/columna (p. ej. Vivienda → Abastecimiento de agua; Persona → Autoidentificación étnica o Lengua materna), define el quiebre geográfico ('Área de quiebre': Departamento, Provincia o Distrito) y ejecuta el reporte.",
+      "Exporta la tabla resultante en formato Excel (XLS/XLSX) o CSV usando el botón de descarga superior del visor de resultados."
+    ],
+    "contenido_variables": {
+      "descripcion": "Cobertura censal universal (no muestral) de todas las viviendas, hogares y personas censadas en el territorio peruano.",
+      "modulos_principales": [
+        "Vivienda (material de paredes/pisos/techos, acceso a agua por red pública, desagüe, alumbrado eléctrico).",
+        "Hogar (equipamiento del hogar, energía para cocinar, tenencia de vivienda).",
+        "Población (edad, sexo, lengua materna, autoidentificación étnica, nivel educativo, seguro de salud, discapacidad, migración).",
+        "Comunidades Nativas y Campesinas."
+      ],
+      "formatos": [
+        "Tablas XLS/XLSX",
+        "CSV",
+        "Procesamiento en línea REDATAM"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Vivienda / Hogar / Persona / Centro Poblado / Distrito.",
+      "cobertura_geografica": "Nacional, departamental, provincial, distrital y centro poblado (100% del territorio).",
+      "cobertura_temporal": "Censo Nacional 2017 (comparable con censos 2007 y 1993).",
+      "llaves_cruce": "UBIGEO (6 dígitos) / COD_CCPP (Centro Poblado)"
+    },
+    "usos_aplicaciones": [
+      "Construir indicadores estructurales a nivel distrital o de centro poblado donde la ENAHO no tiene representatividad estadística.",
+      "Mapear brechas territoriales de agua, saneamiento, lengua materna y autoidentificación étnica para focalización de políticas públicas.",
+      "Servir de marco poblacional y denominador para tasas distritales de salud, educación o gasto público per cápita."
+    ],
+    "precauciones_metodologicas": [
+      "Los datos corresponden a la foto censal de octubre de 2017; para indicadores coyunturales recientes (ingresos o pobreza actual) complementar con ENAHO y proyecciones poblacionales del INEI.",
+      "Al cruzar múltiples variables a nivel de centro poblado, revisar los casos de omisión censal documentados en el informe metodológico del INEI."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Perú: Perfil Sociodemográfico — Informe Nacional Censos Nacionales 2017",
+        "autores": "INEI",
+        "anio": "2018",
+        "uso_especifico": "Línea base oficial de población, vivienda, servicios básicos y diversidad cultural a nivel subnacional.",
+        "url": "https://censo2017.inei.gob.pe/"
       }
     ]
   }

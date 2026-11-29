@@ -103,18 +103,18 @@ def render_estudiantes() -> None:
 
     render_kpi_ribbon([
         {
-            "icon": "🏛️",
-            "value": str(apuntes_count),
-            "label": "Sistemas LOPE",
-            "sub": "Normativa rectora estatal",
-            "href": "?vista=escuela&tab=sistemas",
-        },
-        {
             "icon": "🎓",
             "value": str(len(cursos)),
             "label": "Cursos Abiertos",
             "sub": "MIT, ENAP, BID, CEPAL",
             "href": "?vista=escuela&tab=cursos",
+        },
+        {
+            "icon": "🏛️",
+            "value": str(apuntes_count),
+            "label": "Sistemas LOPE",
+            "sub": "Normativa rectora estatal",
+            "href": "?vista=escuela&tab=sistemas",
         },
         {
             "icon": "🛠️",
@@ -133,11 +133,11 @@ def render_estudiantes() -> None:
     ])
 
     tab_opts = [
-        f"🏛️ Sistemas del Estado ({apuntes_count})",
         f"🎓 Cursos y Metodología ({len(cursos)})",
+        f"🏛️ Sistemas del Estado ({apuntes_count})",
         f"🏆 Becas y Colegio ({len(becas)})",
     ]
-    tab_qp_map = {"sistemas": tab_opts[0], "cursos": tab_opts[1], "becas": tab_opts[2]}
+    tab_qp_map = {"cursos": tab_opts[0], "sistemas": tab_opts[1], "becas": tab_opts[2]}
     tab_qp = sanitize_slug_param(st.query_params.get("tab"), max_len=30)
     if tab_qp in tab_qp_map and st.session_state.get("_last_tab_qp_esc") != tab_qp:
         st.session_state["esc_active_tab"] = tab_qp_map[tab_qp]
@@ -158,8 +158,8 @@ def render_estudiantes() -> None:
     st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
 
     if active_tab == tab_opts[0]:
-        _render_tab_sistemas(sub_map)
-    elif active_tab == tab_opts[1]:
         _render_tab_cursos(sub_map, cursos)
+    elif active_tab == tab_opts[1]:
+        _render_tab_sistemas(sub_map)
     else:
         _render_tab_becas(sub_map, becas)

@@ -2,86 +2,133 @@
   {
     "id": "f_001",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "Plataforma Nacional de Datos Abiertos",
-    "institucion": "PCM",
-    "descripcion_corta": "Portal general de datos abiertos.",
-    "url": "https://www.datosabiertos.gob.pe",
-    "tipo": "portal"
-  },
-  {
-    "id": "f_002",
-    "bloque": "Datos abiertos y microdatos",
-    "nombre": "Portal Gobernanza de Datos Abiertos",
+    "nombre": "Plataforma Nacional de Datos Abiertos — Catálogo de Datasets",
     "institucion": "PCM / SGTD",
-    "descripcion_corta": "Información oficial sobre la Plataforma Nacional de Datos Abiertos en gob.pe.",
-    "url": "https://www.gob.pe/datosabiertos",
-    "tipo": "portal",
-    "estado": "ok"
+    "descripcion_corta": "Buscador directo de +3,600 datasets oficiales (CSV, XLSX, JSON) de ministerios, gobiernos regionales y entidades públicas.",
+    "url": "https://www.datosabiertos.gob.pe/search/type/dataset",
+    "tipo": "microdatos",
+    "ficha_id": "pcm_datos_abiertos"
   },
   {
     "id": "f_003",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "Repositorio Único Nacional de Información en Salud (REUNIS)",
+    "nombre": "REUNIS — Repositorio Único Nacional de Información en Salud",
     "institucion": "MINSA",
-    "descripcion_corta": "Estadísticas, indicadores sanitarios y datos abiertos del Ministerio de Salud.",
+    "descripcion_corta": "Tableros estadísticos, indicadores sanitarios (anemia, vacunas, morbilidad), Padrón Nominal y catálogos HIS/CIE-10.",
     "url": "https://www.minsa.gob.pe/reunis/",
-    "tipo": "repositorio",
-    "estado": "ok"
+    "tipo": "datos",
+    "estado": "ok",
+    "ficha_id": "minsa_reunis"
   },
   {
     "id": "f_004",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "Portal CDC Perú",
+    "nombre": "CDC Perú — Datasets de Vigilancia Epidemiológica",
     "institucion": "MINSA / CDC Perú",
-    "descripcion_corta": "Portal de Vigilancia Epidemiológica.",
-    "url": "https://www.dge.gob.pe/portalnuevo/",
-    "tipo": "portal"
+    "descripcion_corta": "Descarga directa en CSV de registros históricos de dengue, malaria, IRA, EDA y enfermedades zoonóticas a nivel distrital.",
+    "url": "https://www.datosabiertos.gob.pe/search/field_tags/cdc-peru-1539",
+    "tipo": "microdatos",
+    "ficha_id": "minsa_cdc_peru"
   },
   {
     "id": "f_005",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "Portal Integrado de Microdatos",
+    "nombre": "Portal Integrado de Microdatos INEI (ENAHO, ENDES, ENAPRES, RENAMU)",
     "institucion": "INEI",
-    "descripcion_corta": "ENAHO, ENDES y ENAPRES (Portal oficial HTTPS).",
+    "descripcion_corta": "Descarga oficial de bases de microdatos en SPSS, Stata y CSV junto con cuestionarios y diccionarios de variables.",
     "url": "https://proyectos.inei.gob.pe/microdatos/",
-    "tipo": "portal"
+    "tipo": "microdatos",
+    "ficha_id": "inei_microdatos_enaho_endes"
   },
   {
     "id": "f_006",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "Índice Temático de Estadísticas e Indicadores",
+    "nombre": "Índice Temático de Estadísticas e Indicadores (INEI)",
     "institucion": "INEI",
-    "descripcion_corta": "Consulta y descarga de series estadísticas e indicadores nacionales del INEI.",
-    "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/",
-    "tipo": "portal"
+    "descripcion_corta": "Cuadros estadísticos y series históricas (Precios, Pobreza, Empleo, Seguridad, Género, Programas Presupuestales y Economía).",
+    "url": "https://m.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
+    "tipo": "datos",
+    "ficha_id": "inei_indice_tematico"
   },
   {
     "id": "f_007",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "ESCALE",
+    "nombre": "ESCALE — Archivo de Datos y Microdatos Educativos (UE)",
     "institucion": "MINEDU",
-    "descripcion_corta": "Estadística de la Calidad Educativa.",
-    "url": "https://escale.minedu.gob.pe/",
-    "tipo": "portal"
+    "descripcion_corta": "Descarga directa de bases de datos del Censo Educativo, Padrón de Servicios Educativos, ENDO (Docentes) y SIAGIE.",
+    "url": "https://escale.minedu.gob.pe/uee/",
+    "tipo": "microdatos",
+    "ficha_id": "minedu_escale"
   },
   {
     "id": "f_008",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "Repositorio del Censo Escolar",
+    "nombre": "ESCALE — Censo Escolar (Cédulas, Manuales y Series)",
     "institucion": "MINEDU",
-    "descripcion_corta": "Microdatos del censo escolar.",
+    "descripcion_corta": "Documentación censal, cédulas electrónicas, glosarios e indicadores históricos de matrícula, docentes y locales escolares.",
     "url": "https://escale.minedu.gob.pe/censo-escolar",
-    "tipo": "repositorio"
+    "tipo": "datos",
+    "ficha_id": "minedu_escale"
   },
   {
     "id": "f_041",
     "bloque": "Datos abiertos y microdatos",
-    "nombre": "Índice de Competitividad Regional (INCORE)",
+    "nombre": "INCORE — Banco de Datos Regionales",
     "institucion": "IPE",
-    "descripcion_corta": "Indicadores económicos, laborales, educativos e institucionales por departamento.",
-    "url": "https://incoreperu.pe",
-    "tipo": "portal",
+    "descripcion_corta": "Descarga directa de bases de datos históricas de competitividad regional, brechas de género (IRBG) y sostenibilidad (IRESA).",
+    "url": "https://incoreperu.pe/recursos/banco-datos",
+    "tipo": "datos",
     "ficha_id": "ipe_incore"
+  },
+  {
+    "id": "f_043",
+    "bloque": "Datos abiertos y microdatos",
+    "nombre": "Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+    "institucion": "MEF",
+    "descripcion_corta": "75+ conjuntos de datos en CSV sobre gasto público, contabilidad estatal, cartera de inversiones (CUI) y planillas AIRHSP.",
+    "url": "https://datosabiertos.mef.gob.pe/dataset",
+    "tipo": "microdatos",
+    "ficha_id": "mef_datos_abiertos"
+  },
+  {
+    "id": "f_044",
+    "bloque": "Datos abiertos y microdatos",
+    "nombre": "Consulta Amigable MEF (SIAF — Ejecución del Gasto)",
+    "institucion": "MEF",
+    "descripcion_corta": "Navegador interactivo diario de PIA, PIM, Devengado y Girado por nivel de gobierno, función, programa presupuestal y departamento.",
+    "url": "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx",
+    "tipo": "datos",
+    "ficha_id": "mef_consulta_amigable"
+  },
+  {
+    "id": "f_045",
+    "bloque": "Datos abiertos y microdatos",
+    "nombre": "BCRPData — Series Estadísticas del BCRP",
+    "institucion": "BCRP",
+    "descripcion_corta": "+17,000 series macroeconómicas, fiscales, monetarias, de precios y empleo descargables en CSV/XLSX y vía API oficial.",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/",
+    "tipo": "datos",
+    "ficha_id": "bcrp_series"
+  },
+  {
+    "id": "f_046",
+    "bloque": "Datos abiertos y microdatos",
+    "nombre": "Infogob — Base de Datos Electorales del Perú",
+    "institucion": "JNE",
+    "descripcion_corta": "Descarga oficial de bases de datos de resultados electorales, padrones, autoridades electas y procesos desde 1931.",
+    "url": "https://infogob.jne.gob.pe/BaseDatos",
+    "tipo": "microdatos",
+    "ficha_id": "jne_infogob"
+  },
+  {
+    "id": "f_047",
+    "bloque": "Datos abiertos y microdatos",
+    "nombre": "INEI REDATAM — Microdatos Censos Nacionales 2017",
+    "institucion": "INEI",
+    "descripcion_corta": "Consulta y cruce de microdatos censales de Población, Vivienda y Comunidades Indígenas hasta nivel distrital y de centro poblado.",
+    "url": "https://censos2017.inei.gob.pe/redatam/",
+    "tipo": "microdatos",
+    "ficha_id": "inei_redatam_censo2017"
   },
   {
     "id": "f_009",

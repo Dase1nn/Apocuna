@@ -1,12 +1,31 @@
 """Vista dedicada de Fichas Técnicas Metodológicas para fuentes cuantitativas y herramientas FEN."""
 
+import base64
 import html
+import os
 import urllib.parse
 from typing import Any
 
 import streamlit as st
 
 from utils.loaders import load_fichas_tecnicas_index, sanitize_slug_param
+
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+@st.cache_data(show_spinner=False)
+def _load_local_img_data_uri(rel_path: str, mtime: float) -> str | None:
+    """Codifica en base64 una captura local dentro de assets/ para incrustarla en la ficha."""
+    _ = mtime
+    abs_path = os.path.normpath(os.path.join(_REPO_ROOT, rel_path))
+    assets_root = os.path.normpath(os.path.join(_REPO_ROOT, "assets"))
+    if not abs_path.startswith(assets_root) or not os.path.isfile(abs_path):
+        return None
+    ext = os.path.splitext(abs_path)[1].lower().lstrip(".")
+    mime = "image/jpeg" if ext in ("jpg", "jpeg") else "image/png"
+    with open(abs_path, "rb") as fh:
+        b64 = base64.b64encode(fh.read()).decode("ascii")
+    return f"data:{mime};base64,{b64}"
 
 
 def _safe_http_url(url: Any) -> str | None:
@@ -102,6 +121,53 @@ def render_ficha_tecnica_detalle(ficha_id: str, origen: str = "polity") -> bool:
 
     permalink = f"?vista={urllib.parse.quote(origen)}&ficha={urllib.parse.quote(fid_canonico)}"
     st.caption(f"Permalink directo de esta ficha técnica: `{permalink}`")
+
+    # Bloque 00 (opcional): Guía Paso a Paso de Acceso a los Datos / Microdatos + Capturas
+    guia_acceso = ficha.get("guia_acceso") or []
+    capturas_acceso = ficha.get("capturas_acceso") or []
+    if guia_acceso or capturas_acceso:
+        pasos_html = "".join(
+            f"<li>{html.escape(str(paso))}</li>" for paso in guia_acceso
+        )
+        imgs_html = []
+        for cap in capturas_acceso:
+            if not isinstance(cap, dict):
+                continue
+            rel = str(cap.get("ruta") or "").strip()
+            pie = html.escape(str(cap.get("pie") or "Vista de acceso al portal oficial"))
+            abs_p = os.path.normpath(os.path.join(_REPO_ROOT, rel))
+            if rel and os.path.isfile(abs_p):
+                uri = _load_local_img_data_uri(rel, os.path.getmtime(abs_p))
+                if uri:
+                    imgs_html.append(
+                        f'<figure style="margin:0.85rem 0 0 0;">'
+                        f'<img src="{uri}" alt="{pie}" '
+                        f'style="width:100%;height:auto;border:1.5px solid var(--surface-border);display:block;" />'
+                        f'<figcaption style="font-size:0.82rem;color:var(--text-muted);margin-top:0.4rem;">'
+                        f'📸 {pie}</figcaption>'
+                        f'</figure>'
+                    )
+        lista_html = (
+            f'<ol style="margin:0.4rem 0 0.6rem 1.25rem;line-height:1.6;">{pasos_html}</ol>'
+            if pasos_html
+            else ""
+        )
+        st.markdown(
+            f"""
+            <section class="apocunoso-about-refs-card" style="margin-bottom:1.15rem;">
+              <div class="apocunoso-about-intro-head">
+                <span class="apocunoso-order-badge">GUÍA DE ACCESO</span>
+                <span class="apocunoso-about-tag">CÓMO ENCONTRAR Y DESCARGAR LOS DATOS / MICRODATOS</span>
+              </div>
+              <h2 class="apocunoso-about-question">Ruta paso a paso en la plataforma oficial</h2>
+              <div class="apocunoso-about-body">
+                {lista_html}
+                {"".join(imgs_html)}
+              </div>
+            </section>
+            """,
+            unsafe_allow_html=True,
+        )
 
     # Bloque 01: Contenido, Módulos y Formatos
     contenido = ficha.get("contenido_variables") or {}

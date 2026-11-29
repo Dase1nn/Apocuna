@@ -96,8 +96,8 @@ def _render_tab_datos_y_microdatos(fuentes: list) -> None:
                 render_fuentes_grid(fuentes_bloque)
 
     st.markdown("---")
-    with st.expander("🔄 Portales Nacionales CKAN (PCM / MINSA REUNIS / CDC)", expanded=False):
-        portales_ckan = [f for f in fuentes if f.get("id") in ("f_001", "f_002", "f_003", "f_004")]
+    with st.expander("🔄 Portales Nacionales de Datos Abiertos (PNDA / MEF / MINSA REUNIS / CDC)", expanded=False):
+        portales_ckan = [f for f in fuentes if f.get("id") in ("f_001", "f_043", "f_003", "f_004")]
         ckan_datasets = fetch_ckan_datasets()
         render_ckan_carousel(ckan_datasets, portales_directos=portales_ckan)
 
