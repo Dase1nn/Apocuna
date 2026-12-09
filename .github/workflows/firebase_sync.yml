@@ -60,7 +60,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Sincronizar Firestore y Desplegar Firebase Hosting (si está configurado)
+      - name: Sincronizar Cloud Firestore (si está configurado)
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
@@ -70,7 +70,19 @@ jobs:
           fi
           pip install --quiet firebase-admin
           python scripts/sync_firestore.py
+
+      - name: Desplegar Firebase Hosting (opcional según permisos IAM)
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            exit 0
+          fi
           echo "$FIREBASE_SERVICE_ACCOUNT" > /tmp/firebase-sa.json
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json
-          npx -y firebase-tools@latest deploy --only hosting,firestore:rules,firestore:indexes --non-interactive
+          npx -y firebase-tools@latest deploy --only hosting --non-interactive || {
+            echo "::warning::Deploy automático a Hosting omitido: asigna los roles 'Firebase Hosting Admin' y 'Service Usage Consumer' a firebase-adminsdk en Google Cloud IAM si deseas deploy de Hosting desde CI."
+            exit 1
+          }
           rm -f /tmp/firebase-sa.json
