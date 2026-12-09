@@ -8,6 +8,136 @@ interface Props {
   bundle: ApocunaBundle;
 }
 
+const RUBIK_KENE_TILES: Array<{ bg: string; label: string; isCenter?: boolean }> = [
+  { bg: "var(--kene-blue)", label: "N" },
+  { bg: "var(--kene-gold)", label: "R" },
+  { bg: "var(--kene-pink)", label: "L" },
+  { bg: "var(--kene-green)", label: "A" },
+  { bg: "var(--kene-paper)", label: "3×3", isCenter: true },
+  { bg: "var(--kene-blue)", label: "E" },
+  { bg: "var(--kene-pink)", label: "S" },
+  { bg: "var(--kene-green)", label: "I" },
+  { bg: "var(--kene-gold)", label: "T" },
+];
+
+const RubikKeneHeader: React.FC = () => (
+  <div
+    className="preview-img"
+    style={{
+      margin: "0.65rem 0",
+      minHeight: "200px",
+      background: "var(--surface-elevated)",
+      padding: "0.9rem 1.05rem",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-between",
+      gap: "0.75rem",
+    }}
+    aria-label="Diagrama visual Cubo de Rubik y Gobernanza Territorial"
+  >
+    <div className="kene-strip" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+      <span />
+    </div>
+
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "1rem",
+        flexWrap: "wrap",
+      }}
+    >
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 42px)",
+          gridTemplateRows: "repeat(3, 42px)",
+          gap: "4px",
+          padding: "5px",
+          background: "var(--kene-ink)",
+          border: "2px solid var(--surface-border)",
+          boxShadow: "4px 4px 0px var(--kene-ink)",
+          flexShrink: 0,
+        }}
+      >
+        {RUBIK_KENE_TILES.map((tile, idx) => (
+          <div
+            key={idx}
+            style={{
+              background: tile.bg,
+              color: tile.isCenter ? "var(--kene-ink)" : "#171B18",
+              border: tile.isCenter ? "2px solid var(--kene-ink)" : "1px solid rgba(23,27,24,0.65)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: "var(--font-mono)",
+              fontSize: tile.isCenter ? "0.72rem" : "0.75rem",
+              fontWeight: 800,
+              letterSpacing: "0.02em",
+            }}
+          >
+            {tile.label}
+          </div>
+        ))}
+      </div>
+
+      <div style={{ flex: "1 1 180px", minWidth: 0 }}>
+        <div
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.7rem",
+            fontWeight: 700,
+            color: "var(--text-accent)",
+            letterSpacing: "0.05em",
+            marginBottom: "0.3rem",
+          }}
+        >
+          MODELO 3×3×3 · ARQUITECTURA MULTINIVEL
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.32rem",
+            fontSize: "0.78rem",
+            color: "var(--text-body)",
+          }}
+        >
+          <div>
+            <strong>Niveles:</strong> Nacional · Regional · Local
+          </div>
+          <div>
+            <strong>Ejes:</strong> Institucional · Económico · Ambiental · Espacial
+          </div>
+          <div>
+            <strong>Mecánica:</strong> Centros fijos y conmutadores
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        fontFamily: "var(--font-mono)",
+        fontSize: "0.68rem",
+        color: "var(--text-muted)",
+        borderTop: "1px dashed var(--surface-border-muted)",
+        paddingTop: "0.4rem",
+      }}
+    >
+      <span>SIMULACIÓN 3D EN VIVO</span>
+      <span>SINAPLAN · LOPE · DESCENTRALIZACIÓN</span>
+    </div>
+  </div>
+);
+
 export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [qRev, setQRev] = useState("");
@@ -215,14 +345,20 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
                   <span className="badge badge-pink">{nota.tipo}</span>
                   <span className="badge">{nota.fecha}</span>
                 </div>
-                {nota.imagen && (
+                {nota.imagen ? (
                   <img
-                    src={`/${nota.imagen.replace(/^\/+/, "")}`}
+                    src={
+                      /^https?:\/\//i.test(nota.imagen.trim())
+                        ? nota.imagen.trim()
+                        : `/${nota.imagen.replace(/^\/+/, "")}`
+                    }
                     alt={nota.titulo}
                     className="preview-img"
                     style={{ margin: "0.65rem 0", maxHeight: "240px", objectFit: "cover" }}
                   />
-                )}
+                ) : nota.id === "gobernanza_rubik" ? (
+                  <RubikKeneHeader />
+                ) : null}
                 <h3 className="card-title">{nota.titulo}</h3>
                 <p className="card-desc" style={{ marginTop: "0.35rem" }}>
                   {nota.resumen}…
@@ -230,7 +366,9 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
               </div>
               <div className="card-actions">
                 <Link to={`/nota/${nota.id}`} className="btn-primary">
-                  📖 Leer ensayo y abrir maqueta interactiva →
+                  {nota.tipo === "PRESENTACIÓN INTERACTIVA"
+                    ? "📖 Leer ensayo y abrir presentación interactiva →"
+                    : "📖 Leer ensayo y abrir maqueta interactiva →"}
                 </Link>
               </div>
             </article>

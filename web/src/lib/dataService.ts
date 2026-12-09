@@ -4,6 +4,29 @@ import type { ApocunaBundle, FichaTecnica, NormaOficial } from "../types/apocuna
 
 let memoryCache: ApocunaBundle | null = null;
 
+function parseBundleTimestamp(bundle: ApocunaBundle | null | undefined): number {
+  if (!bundle) return NaN;
+  return Date.parse(bundle.meta?.generated_at_utc || "");
+}
+
+export function isNewerOrEqualBundle(
+  candidate: ApocunaBundle,
+  baseline: ApocunaBundle
+): boolean {
+  const candTs = parseBundleTimestamp(candidate);
+  const baseTs = parseBundleTimestamp(baseline);
+  if (Number.isFinite(candTs) && Number.isFinite(baseTs)) {
+    return candTs >= baseTs;
+  }
+  if (Number.isFinite(candTs) && !Number.isFinite(baseTs)) {
+    return true;
+  }
+  if (!Number.isFinite(candTs) && Number.isFinite(baseTs)) {
+    return false;
+  }
+  return true;
+}
+
 async function tryLoadFromFirestore(): Promise<ApocunaBundle | null> {
   const db = getFirebaseDb();
   if (!db) return null;
@@ -75,29 +98,33 @@ export async function loadApocunaBundle(
   const firestorePromise = tryLoadFromFirestore();
 
   if (onLiveFirestore) {
-    firestorePromise.then((live) => {
-      if (live) {
-        memoryCache = live;
-        onLiveFirestore(live);
+    Promise.all([firestorePromise, snapshotPromise]).then(([live, snap]) => {
+      if (!live) return;
+      if (!snap || isNewerOrEqualBundle(live, snap)) {
+        if (memoryCache !== live) {
+          memoryCache = live;
+          onLiveFirestore(live);
+        }
       }
     });
   }
 
-  const fromFirestore = await Promise.race<ApocunaBundle | null>([
-    firestorePromise,
-    new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+  const [fromSnapshot, fromFirestore] = await Promise.all([
+    snapshotPromise,
+    Promise.race<ApocunaBundle | null>([
+      firestorePromise,
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    ]),
   ]);
 
-  if (fromFirestore) {
+  if (fromFirestore && (!fromSnapshot || isNewerOrEqualBundle(fromFirestore, fromSnapshot))) {
     memoryCache = fromFirestore;
     return fromFirestore;
   }
 
-  const fromSnapshot = (await snapshotPromise) ?? (await loadFromSnapshot());
-  if (!memoryCache) {
-    memoryCache = fromSnapshot;
-  }
-  return fromSnapshot;
+  const resolvedSnapshot = fromSnapshot ?? (await loadFromSnapshot());
+  memoryCache = resolvedSnapshot;
+  return resolvedSnapshot;
 }
 
 export function resolveFichaForItem(

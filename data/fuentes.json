@@ -46,7 +46,7 @@
     "nombre": "Índice Temático de Estadísticas e Indicadores (INEI)",
     "institucion": "INEI",
     "descripcion_corta": "Cuadros estadísticos y series históricas (Precios, Pobreza, Empleo, Seguridad, Género, Programas Presupuestales y Economía).",
-    "url": "https://m.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
+    "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
     "tipo": "datos",
     "ficha_id": "inei_indice_tematico"
   },
@@ -135,36 +135,40 @@
     "bloque": "Control gubernamental y conflictividad social",
     "nombre": "Repositorio General de Reportes",
     "institucion": "Defensoría del Pueblo",
-    "descripcion_corta": "Reportes defensoriales.",
+    "descripcion_corta": "Reportes defensoriales e informes especiales sobre servicios públicos y derechos.",
     "url": "https://www.defensoria.gob.pe/categorias_de_documentos/reportes/",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "defensoria_conflictos"
   },
   {
     "id": "f_010",
     "bloque": "Control gubernamental y conflictividad social",
     "nombre": "Prevención de Conflictos Sociales",
     "institucion": "Defensoría del Pueblo",
-    "descripcion_corta": "Alertas y reportes de conflictos.",
+    "descripcion_corta": "Reportes mensuales de conflictos sociales activos y latentes, alertas tempranas y mesas de diálogo.",
     "url": "https://www.defensoria.gob.pe/areas_tematicas/paz-social-y-prevencion-de-conflictos/",
-    "tipo": "portal"
+    "tipo": "portal",
+    "ficha_id": "defensoria_conflictos"
   },
   {
     "id": "f_011",
     "bloque": "Control gubernamental y conflictividad social",
     "nombre": "Sala de Noticias y Alertas de Control",
     "institucion": "Contraloría General de la República",
-    "descripcion_corta": "Noticias y alertas de control.",
+    "descripcion_corta": "Noticias institucionales y alertas tempranas sobre obras, control concurrente y servicios públicos.",
     "url": "https://www.gob.pe/institucion/contraloria/noticias",
-    "tipo": "portal"
+    "tipo": "portal",
+    "ficha_id": "contraloria_control"
   },
   {
     "id": "f_012",
     "bloque": "Control gubernamental y conflictividad social",
-    "nombre": "Portal Institucional Contraloría",
+    "nombre": "Buscador de Informes de Servicios de Control",
     "institucion": "Contraloría General de la República",
-    "descripcion_corta": "Portal de la Contraloría.",
-    "url": "https://www.gob.pe/contraloria",
-    "tipo": "portal"
+    "descripcion_corta": "Búsqueda directa de informes de control concurrente, específico y posterior por entidad, región y periodo.",
+    "url": "https://buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/inicio.html",
+    "tipo": "repositorio",
+    "ficha_id": "contraloria_control"
   },
   {
     "id": "f_040",
@@ -179,164 +183,182 @@
   {
     "id": "f_042",
     "bloque": "Control gubernamental y conflictividad social",
-    "nombre": "Observatorio Electoral y Transparencia",
+    "nombre": "Observatorio Electoral y Transparencia (Voto Informado)",
     "institucion": "JNE / ONPE",
-    "descripcion_corta": "Consulta de hojas de vida, financiamiento partidario y procesos electorales.",
-    "url": "https://www.gob.pe/jne",
-    "tipo": "portal"
+    "descripcion_corta": "Consulta de hojas de vida de candidatos, planes de gobierno, financiamiento partidario y procesos electorales.",
+    "url": "https://votoinformado.jne.gob.pe/candidatos",
+    "tipo": "portal",
+    "ficha_id": "jne_observatorio_electoral"
   },
   {
     "id": "f_013",
     "bloque": "Think tanks y repositorios",
     "nombre": "Investigaciones CIES",
     "institucion": "CIES",
-    "descripcion_corta": "Investigaciones del CIES.",
+    "descripcion_corta": "Investigaciones concursables y propuestas de política económica y social del CIES.",
     "url": "https://cies.org.pe/investigaciones/",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "cies_investigaciones"
   },
   {
     "id": "f_014",
     "bloque": "Think tanks y repositorios",
     "nombre": "Encuestas y Estudios de Opinión IEP",
     "institucion": "IEP",
-    "descripcion_corta": "Encuestas de opinión del IEP.",
-    "url": "https://estudiosdeopinion.iep.org.pe/",
-    "tipo": "repositorio"
+    "descripcion_corta": "Catálogo de informes mensuales de opinión pública, Barómetro de las Américas y ENADES.",
+    "url": "https://estudiosdeopinion.iep.org.pe/informes/",
+    "tipo": "repositorio",
+    "ficha_id": "iep_opinion_repositorio"
   },
   {
     "id": "f_015",
     "bloque": "Think tanks y repositorios",
     "nombre": "Repositorio Institucional IEP",
     "institucion": "IEP",
-    "descripcion_corta": "Repositorio académico del IEP.",
+    "descripcion_corta": "Repositorio académico en acceso abierto de libros y documentos de trabajo del IEP.",
     "url": "https://repositorio.iep.org.pe",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "iep_opinion_repositorio"
   },
   {
     "id": "f_016",
     "bloque": "Think tanks y repositorios",
     "nombre": "Publicaciones Generales GRADE",
     "institucion": "GRADE",
-    "descripcion_corta": "Publicaciones de GRADE.",
+    "descripcion_corta": "Publicaciones empíricas y libros de investigación aplicada de GRADE.",
     "url": "https://grade.org.pe/publicaciones/",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "grade_evidencia"
   },
   {
     "id": "f_017",
     "bloque": "Think tanks y repositorios",
     "nombre": "Documentos de Política GRADE",
     "institucion": "GRADE",
-    "descripcion_corta": "Policy briefs.",
+    "descripcion_corta": "Policy briefs y síntesis de evidencia para tomadores de decisión.",
     "url": "https://grade.org.pe/publicaciones_categorias/documento-de-politica/",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "grade_evidencia"
   },
   {
     "id": "f_018",
     "bloque": "Think tanks y repositorios",
     "nombre": "Investigaciones en Educación GRADE",
     "institucion": "GRADE",
-    "descripcion_corta": "Educación y aprendizajes.",
+    "descripcion_corta": "Estudios aplicados en educación, docentes, aprendizajes y brechas territoriales.",
     "url": "https://grade.org.pe/publicaciones/areas/educacion-y-aprendizajes/",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "grade_evidencia"
   },
   {
     "id": "f_019",
     "bloque": "Think tanks y repositorios",
     "nombre": "Publicaciones y Análisis IPE",
     "institucion": "IPE",
-    "descripcion_corta": "Análisis económicos e INCORE.",
+    "descripcion_corta": "Análisis económicos regionales, política fiscal e INCORE.",
     "url": "https://ipe.org.pe/nuestras-publicaciones/",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "ipe_incore"
   },
   {
     "id": "f_020",
     "bloque": "Think tanks y repositorios",
     "nombre": "Publicaciones de Gestión Pública Videnza",
     "institucion": "Videnza Instituto",
-    "descripcion_corta": "Gestión pública.",
-    "url": "https://videnzainstituto.org/",
-    "tipo": "repositorio"
+    "descripcion_corta": "Propuestas basadas en evidencia y diagnósticos de gestión pública, inversiones y reforma del Estado.",
+    "url": "https://videnzainstituto.org/propuestasdelbicentenario/nuestras-propuestas/",
+    "tipo": "repositorio",
+    "ficha_id": "videnza_gestion"
   },
   {
     "id": "f_021",
     "bloque": "Organismos multilaterales",
     "nombre": "Portal CEPALSTAT",
     "institucion": "CEPAL",
-    "descripcion_corta": "Bases de datos y publicaciones estadísticas.",
+    "descripcion_corta": "Bases de datos multidimensionales y publicaciones estadísticas comparadas para América Latina.",
     "url": "https://statistics.cepal.org/portal/cepalstat/",
-    "tipo": "portal"
+    "tipo": "portal",
+    "ficha_id": "cepal_cepalstat"
   },
   {
     "id": "f_022",
     "bloque": "Organismos multilaterales",
     "nombre": "API CEPALSTAT",
     "institucion": "CEPAL",
-    "descripcion_corta": "Acceso programático a datos de la CEPAL.",
+    "descripcion_corta": "Acceso programático REST (JSON/XML) a indicadores armonizados de la CEPAL.",
     "url": "https://api-cepalstat.cepal.org",
-    "tipo": "api"
+    "tipo": "api",
+    "ficha_id": "cepal_cepalstat"
   },
   {
     "id": "f_023",
     "bloque": "Organismos multilaterales",
     "nombre": "Publicaciones CEPAL",
     "institucion": "CEPAL",
-    "descripcion_corta": "Publicaciones CEPAL.",
+    "descripcion_corta": "Catálogo de estudios económicos, Panorama Social e informes regionales CEPAL.",
     "url": "https://www.cepal.org/es/publicaciones",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "cepal_cepalstat"
   },
   {
     "id": "f_024",
     "bloque": "Organismos multilaterales",
     "nombre": "Informes UNICEF Perú",
     "institucion": "UNICEF Perú",
-    "descripcion_corta": "Informes UNICEF.",
+    "descripcion_corta": "Informes estadísticos sobre niñez, adolescencia, presupuesto en infancia y brechas interculturales.",
     "url": "https://www.unicef.org/peru/publicaciones",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "unicef_peru"
   },
   {
     "id": "f_025",
     "bloque": "Organismos multilaterales",
     "nombre": "Publicaciones PNUD Perú",
     "institucion": "PNUD Perú",
-    "descripcion_corta": "Publicaciones PNUD.",
+    "descripcion_corta": "Informes de Desarrollo Humano (IDH Perú), gobernabilidad democrática e integridad electoral.",
     "url": "https://www.undp.org/es/peru/publicaciones",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "pnud_peru"
   },
   {
     "id": "f_026",
     "bloque": "Organismos multilaterales",
     "nombre": "OIT Países Andinos",
     "institucion": "OIT",
-    "descripcion_corta": "Sede Lima.",
+    "descripcion_corta": "Oficina de la OIT para los Países Andinos (sede Lima): informes laborales, diálogo social y estudios sobre Perú.",
     "url": "https://www.ilo.org/es/regiones-y-paises/america-latina-y-el-caribe/oficina-de-la-oit-para-los-paises-andinos",
-    "tipo": "portal"
+    "tipo": "portal",
+    "ficha_id": "oit_ilostat"
   },
   {
     "id": "f_027",
     "bloque": "Organismos multilaterales",
     "nombre": "ILOSTAT Data",
     "institucion": "OIT",
-    "descripcion_corta": "Datos laborales.",
+    "descripcion_corta": "Descarga masiva de datos laborales armonizados (empleo, informalidad, salarios y horas trabajadas).",
     "url": "https://ilostat.ilo.org/data/",
-    "tipo": "repositorio"
+    "tipo": "repositorio",
+    "ficha_id": "oit_ilostat"
   },
   {
     "id": "f_028",
     "bloque": "Organismos multilaterales",
-    "nombre": "Open Knowledge Repository Banco Mundial",
+    "nombre": "Open Knowledge Repository Banco Mundial (Perú)",
     "institucion": "Banco Mundial",
-    "descripcion_corta": "Open Knowledge Repository.",
-    "url": "https://openknowledge.worldbank.org/",
-    "tipo": "repositorio"
+    "descripcion_corta": "Colección de estudios, revisiones de gasto público y working papers del Banco Mundial sobre el Perú.",
+    "url": "https://openknowledge.worldbank.org/search?f.country=Peru,equals",
+    "tipo": "repositorio",
+    "ficha_id": "banco_mundial_okr"
   },
   {
     "id": "f_029",
     "bloque": "Organismos multilaterales",
-    "nombre": "Repositorio de Publicaciones BID",
+    "nombre": "Repositorio de Publicaciones BID (Español)",
     "institucion": "BID",
-    "descripcion_corta": "Publicaciones BID.",
-    "url": "https://publications.iadb.org/",
-    "tipo": "repositorio"
+    "descripcion_corta": "Catálogo en español de notas técnicas, evaluaciones sectoriales y monografías del BID.",
+    "url": "https://publications.iadb.org/es/publications",
+    "tipo": "repositorio",
+    "ficha_id": "bid_publicaciones"
   },
   {
     "id": "f_039",
@@ -346,6 +368,7 @@
     "descripcion_corta": "Repositorio de publicaciones y herramientas sobre planificación estratégica urbana y gestión municipal iberoamericana.",
     "url": "https://cideu.org/observatorio-del-pensamiento-estrategico-urbano/publicaciones/",
     "tipo": "repositorio",
+    "ficha_id": "cideu_urbano",
     "verificado_en": "2026-10-18T19:55:00Z",
     "estado": "verificado por script"
   }

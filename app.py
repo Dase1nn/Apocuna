@@ -311,6 +311,53 @@ div[role="option"][aria-selected="true"] {
 .apocunoso-hero-logo {
     box-shadow: 3px 3px 0px #F0BB38 !important;
 }
+.apocuna-relocation-banner {
+    background-color: #181D1A !important;
+    border: 3px solid #FAF7E9 !important;
+    box-shadow: 6px 6px 0px #F0BB38 !important;
+    color: #FAF7E9 !important;
+}
+.apocuna-relocation-kene {
+    border-bottom: 2px solid #FAF7E9 !important;
+    background-color: #171B18 !important;
+}
+.apocuna-relocation-eyebrow {
+    background-color: #D93829 !important;
+    color: #FAF7E9 !important;
+    border: 1.5px solid #FAF7E9 !important;
+}
+.apocuna-relocation-pill {
+    background-color: #202723 !important;
+    color: #F0BB38 !important;
+    border: 1.5px solid #F0BB38 !important;
+}
+.apocuna-relocation-headline {
+    color: #FAF7E9 !important;
+}
+.apocuna-relocation-headline-accent {
+    color: #F0BB38 !important;
+}
+.apocuna-relocation-note {
+    color: #DCE0DB !important;
+}
+.apocuna-relocation-note strong {
+    color: #FAF7E9 !important;
+}
+.apocuna-relocation-cta {
+    background-color: #F0BB38 !important;
+    color: #171B18 !important;
+    border: 2.5px solid #FAF7E9 !important;
+    box-shadow: 4px 4px 0px #2775AA !important;
+}
+.apocuna-relocation-cta:hover {
+    background-color: #FAF7E9 !important;
+    color: #171B18 !important;
+    border-color: #F0BB38 !important;
+    box-shadow: 5px 5px 0px #F0BB38 !important;
+}
+.apocuna-relocation-url-hint {
+    color: #A3B0A8 !important;
+}
 """
 
 _LIGHT_RULES_BODY = """
@@ -576,6 +623,179 @@ div[role="option"][aria-selected="true"] {
     border-color: #171B18 !important;
     color: #171B18 !important;
 }
+.apocuna-relocation-banner {
+    background-color: #FAF7E9 !important;
+    border: 3px solid #171B18 !important;
+    box-shadow: 6px 6px 0px #171B18 !important;
+    color: #171B18 !important;
+}
+.apocuna-relocation-kene {
+    border-bottom: 2px solid #171B18 !important;
+    background-color: #171B18 !important;
+}
+.apocuna-relocation-eyebrow {
+    background-color: #D93829 !important;
+    color: #FAF7E9 !important;
+    border: 1.5px solid #171B18 !important;
+}
+.apocuna-relocation-pill {
+    background-color: #F2EFE0 !important;
+    color: #171B18 !important;
+    border: 1.5px solid #171B18 !important;
+}
+.apocuna-relocation-headline {
+    color: #171B18 !important;
+}
+.apocuna-relocation-headline-accent {
+    color: #1E5D88 !important;
+}
+.apocuna-relocation-note {
+    color: #252B27 !important;
+}
+.apocuna-relocation-note strong {
+    color: #171B18 !important;
+}
+.apocuna-relocation-cta {
+    background-color: #F0BB38 !important;
+    color: #171B18 !important;
+    border: 2.5px solid #171B18 !important;
+    box-shadow: 4px 4px 0px #171B18 !important;
+}
+.apocuna-relocation-cta:hover {
+    background-color: #2775AA !important;
+    color: #FAF7E9 !important;
+    border-color: #171B18 !important;
+    box-shadow: 5px 5px 0px #171B18 !important;
+}
+.apocuna-relocation-url-hint {
+    color: #4E5752 !important;
+}
+"""
+
+RELOCATION_BANNER_CSS = """
+<style id="apocuna-relocation-banner-css">
+.apocuna-relocation-banner {
+    background-color: var(--surface-bg, #FAF7E9);
+    border: 3px solid var(--surface-border, #171B18);
+    box-shadow: 6px 6px 0px var(--surface-border, #171B18);
+    border-radius: 0px;
+    margin: 0 0 1.25rem 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.apocuna-relocation-kene {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr 1fr;
+    height: 10px;
+    gap: 2px;
+    background-color: #171B18;
+    border-bottom: 2px solid #171B18;
+}
+.apocuna-relocation-kene .kbar-blue { background-color: #2775AA; }
+.apocuna-relocation-kene .kbar-pink { background-color: #DF6A90; }
+.apocuna-relocation-kene .kbar-gold { background-color: #F0BB38; }
+.apocuna-relocation-kene .kbar-green { background-color: #1B8668; }
+.apocuna-relocation-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.15rem 1.75rem;
+    padding: 1.15rem 1.4rem 1.2rem 1.4rem;
+}
+.apocuna-relocation-copy {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+.apocuna-relocation-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+.apocuna-relocation-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono, 'Consolas', monospace);
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.6rem;
+    border-radius: 0px;
+}
+.apocuna-relocation-pill {
+    display: inline-block;
+    font-family: var(--font-mono, 'Consolas', monospace);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.55rem;
+    border-radius: 0px;
+}
+.apocuna-relocation-headline {
+    font-family: var(--font-display, 'Inter', sans-serif);
+    font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.55rem 0;
+}
+.apocuna-relocation-note {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.48;
+    margin: 0;
+    max-width: 70ch;
+}
+.apocuna-relocation-actions {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+}
+.apocuna-relocation-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--font-display, 'Inter', sans-serif);
+    font-size: 1.02rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    padding: 0.85rem 1.35rem;
+    border-radius: 0px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    white-space: nowrap;
+}
+.apocuna-relocation-cta:hover {
+    transform: translate(-2px, -2px);
+    text-decoration: none !important;
+}
+.apocuna-relocation-url-hint {
+    font-family: var(--font-mono, 'Consolas', monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+@media (max-width: 640px) {
+    .apocuna-relocation-body {
+        padding: 0.95rem 1rem;
+    }
+    .apocuna-relocation-actions {
+        width: 100%;
+    }
+    .apocuna-relocation-cta {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+}
+</style>
 """
 
 DARK_THEME_OVERRIDE_CSS = f'<style id="apocuna-theme-override-dark">{_DARK_RULES_BODY}</style>'
@@ -602,6 +822,8 @@ def load_css():
         mtime = os.path.getmtime(css_path)
         st.markdown(_get_cached_css(css_path, mtime), unsafe_allow_html=True)
 
+    st.markdown(RELOCATION_BANNER_CSS, unsafe_allow_html=True)
+
     theme_mode = st.session_state.get("theme_mode", "💻 Auto")
     if theme_mode == "🌙 Oscuro":
         st.markdown(DARK_THEME_OVERRIDE_CSS, unsafe_allow_html=True)
@@ -609,6 +831,44 @@ def load_css():
         st.markdown(LIGHT_THEME_OVERRIDE_CSS, unsafe_allow_html=True)
     else:
         st.markdown(AUTO_THEME_OVERRIDE_CSS, unsafe_allow_html=True)
+
+
+def render_relocation_banner():
+    """Renderiza el banner destacado de mudanza oficial hacia Apocuna Hub en Firebase."""
+    banner_html = (
+        '<section class="apocuna-relocation-banner" aria-label="Mudanza oficial de plataforma">'
+        '<div class="apocuna-relocation-kene">'
+        '<span class="kbar-blue"></span>'
+        '<span class="kbar-pink"></span>'
+        '<span class="kbar-gold"></span>'
+        '<span class="kbar-green"></span>'
+        '</div>'
+        '<div class="apocuna-relocation-body">'
+        '<div class="apocuna-relocation-copy">'
+        '<div class="apocuna-relocation-badges">'
+        '<span class="apocuna-relocation-eyebrow">MUDANZA OFICIAL DE PLATAFORMA</span>'
+        '<span class="apocuna-relocation-pill">NUEVA SEDE EN FIREBASE</span>'
+        '</div>'
+        '<div class="apocuna-relocation-headline" role="heading" aria-level="2">'
+        'Apocuna Hub migró a su '
+        '<span class="apocuna-relocation-headline-accent">nueva plataforma más rápida en Firebase</span>'
+        '</div>'
+        '<div class="apocuna-relocation-note">'
+        'Esta vista previa en Streamlit permanece activa de forma temporal mientras evaluamos su retiro definitivo. '
+        'Ingresa a la nueva sede web para una navegación más veloz, estable y actualizada.'
+        '</div>'
+        '</div>'
+        '<div class="apocuna-relocation-actions">'
+        '<a class="apocuna-relocation-cta" href="https://apocuna-hub.web.app" '
+        'target="_blank" rel="noopener noreferrer">'
+        'Ir al nuevo Apocuna Hub ↗'
+        '</a>'
+        '<span class="apocuna-relocation-url-hint">https://apocuna-hub.web.app</span>'
+        '</div>'
+        '</div>'
+        '</section>'
+    )
+    st.markdown(banner_html, unsafe_allow_html=True)
 
 
 def main():
@@ -644,6 +904,7 @@ def main():
 
     render_sidebar()
     load_css()
+    render_relocation_banner()
 
     # Barra de búsqueda general en la parte superior del sitio
     st.markdown('<div class="apocuna-top-search-anchor"></div>', unsafe_allow_html=True)

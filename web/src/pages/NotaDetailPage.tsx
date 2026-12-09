@@ -8,6 +8,14 @@ interface Props {
   bundle: ApocunaBundle;
 }
 
+function resolveMaquetaSrc(maqueta: string): string {
+  const trimmed = maqueta.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  return `/${trimmed.replace(/^\/+/, "")}`;
+}
+
 export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
   const { id } = useParams<{ id: string }>();
   const nota = (bundle.notas || []).find((n) => n.id === id);
@@ -27,6 +35,9 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
       </div>
     );
   }
+
+  const maquetaSrc = nota.maqueta ? resolveMaquetaSrc(nota.maqueta) : "";
+  const isExternalMaqueta = /^https?:\/\//i.test(maquetaSrc);
 
   return (
     <div>
@@ -52,12 +63,14 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
         </div>
       </article>
 
-      {nota.maqueta && (
+      {maquetaSrc && (
         <section className="apoc-card card-accent-blue" style={{ marginBottom: "1.2rem" }}>
           <div className="card-meta-row">
-            <span className="badge badge-blue">MAQUETA INTERACTIVA APOCUNOSO</span>
+            <span className="badge badge-blue">
+              {isExternalMaqueta ? "PRESENTACIÓN INTERACTIVA" : "MAQUETA INTERACTIVA APOCUNOSO"}
+            </span>
             <a
-              href={`/${nota.maqueta.replace(/^\/+/, "")}`}
+              href={maquetaSrc}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"
@@ -67,8 +80,9 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
             </a>
           </div>
           <iframe
-            src={`/${nota.maqueta.replace(/^\/+/, "")}`}
+            src={maquetaSrc}
             title={nota.titulo}
+            allowFullScreen
             style={{
               width: "100%",
               height: `${nota.maqueta_altura || 780}px`,

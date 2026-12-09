@@ -51,7 +51,7 @@
         "autores": "INEI & Comisión Consultiva para la Estimación de la Pobreza",
         "anio": "2024–2026",
         "uso_especifico": "Cálculo oficial de líneas de pobreza, gasto real per cápita y vulnerabilidad mediante módulos Sumaria de ENAHO.",
-        "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/"
+        "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/price-indexes/"
       },
       {
         "titulo": "Investigaciones aplicadas en educación, trabajo y protección social",
@@ -89,7 +89,7 @@
     "tipo_insumo": "Tabulados estadísticos (.XLSX, .CSV) e Informes Técnicos",
     "frecuencia": "Mensual / Trimestral / Anual",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://m.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
+    "url_oficial": "https://www.inei.gob.pe/estadisticas/indice-tematico/price-indexes/",
     "resumen_ejecutivo": "Repositorio centralizado de series agregadas oficiales del Perú en demografía, cuentas nacionales, precios (IPC), empleo, TIC en hogares y estructura empresarial.",
     "contenido_variables": {
       "descripcion": "Compendia cuadros estadísticos listos para análisis macroeconómico, regional y sectorial sin requerir procesamiento previo de microdatos.",
@@ -336,6 +336,11 @@
         "uso_especifico": "Comparación regional de distribución del ingreso, gasto social y recuperación post-choques con series armonizadas CEPALSTAT.",
         "url": "https://www.cepal.org/es/publicaciones"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al portal CEPALSTAT y selecciona 'Base de datos y publicaciones estadísticas' o navega por el árbol temático izquierdo (Demográfico y social, Económico, Ambiental).",
+      "Elige el indicador deseado, marca 'Perú' junto con los países comparadores en el selector de áreas geográficas, define el rango de años y pulsa 'Descargar' en CSV o Excel.",
+      "Para consultas automatizadas en Python o R, usa los endpoints REST JSON/XML de `api-cepalstat.cepal.org` (sin clave de acceso) o filtra informes por país en `cepal.org/es/publicaciones`."
     ]
   },
   {
@@ -388,14 +393,14 @@
         "autores": "Secretaría de Gobierno y Transformación Digital (PCM)",
         "anio": "2024–2026",
         "uso_especifico": "Publicación oficial de bases de datos abiertas de emergencias SINPAD, contrataciones y servicios públicos interoperables.",
-        "url": "https://www.gob.pe/datosabiertos"
+        "url": "https://www.datosabiertos.gob.pe/search/type/dataset"
       },
       {
         "titulo": "Estudios de Gestión Pública e Integridad basada en Datos Administrativos",
         "autores": "Videnza Instituto / Contraloría General de la República",
         "anio": "2023–2026",
         "uso_especifico": "Explotación de datos abiertos de contrataciones, inversiones CUI y emergencias para análisis de brechas y control público.",
-        "url": "https://videnzainstituto.org/"
+        "url": "https://videnzainstituto.org/propuestasdelbicentenario/nuestras-propuestas/"
       }
     ],
     "guia_acceso": [
@@ -592,7 +597,7 @@
         "autores": "CIES / Videnza Instituto",
         "anio": "2022–2026",
         "uso_especifico": "Cruce de datos SIAF (Consulta Amigable) con indicadores de brechas sociales (INEI) y reportes de control de Contraloría.",
-        "url": "https://videnzainstituto.org/"
+        "url": "https://videnzainstituto.org/propuestasdelbicentenario/nuestras-propuestas/"
       }
     ],
     "guia_acceso": [
@@ -654,6 +659,11 @@
         "uso_especifico": "Clasificación diaria automatizada, extracción de normas citadas y trazabilidad SHA-256 de dispositivos de alcance institucional y regulatorio.",
         "url": "https://busquedas.elperuano.pe/"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al buscador oficial de Normas Legales (`busquedas.elperuano.pe/`) y elige 'Búsqueda simple' o 'Búsqueda avanzada' en el panel superior.",
+      "Filtra por rango de fechas, tipo de dispositivo (Ley, Decreto Supremo, Resolución Ministerial, etc.), entidad emisora o palabras clave en la sumilla.",
+      "Haz clic en el título de la norma para abrir el texto completo y descarga el cuadernillo PDF oficial desde el icono de documento."
     ]
   },
   {
@@ -701,6 +711,11 @@
         "uso_especifico": "Estándar metodológico para evaluación de calidad regulatoria, gestión por procesos y servicios públicos orientados al ciudadano.",
         "url": "https://www.gob.pe/institucion/pcm/tema/gestion-publica"
       }
+    ],
+    "guia_acceso": [
+      "Abre el portal temático de Gestión Pública de la PCM en gob.pe.",
+      "Desplázate hacia las secciones 'Normas y documentos' y 'Publicaciones' para consultar lineamientos de modernización, Análisis de Impacto Regulatorio (AIR) y guías ROF/MOP.",
+      "Selecciona el documento o decreto rector de interés y descarga los archivos PDF y anexos metodológicos oficiales."
     ]
   },
   {
@@ -719,7 +734,7 @@
     "tipo_insumo": "Informes de Control Concurrente/Posterior, alertas de riesgo y registros de contrataciones",
     "frecuencia": "Diaria / Permanente",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://www.gob.pe/contraloria",
+    "url_oficial": "https://buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/inicio.html",
     "resumen_ejecutivo": "Fuente primaria sobre desempeño operativo real de la administración pública, obras paralizadas, riesgos en contrataciones directas y desviaciones detectadas por el Sistema Nacional de Control.",
     "contenido_variables": {
       "descripcion": "Documenta hallazgos técnicos y legales sobre ejecución de inversiones públicas, compras estatales y cumplimiento de metas físicas en los tres niveles de gobierno.",
@@ -755,6 +770,11 @@
         "uso_especifico": "Cuantificación de inversiones paralizadas por región/sector e identificación de retrasos críticos en obras de infraestructura y prevención.",
         "url": "https://www.gob.pe/institucion/contraloria/noticias"
       }
+    ],
+    "guia_acceso": [
+      "El enlace directo abre el 'Buscador de Informes de Servicios de Control' de la Contraloría (evitando la portada general de gob.pe).",
+      "Filtra por 'Tipo de servicio de control' (Control Concurrente, Control Específico, Auditoría de Cumplimiento), 'Departamento/Región', 'Entidad auditada' o rango de fechas, o ingresa un código CUI o palabra clave.",
+      "Haz clic en el código del informe en la lista de resultados para descargar el PDF completo con las situaciones adversas o hallazgos; para alertas diarias recientes revisa también `gob.pe/institucion/contraloria/noticias`."
     ]
   },
   {
@@ -770,7 +790,7 @@
     "tipo_insumo": "Encuestas mensuales de opinión, fichas técnicas muestrales y repositorios académicos",
     "frecuencia": "Mensual / Permanente",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://estudiosdeopinion.iep.org.pe/",
+    "url_oficial": "https://estudiosdeopinion.iep.org.pe/informes/",
     "resumen_ejecutivo": "Serie periódica de referencia en el Perú sobre aprobación presidencial/congresal, confianza institucional, cultura política y percepciones ciudadanas por macrozona.",
     "contenido_variables": {
       "descripcion": "Publica informes detallados de encuesta telefónica nacional con desagregación por ámbito (Lima Metropolitana, Perú urbano, Perú rural), macrozonas (Norte, Centro, Sur, Oriente), sexo, edad y nivel socioeconómico.",
@@ -803,7 +823,7 @@
         "autores": "Instituto de Estudios Peruanos (IEP)",
         "anio": "2022–2026",
         "uso_especifico": "Medición longitudinal de aprobación institucional, apoyo a la democracia y clivajes urbano-rurales en el Perú.",
-        "url": "https://estudiosdeopinion.iep.org.pe/"
+        "url": "https://estudiosdeopinion.iep.org.pe/informes/"
       },
       {
         "titulo": "Documentos de Trabajo del Repositorio Institucional IEP",
@@ -812,6 +832,11 @@
         "uso_especifico": "Investigación politológica, sociológica e histórica en acceso abierto sobre Estado y sociedad peruana.",
         "url": "https://repositorio.iep.org.pe"
       }
+    ],
+    "guia_acceso": [
+      "El enlace directo abre el catálogo de 'Informes' de Estudios de Opinión del IEP; usa los filtros laterales de 'Tipo' (Informes de opinión, Barómetro de las Américas, ENADES) y 'Categoría' o la barra de búsqueda.",
+      "Haz clic en el informe mensual o estudio temático de interés y descarga el PDF con tablas desagregadas por macrozona, ámbito urbano/rural y ficha técnica muestral.",
+      "Para libros y documentos de trabajo académicos en acceso abierto, ingresa a `repositorio.iep.org.pe`, navega por 'Comunidades' o busca por autor/año para descargar los archivos PDF."
     ]
   },
   {
@@ -862,6 +887,11 @@
         "uso_especifico": "Contabilidad sistemática mensual de conflictos activos, latentes, socioambientales y mesas de diálogo territorial.",
         "url": "https://www.defensoria.gob.pe/areas_tematicas/paz-social-y-prevencion-de-conflictos/"
       }
+    ],
+    "guia_acceso": [
+      "En el portal de 'Paz Social y Prevención de Conflictos', desplázate hacia la sección de 'Reportes Mensuales de Conflictos Sociales' y selecciona el año y mes de interés.",
+      "Descarga el PDF del reporte mensual para revisar el inventario territorial de casos activos y latentes, tipología, actores y acciones de protesta.",
+      "Para informes especiales y reportes defensoriales temáticos, accede a `defensoria.gob.pe/categorias_de_documentos/reportes/` y filtra por año o categoría."
     ]
   },
   {
@@ -913,6 +943,11 @@
         "uso_especifico": "Evidencia empírica aplicada en educación, mercado laboral, violencia y protección social para formulación de políticas públicas.",
         "url": "https://grade.org.pe/publicaciones_categorias/documento-de-politica/"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al catálogo de Publicaciones de GRADE y filtra por 'Área de investigación' (Educación y aprendizajes, Pobreza y equidad, etc.) o 'Tipo de publicación' (Documento de política, Libro, Avances de investigación).",
+      "También puedes acceder directamente a los policy briefs en `grade.org.pe/publicaciones_categorias/documento-de-politica/` o a educación en `grade.org.pe/publicaciones/areas/educacion-y-aprendizajes/`.",
+      "Abre la ficha de cada estudio y pulsa el botón de descarga del PDF completo junto con su citación bibliográfica."
     ]
   },
   {
@@ -962,6 +997,11 @@
         "uso_especifico": "Diagnósticos institucionales sobre ecosistema informativo electoral, vulnerabilidad territorial y desarrollo humano en el Perú.",
         "url": "https://www.undp.org/es/peru/publicaciones/integridad-de-la-informacion-en-las-elecciones-generales-2026"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al repositorio de Publicaciones de PNUD Perú y utiliza los filtros por temática (Gobernabilidad democrática, Desarrollo humano, Cambio climático) o el buscador por palabras clave.",
+      "Abre la publicación deseada (p. ej. informes del IDH Perú o estudios electorales 2026) y ubica el botón 'Descargar' para obtener el informe en PDF.",
+      "En ediciones del Índice de Desarrollo Humano (IDH), revisa los enlaces de anexos estadísticos y tablas distritales en Excel adjuntas en la misma ficha."
     ]
   },
   {
@@ -1010,6 +1050,11 @@
         "uso_especifico": "Producción de evidencia académica descentralizada para la evaluación de políticas económicas, sociales y ambientales en el Perú.",
         "url": "https://cies.org.pe/investigaciones/"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa a la sección 'Investigaciones' del CIES y usa el buscador o los filtros por eje temático (Gestión pública, Salud, Educación, Medio ambiente, Descentralización) y año de concurso.",
+      "Abre la ficha de la investigación de tu interés para consultar los autores, institución académica ejecutora y resumen metodológico.",
+      "Descarga el documento final o el resumen de política pública en PDF desde los enlaces de descarga de la ficha."
     ]
   },
   {
@@ -1024,7 +1069,7 @@
     "tipo_insumo": "Working papers, evaluaciones de impacto, informes Perú y manuales técnicos",
     "frecuencia": "Permanente",
     "acceso": "Acceso abierto gratuito (Creative Commons / Open Access)",
-    "url_oficial": "https://openknowledge.worldbank.org/",
+    "url_oficial": "https://openknowledge.worldbank.org/search?f.country=Peru,equals",
     "resumen_ejecutivo": "Repositorio oficial de conocimiento abierto del Banco Mundial, fuente clave de evaluaciones de impacto, Revisiones de Gasto Público (PER) y diagnósticos macro-fiscales para el Perú.",
     "contenido_variables": {
       "descripcion": "Indexa publicaciones revisadas, libros metodológicos de econometría de evaluación de impacto y reportes país específicos sobre Perú.",
@@ -1056,8 +1101,13 @@
         "autores": "World Bank Group",
         "anio": "2023–2026",
         "uso_especifico": "Diagnósticos empíricos sobre productividad, brechas de infraestructura, resiliencia climática y eficiencia del gasto público en el Perú.",
-        "url": "https://openknowledge.worldbank.org/"
+        "url": "https://openknowledge.worldbank.org/search?f.country=Peru,equals"
       }
+    ],
+    "guia_acceso": [
+      "El enlace abre directamente el Open Knowledge Repository (OKR) prefiltrado por país 'Peru' (`f.country=Peru,equals`).",
+      "Usa los filtros laterales izquierdos por 'Date' (año), 'Document Type' (Working Paper, Book, Report) o 'Topic', y ordena por 'Date Issued Descending' para ver los informes más recientes.",
+      "Haz clic en el título del documento y descarga el archivo PDF en acceso abierto desde la sección 'Files' junto con su DOI permanente."
     ]
   },
   {
@@ -1072,7 +1122,7 @@
     "tipo_insumo": "Monografías, notas técnicas, estudios sectoriales y evaluaciones en América Latina",
     "frecuencia": "Permanente",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://publications.iadb.org/",
+    "url_oficial": "https://publications.iadb.org/es/publications",
     "resumen_ejecutivo": "Biblioteca técnica especializada en modernización del Estado, servicio civil, gobernanza digital, política fiscal, desastres naturales e infraestructura pública en América Latina y Perú.",
     "contenido_variables": {
       "descripcion": "Provee notas técnicas operativas, estudios comparados del servicio civil y análisis cuantitativos de desempeño institucional en países miembros.",
@@ -1104,8 +1154,13 @@
         "autores": "Banco Interamericano de Desarrollo (BID)",
         "anio": "2022–2026",
         "uso_especifico": "Evaluaciones comparadas de capacidades estatales, gobernanza digital y gestión del riesgo financiero ante desastres.",
-        "url": "https://publications.iadb.org/"
+        "url": "https://publications.iadb.org/es/publications"
       }
+    ],
+    "guia_acceso": [
+      "El enlace abre directamente el catálogo en español de Publicaciones del BID (`publications.iadb.org/es/publications`).",
+      "En el panel izquierdo de filtros, selecciona 'País → Perú', 'Tema' (p. ej. Reforma y modernización del Estado, Política fiscal) o 'Año de publicación', o busca por palabra clave.",
+      "Ingresa a la ficha del documento y pulsa 'Descargar' para obtener el PDF gratuito y el código DOI bibliográfico."
     ]
   },
   {
@@ -1155,6 +1210,11 @@
         "uso_especifico": "Cálculo desagregado de pobreza, educación, salud e identidad cultural en población infantil y adolescente indígena y afroperuana.",
         "url": "https://www.unicef.org/peru/informes/ninez-y-adolescencia-indigena-y-afroperuana"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al repositorio de Publicaciones de UNICEF Perú y filtra por tema (Educación, Salud, Protección Social, Presupuesto Público) o año de publicación.",
+      "Haz clic en el título del informe (p. ej. estudios de niñez indígena o análisis del gasto público en infancia).",
+      "Desplázate hasta el bloque 'Descargas' o 'Recursos' de la ficha para bajar el informe completo en PDF y sus anexos estadísticos."
     ]
   },
   {
@@ -1168,7 +1228,7 @@
     "tipo_insumo": "Estudios aplicados, diagnósticos de inversión pública y propuestas regulatorias",
     "frecuencia": "Permanente",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://videnzainstituto.org/",
+    "url_oficial": "https://videnzainstituto.org/propuestasdelbicentenario/nuestras-propuestas/",
     "resumen_ejecutivo": "Centro de pensamiento enfocado en el funcionamiento operativo del Estado peruano: eficiencia de inversiones públicas, compras estatales, salud y saneamiento.",
     "contenido_variables": {
       "descripcion": "Analiza datos administrativos del MEF, Invierte.pe, OSCE y Contraloría para diagnosticar cuellos de botella en la provisión de servicios públicos.",
@@ -1199,8 +1259,13 @@
         "autores": "Videnza Instituto",
         "anio": "2023–2026",
         "uso_especifico": "Diagnóstico cuantitativo de ejecución de inversiones, gestión sanitaria y propuestas de reforma estatal en el Perú.",
-        "url": "https://videnzainstituto.org/"
+        "url": "https://videnzainstituto.org/propuestasdelbicentenario/nuestras-propuestas/"
       }
+    ],
+    "guia_acceso": [
+      "El enlace abre directamente la sección 'Nuestras propuestas' de Propuestas del Bicentenario (Videnza Instituto).",
+      "Explora los ejes temáticos (Gestión pública, Salud, Educación, Energía, Infraestructura) o ingresa a la portada de `videnzainstituto.org/propuestasdelbicentenario/` para ver las evaluaciones fiscales y de planes de gobierno.",
+      "Haz clic en 'Conoce más' o en las tarjetas temáticas para abrir y descargar los documentos técnicos y propuestas en formato PDF."
     ]
   },
   {
@@ -1249,6 +1314,11 @@
         "uso_especifico": "Seguimiento comparado de recuperación del empleo formal, empleo juvenil e informalidad en el Perú y países andinos.",
         "url": "https://www.ilo.org/es/regiones-y-paises/america-latina-y-el-caribe/oficina-de-la-oit-para-los-paises-andinos"
       }
+    ],
+    "guia_acceso": [
+      "En `ilostat.ilo.org/data/`, usa el explorador de temas o 'Bulk Download' para seleccionar indicadores (empleo informal, tasa de ocupación, salarios, horas trabajadas) y filtrar por país 'Peru'.",
+      "En la tabla de vista previa puedes elegir desagregaciones por sexo, edad o rama de actividad y descargar en CSV, Excel, Stata o SPSS (o conectar vía librería R `Rilostat`).",
+      "Para informes regionales y notas sobre Perú de la sede Lima, consulta `ilo.org/es/regiones-y-paises/america-latina-y-el-caribe/oficina-de-la-oit-para-los-paises-andinos` y la ficha país `/peru`."
     ]
   },
   {
@@ -1296,6 +1366,11 @@
         "uso_especifico": "Sistematización de metodologías de planificación territorial urbana y políticas locales sostenibles en Iberoamérica.",
         "url": "https://cideu.org/observatorio-del-pensamiento-estrategico-urbano/publicaciones/"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa a la sección 'Publicaciones' del Observatorio de Pensamiento Estratégico Urbano (CIDEU).",
+      "Filtra por temática urbana (Gobernanza metropolitana, Movilidad, Resiliencia climática, Planificación estratégica) o utiliza el buscador.",
+      "Abre la ficha de la guía o cuaderno metodológico y descarga el PDF gratuito; explora también el 'Banco de Proyectos' en el menú superior para casos de ciudades peruanas."
     ]
   },
   {
@@ -1342,6 +1417,11 @@
         "uso_especifico": "Seguimiento continuo de sistemas convectivos asociados a eventos El Niño Costero y precipitaciones extremas.",
         "url": "https://www.senamhi.gob.pe/?p=satelites-goes19"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al visor GOES-19 del SENAMHI y selecciona el canal espectral en la barra superior o lateral ('Infrarrojo', 'Vapor de Agua' o 'Visible / GeoColor').",
+      "Elige el dominio geográfico (Sudamérica o Perú) y utiliza los controles de reproducción para animar la secuencia de las últimas horas cada 10 minutos.",
+      "Identifica núcleos convectivos con topes nubosos muy fríos (colores rojo/blanco en escala infrarroja) para anticipar lluvias intensas sobre la costa norte o vertiente andina."
     ]
   },
   {
@@ -1390,6 +1470,11 @@
         "uso_especifico": "Pronóstico operativo de peligro hidrometeorológico para activación de protocolos de Defensa Civil (COEN/INDECI) y gobiernos locales.",
         "url": "https://www.senamhi.gob.pe/?p=avisos-meteorologicos"
       }
+    ],
+    "guia_acceso": [
+      "Abre el mapa de Avisos Meteorológicos del SENAMHI y revisa el listado de avisos vigentes numerados junto con su nivel de peligro (Amarillo, Naranja o Rojo).",
+      "Haz clic en un aviso o selecciona tu departamento/provincia en el mapa para ver las fechas de vigencia, acumulados esperados (mm/día) y provincias comprendidas.",
+      "Usa la pestaña o enlace de 'Activación de Quebradas' para consultar el mapa diario de peligrosidad a 24 horas y descargar el boletín PDF oficial."
     ]
   },
   {
@@ -1436,6 +1521,11 @@
         "uso_especifico": "Seguimiento de umbrales críticos de desborde en cuencas de la costa norte, centro y selva peruana.",
         "url": "https://www.senamhi.gob.pe/?p=monitoreo-hidrologico"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al visor de Monitoreo Hidrológico del SENAMHI y filtra por vertiente hidrográfica (Pacífico, Amazonas o Titicaca) o busca directamente el río/estación de interés.",
+      "Haz clic sobre el marcador de la estación hidrométrica en el mapa o tabla para ver el caudal observado (m³/s), el nivel del agua (m) y su anomalía porcentual frente a la normal.",
+      "Compara la curva horaria en el hidrograma con las líneas de umbral Amarillo, Naranja y Rojo para evaluar proximidad a desborde."
     ]
   },
   {
@@ -1482,6 +1572,11 @@
         "uso_especifico": "Predicción numérica a mediano plazo de vientos alisios, ondas atmosféricas y precipitación acumulada en la costa oeste sudamericana.",
         "url": "https://www.windy.com/-9.190/-75.015?temp,-9.190,-75.015,5"
       }
+    ],
+    "guia_acceso": [
+      "El enlace abre Windy centrado en el Perú; usa el menú lateral derecho para cambiar de capa ('Lluvia, truenos', 'Acumulación de lluvia', 'Viento' o 'Temperatura del mar').",
+      "En la esquina inferior derecha cambia entre el modelo europeo 'ECMWF' y el estadounidense 'GFS' para comparar escenarios, y elige la altitud (Superficie vs. 850/200 hPa) en vientos.",
+      "Haz clic en cualquier punto del mapa (o busca una ciudad/cuenca) para abrir el meteograma horario a 10 días con comparación entre modelos."
     ]
   },
   {
@@ -1530,6 +1625,11 @@
         "uso_especifico": "Clasificación científica oficial de eventos El Niño Costero / La Niña Costera y determinación de magnitud térmica en la región Niño 1+2.",
         "url": "https://enfen.imarpe.gob.pe/"
       }
+    ],
+    "guia_acceso": [
+      "En la portada oficial del ENFEN revisa primero el recuadro de 'Estado del Sistema de Alerta' y descarga el último Comunicado Oficial numerado en PDF.",
+      "Ingresa a la sección 'Comunicados Oficiales' para consultar el archivo histórico por año y las tablas de probabilidades de magnitud para los próximos meses.",
+      "Para análisis econométricos, ve al apartado 'Índice Costero El Niño (ICEN)' y descarga la serie numérica mensual histórica (.txt/.csv) desde 1950."
     ]
   },
   {
@@ -1577,6 +1677,11 @@
         "uso_especifico": "Series de referencia estándar internacional para identificación de fases ENSO globales y análisis de teleconexiones climáticas.",
         "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/"
       }
+    ],
+    "guia_acceso": [
+      "En la página 'ENSO Diagnostic Discussion' de la NOAA, consulta el estado actual de alerta ENSO y abre la discusión mensual completa en HTML o PDF.",
+      "Para obtener las series numéricas, sigue los enlaces a 'Historical ONI (Oceanic Niño Index)' y 'Weekly SST Data' en el menú de monitoreo ENSO.",
+      "Descarga las tablas ASCII/CSV de las regiones Niño 1+2, 3, 3.4 y 4 para cruzarlas directamente en Python o R con series económicas o agrícolas."
     ]
   },
   {
@@ -1624,6 +1729,11 @@
         "uso_especifico": "Registro in situ del nivel medio del mar, anomalías térmicas en puertos peruanos y monitoreo de oleajes anómalos.",
         "url": "https://www.dhn.mil.pe/portal/"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al portal de la DHN y navega al menú 'Oceanografía' o 'Información Oceanográfica' en la barra superior.",
+      "Selecciona 'Boletines Oceanográficos' o 'Red Mareográfica Nacional' para consultar anomalías del nivel medio del mar y temperatura superficial por estación portuaria.",
+      "Para emergencias litorales recientes, revisa el apartado 'Avisos Especiales de Oleaje' y descarga los comunicados PDF."
     ]
   },
   {
@@ -1671,6 +1781,11 @@
         "uso_especifico": "Análisis cuantitativo de anomalías de SST, ondas ecuatoriales y variabilidad oceanográfica con productos satelitales L4.",
         "url": "https://marine.copernicus.eu/"
       }
+    ],
+    "guia_acceso": [
+      "En el portal de Copernicus Marine Service, haz clic en 'Access Data' → 'MyOcean Viewer' para visualizar sin registro capas globales de Sea Surface Temperature (SST) y Sea Level Anomaly (SLA) sobre el Pacífico peruano.",
+      "Para descargar series en NetCDF-4, crea una cuenta gratuita en Copernicus Marine y busca en el catálogo el producto deseado (p. ej. Global Ocean OSTIA Sea Surface Temperature).",
+      "Delimita el recuadro geográfico (Lat/Lon del mar peruano) y el rango temporal desde la web o automatiza la descarga en Python con el paquete oficial `copernicusmarine`."
     ]
   },
   {
@@ -1717,6 +1832,11 @@
         "uso_especifico": "Evaluación del riesgo de interrupción del servicio de agua potable por lluvias extremas, alta turbidez y déficit hídrico en ciudades peruanas.",
         "url": "https://www.gob.pe/institucion/sunass/campa%C3%B1as/21633-cami-yaku"
       }
+    ],
+    "guia_acceso": [
+      "Abre la campaña oficial 'CAMI Yaku' de SUNASS en gob.pe.",
+      "Desplázate hasta los enlaces de reportes hidroclimáticos y tableros por Empresa Prestadora de Servicios de Saneamiento (EPS) o cuenca de aporte.",
+      "Descarga las fichas diagnósticas y boletines PDF para revisar niveles de vulnerabilidad por turbidez, sequía y planes de contingencia urbanos."
     ]
   },
   {
@@ -1764,6 +1884,11 @@
         "uso_especifico": "Seguimiento diario de volumen útil en principales presas de irrigación y focalización de intervenciones de limpieza y encauzamiento de ríos.",
         "url": "https://snirh.ana.gob.pe/"
       }
+    ],
+    "guia_acceso": [
+      "Ingresa al SNIRH de la Autoridad Nacional del Agua y elige el módulo 'Observatorio Nacional del Agua' o 'Geovisor' en el menú principal.",
+      "Para volúmenes diarios de represas (Poechos, Tinajones, Gallito Ciego, etc.), selecciona la pestaña 'Almacenamiento de Reservorios' y filtra por fecha o Autoridad Administrativa del Agua (AAA).",
+      "Para puntos críticos vulnerables a desbordes y capas de cuencas Pfafstetter, abre el visor cartográfico y descarga las tablas o shapefiles desde el panel de capas."
     ]
   },
   {
@@ -1812,6 +1937,11 @@
         "uso_especifico": "Cuantificación oficial de distritos, población, viviendas, escuelas y establecimientos de salud con exposición muy alta ante lluvias FEN.",
         "url": "https://sigrid.cenepred.gob.pe/sigridv3/"
       }
+    ],
+    "guia_acceso": [
+      "Abre SIGRID v3 y espera a que cargue el visor geoespacial nacional; en la barra lateral izquierda selecciona 'Capas de Peligro' (inundación, movimientos en masa, activación de quebradas) y 'Elementos Expuestos' (centros poblados, escuelas, establecimientos de salud).",
+      "Para obtener tablas cuantitativas por distrito, ingresa al botón 'Escenarios de Riesgo' en el menú superior y elige la temporada vigente de lluvias o déficit hídrico.",
+      "Usa la herramienta de consulta por Departamento/Provincia/Distrito o el icono de exportación para descargar matrices Excel/PDF y enlaces de servicios WMS/REST para QGIS."
     ]
   },
   {
@@ -1825,7 +1955,7 @@
     "tipo_insumo": "Boletines diarios COEN + Registro nacional de daños SINPAD (también en Datos Abiertos)",
     "frecuencia": "Diaria",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://www.gob.pe/indeci",
+    "url_oficial": "https://www.gob.pe/institucion/indeci/informes-publicaciones",
     "resumen_ejecutivo": "Fuente oficial de registro de emergencias consumadas y Evaluación de Daños y Análisis de Necesidades (EDAN) en el Perú: contabiliza damnificados, afectados, viviendas colapsadas e infraestructura destruida.",
     "contenido_variables": {
       "descripcion": "Centraliza la información reportada por oficinas locales y regionales de Defensa Civil en el Sistema de Información Nacional para la Respuesta y Rehabilitación (SINPAD).",
@@ -1857,8 +1987,13 @@
         "autores": "INDECI — Oficina General de Tecnologías y COEN",
         "anio": "2020–2026",
         "uso_especifico": "Medición oficial distrital de población damnificada, viviendas colapsadas e infraestructura afectada por peligros hidrometeorológicos.",
-        "url": "https://www.gob.pe/indeci"
+        "url": "https://www.gob.pe/institucion/indeci/informes-publicaciones"
       }
+    ],
+    "guia_acceso": [
+      "El enlace directo abre la sección 'Informes y publicaciones' del INDECI; filtra por 'Boletines estadísticos' o 'Reportes COEN' y selecciona el año o mes de consulta.",
+      "Descarga el PDF del Compendio Estadístico o Reporte Operativo de Emergencias para revisar cifras agregadas por peligro y departamento.",
+      "Para analizar microdatos por evento distrital (códigos SINPAD y UBIGEO en CSV), abre la Plataforma Nacional de Datos Abiertos (`datosabiertos.gob.pe`) y busca 'SINPAD' o 'Emergencias INDECI'."
     ]
   },
   {
@@ -1872,7 +2007,7 @@
     "tipo_insumo": "Boletines científicos El Niño, redes geofísicas en quebradas y estudios técnicos",
     "frecuencia": "Permanente",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://www.gob.pe/igp",
+    "url_oficial": "https://www.gob.pe/institucion/igp/informes-publicaciones",
     "resumen_ejecutivo": "Entidad rectora en investigación geofísica y atmosférica del Perú; aporta instrumentación avanzada de flujos de detritos (huaicos), física de ondas Kelvin ecuatoriales y boletines científicos del FEN.",
     "contenido_variables": {
       "descripcion": "Combina sensores sísmicos/geofísicos instalados en quebradas críticas (como Huaycoloro o Rímac) con investigación física sobre el acoplamiento océano-atmósfera en el Perú.",
@@ -1904,8 +2039,13 @@
         "autores": "Instituto Geofísico del Perú (IGP)",
         "anio": "2014–2026",
         "uso_especifico": "Publicación científica periódica sobre dinámica oceanográfica, diversidad de eventos El Niño (costero vs. Pacífico central) e instrumentación de huaicos.",
-        "url": "https://www.gob.pe/igp"
+        "url": "https://www.gob.pe/institucion/igp/informes-publicaciones"
       }
+    ],
+    "guia_acceso": [
+      "El enlace directo abre el repositorio 'Informes y publicaciones' del IGP en gob.pe.",
+      "Usa el buscador de la sección para filtrar por 'Boletín El Niño', 'huaicos' o 'quebradas instrumentadas' y seleccionar el año.",
+      "Abre cada publicación para descargar el boletín técnico o nota científica completa en PDF."
     ]
   },
   {
@@ -1919,7 +2059,7 @@
     "tipo_insumo": "Cartera de megaproyectos de control de inundaciones, drenaje pluvial y quebradas",
     "frecuencia": "Mensual",
     "acceso": "Acceso abierto gratuito",
-    "url_oficial": "https://www.gob.pe/anin",
+    "url_oficial": "https://www.gob.pe/institucion/anin/informes-publicaciones",
     "resumen_ejecutivo": "Organismo ejecutor de proyectos emblemáticos de soluciones integrales en cuencas fluviales (Tumbes, Piura, La Libertad, Áncash, Lima, Ica), defensas ribereñas, quebradas y sistemas de drenaje pluvial urbano.",
     "contenido_variables": {
       "descripcion": "Da seguimiento al portafolio heredado y ampliado de obras integrales frente al Fenómeno El Niño de gran complejidad técnica.",
@@ -1951,8 +2091,13 @@
         "autores": "Autoridad Nacional de Infraestructura (ANIN)",
         "anio": "2024–2026",
         "uso_especifico": "Seguimiento institucional de la ejecución y entrega de megaobras preventivas frente a eventos climáticos extremos en cuencas críticas del Perú.",
-        "url": "https://www.gob.pe/anin"
+        "url": "https://www.gob.pe/institucion/anin/informes-publicaciones"
       }
+    ],
+    "guia_acceso": [
+      "El enlace directo abre 'Informes y publicaciones' de la Autoridad Nacional de Infraestructura (ANIN) en gob.pe.",
+      "Filtra por palabra clave ('drenaje pluvial', 'soluciones integrales', cuenca o región) para consultar fichas técnicas, reportes de cartera e hitos de avance.",
+      "Para auditar la ejecución financiera al sol de cada megaproyecto, toma el Código Único de Inversiones (CUI) de la ficha y consúltalo en Consulta Amigable MEF o en el Buscador de Informes de Contraloría."
     ]
   },
   {
@@ -2199,6 +2344,61 @@
         "anio": "2018",
         "uso_especifico": "Línea base oficial de población, vivienda, servicios básicos y diversidad cultural a nivel subnacional.",
         "url": "https://censo2017.inei.gob.pe/"
+      }
+    ]
+  },
+  {
+    "id": "jne_observatorio_electoral",
+    "aliases": [
+      "f_042"
+    ],
+    "nombre": "Observatorio Electoral y Transparencia (Voto Informado / Plataforma Electoral JNE / ONPE Claridad)",
+    "institucion": "Jurado Nacional de Elecciones (JNE) / Oficina Nacional de Procesos Electorales (ONPE)",
+    "categoria": "TRANSPARENCIA ELECTORAL Y RENDICIÓN DE CUENTAS",
+    "tipo_insumo": "Hojas de vida de candidatos, planes de gobierno, expedientes electorales y financiamiento partidario",
+    "frecuencia": "Por proceso electoral / Continua",
+    "acceso": "Acceso abierto gratuito",
+    "url_oficial": "https://votoinformado.jne.gob.pe/candidatos",
+    "resumen_ejecutivo": "Ecosistema oficial de transparencia electoral del Estado peruano para fiscalizar declaraciones juradas de hojas de vida, antecedentes, ingresos declarados, planes de gobierno, expedientes jurisdiccionales y financiamiento de campañas.",
+    "guia_acceso": [
+      "El enlace abre directamente el buscador de 'Candidatos' de Voto Informado (JNE): selecciona el departamento o circunscripción y el tipo de elección para consultar listas y hojas de vida.",
+      "Haz clic en el nombre de cada candidato para revisar su Declaración Jurada de Hoja de Vida (formación, experiencia laboral, sentencias penales/civiles, bienes y rentas) y descargar el Plan de Gobierno en PDF.",
+      "Para expedientes de inscripción, tachas, actas observadas y resoluciones de los JEE, ingresa a `plataformaelectoral.jne.gob.pe/candidatos/busqueda-avanzada/buscar`.",
+      "Para fiscalizar aportes, ingresos y gastos de campaña de organizaciones políticas y candidatos, consulta el portal Claridad de la ONPE en `claridad.onpe.gob.pe`."
+    ],
+    "contenido_variables": {
+      "descripcion": "Integra declaraciones juradas estandarizadas ante el JNE, planes de gobierno, resoluciones jurisdiccionales electorales y reportes financieros presentados ante la ONPE.",
+      "modulos_principales": [
+        "Voto Informado (JNE): Hojas de vida, sentencias declaradas, ingresos/patrimonio y planes de gobierno por circunscripción.",
+        "Plataforma Electoral (JNE): Búsqueda avanzada de candidatos, expedientes de exclusión/dádivas y resoluciones.",
+        "ONPE Claridad: Financiamiento público directo e indirecto, aportantes privados y rendición de cuentas de campaña."
+      ],
+      "formatos": [
+        "Fichas web consultables",
+        "PDF de planes de gobierno y resoluciones",
+        "Tablas de rendición de cuentas financieras"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Candidato / Lista / Organización Política / Circunscripción (nacional, regional o distrital).",
+      "cobertura_geografica": "Nacional (25 regiones, provincias y distritos del Perú).",
+      "cobertura_temporal": "Elecciones Generales, Regionales y Municipales recientes y archivo histórico en Plataforma Histórica / Infogob.",
+      "llaves_cruce": "DNI o nombre de candidato, UBIGEO de circunscripción y código de organización política."
+    },
+    "usos_aplicaciones": [
+      "Construir bases de datos de perfil sociodemográfico, sentencias declaradas o patrimonio de candidatos subnacionales y congresales.",
+      "Cruzar financiamiento de campañas (ONPE Claridad) con adjudicaciones públicas o desempeño de autoridades electas."
+    ],
+    "precauciones_metodologicas": [
+      "Las hojas de vida reflejan declaraciones juradas presentadas durante la inscripción; verificar eventuales anotaciones marginales, exclusiones o renuncias posteriores en Plataforma Electoral."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Portal Voto Informado y Plataforma Electoral — Registro de Candidatos y Planes de Gobierno",
+        "autores": "Jurado Nacional de Elecciones (JNE)",
+        "anio": "2024–2026",
+        "uso_especifico": "Consulta pública oficial de hojas de vida, sentencias declaradas, bienes e ingresos y planes de gobierno de postulantes a cargos de elección popular.",
+        "url": "https://votoinformado.jne.gob.pe/candidatos"
       }
     ]
   }
