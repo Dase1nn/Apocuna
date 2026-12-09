@@ -70,3 +70,15 @@ jobs:
           git add -A
           git commit -q -m "Datos: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data:data
+
+      - name: Sincronizar feeds con Cloud Firestore (si está configurado)
+        if: success()
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            echo "FIREBASE_SERVICE_ACCOUNT no configurado; omitiendo sync Firestore."
+            exit 0
+          fi
+          pip install --quiet firebase-admin
+          python scripts/sync_firestore.py

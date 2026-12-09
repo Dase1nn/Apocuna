@@ -9,3 +9,9 @@ docs/fuentes/
 auditoria_tema/
 
 .agent/
+.firebase/
+web/.env
+web/.env.local
+web/dist/
+web/node_modules/
+web/*.tsbuildinfo
