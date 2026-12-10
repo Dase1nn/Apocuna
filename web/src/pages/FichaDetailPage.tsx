@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { ApocunaBundle } from "../types/apocuna";
 import { resolveFichaForItem } from "../lib/dataService";
+import { CopyButton } from "../components/CopyButton";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -14,195 +15,263 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
   const origen = searchParams.get("origen") || "datos";
   const from = searchParams.get("from");
   const backUrl = origen === "fen" ? "/fen" : from ? `/datos?${from}` : "/datos";
+  const backLabel = origen === "fen" ? "Volver a Monitoreo El Niño" : "Volver a Políticas y Datos";
 
   const fichas = bundle.catalog?.fichas_tecnicas || [];
   const ficha = resolveFichaForItem(fichas, id);
 
   if (!ficha) {
     return (
-      <div className="apoc-card">
-        <h2 className="card-title">Ficha técnica no encontrada</h2>
-        <p className="card-desc">No se ubicó la ficha `{id}` en el catálogo actual.</p>
-        <div className="card-actions">
+      <div className="panel panel-body" style={{ maxWidth: "640px" }}>
+        <h1 className="page-title" style={{ fontSize: "1.6rem" }}>
+          Ficha técnica no encontrada
+        </h1>
+        <p className="page-lead">
+          No ubicamos la ficha <code>{id}</code> en el catálogo vigente.
+        </p>
+        <div className="action-row" style={{ marginTop: "1rem" }}>
           <Link to={backUrl} className="btn-primary">
-            <ArrowLeft size={14} /> Volver al catálogo
+            <ArrowLeft size={15} aria-hidden="true" />
+            {backLabel}
           </Link>
         </div>
       </div>
     );
   }
 
+  const hasGuide =
+    (ficha.guia_acceso && ficha.guia_acceso.length > 0) ||
+    (ficha.capturas_acceso && ficha.capturas_acceso.length > 0);
+  const formats = ficha.contenido_variables?.formatos || [];
+  const keysText = ficha.alcance_cobertura?.llaves_cruce || "";
+  const refs = ficha.investigaciones_referencia || [];
+
   return (
     <div>
-      <div style={{ marginBottom: "0.9rem" }}>
+      <div className="breadcrumb-bar">
         <Link to={backUrl} className="btn-secondary">
-          <ArrowLeft size={14} /> Volver al catálogo (sin perder filtros)
+          <ArrowLeft size={15} aria-hidden="true" />
+          {backLabel}
         </Link>
       </div>
 
-      <article className="hero-banner">
-        <div className="kene-strip" aria-hidden="true">
+      <header className="page-header">
+        <div className="kene-strip" aria-hidden="true" style={{ marginBottom: "1rem" }}>
           <span />
           <span />
           <span />
           <span />
         </div>
-        <div className="hero-banner-inner">
-          <div className="card-meta-row" style={{ marginBottom: "0.45rem" }}>
-            <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-              <span className="badge badge-blue">FICHA TÉCNICA METODOLÓGICA</span>
-              {ficha.categoria && <span className="badge">{ficha.categoria}</span>}
-              {ficha.frecuencia && <span className="badge badge-green">{ficha.frecuencia}</span>}
-            </div>
-          </div>
-          <div className="card-inst">{ficha.institucion}</div>
-          <h1 className="hero-title" style={{ marginTop: "0.25rem" }}>
-            {ficha.nombre}
-          </h1>
-          <p className="hero-subtitle">{ficha.resumen_ejecutivo}</p>
-          <p style={{ fontSize: "0.86rem", color: "var(--text-muted)", marginTop: "0.6rem" }}>
-            <strong>📦 Tipo:</strong> {ficha.tipo_insumo || "Datos"} &nbsp;•&nbsp;{" "}
-            <strong>🔓 Acceso:</strong> {ficha.acceso || "Acceso abierto"}
-          </p>
-          {ficha.url_oficial && (
-            <div className="card-actions" style={{ marginTop: "0.75rem" }}>
+        <div className="badge-group" style={{ marginBottom: "0.6rem" }}>
+          {ficha.institucion && <span className="badge badge-blue">{ficha.institucion}</span>}
+          {ficha.categoria && <span className="badge">{ficha.categoria}</span>}
+          {ficha.frecuencia && <span className="badge badge-green">{ficha.frecuencia}</span>}
+        </div>
+        <h1 className="page-title">{ficha.nombre}</h1>
+        {ficha.resumen_ejecutivo && <p className="page-lead">{ficha.resumen_ejecutivo}</p>}
+      </header>
+
+      <div className="read-layout">
+        <article className="read-main">
+          {hasGuide && (
+            <section id="guia-acceso" className="read-section">
+              <h2>Cómo encontrar y descargar los datos</h2>
+              {ficha.guia_acceso && ficha.guia_acceso.length > 0 && (
+                <ol className="read-list">
+                  {ficha.guia_acceso.map((paso, idx) => (
+                    <li key={idx}>{paso}</li>
+                  ))}
+                </ol>
+              )}
+              {ficha.capturas_acceso &&
+                ficha.capturas_acceso.map((cap, idx) => (
+                  <figure key={idx} className="figure-block">
+                    <img
+                      src={`/${cap.ruta.replace(/^\/+/, "")}`}
+                      alt={cap.pie}
+                      loading="lazy"
+                      className="preview-img-natural"
+                    />
+                    <figcaption className="figure-caption">{cap.pie}</figcaption>
+                  </figure>
+                ))}
+            </section>
+          )}
+
+          <section id="variables" className="read-section">
+            <h2>Variables y módulos principales</h2>
+            {ficha.contenido_variables?.descripcion && (
+              <p className="card-desc">{ficha.contenido_variables.descripcion}</p>
+            )}
+            {(ficha.contenido_variables?.modulos_principales || []).length > 0 && (
+              <ul className="read-list">
+                {ficha.contenido_variables!.modulos_principales!.map((m, i) => (
+                  <li key={i}>{m}</li>
+                ))}
+              </ul>
+            )}
+            {formats.length > 0 && (
+              <div className="badge-group" style={{ marginTop: "0.85rem" }}>
+                {formats.map((fmt, i) => (
+                  <span key={i} className="badge badge-mono">
+                    {fmt}
+                  </span>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {(ficha.usos_aplicaciones || []).length > 0 && (
+            <section id="usos" className="read-section">
+              <h2>Usos recomendados en política pública</h2>
+              <ul className="read-list">
+                {ficha.usos_aplicaciones!.map((u, i) => (
+                  <li key={i}>{u}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {(ficha.precauciones_metodologicas || []).length > 0 && (
+            <section id="precauciones" className="read-section">
+              <h2>Precauciones y limitaciones metodológicas</h2>
+              <ul className="read-list">
+                {ficha.precauciones_metodologicas!.map((p, i) => (
+                  <li key={i}>{p}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {refs.length > 0 && (
+            <section id="referencias" className="read-section">
+              <h2>Estudios y reportes de referencia</h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                {refs.map((ref, idx) => (
+                  <div key={idx} className="panel panel-body">
+                    <div className="card-footnote">
+                      {ref.autores}
+                      {ref.anio ? ` · ${ref.anio}` : ""}
+                    </div>
+                    <h3 className="card-title" style={{ marginTop: "0.25rem" }}>
+                      {ref.titulo}
+                    </h3>
+                    {ref.uso_especifico && (
+                      <p className="card-desc" style={{ marginTop: "0.3rem" }}>
+                        {ref.uso_especifico}
+                      </p>
+                    )}
+                    {ref.url && (
+                      <div className="action-row" style={{ marginTop: "0.6rem" }}>
+                        <a
+                          href={ref.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-quiet"
+                        >
+                          Consultar estudio
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </article>
+
+        <aside className="read-rail" aria-label="Resumen técnico de la fuente">
+          <div className="rail-card accent-blue">
+            {ficha.url_oficial && (
               <a
                 href={ficha.url_oficial}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
+                style={{ width: "100%" }}
               >
-                Acceder a la fuente oficial <ExternalLink size={14} />
+                Acceder al portal oficial
+                <ExternalLink size={15} aria-hidden="true" />
               </a>
-            </div>
-          )}
-        </div>
-      </article>
+            )}
 
-      {((ficha.guia_acceso && ficha.guia_acceso.length > 0) ||
-        (ficha.capturas_acceso && ficha.capturas_acceso.length > 0)) && (
-        <section className="apoc-card card-accent-blue" style={{ marginBottom: "1rem" }}>
-          <div className="card-meta-row">
-            <span className="badge badge-blue">GUÍA DE ACCESO</span>
-            <span className="badge">RUTA PASO A PASO EN LA PLATAFORMA OFICIAL</span>
-          </div>
-          <h2 className="card-title">Cómo encontrar y descargar los datos / microdatos</h2>
-          {ficha.guia_acceso && ficha.guia_acceso.length > 0 && (
-            <ol style={{ paddingLeft: "1.3rem", margin: "0.25rem 0 0.5rem 0", lineHeight: 1.65 }}>
-              {ficha.guia_acceso.map((paso, idx) => (
-                <li key={idx}>{paso}</li>
-              ))}
-            </ol>
-          )}
-          {ficha.capturas_acceso &&
-            ficha.capturas_acceso.map((cap, idx) => (
-              <figure key={idx} style={{ margin: "0.5rem 0 0 0" }}>
-                <img
-                  src={`/${cap.ruta.replace(/^\/+/, "")}`}
-                  alt={cap.pie}
-                  className="preview-img"
-                />
-                <figcaption
-                  style={{ fontSize: "0.82rem", color: "var(--text-muted)", marginTop: "0.35rem" }}
-                >
-                  📸 {cap.pie}
-                </figcaption>
-              </figure>
-            ))}
-        </section>
-      )}
-
-      <div className="grid-2">
-        <section className="apoc-card card-accent-blue">
-          <span className="badge badge-blue">SECCIÓN 01 · VARIABLES Y FORMATOS</span>
-          <h3 className="card-title">¿Qué contiene y en qué formatos?</h3>
-          <p className="card-desc">{ficha.contenido_variables?.descripcion}</p>
-          <ul style={{ paddingLeft: "1.2rem", margin: 0 }}>
-            {(ficha.contenido_variables?.modulos_principales || []).map((m, i) => (
-              <li key={i}>{m}</li>
-            ))}
-          </ul>
-          <div className="filter-chips-row">
-            {(ficha.contenido_variables?.formatos || []).map((fmt, i) => (
-              <span key={i} className="badge">
-                {fmt}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <section className="apoc-card card-accent-green">
-          <span className="badge badge-green">SECCIÓN 02 · ALCANCE Y CRUCES</span>
-          <h3 className="card-title">Alcance, cobertura y llaves de cruce</h3>
-          <ul style={{ paddingLeft: "1.2rem", margin: 0, lineHeight: 1.65 }}>
-            <li>
-              <strong>Unidad de análisis:</strong> {ficha.alcance_cobertura?.unidad_analisis}
-            </li>
-            <li>
-              <strong>Cobertura geográfica:</strong> {ficha.alcance_cobertura?.cobertura_geografica}
-            </li>
-            <li>
-              <strong>Serie temporal:</strong> {ficha.alcance_cobertura?.cobertura_temporal}
-            </li>
-            <li>
-              <strong>Llaves recomendadas de cruce:</strong>{" "}
-              <code>{ficha.alcance_cobertura?.llaves_cruce}</code>
-            </li>
-          </ul>
-        </section>
-
-        <section className="apoc-card card-accent-gold">
-          <span className="badge badge-gold">SECCIÓN 03 · APLICACIONES</span>
-          <h3 className="card-title">Usos recomendados en política pública</h3>
-          <ul style={{ paddingLeft: "1.2rem", margin: 0, lineHeight: 1.65 }}>
-            {(ficha.usos_aplicaciones || []).map((u, i) => (
-              <li key={i}>{u}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="apoc-card card-accent-pink">
-          <span className="badge badge-pink">SECCIÓN 04 · RIGOR METODOLÓGICO</span>
-          <h3 className="card-title">Precauciones y limitaciones</h3>
-          <ul style={{ paddingLeft: "1.2rem", margin: 0, lineHeight: 1.65 }}>
-            {(ficha.precauciones_metodologicas || []).map((p, i) => (
-              <li key={i}>{p}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      {(ficha.investigaciones_referencia || []).length > 0 && (
-        <section className="apoc-card" style={{ marginTop: "1rem" }}>
-          <span className="badge">05 · EVIDENCIA APLICADA</span>
-          <h3 className="card-title">Estudios y reportes recomendados</h3>
-          <div className="grid-cards">
-            {ficha.investigaciones_referencia!.map((ref, idx) => (
-              <div
-                key={idx}
-                style={{ border: "1px solid var(--surface-border-muted)", padding: "0.75rem" }}
-              >
-                <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
-                  {ref.autores} • {ref.anio}
-                </div>
-                <strong style={{ display: "block", margin: "0.25rem 0" }}>{ref.titulo}</strong>
-                <p className="card-desc">{ref.uso_especifico}</p>
-                {ref.url && (
-                  <a
-                    href={ref.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                    style={{ marginTop: "0.5rem" }}
-                  >
-                    Consultar estudio <ExternalLink size={13} />
-                  </a>
-                )}
+            <dl className="meta-dl">
+              <div className="meta-dl-row">
+                <dt>Tipo de insumo</dt>
+                <dd>{ficha.tipo_insumo || "Datos públicos"}</dd>
               </div>
-            ))}
+              <div className="meta-dl-row">
+                <dt>Condición de acceso</dt>
+                <dd>{ficha.acceso || "Acceso abierto"}</dd>
+              </div>
+              {ficha.alcance_cobertura?.unidad_analisis && (
+                <div className="meta-dl-row">
+                  <dt>Unidad de análisis</dt>
+                  <dd>{ficha.alcance_cobertura.unidad_analisis}</dd>
+                </div>
+              )}
+              {ficha.alcance_cobertura?.cobertura_geografica && (
+                <div className="meta-dl-row">
+                  <dt>Cobertura geográfica</dt>
+                  <dd>{ficha.alcance_cobertura.cobertura_geografica}</dd>
+                </div>
+              )}
+              {ficha.alcance_cobertura?.cobertura_temporal && (
+                <div className="meta-dl-row">
+                  <dt>Serie temporal</dt>
+                  <dd>{ficha.alcance_cobertura.cobertura_temporal}</dd>
+                </div>
+              )}
+            </dl>
+
+            {keysText && (
+              <div>
+                <div className="field-label" style={{ marginBottom: "0.35rem" }}>
+                  Llaves recomendadas de cruce
+                </div>
+                <div className="copy-code-box">
+                  <code>{keysText}</code>
+                  <CopyButton
+                    text={keysText}
+                    label="Copiar"
+                    ariaLabel="Copiar llaves de cruce"
+                  />
+                </div>
+              </div>
+            )}
           </div>
-        </section>
-      )}
+
+          <nav className="rail-card" aria-label="Índice de la ficha">
+            <h2 className="rail-title">Contenido de la ficha</h2>
+            <ul className="toc-list">
+              {hasGuide && (
+                <li>
+                  <a href="#guia-acceso">Cómo encontrar y descargar</a>
+                </li>
+              )}
+              <li>
+                <a href="#variables">Variables y formatos</a>
+              </li>
+              {(ficha.usos_aplicaciones || []).length > 0 && (
+                <li>
+                  <a href="#usos">Usos en política pública</a>
+                </li>
+              )}
+              {(ficha.precauciones_metodologicas || []).length > 0 && (
+                <li>
+                  <a href="#precauciones">Precauciones metodológicas</a>
+                </li>
+              )}
+              {refs.length > 0 && (
+                <li>
+                  <a href="#referencias">Estudios de referencia</a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        </aside>
+      </div>
     </div>
   );
 };

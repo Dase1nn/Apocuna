@@ -1,9 +1,11 @@
 import React, { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ExternalLink, FileText } from "lucide-react";
+import { Download, ExternalLink, FileText, RotateCcw } from "lucide-react";
 import type { ApocunaBundle } from "../types/apocuna";
 import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
+import { formatHumanDate } from "../lib/formatters";
+import { EmptyFilterState } from "../components/EmptyFilterState";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -21,8 +23,17 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
 
   const tab = (searchParams.get("tab") as "datos" | "ceplan" | "alertas") || "datos";
   const q = searchParams.get("q") || "";
-  const selectedBloques = (searchParams.get("bloques") || "").split("|").filter(Boolean);
-  const selectedEvalTipos = (searchParams.get("etipos") || "").split("|").filter(Boolean);
+  const rawBloques = searchParams.get("bloques") || "";
+  const rawEvalTipos = searchParams.get("etipos") || "";
+
+  const selectedBloques = useMemo(
+    () => rawBloques.split("|").filter(Boolean),
+    [rawBloques]
+  );
+  const selectedEvalTipos = useMemo(
+    () => rawEvalTipos.split("|").filter(Boolean),
+    [rawEvalTipos]
+  );
 
   const fuentes = bundle.catalog?.fuentes || [];
   const fichas = bundle.catalog?.fichas_tecnicas || [];
@@ -54,7 +65,9 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
         return false;
       }
       if (qNorm) {
-        const blob = normalizeText(`${f.nombre} ${f.institucion} ${f.descripcion_corta} ${f.bloque}`);
+        const blob = normalizeText(
+          `${f.nombre} ${f.institucion} ${f.descripcion_corta} ${f.bloque}`
+        );
         if (!blob.includes(qNorm)) return false;
       }
       return true;
@@ -62,13 +75,18 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
   }, [fuentes, selectedBloques, q]);
 
   const evalTypes = useMemo(() => {
-    return Array.from(new Set(evaluaciones.map((e) => e.tipo_evaluacion || "").filter(Boolean)));
+    return Array.from(
+      new Set(evaluaciones.map((e) => e.tipo_evaluacion || "").filter(Boolean))
+    );
   }, [evaluaciones]);
 
   const filteredEvals = useMemo(() => {
     const qNorm = normalizeText(q);
     return evaluaciones.filter((ev) => {
-      if (selectedEvalTipos.length > 0 && !selectedEvalTipos.includes(ev.tipo_evaluacion || "")) {
+      if (
+        selectedEvalTipos.length > 0 &&
+        !selectedEvalTipos.includes(ev.tipo_evaluacion || "")
+      ) {
         return false;
       }
       if (qNorm) {
@@ -85,183 +103,193 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
 
   return (
     <div>
-      <section className="hero-banner">
-        <div className="hero-banner-inner">
-          <div className="hero-kicker">EVIDENCIA EMPÍRICA Y SINAPLAN</div>
-          <h1 className="hero-title">🏛️ Políticas y Datos Abiertos</h1>
-          <p className="hero-subtitle">
-            Microdatos con ficha técnica y guía de acceso con capturas, Políticas Nacionales (CEPLAN),
-            evaluaciones públicas y vigilancia institucional.
-          </p>
+      <header className="page-header">
+        <h1 className="page-title">Políticas y Datos Abiertos</h1>
+        <p className="page-lead">
+          {fuentes.length} fuentes verificadas con auditoría semanal de enlaces y ficha
+          metodológica, catálogo CEPLAN del SINAPLAN, evaluaciones de impacto y alertas de control.
+        </p>
+      </header>
+
+      <div className="tabs-toolbar">
+        <div className="tabs-bar" role="tablist" aria-label="Secciones de Políticas y Datos">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "datos"}
+            className={`tab-btn ${tab === "datos" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "datos")}
+          >
+            <span>Datos y Microdatos</span>
+            <span className="tab-count">{fuentes.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "ceplan"}
+            className={`tab-btn ${tab === "ceplan" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "ceplan")}
+          >
+            <span>CEPLAN y Evaluaciones</span>
+            <span className="tab-count">{evaluaciones.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "alertas"}
+            className={`tab-btn ${tab === "alertas" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "alertas")}
+          >
+            <span>Alertas e Informes</span>
+            <span className="tab-count">{alertas.length + informes.length}</span>
+          </button>
         </div>
-      </section>
-
-      <div className="grid-4" style={{ marginBottom: "1rem" }}>
-        <button type="button" className="kpi-card card-accent-blue" onClick={() => updateParam("tab", "datos")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">{fuentes.length}</div>
-          <div className="kpi-label">🗄️ Fuentes Maestras</div>
-          <div className="kpi-sub">Microdatos, control y think tanks</div>
-        </button>
-        <button type="button" className="kpi-card card-accent-green" onClick={() => updateParam("tab", "ceplan")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">51 / 38</div>
-          <div className="kpi-label">📋 Políticas CEPLAN</div>
-          <div className="kpi-sub">Aprobadas y en proceso</div>
-        </button>
-        <button type="button" className="kpi-card card-accent-gold" onClick={() => updateParam("tab", "ceplan")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">{evaluaciones.length}</div>
-          <div className="kpi-label">📊 Evaluaciones</div>
-          <div className="kpi-sub">Programas sociales y PpR</div>
-        </button>
-        <button type="button" className="kpi-card card-accent-pink" onClick={() => updateParam("tab", "alertas")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">{alertas.length + informes.length}</div>
-          <div className="kpi-label">📢 Alertas e Informes</div>
-          <div className="kpi-sub">Coyuntura y control</div>
-        </button>
-      </div>
-
-      <div className="tabs-bar">
-        <button
-          type="button"
-          className={`tab-btn ${tab === "datos" ? "active" : ""}`}
-          onClick={() => updateParam("tab", "datos")}
-        >
-          📊 Datos y Microdatos ({fuentes.length})
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${tab === "ceplan" ? "active" : ""}`}
-          onClick={() => updateParam("tab", "ceplan")}
-        >
-          📋 CEPLAN y Evaluaciones ({evaluaciones.length})
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${tab === "alertas" ? "active" : ""}`}
-          onClick={() => updateParam("tab", "alertas")}
-        >
-          📢 Alertas e Informes ({alertas.length + informes.length})
-        </button>
       </div>
 
       {tab === "datos" && (
         <>
-          <div className="filters-panel">
+          <section className="filters-panel" aria-label="Filtros de fuentes de datos">
             <div className="filter-controls-row">
-              <input
-                type="text"
-                className="input-field"
-                value={q}
-                onChange={(e) => updateParam("q", e.target.value)}
-                placeholder="🔎 Buscar fuente o institución (ENAHO, ESCALE, MEF, BCRP, CEPAL...)"
-              />
+              <div className="field-group">
+                <label htmlFor="datos-search-input" className="field-label">
+                  Buscar fuente o institución
+                </label>
+                <input
+                  id="datos-search-input"
+                  type="search"
+                  className="input-field"
+                  value={q}
+                  onChange={(e) => updateParam("q", e.target.value)}
+                  placeholder="ENAHO, ESCALE, MEF, BCRP, CEPAL…"
+                />
+              </div>
               {(q || selectedBloques.length > 0) && (
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => setSearchParams({ tab: "datos" }, { replace: true })}
-                >
-                  Limpiar filtros ✕
-                </button>
+                <div>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setSearchParams({ tab: "datos" }, { replace: true })}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    Limpiar filtros
+                  </button>
+                </div>
               )}
             </div>
+
             <div className="filter-chips-row">
-              <strong style={{ fontSize: "0.78rem", marginRight: "0.3rem" }}>
-                Categorías (multiselección):
-              </strong>
-              {BLOQUES.map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  className={`filter-chip ${selectedBloques.includes(b) ? "selected" : ""}`}
-                  onClick={() => toggleMulti("bloques", selectedBloques, b)}
-                >
-                  {b}
-                </button>
-              ))}
+              <span className="filter-chips-label">Categorías:</span>
+              {BLOQUES.map((b) => {
+                const selected = selectedBloques.includes(b);
+                return (
+                  <button
+                    key={b}
+                    type="button"
+                    className={`filter-chip ${selected ? "selected" : ""}`}
+                    aria-pressed={selected}
+                    onClick={() => toggleMulti("bloques", selectedBloques, b)}
+                  >
+                    {b}
+                  </button>
+                );
+              })}
             </div>
+          </section>
+
+          <div className="results-summary-bar">
+            <span>
+              Mostrando <strong>{filteredFuentes.length}</strong> de{" "}
+              <strong>{fuentes.length}</strong> fuentes con enlaces comprobados
+            </span>
           </div>
 
-          <p style={{ color: "var(--text-muted)", fontSize: "0.86rem" }}>
-            Mostrando <strong>{filteredFuentes.length}</strong> de <strong>{fuentes.length}</strong> fuentes verificadas.
-          </p>
-
-          <div className="grid-cards">
-            {filteredFuentes.map((f) => {
-              const ficha = resolveFichaForItem(fichas, f.ficha_id || f.id, f.url);
-              return (
-                <article key={f.id} className="apoc-card">
-                  <div>
+          {filteredFuentes.length === 0 ? (
+            <EmptyFilterState
+              title="Ninguna fuente coincide con estos criterios"
+              description="Prueba quitar una categoría o limpiar el buscador local para ver las fuentes disponibles."
+              onReset={() => setSearchParams({ tab: "datos" }, { replace: true })}
+            />
+          ) : (
+            <div className="grid-cards">
+              {filteredFuentes.map((f) => {
+                const ficha = resolveFichaForItem(fichas, f.ficha_id || f.id, f.url);
+                return (
+                  <article key={f.id} className="apoc-card apoc-card--interactive">
                     <div className="card-meta-row">
-                      <span className="badge">{f.tipo.toUpperCase()}</span>
-                      <span className="badge badge-green">✓ AUDITADA</span>
+                      <span className="badge">{f.tipo}</span>
+                      <span className="card-footnote">{f.bloque}</span>
                     </div>
-                    <div className="card-inst" style={{ marginTop: "0.45rem" }}>
-                      {f.institucion} · {f.bloque}
-                    </div>
-                    <h4 className="card-title" style={{ marginTop: "0.2rem" }}>
-                      {f.nombre}
-                    </h4>
-                    <p className="card-desc" style={{ marginTop: "0.35rem" }}>
-                      {f.descripcion_corta}
-                    </p>
-                  </div>
-                  <div className="card-actions">
-                    <a
-                      href={f.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary"
-                    >
-                      Ir a fuente <ExternalLink size={13} />
-                    </a>
-                    {ficha && (
-                      <Link
-                        to={`/ficha/${ficha.id}${backQuery ? `?from=${encodeURIComponent(backQuery)}` : ""}`}
-                        className="btn-secondary"
+                    <div className="card-inst">{f.institucion}</div>
+                    <h2 className="card-title">{f.nombre}</h2>
+                    <p className="card-desc">{f.descripcion_corta}</p>
+                    <div className="card-actions">
+                      {ficha && (
+                        <Link
+                          to={`/ficha/${ficha.id}${
+                            backQuery ? `?from=${encodeURIComponent(backQuery)}` : ""
+                          }`}
+                          className="btn-secondary"
+                        >
+                          <FileText size={14} aria-hidden="true" />
+                          Ficha técnica
+                        </Link>
+                      )}
+                      <a
+                        href={f.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
                       >
-                        <FileText size={13} /> Ficha técnica →
-                      </Link>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                        Portal oficial
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </>
       )}
 
       {tab === "ceplan" && (
         <>
-          <section className="apoc-card card-accent-green" style={{ marginBottom: "1.2rem" }}>
-            <div className="grid-2" style={{ alignItems: "center" }}>
-              <div>
+          <section className="panel panel-framed accent-green" style={{ marginBottom: "1.5rem" }}>
+            <div className="panel-body grid-2" style={{ alignItems: "center" }}>
+              <div className="preview-frame">
                 <img
-                  src="/assets/ceplan_previews/bd_politicas_nacionales.png"
-                  alt="Vista previa Base de Datos Políticas Nacionales CEPLAN"
+                  src="/assets/ceplan_previews/bd_politicas_nacionales_480.webp"
+                  srcSet="/assets/ceplan_previews/bd_politicas_nacionales_480.webp 480w, /assets/ceplan_previews/bd_politicas_nacionales_960.webp 960w"
+                  sizes="(max-width: 640px) 92vw, 540px"
+                  alt="Vista previa de la Base de Datos de Políticas Nacionales CEPLAN"
+                  width={960}
+                  height={523}
+                  decoding="async"
+                  loading="lazy"
                   className="preview-img"
                 />
               </div>
-              <div>
-                <div className="card-meta-row">
-                  <span className="badge badge-green">BASE DE DATOS OFICIAL</span>
-                  <span className="badge">SINAPLAN · CEPLAN</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+                <div className="badge-group">
+                  <span className="badge badge-green">SINAPLAN · CEPLAN</span>
+                  <span className="badge">Registro oficial</span>
                 </div>
-                <h3 className="card-title" style={{ marginTop: "0.5rem", fontSize: "1.2rem" }}>
+                <h2 className="card-title card-title-editorial">
                   Políticas Nacionales de los Sectores (CEPLAN)
-                </h3>
-                <p className="card-desc" style={{ marginTop: "0.4rem" }}>
-                  Registro maestro oficial del Sistema Nacional de Planeamiento Estratégico con{" "}
-                  <strong>51 Políticas Nacionales aprobadas</strong> y <strong>38 en proceso</strong> de
-                  actualización o formulación.
+                </h2>
+                <p className="card-desc">
+                  Base oficial consolidada por CEPLAN con las Políticas Nacionales aprobadas y en
+                  formulación o actualización, junto con su seguimiento en el SINAPLAN.
                 </p>
-                <div className="card-actions" style={{ marginTop: "0.85rem" }}>
+                <div className="action-row">
                   <a
                     href="https://www.gob.pe/institucion/ceplan/informes-publicaciones/7665898-base-de-datos-politicas-nacionales-de-los-sectores"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary"
                   >
-                    Publicación CEPLAN <ExternalLink size={14} />
+                    Publicación CEPLAN
+                    <ExternalLink size={14} aria-hidden="true" />
                   </a>
                   <a
                     href="https://cdn.www.gob.pe/uploads/document/file/9351001/7665898-base-de-datos-politicas-nacionales-de-los-sectores-al-15-10-2026.xlsx?v=1792092865"
@@ -269,115 +297,159 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
                     rel="noopener noreferrer"
                     className="btn-secondary"
                   >
-                    Descargar Excel ↗
+                    <Download size={14} aria-hidden="true" />
+                    Descargar Excel
                   </a>
                 </div>
               </div>
             </div>
           </section>
 
-          <div className="filters-panel">
+          <section className="filters-panel" aria-label="Filtros de evaluaciones públicas">
             <div className="filter-controls-row">
-              <input
-                type="text"
-                className="input-field"
-                value={q}
-                onChange={(e) => updateParam("q", e.target.value)}
-                placeholder="🔎 Buscar evaluación (Juntos, Pensión 65, Cuna Más, Beca 18, PpR...)"
-              />
-            </div>
-            <div className="filter-chips-row">
-              <strong style={{ fontSize: "0.78rem", marginRight: "0.3rem" }}>Tipo (multiselección):</strong>
-              {evalTypes.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  className={`filter-chip ${selectedEvalTipos.includes(t) ? "selected" : ""}`}
-                  onClick={() => toggleMulti("etipos", selectedEvalTipos, t)}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid-cards">
-            {filteredEvals.map((ev) => (
-              <article key={ev.id} className="apoc-card card-accent-gold">
+              <div className="field-group">
+                <label htmlFor="evals-search-input" className="field-label">
+                  Buscar evaluación o programa
+                </label>
+                <input
+                  id="evals-search-input"
+                  type="search"
+                  className="input-field"
+                  value={q}
+                  onChange={(e) => updateParam("q", e.target.value)}
+                  placeholder="Juntos, Pensión 65, Cuna Más, Beca 18, PpR…"
+                />
+              </div>
+              {(q || selectedEvalTipos.length > 0) && (
                 <div>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setSearchParams({ tab: "ceplan" }, { replace: true })}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    Limpiar filtros
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="filter-chips-row">
+              <span className="filter-chips-label">Tipo de evaluación:</span>
+              {evalTypes.map((t) => {
+                const selected = selectedEvalTipos.includes(t);
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    className={`filter-chip ${selected ? "selected" : ""}`}
+                    aria-pressed={selected}
+                    onClick={() => toggleMulti("etipos", selectedEvalTipos, t)}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {filteredEvals.length === 0 ? (
+            <EmptyFilterState
+              title="No hay evaluaciones con esos criterios"
+              onReset={() => setSearchParams({ tab: "ceplan" }, { replace: true })}
+            />
+          ) : (
+            <div className="grid-cards">
+              {filteredEvals.map((ev) => (
+                <article key={ev.id} className="apoc-card apoc-card--interactive accent-gold">
                   <div className="card-meta-row">
                     <span className="badge">
-                      {ev.nivel_prioridad === "programa_social" ? "PROGRAMA SOCIAL" : "POLÍTICA PÚBLICA"}
+                      {ev.nivel_prioridad === "programa_social"
+                        ? "Programa social"
+                        : "Política pública"}
                     </span>
                     <span className="badge badge-gold">
-                      {ev.tipo_evaluacion} {ev.anio ? `• ${ev.anio}` : ""}
+                      {ev.tipo_evaluacion}
+                      {ev.anio ? ` · ${ev.anio}` : ""}
                     </span>
                   </div>
-                  <div className="card-inst" style={{ marginTop: "0.45rem" }}>
-                    {ev.programa_o_ambito}
-                  </div>
-                  <h4 className="card-title" style={{ marginTop: "0.2rem" }}>
-                    {ev.titulo}
-                  </h4>
-                  <p className="card-desc" style={{ marginTop: "0.35rem" }}>
-                    {ev.hallazgo_clave}
-                  </p>
-                  <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.35rem" }}>
-                    🏛️ {ev.entidad_evaluadora}
-                  </div>
-                </div>
-                {ev.url && (
-                  <div className="card-actions">
-                    <a href={ev.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      Ver evaluación <ExternalLink size={14} />
-                    </a>
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
+                  <div className="card-inst">{ev.programa_o_ambito}</div>
+                  <h3 className="card-title">{ev.titulo}</h3>
+                  <p className="card-desc">{ev.hallazgo_clave}</p>
+                  <div className="card-footnote">{ev.entidad_evaluadora}</div>
+                  {ev.url && (
+                    <div className="card-actions">
+                      <a
+                        href={ev.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
+                      >
+                        Ver evaluación
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
         </>
       )}
 
       {tab === "alertas" && (
         <div className="grid-2">
-          <div>
-            <h3 style={{ color: "var(--text-title)" }}>📢 Alertas Institucionales ({alertas.length})</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <section>
+            <h2 className="section-heading">Alertas Institucionales ({alertas.length})</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
               {alertas.slice(0, 20).map((a) => (
-                <article key={a.id} className="apoc-card">
+                <article key={a.id} className="apoc-card apoc-card--interactive">
                   <div className="card-meta-row">
-                    <span className="badge">{a.fuente || "ALERTA"}</span>
-                    <span className="badge badge-blue">{a.fecha_iso || ""}</span>
+                    <span className="badge">{a.fuente || "Alerta"}</span>
+                    {a.fecha_iso && (
+                      <span className="badge badge-mono">{formatHumanDate(a.fecha_iso)}</span>
+                    )}
                   </div>
-                  <h4 className="card-title">{a.titulo}</h4>
+                  <h3 className="card-title">{a.titulo}</h3>
                   <div className="card-actions">
-                    <a href={a.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      Abrir fuente <ExternalLink size={13} />
+                    <a
+                      href={a.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-quiet"
+                    >
+                      Abrir fuente
+                      <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   </div>
                 </article>
               ))}
             </div>
-          </div>
+          </section>
 
-          <div>
-            <h3 style={{ color: "var(--text-title)" }}>📑 Informes Sectoriales ({informes.length})</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <section>
+            <h2 className="section-heading">Informes Sectoriales ({informes.length})</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
               {informes.map((inf) => (
-                <article key={inf.id} className="apoc-card card-accent-pink">
+                <article key={inf.id} className="apoc-card apoc-card--interactive accent-pink">
                   <div className="card-inst">{inf.institucion}</div>
-                  <h4 className="card-title">{inf.nombre}</h4>
+                  <h3 className="card-title">{inf.nombre}</h3>
                   <p className="card-desc">{inf.descripcion_corta}</p>
                   <div className="card-actions">
-                    <a href={inf.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      Consultar informe <ExternalLink size={13} />
+                    <a
+                      href={inf.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-quiet"
+                    >
+                      Consultar informe
+                      <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   </div>
                 </article>
               ))}
             </div>
-          </div>
+          </section>
         </div>
       )}
     </div>

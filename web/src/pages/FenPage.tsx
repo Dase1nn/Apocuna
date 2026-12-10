@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, FileText, LayoutGrid, List, RotateCcw } from "lucide-react";
 import type { ApocunaBundle } from "../types/apocuna";
 import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
+import { formatEntityName, formatHumanDate } from "../lib/formatters";
+import { EmptyFilterState } from "../components/EmptyFilterState";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -11,83 +13,103 @@ interface Props {
 
 const HERO_VISORS = [
   {
-    entidad: "SENAMHI • PERÚ",
-    estado: "EN VIVO / CADA 10 MIN",
-    titulo: "SENAMHI — Imágenes Satelitales GOES-19 y Monitoreo Hidrometeorológico",
+    entidad: "SENAMHI · Perú",
+    estado: "Actualización cada 10 min",
+    titulo: "Imágenes Satelitales GOES-19 y Monitoreo Hidrometeorológico",
     descripcion:
       "Seguimiento satelital multiespectral en tiempo real de topes nubosos, sistemas convectivos profundos, precipitación estimada y avisos meteorológicos.",
-    preview: "/assets/fen_previews/senamhi_goes19.png",
-    metricas: ["GOES-19 Banda 13 IR", "Tope Nuboso (°C)", "Precipitación 24h", "Quebradas"],
+    previewBase: "/assets/fen_previews/senamhi_goes19",
+    metricas: ["GOES-19 Banda 13 IR", "Tope nuboso (°C)", "Precipitación 24 h", "Quebradas"],
     url: "https://www.senamhi.gob.pe/?p=satelites-goes19",
     btn: "Abrir GOES-19 SENAMHI",
   },
   {
-    entidad: "WINDY • ECMWF / GFS",
-    estado: "TIEMPO REAL / MULTICAPA",
-    titulo: "Windy.com — Foco Perú y Pacífico Oriental (Anomalías Térmicas y Lluvias)",
+    entidad: "Windy · ECMWF / GFS",
+    estado: "Tiempo real multicapa",
+    titulo: "Foco Perú y Pacífico Oriental (Anomalías Térmicas y Lluvias)",
     descripcion:
-      "Visualización interactiva de vientos alisios, temperatura superficial del mar (SST), acumulado de lluvias a 3-10 días y modelos ECMWF / GFS.",
-    preview: "/assets/fen_previews/windy_peru.png",
-    metricas: ["Modelo ECMWF", "Modelo GFS NOAA", "Anomalía SST / Olas", "Lluvias"],
+      "Visualización interactiva de vientos alisios, temperatura superficial del mar (SST), acumulado de lluvias a 3–10 días y modelos ECMWF / GFS.",
+    previewBase: "/assets/fen_previews/windy_peru",
+    metricas: ["Modelo ECMWF", "Modelo GFS NOAA", "Anomalía SST", "Lluvias"],
     url: "https://www.windy.com/-9.190/-75.015?temp,-9.190,-75.015,5",
-    btn: "Abrir Mapa Interactivo Windy",
+    btn: "Abrir mapa Windy",
   },
   {
-    entidad: "ENFEN • IMARPE • NOAA",
-    estado: "ALERTA OFICIAL / EN VIVO",
-    titulo: "ENFEN / IMARPE / NOAA — Estado del Sistema de Alerta y Regiones Niño 1+2 y 3.4",
+    entidad: "ENFEN · IMARPE · NOAA",
+    estado: "Alerta oficial",
+    titulo: "Estado del Sistema de Alerta y Regiones Niño 1+2 y 3.4",
     descripcion:
       "Panel oficial de la Comisión Multisectorial ENFEN e IMARPE junto con NOAA. Mide el Índice Costero El Niño (ICEN) y ondas Kelvin.",
-    preview: "/assets/fen_previews/enfen_imarpe.png",
+    previewBase: "/assets/fen_previews/enfen_imarpe",
     metricas: ["Índice ICEN / ONI", "Región Niño 1+2", "Región Niño 3.4", "Ondas Kelvin"],
     url: "https://enfen.imarpe.gob.pe/",
-    btn: "Portal Oficial ENFEN / IMARPE",
+    btn: "Portal oficial ENFEN",
   },
   {
-    entidad: "SUNASS • CAMI YAKU",
-    estado: "MONITOREO HÍDRICO / EPS",
-    titulo: "SUNASS — Centro de Análisis y Monitoreo CAMI Yaku (EPS y Cuencas)",
+    entidad: "SUNASS · CAMI Yaku",
+    estado: "Monitoreo hídrico EPS",
+    titulo: "Centro de Análisis y Monitoreo CAMI Yaku (EPS y Cuencas)",
     descripcion:
       "Plataforma geoespacial e hidroclimática de SUNASS para seguimiento de cuencas aportantes, riesgo en infraestructura de agua potable (EPS) y turbidez.",
-    preview: "/assets/fen_previews/sunass_camiyaku.png",
-    metricas: ["Cuencas Aportantes", "Riesgo en 50 EPS", "Turbidez", "Continuidad"],
+    previewBase: "/assets/fen_previews/sunass_camiyaku",
+    metricas: ["Cuencas aportantes", "50 EPS", "Turbidez", "Continuidad"],
     url: "https://www.gob.pe/institucion/sunass/campa%C3%B1as/21633-cami-yaku",
-    btn: "Abrir CAMI Yaku SUNASS",
+    btn: "Abrir CAMI Yaku",
   },
 ];
 
 const SIGRID_VISOR = {
-  entidad: "CENEPRED • INDECI • COEN • SINPAD",
-  estado: "PLATAFORMA GEOESPACIAL CENTRAL • EN VIVO",
-  titulo: "INDECI / CENEPRED — SIGRID v3 y Monitoreo Nacional de Peligros y Emergencias",
+  entidad: "CENEPRED · INDECI · COEN · SINPAD",
+  estado: "Plataforma geoespacial central",
+  titulo: "SIGRID v3 y Monitoreo Nacional de Peligros y Emergencias",
   descripcion:
     "Infraestructura geoespacial oficial del SINAGERD para consultar escenarios de riesgo por lluvias intensas, inundaciones, movimientos en masa y emergencias SINPAD.",
-  preview: "/assets/fen_previews/cenepred_sigrid.png",
+  previewBase: "/assets/fen_previews/cenepred_sigrid",
   metricas: [
-    "Escenarios de Riesgo FEN",
-    "Población y Viviendas Expuestas",
-    "Quebradas y Fajas Marginales",
+    "Escenarios de riesgo FEN",
+    "Población y viviendas expuestas",
+    "Quebradas y fajas marginales",
     "Emergencias SINPAD / COEN",
   ],
   url: "https://sigrid.cenepred.gob.pe/sigridv3/",
-  btn: "Abrir Visor Geoespacial SIGRID v3",
+  btn: "Abrir visor SIGRID v3",
 };
 
-const FEN_KEYWORDS = ["nino", "niño", "enfen", "senamhi", "indeci", "lluv", "desastre", "emergenc", "cenepred", "ana ", "hidric", "prevaed", "anin", "riesgo"];
+const FEN_KEYWORDS = [
+  "nino",
+  "niño",
+  "enfen",
+  "senamhi",
+  "indeci",
+  "lluv",
+  "desastre",
+  "emergenc",
+  "cenepred",
+  "ana ",
+  "hidric",
+  "prevaed",
+  "anin",
+  "riesgo",
+];
 
 export const FenPage: React.FC<Props> = ({ bundle }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
-  const [q, setQ] = useState("");
-  const [selectedCats, setSelectedCats] = useState<string[]>([]);
 
   const tab = (searchParams.get("tab") as "visores" | "radar" | "catalogo") || "visores";
+  const q = searchParams.get("q") || "";
+  const rawCats = searchParams.get("cats") || "";
+  const selectedCats = useMemo(() => rawCats.split("|").filter(Boolean), [rawCats]);
+
   const impactCards = bundle.catalog?.fen_catalogo?.impact_cards || [];
   const masterTools = bundle.catalog?.fen_catalogo?.master_tools || [];
   const fichas = bundle.catalog?.fichas_tecnicas || [];
 
-  const updateTab = (nextTab: string) => {
-    setSearchParams({ tab: nextTab }, { replace: true });
+  const updateParam = (key: string, val: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (val) next.set(key, val);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
   };
 
   const categories = useMemo(
@@ -122,112 +144,143 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
   }, [bundle.live_feeds]);
 
   const toggleCat = (c: string) => {
-    setSelectedCats((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
+    const updated = selectedCats.includes(c)
+      ? selectedCats.filter((x) => x !== c)
+      : [...selectedCats, c];
+    updateParam("cats", updated.join("|"));
   };
 
   return (
     <div>
-      <section className="hero-banner">
-        <div className="hero-banner-inner">
-          <div className="hero-kicker">OBSERVATORIO DE RIESGO CLIMÁTICO Y PRESUPUESTO FEN</div>
-          <h1 className="hero-title">🌊 Monitoreo Fenómeno El Niño (FEN)</h1>
-          <p className="hero-subtitle">
-            Visores satelitales y oceanográficos en vivo, radar normativo/climático y plataformas para
-            auditar el Programa Presupuestal 0068 (PREVAED).
-          </p>
-        </div>
-      </section>
+      <header className="page-header">
+        <h1 className="page-title">Monitoreo Fenómeno El Niño (FEN)</h1>
+        <p className="page-lead">
+          Visores satelitales y oceanográficos oficiales, seguimiento normativo y climático, y
+          plataformas para auditar el Programa Presupuestal 0068 (PREVAED).
+        </p>
+      </header>
 
-      <div className="tabs-bar">
-        <button
-          type="button"
-          className={`tab-btn ${tab === "visores" ? "active" : ""}`}
-          onClick={() => updateTab("visores")}
-        >
-          🛰️ Visores en Vivo (5)
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${tab === "radar" ? "active" : ""}`}
-          onClick={() => updateTab("radar")}
-        >
-          📡 Radar Legal y Prensa
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${tab === "catalogo" ? "active" : ""}`}
-          onClick={() => updateTab("catalogo")}
-        >
-          💰 Presupuesto y Catálogo ({masterTools.length})
-        </button>
+      <div className="tabs-toolbar">
+        <div className="tabs-bar" role="tablist" aria-label="Secciones de Monitoreo El Niño">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "visores"}
+            className={`tab-btn ${tab === "visores" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "visores")}
+          >
+            <span>Visores en Vivo</span>
+            <span className="tab-count">5</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "radar"}
+            className={`tab-btn ${tab === "radar" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "radar")}
+          >
+            <span>Radar Legal y Prensa</span>
+            <span className="tab-count">
+              {radarItems.oficiales.length + radarItems.prensa.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "catalogo"}
+            className={`tab-btn ${tab === "catalogo" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "catalogo")}
+          >
+            <span>Presupuesto y Catálogo</span>
+            <span className="tab-count">{masterTools.length}</span>
+          </button>
+        </div>
       </div>
 
       {tab === "visores" && (
         <>
           <div className="grid-2">
-            {HERO_VISORS.map((v) => (
-              <article key={v.titulo} className="apoc-card card-accent-blue">
-                <div>
-                  <div className="card-meta-row">
-                    <span className="badge badge-blue">{v.entidad}</span>
-                    <span className="badge badge-green">● {v.estado}</span>
-                  </div>
+            {HERO_VISORS.map((v, idx) => (
+              <article key={v.titulo} className="apoc-card apoc-card--interactive accent-blue">
+                <div className="card-meta-row">
+                  <span className="badge badge-blue">{v.entidad}</span>
+                  <span className="badge badge-green">{v.estado}</span>
+                </div>
+                <div className="preview-frame">
                   <img
-                    src={v.preview}
+                    src={`${v.previewBase}_480.webp`}
+                    srcSet={`${v.previewBase}_480.webp 480w, ${v.previewBase}_960.webp 960w`}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1200px) 46vw, 540px"
                     alt={v.titulo}
+                    width={960}
+                    height={540}
+                    decoding="async"
+                    loading={idx === 0 ? "eager" : "lazy"}
                     className="preview-img"
-                    style={{ margin: "0.65rem 0", maxHeight: "220px", objectFit: "cover" }}
                   />
-                  <h3 className="card-title">{v.titulo}</h3>
-                  <p className="card-desc" style={{ marginTop: "0.35rem" }}>
-                    {v.descripcion}
-                  </p>
-                  <div className="filter-chips-row" style={{ marginTop: "0.55rem" }}>
-                    {v.metricas.map((m) => (
-                      <span key={m} className="badge">
-                        {m}
-                      </span>
-                    ))}
-                  </div>
+                </div>
+                <h2 className="card-title">{v.titulo}</h2>
+                <p className="card-desc">{v.descripcion}</p>
+                <div className="badge-group">
+                  {v.metricas.map((m) => (
+                    <span key={m} className="badge">
+                      {m}
+                    </span>
+                  ))}
                 </div>
                 <div className="card-actions">
-                  <a href={v.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                    {v.btn} <ExternalLink size={14} />
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary"
+                  >
+                    {v.btn}
+                    <ExternalLink size={14} aria-hidden="true" />
                   </a>
                 </div>
               </article>
             ))}
           </div>
 
-          <article className="apoc-card card-accent-gold" style={{ marginTop: "1rem" }}>
-            <div className="grid-2" style={{ alignItems: "center" }}>
-              <img src={SIGRID_VISOR.preview} alt={SIGRID_VISOR.titulo} className="preview-img" />
-              <div>
-                <div className="card-meta-row">
+          <article className="panel panel-framed accent-gold" style={{ marginTop: "1.25rem" }}>
+            <div className="panel-body grid-2" style={{ alignItems: "center" }}>
+              <div className="preview-frame">
+                <img
+                  src={`${SIGRID_VISOR.previewBase}_480.webp`}
+                  srcSet={`${SIGRID_VISOR.previewBase}_480.webp 480w, ${SIGRID_VISOR.previewBase}_960.webp 960w`}
+                  sizes="(max-width: 640px) 92vw, 540px"
+                  alt={SIGRID_VISOR.titulo}
+                  width={960}
+                  height={540}
+                  decoding="async"
+                  loading="lazy"
+                  className="preview-img"
+                />
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+                <div className="badge-group">
                   <span className="badge badge-gold">{SIGRID_VISOR.entidad}</span>
-                  <span className="badge badge-green">● {SIGRID_VISOR.estado}</span>
+                  <span className="badge badge-green">{SIGRID_VISOR.estado}</span>
                 </div>
-                <h3 className="card-title" style={{ marginTop: "0.5rem" }}>
-                  {SIGRID_VISOR.titulo}
-                </h3>
-                <p className="card-desc" style={{ marginTop: "0.35rem" }}>
-                  {SIGRID_VISOR.descripcion}
-                </p>
-                <div className="filter-chips-row" style={{ marginTop: "0.55rem" }}>
+                <h2 className="card-title card-title-editorial">{SIGRID_VISOR.titulo}</h2>
+                <p className="card-desc">{SIGRID_VISOR.descripcion}</p>
+                <div className="badge-group">
                   {SIGRID_VISOR.metricas.map((m) => (
                     <span key={m} className="badge">
                       {m}
                     </span>
                   ))}
                 </div>
-                <div className="card-actions" style={{ marginTop: "0.75rem" }}>
+                <div className="action-row">
                   <a
                     href={SIGRID_VISOR.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary"
                   >
-                    {SIGRID_VISOR.btn} <ExternalLink size={14} />
+                    {SIGRID_VISOR.btn}
+                    <ExternalLink size={14} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -238,189 +291,147 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
 
       {tab === "radar" && (
         <div className="grid-2">
-          <div>
-            <h3 style={{ color: "var(--text-title)" }}>
-              ⚖️ A. Normas y Canales Oficiales (El Peruano / ENFEN / INDECI)
-            </h3>
-            <div className="apoc-card card-accent-blue" style={{ marginBottom: "0.75rem" }}>
-              <strong className="card-title">Accesos Oficiales Directos en Vivo</strong>
-              <div className="card-actions">
-                <a href="https://enfen.imarpe.gob.pe/" target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  Comunicados ENFEN <ExternalLink size={13} />
+          <section>
+            <h2 className="section-heading">Normas y Canales Oficiales</h2>
+            <div className="panel panel-body accent-blue" style={{ marginBottom: "0.9rem" }}>
+              <h3 className="card-title">Accesos oficiales en vivo</h3>
+              <div className="action-row" style={{ marginTop: "0.65rem" }}>
+                <a
+                  href="https://enfen.imarpe.gob.pe/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  Comunicados ENFEN
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
-                <a href="https://www.senamhi.gob.pe/?p=avisos-meteorologicos" target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                  Avisos SENAMHI <ExternalLink size={13} />
+                <a
+                  href="https://www.senamhi.gob.pe/?p=avisos-meteorologicos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  Avisos SENAMHI
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
-                <a href="https://www.gob.pe/indeci" target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                  Reportes COEN / INDECI <ExternalLink size={13} />
+                <a
+                  href="https://www.gob.pe/indeci"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  Reportes COEN / INDECI
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
             </div>
-            {radarItems.oficiales.length === 0 ? (
-              <div className="apoc-card">
-                <p className="card-desc">
-                  No se detectaron decretos FEN en los boletines indexados del periodo actual; revisa
-                  los accesos oficiales superiores o el buscador de El Peruano.
-                </p>
-              </div>
-            ) : (
-              radarItems.oficiales.map((n) => (
-                <article key={n.id} className="apoc-card" style={{ marginBottom: "0.75rem" }}>
-                  <div className="card-meta-row">
-                    <span className="badge badge-blue">{n.entidad}</span>
-                    <span className="badge">{n.fecha_publicacion}</span>
-                  </div>
-                  <h4 className="card-title">
-                    {n.tipo} {n.numero_raw || n.numero}
-                  </h4>
-                  <p className="card-desc">{n.sumilla}</p>
-                  <div className="card-actions">
-                    <Link to={`/norma/${n.id}`} className="btn-primary">
-                      Analizar ficha →
-                    </Link>
-                  </div>
-                </article>
-              ))
-            )}
-          </div>
 
-          <div>
-            <h3 style={{ color: "var(--text-title)" }}>
-              📰 B. Prensa Climática y Coyuntura de Emergencias ({radarItems.prensa.length})
-            </h3>
-            {radarItems.prensa.length === 0 ? (
-              <div className="apoc-card">
+            {radarItems.oficiales.length === 0 ? (
+              <div className="panel panel-body">
                 <p className="card-desc">
-                  Sin notas de emergencia climática en el corte RSS actual. Consulta SENAMHI o INDECI
-                  para reportes diarios.
+                  No se detectaron decretos FEN en el corte actual de El Peruano; consulta los
+                  accesos oficiales superiores para avisos emitidos hoy.
                 </p>
               </div>
             ) : (
-              radarItems.prensa.map((item) => (
-                <article key={item.id} className="apoc-card" style={{ marginBottom: "0.75rem" }}>
-                  <div className="card-meta-row">
-                    <span className="badge">{item.fuente || "PRENSA"}</span>
-                    <span className="badge badge-gold">{item.fecha_iso || ""}</span>
-                  </div>
-                  <h4 className="card-title">{item.titulo}</h4>
-                  <div className="card-actions">
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      Leer reporte <ExternalLink size={13} />
-                    </a>
-                  </div>
-                </article>
-              ))
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+                {radarItems.oficiales.map((n) => (
+                  <article key={n.id} className="apoc-card apoc-card--interactive">
+                    <div className="card-meta-row">
+                      <span className="badge badge-blue">{formatEntityName(n.entidad)}</span>
+                      {n.fecha_publicacion && (
+                        <span className="badge badge-mono">
+                          {formatHumanDate(n.fecha_publicacion)}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="card-title">
+                      {n.tipo} {n.numero_raw || n.numero}
+                    </h3>
+                    <p className="card-desc">{n.sumilla}</p>
+                    <div className="card-actions">
+                      <Link to={`/norma/${n.id}`} className="btn-secondary">
+                        Analizar ficha
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
             )}
-          </div>
+          </section>
+
+          <section>
+            <h2 className="section-heading">
+              Prensa Climática y Emergencias ({radarItems.prensa.length})
+            </h2>
+            {radarItems.prensa.length === 0 ? (
+              <div className="panel panel-body">
+                <p className="card-desc">
+                  Sin notas de emergencia climática en el corte actual. Revisa SENAMHI o INDECI para
+                  boletines diarios.
+                </p>
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+                {radarItems.prensa.map((item) => (
+                  <article key={item.id} className="apoc-card apoc-card--interactive">
+                    <div className="card-meta-row">
+                      <span className="badge">{item.fuente || "Prensa"}</span>
+                      {item.fecha_iso && (
+                        <span className="badge badge-mono">{formatHumanDate(item.fecha_iso)}</span>
+                      )}
+                    </div>
+                    <h3 className="card-title">{item.titulo}</h3>
+                    <div className="card-actions">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
+                      >
+                        Leer reporte
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         </div>
       )}
 
       {tab === "catalogo" && (
         <>
-          <h3 style={{ color: "var(--text-title)" }}>💰 Presupuesto PP 0068 e Impacto Sectorial</h3>
-          <div className="grid-2" style={{ marginBottom: "1.4rem" }}>
-            {impactCards.map((c) => {
-              const ficha = resolveFichaForItem(fichas, c.id, c.url);
-              return (
-                <article key={c.id} className="apoc-card card-accent-gold">
-                  <div>
+          <section aria-labelledby="pp0068-heading">
+            <h2 id="pp0068-heading" className="section-heading">
+              Presupuesto PP 0068 e Impacto Sectorial
+            </h2>
+            <div className="grid-2" style={{ marginBottom: "2rem" }}>
+              {impactCards.map((c) => {
+                const ficha = resolveFichaForItem(fichas, c.id, c.url);
+                return (
+                  <article key={c.id} className="apoc-card apoc-card--interactive accent-gold">
                     <div className="card-meta-row">
                       <span className="badge badge-gold">{c.eje}</span>
                       <span className="badge">{c.institucion}</span>
                     </div>
-                    <h4 className="card-title" style={{ marginTop: "0.4rem" }}>
-                      {c.titulo}
-                    </h4>
-                    <p className="card-desc" style={{ marginTop: "0.35rem" }}>
-                      {c.descripcion}
-                    </p>
-                  </div>
-                  <div className="card-actions">
-                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      {c.btn_label || "Abrir plataforma"} <ExternalLink size={13} />
-                    </a>
-                    {ficha && (
-                      <Link to={`/ficha/${ficha.id}?origen=fen`} className="btn-secondary">
-                        <FileText size={13} /> Ficha técnica →
-                      </Link>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <h3 style={{ color: "var(--text-title)" }}>
-            🧭 Catálogo de Herramientas FEN ({filteredTools.length})
-          </h3>
-
-          <div className="filters-panel">
-            <div className="filter-controls-row">
-              <input
-                type="text"
-                className="input-field"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="🔎 Buscar plataforma (SENAMHI, ENFEN, NOAA, CamiYaku, SIGRID, ANA, PREVAED...)"
-              />
-              <div style={{ display: "flex", gap: "0.4rem" }}>
-                <button
-                  type="button"
-                  className={`filter-chip ${viewMode === "cards" ? "selected" : ""}`}
-                  onClick={() => setViewMode("cards")}
-                >
-                  🗂️ Tarjetas
-                </button>
-                <button
-                  type="button"
-                  className={`filter-chip ${viewMode === "table" ? "selected" : ""}`}
-                  onClick={() => setViewMode("table")}
-                >
-                  📋 Tabla
-                </button>
-              </div>
-            </div>
-            <div className="filter-chips-row">
-              <strong style={{ fontSize: "0.78rem", marginRight: "0.3rem" }}>Categorías:</strong>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`filter-chip ${selectedCats.includes(cat) ? "selected" : ""}`}
-                  onClick={() => toggleCat(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {viewMode === "cards" ? (
-            <div className="grid-cards">
-              {filteredTools.map((tool) => {
-                const ficha = resolveFichaForItem(fichas, tool.id, tool.url);
-                return (
-                  <article key={tool.id} className="apoc-card">
-                    <div>
-                      <div className="card-meta-row">
-                        <span className="badge badge-blue">{tool.categoria}</span>
-                        <span className="badge">{tool.frecuencia}</span>
-                      </div>
-                      <div className="card-inst" style={{ marginTop: "0.4rem" }}>
-                        {tool.institucion}
-                      </div>
-                      <h4 className="card-title">{tool.nombre}</h4>
-                      <p className="card-desc" style={{ marginTop: "0.3rem" }}>
-                        {tool.utilidad}
-                      </p>
-                    </div>
+                    <h3 className="card-title">{c.titulo}</h3>
+                    <p className="card-desc">{c.descripcion}</p>
                     <div className="card-actions">
-                      <a href={tool.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                        Abrir <ExternalLink size={13} />
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                      >
+                        {c.btn_label || "Abrir plataforma"}
+                        <ExternalLink size={14} aria-hidden="true" />
                       </a>
                       {ficha && (
-                        <Link to={`/ficha/${ficha.id}?origen=fen`} className="btn-secondary">
-                          <FileText size={13} /> Ficha técnica →
+                        <Link to={`/ficha/${ficha.id}?origen=fen`} className="btn-quiet">
+                          <FileText size={14} aria-hidden="true" />
+                          Ficha técnica
                         </Link>
                       )}
                     </div>
@@ -428,40 +439,157 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                 );
               })}
             </div>
-          ) : (
-            <div className="data-table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Herramienta / Plataforma</th>
-                    <th>Institución</th>
-                    <th>Categoría</th>
-                    <th>Frecuencia</th>
-                    <th>Utilidad</th>
-                    <th>Enlace</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredTools.map((tool) => (
-                    <tr key={tool.id}>
-                      <td>
-                        <strong>{tool.nombre}</strong>
-                      </td>
-                      <td>{tool.institucion}</td>
-                      <td>{tool.categoria}</td>
-                      <td>{tool.frecuencia}</td>
-                      <td>{tool.utilidad}</td>
-                      <td>
-                        <a href={tool.url} target="_blank" rel="noopener noreferrer">
-                          Abrir ↗
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          </section>
+
+          <section aria-labelledby="fen-catalog-heading">
+            <div className="section-head-bar">
+              <h2 id="fen-catalog-heading" className="section-heading">
+                Catálogo de Herramientas FEN ({filteredTools.length})
+              </h2>
+              <div className="view-switcher" role="group" aria-label="Formato del catálogo FEN">
+                <button
+                  type="button"
+                  className={`view-switch-btn ${viewMode === "cards" ? "active" : ""}`}
+                  aria-pressed={viewMode === "cards"}
+                  onClick={() => setViewMode("cards")}
+                >
+                  <LayoutGrid size={15} aria-hidden="true" />
+                  <span>Tarjetas</span>
+                </button>
+                <button
+                  type="button"
+                  className={`view-switch-btn ${viewMode === "table" ? "active" : ""}`}
+                  aria-pressed={viewMode === "table"}
+                  onClick={() => setViewMode("table")}
+                >
+                  <List size={15} aria-hidden="true" />
+                  <span>Tabla</span>
+                </button>
+              </div>
             </div>
-          )}
+
+            <div className="filters-panel">
+              <div className="filter-controls-row">
+                <div className="field-group">
+                  <label htmlFor="fen-search-input" className="field-label">
+                    Buscar herramienta o institución
+                  </label>
+                  <input
+                    id="fen-search-input"
+                    type="search"
+                    className="input-field"
+                    value={q}
+                    onChange={(e) => updateParam("q", e.target.value)}
+                    placeholder="SENAMHI, ENFEN, NOAA, CAMI Yaku, SIGRID, ANA, PREVAED…"
+                  />
+                </div>
+                {(q || selectedCats.length > 0) && (
+                  <div>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => setSearchParams({ tab: "catalogo" }, { replace: true })}
+                    >
+                      <RotateCcw size={14} aria-hidden="true" />
+                      Limpiar filtros
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="filter-chips-row">
+                <span className="filter-chips-label">Categorías:</span>
+                {categories.map((cat) => {
+                  const selected = selectedCats.includes(cat);
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      className={`filter-chip ${selected ? "selected" : ""}`}
+                      aria-pressed={selected}
+                      onClick={() => toggleCat(cat)}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {filteredTools.length === 0 ? (
+              <EmptyFilterState
+                title="No hay herramientas FEN con esos filtros"
+                onReset={() => setSearchParams({ tab: "catalogo" }, { replace: true })}
+              />
+            ) : viewMode === "cards" ? (
+              <div className="grid-cards">
+                {filteredTools.map((tool) => {
+                  const ficha = resolveFichaForItem(fichas, tool.id, tool.url);
+                  return (
+                    <article key={tool.id} className="apoc-card apoc-card--interactive">
+                      <div className="card-meta-row">
+                        <span className="badge badge-blue">{tool.categoria}</span>
+                        <span className="badge">{tool.frecuencia}</span>
+                      </div>
+                      <div className="card-inst">{tool.institucion}</div>
+                      <h3 className="card-title">{tool.nombre}</h3>
+                      <p className="card-desc">{tool.utilidad}</p>
+                      <div className="card-actions">
+                        {ficha && (
+                          <Link to={`/ficha/${ficha.id}?origen=fen`} className="btn-secondary">
+                            <FileText size={14} aria-hidden="true" />
+                            Ficha técnica
+                          </Link>
+                        )}
+                        <a
+                          href={tool.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-quiet"
+                        >
+                          Abrir plataforma
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="data-table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Herramienta / Plataforma</th>
+                      <th scope="col">Institución</th>
+                      <th scope="col">Categoría</th>
+                      <th scope="col">Frecuencia</th>
+                      <th scope="col">Utilidad</th>
+                      <th scope="col">Enlace</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredTools.map((tool) => (
+                      <tr key={tool.id}>
+                        <td>
+                          <strong>{tool.nombre}</strong>
+                        </td>
+                        <td>{tool.institucion}</td>
+                        <td>{tool.categoria}</td>
+                        <td>{tool.frecuencia}</td>
+                        <td>{tool.utilidad}</td>
+                        <td>
+                          <a href={tool.url} target="_blank" rel="noopener noreferrer">
+                            Abrir
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
         </>
       )}
     </div>

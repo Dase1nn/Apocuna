@@ -1,8 +1,9 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { marked } from "marked";
 import type { ApocunaBundle } from "../types/apocuna";
+import { formatHumanDate, sanitizeMarkdownHtml } from "../lib/formatters";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -18,20 +19,29 @@ function resolveMaquetaSrc(maqueta: string): string {
 
 export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
   const { id } = useParams<{ id: string }>();
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+
   const nota = (bundle.notas || []).find((n) => n.id === id);
 
   const htmlBody = useMemo(() => {
     if (!nota) return "";
-    return marked.parse(nota.contenido_md || "") as string;
+    const parsed = marked.parse(nota.contenido_md || "") as string;
+    return sanitizeMarkdownHtml(parsed);
   }, [nota]);
 
   if (!nota) {
     return (
-      <div className="apoc-card">
-        <h2 className="card-title">Ensayo no encontrado</h2>
-        <Link to="/biblioteca?tab=notas" className="btn-primary">
-          <ArrowLeft size={14} /> Volver a Notas y Ensayos
-        </Link>
+      <div className="panel panel-body" style={{ maxWidth: "640px" }}>
+        <h1 className="page-title" style={{ fontSize: "1.6rem" }}>
+          Ensayo no encontrado
+        </h1>
+        <p className="page-lead">No ubicamos este ensayo en la biblioteca de Apocuna.</p>
+        <div className="action-row" style={{ marginTop: "1rem" }}>
+          <Link to="/biblioteca?tab=notas" className="btn-primary">
+            <ArrowLeft size={15} aria-hidden="true" />
+            Volver a Notas y Ensayos
+          </Link>
+        </div>
       </div>
     );
   }
@@ -41,59 +51,73 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
 
   return (
     <div>
-      <div style={{ marginBottom: "0.9rem" }}>
+      <div className="breadcrumb-bar">
         <Link to="/biblioteca?tab=notas" className="btn-secondary">
-          <ArrowLeft size={14} /> Volver a Notas y Ensayos
+          <ArrowLeft size={15} aria-hidden="true" />
+          Volver a Notas y Ensayos
         </Link>
       </div>
 
-      <article className="hero-banner">
-        <div className="kene-strip" aria-hidden="true">
+      <header className="page-header">
+        <div className="kene-strip" aria-hidden="true" style={{ marginBottom: "1rem" }}>
           <span />
           <span />
           <span />
           <span />
         </div>
-        <div className="hero-banner-inner">
-          <div className="card-meta-row" style={{ marginBottom: "0.45rem" }}>
-            <span className="badge badge-pink">{nota.tipo}</span>
-            <span className="badge">{nota.fecha} • {nota.autor}</span>
-          </div>
-          <h1 className="hero-title">{nota.titulo}</h1>
+        <div className="badge-group" style={{ marginBottom: "0.6rem" }}>
+          <span className="badge badge-pink">{nota.tipo}</span>
+          {nota.fecha && <span className="badge badge-mono">{formatHumanDate(nota.fecha)}</span>}
+          {nota.autor && <span className="badge">{nota.autor}</span>}
         </div>
-      </article>
+        <h1 className="page-title">{nota.titulo}</h1>
+      </header>
 
       {maquetaSrc && (
-        <section className="apoc-card card-accent-blue" style={{ marginBottom: "1.2rem" }}>
-          <div className="card-meta-row">
+        <section className="maqueta-shell" aria-label="Recurso interactivo integrado">
+          <div className="maqueta-toolbar">
             <span className="badge badge-blue">
-              {isExternalMaqueta ? "PRESENTACIÓN INTERACTIVA" : "MAQUETA INTERACTIVA APOCUNOSO"}
+              {isExternalMaqueta ? "Presentación interactiva" : "Maqueta interactiva Apocunoso"}
             </span>
             <a
               href={maquetaSrc}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"
-              style={{ padding: "0.25rem 0.6rem", fontSize: "0.75rem" }}
             >
-              Abrir en pantalla completa ↗
+              Abrir en pantalla completa
+              <ExternalLink size={14} aria-hidden="true" />
             </a>
           </div>
-          <iframe
-            src={maquetaSrc}
-            title={nota.titulo}
-            allowFullScreen
-            style={{
-              width: "100%",
-              height: `${nota.maqueta_altura || 780}px`,
-              border: "1.5px solid var(--surface-border)",
-              background: "#FAF7E9",
-            }}
-          />
+          <div className="maqueta-iframe-wrap">
+            {!iframeLoaded && (
+              <div
+                style={{
+                  padding: "1rem 1.25rem",
+                  fontSize: "0.875rem",
+                  color: "var(--text-muted)",
+                  borderBottom: "1px solid var(--surface-border-subtle)",
+                }}
+                role="status"
+              >
+                Cargando recurso interactivo… Si demora, ábrelo en pantalla completa con el botón
+                superior.
+              </div>
+            )}
+            <iframe
+              src={maquetaSrc}
+              title={nota.titulo}
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-popups"
+              allowFullScreen
+              onLoad={() => setIframeLoaded(true)}
+              className="maqueta-iframe"
+            />
+          </div>
         </section>
       )}
 
-      <article className="apoc-card">
+      <article className="panel panel-body">
         <div
           className="markdown-prose"
           dangerouslySetInnerHTML={{ __html: htmlBody }}

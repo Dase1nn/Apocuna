@@ -1,8 +1,10 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, RotateCcw } from "lucide-react";
 import type { ApocunaBundle } from "../types/apocuna";
 import { normalizeText } from "../lib/searchEngine";
+import { isUnverifiedStatus } from "../lib/formatters";
+import { EmptyFilterState } from "../components/EmptyFilterState";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -10,12 +12,12 @@ interface Props {
 
 export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [q, setQ] = useState("");
-  const [modalidad, setModalidad] = useState("Todas");
-  const [costo, setCosto] = useState("Todos");
 
-  // Por requerimiento del usuario: Cursos y Metodología abre primero por defecto
+  // Cursos y Metodología abre primero por defecto
   const tab = (searchParams.get("tab") as "cursos" | "sistemas" | "becas") || "cursos";
+  const q = searchParams.get("q") || "";
+  const modalidad = searchParams.get("modalidad") || "Todas";
+  const costo = searchParams.get("costo") || "Todos";
 
   const subsecciones = bundle.catalog?.estudiantes || [];
   const subMap = useMemo(() => {
@@ -30,7 +32,12 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
   const cursos = bundle.catalog?.cursos || [];
   const becas = bundle.catalog?.becas || [];
 
-  const updateTab = (t: string) => setSearchParams({ tab: t }, { replace: true });
+  const updateParam = (key: string, val: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (val && val !== "Todas" && val !== "Todos") next.set(key, val);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
+  };
 
   const modalidades = useMemo(
     () => ["Todas", ...Array.from(new Set(cursos.map((c) => c.modalidad).filter(Boolean)))],
@@ -54,228 +61,288 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
     });
   }, [cursos, modalidad, costo, q]);
 
+  const hasFilters = Boolean(q || modalidad !== "Todas" || costo !== "Todos");
+
   return (
     <div>
-      <section className="hero-banner">
-        <div className="hero-banner-inner">
-          <div className="hero-kicker">FORMACIÓN PÚBLICA, LOPE Y METODOLOGÍA</div>
-          <h1 className="hero-title">🎓 Escuela Pública y Becas</h1>
-          <p className="hero-subtitle">
-            Catálogo de cursos abiertos (MIT OCW, ENAP-SERVIR, BID, CEPAL), guías metodológicas,
-            11 Sistemas Administrativos del Estado (LOPE) y becas.
-          </p>
+      <header className="page-header">
+        <h1 className="page-title">Escuela Pública y Becas</h1>
+        <p className="page-lead">
+          Cursos abiertos de referencia (MIT OCW, ENAP-SERVIR, BID, CEPAL), guías metodológicas en R
+          y Python, los 11 Sistemas Administrativos del Estado (LOPE) y portales de becas.
+        </p>
+      </header>
+
+      <div className="tabs-toolbar">
+        <div className="tabs-bar" role="tablist" aria-label="Secciones de Escuela y Becas">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "cursos"}
+            className={`tab-btn ${tab === "cursos" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "cursos")}
+          >
+            <span>Cursos y Metodología</span>
+            <span className="tab-count">{cursos.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "sistemas"}
+            className={`tab-btn ${tab === "sistemas" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "sistemas")}
+          >
+            <span>Sistemas del Estado (LOPE)</span>
+            <span className="tab-count">{sistemas.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "becas"}
+            className={`tab-btn ${tab === "becas" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "becas")}
+          >
+            <span>Becas y Colegio</span>
+            <span className="tab-count">{becas.length + gremio.length}</span>
+          </button>
         </div>
-      </section>
-
-      <div className="grid-4" style={{ marginBottom: "1rem" }}>
-        <button type="button" className="kpi-card card-accent-blue" onClick={() => updateTab("cursos")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">{cursos.length}</div>
-          <div className="kpi-label">🎓 Cursos Abiertos</div>
-          <div className="kpi-sub">MIT, ENAP, BID, CEPAL</div>
-        </button>
-        <button type="button" className="kpi-card card-accent-green" onClick={() => updateTab("sistemas")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">{sistemas.length}</div>
-          <div className="kpi-label">🏛️ Sistemas LOPE</div>
-          <div className="kpi-sub">Ley N° 29158</div>
-        </button>
-        <button type="button" className="kpi-card card-accent-gold" onClick={() => updateTab("cursos")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">{tools.length}</div>
-          <div className="kpi-label">🛠️ Guías Técnicas</div>
-          <div className="kpi-sub">R, Python y evaluación</div>
-        </button>
-        <button type="button" className="kpi-card card-accent-pink" onClick={() => updateTab("becas")} style={{ textAlign: "left", cursor: "pointer" }}>
-          <div className="kpi-val">{becas.length}</div>
-          <div className="kpi-label">🏆 Becas y Gremio</div>
-          <div className="kpi-sub">PRONABEC, SENAJU y CPOL</div>
-        </button>
-      </div>
-
-      {/* Orden priorizado: Cursos primero, luego Sistemas del Estado */}
-      <div className="tabs-bar">
-        <button
-          type="button"
-          className={`tab-btn ${tab === "cursos" ? "active" : ""}`}
-          onClick={() => updateTab("cursos")}
-        >
-          🎓 Cursos y Metodología ({cursos.length})
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${tab === "sistemas" ? "active" : ""}`}
-          onClick={() => updateTab("sistemas")}
-        >
-          🏛️ Sistemas del Estado ({sistemas.length})
-        </button>
-        <button
-          type="button"
-          className={`tab-btn ${tab === "becas" ? "active" : ""}`}
-          onClick={() => updateTab("becas")}
-        >
-          🏆 Becas y Colegio ({becas.length})
-        </button>
       </div>
 
       {tab === "cursos" && (
         <>
-          <div className="filters-panel">
+          <section className="filters-panel" aria-label="Filtros de cursos">
             <div className="filter-controls-row">
-              <input
-                type="text"
-                className="input-field"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="🔎 Buscar curso o institución (MIT, SERVIR, CEPAL, R, Python...)"
-              />
-              <select
-                className="select-field"
-                value={modalidad}
-                onChange={(e) => setModalidad(e.target.value)}
-              >
-                {modalidades.map((m) => (
-                  <option key={m} value={m}>
-                    Modalidad: {m}
-                  </option>
-                ))}
-              </select>
-              <select
-                className="select-field"
-                value={costo}
-                onChange={(e) => setCosto(e.target.value)}
-              >
-                {costos.map((c) => (
-                  <option key={c} value={c}>
-                    Costo: {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+              <div className="field-group">
+                <label htmlFor="cursos-search-input" className="field-label">
+                  Buscar curso o institución
+                </label>
+                <input
+                  id="cursos-search-input"
+                  type="search"
+                  className="input-field"
+                  value={q}
+                  onChange={(e) => updateParam("q", e.target.value)}
+                  placeholder="MIT, SERVIR, CEPAL, R, Python…"
+                />
+              </div>
 
-          <div className="grid-cards" style={{ marginBottom: "1.4rem" }}>
-            {filteredCursos.map((c) => (
-              <article key={c.id} className="apoc-card card-accent-blue">
+              <div className="field-group">
+                <label htmlFor="cursos-modalidad-select" className="field-label">
+                  Modalidad
+                </label>
+                <select
+                  id="cursos-modalidad-select"
+                  className="select-field"
+                  value={modalidad}
+                  onChange={(e) => updateParam("modalidad", e.target.value)}
+                >
+                  {modalidades.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="cursos-costo-select" className="field-label">
+                  Costo
+                </label>
+                <select
+                  id="cursos-costo-select"
+                  className="select-field"
+                  value={costo}
+                  onChange={(e) => updateParam("costo", e.target.value)}
+                >
+                  {costos.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {hasFilters && (
                 <div>
-                  <div className="card-meta-row">
-                    <span className="badge">{c.modalidad}</span>
-                    <span className="badge badge-green">{c.costo}</span>
-                  </div>
-                  <div className="card-inst" style={{ marginTop: "0.4rem" }}>
-                    {c.proveedor} • {c.idioma}
-                  </div>
-                  <h4 className="card-title">{c.nombre}</h4>
-                  {c.tema && (
-                    <p className="card-desc" style={{ marginTop: "0.3rem" }}>
-                      {c.tema}
-                    </p>
-                  )}
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => setSearchParams({ tab: "cursos" }, { replace: true })}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    Limpiar filtros
+                  </button>
                 </div>
-                <div className="card-actions">
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                    Ir al curso <ExternalLink size={13} />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+              )}
+            </div>
+          </section>
+
+          {filteredCursos.length === 0 ? (
+            <EmptyFilterState
+              title="No encontramos cursos con esa combinación"
+              onReset={() => setSearchParams({ tab: "cursos" }, { replace: true })}
+            />
+          ) : (
+            <div className="grid-cards" style={{ marginBottom: "2rem" }}>
+              {filteredCursos.map((c) => {
+                const unverified = isUnverifiedStatus(c.costo);
+                return (
+                  <article key={c.id} className="apoc-card apoc-card--interactive accent-blue">
+                    <div className="card-meta-row">
+                      <span className="badge">{c.modalidad}</span>
+                      <span className={`badge ${unverified ? "badge-neutral" : "badge-green"}`}>
+                        {c.costo}
+                      </span>
+                    </div>
+                    <div className="card-inst">
+                      {c.proveedor}
+                      {c.idioma ? ` · ${c.idioma}` : ""}
+                    </div>
+                    <h2 className="card-title">{c.nombre}</h2>
+                    {c.tema && <p className="card-desc">{c.tema}</p>}
+                    <div className="card-actions">
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
+                      >
+                        Ir al curso
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
 
           {tools.length > 0 && (
-            <>
-              <h3 style={{ color: "var(--text-title)" }}>🛠️ Caja de Herramientas Metodológicas</h3>
+            <section aria-labelledby="tools-heading">
+              <h2 id="tools-heading" className="section-heading">
+                Caja de Herramientas Metodológicas
+              </h2>
+              <p className="section-sub">
+                Guías técnicas para análisis cuantitativo, econometría y evaluación de políticas.
+              </p>
               <div className="grid-3">
                 {tools.map((t) => (
-                  <article key={t.id} className="apoc-card card-accent-gold">
-                    <div>
-                      <div className="card-inst">{t.fuente || "Guía"}</div>
-                      <h4 className="card-title">{t.titulo}</h4>
-                      <p className="card-desc">{t.descripcion}</p>
-                    </div>
+                  <article key={t.id} className="apoc-card apoc-card--interactive accent-gold">
+                    <div className="card-inst">{t.fuente || "Guía"}</div>
+                    <h3 className="card-title">{t.titulo}</h3>
+                    <p className="card-desc">{t.descripcion}</p>
                     {t.url && (
                       <div className="card-actions">
-                        <a href={t.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                          Abrir guía <ExternalLink size={13} />
+                        <a
+                          href={t.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-quiet"
+                        >
+                          Abrir guía
+                          <ExternalLink size={14} aria-hidden="true" />
                         </a>
                       </div>
                     )}
                   </article>
                 ))}
               </div>
-            </>
+            </section>
           )}
         </>
       )}
 
       {tab === "sistemas" && (
-        <>
-          <h3 style={{ color: "var(--text-title)" }}>
-            🏛️ 11 Sistemas Administrativos del Estado (LOPE — Ley N° 29158)
-          </h3>
+        <section aria-labelledby="lope-heading">
+          <h2 id="lope-heading" className="section-heading">
+            11 Sistemas Administrativos del Estado (LOPE — Ley N.° 29158)
+          </h2>
+          <p className="section-sub">
+            Referencia rápida de entes rectores, marco legal y formación especializada por sistema.
+          </p>
           <div className="grid-cards">
             {sistemas.map((sis) => (
-              <article key={sis.id} className="apoc-card card-accent-green">
-                <div>
-                  <div className="card-meta-row">
-                    <span className="badge badge-green">SISTEMA LOPE</span>
-                    {sis.curso && <span className="badge">{sis.curso}</span>}
-                  </div>
-                  <h4 className="card-title" style={{ marginTop: "0.45rem" }}>
-                    {sis.sistema || sis.titulo}
-                  </h4>
-                  <p className="card-desc" style={{ marginTop: "0.35rem" }}>
-                    {sis.resumen}
-                  </p>
-                  {sis.normativa && (
-                    <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.4rem" }}>
-                      ⚖️ <strong>Normativa rectora:</strong> {sis.normativa}
-                    </div>
-                  )}
+              <article key={sis.id} className="apoc-card apoc-card--interactive accent-green">
+                <div className="card-meta-row">
+                  <span className="badge badge-green">Sistema LOPE</span>
+                  {sis.curso && <span className="badge">{sis.curso}</span>}
                 </div>
+                <h3 className="card-title">{sis.sistema || sis.titulo}</h3>
+                <p className="card-desc">{sis.resumen}</p>
+                {sis.normativa && (
+                  <div className="card-footnote">
+                    <strong>Normativa rectora:</strong> {sis.normativa}
+                  </div>
+                )}
                 {sis.url && (
                   <div className="card-actions">
-                    <a href={sis.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      Normativa / Curso <ExternalLink size={13} />
+                    <a
+                      href={sis.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-quiet"
+                    >
+                      Normativa / Curso
+                      <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   </div>
                 )}
               </article>
             ))}
           </div>
-        </>
+        </section>
       )}
 
       {tab === "becas" && (
         <div className="grid-2">
-          <div>
-            <h3 style={{ color: "var(--text-title)" }}>🏆 Portales de Becas y Movilidad</h3>
-            {becas.map((b) => (
-              <article key={b.id} className="apoc-card card-accent-pink" style={{ marginBottom: "0.75rem" }}>
-                <div className="card-inst">{b.institucion}</div>
-                <h4 className="card-title">{b.nombre}</h4>
-                <div className="card-actions">
-                  <a href={b.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                    Ir al portal <ExternalLink size={13} />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div>
-            <h3 style={{ color: "var(--text-title)" }}>🤝 Colegiatura y Representación Profesional</h3>
-            {gremio.map((g) => (
-              <article key={g.id} className="apoc-card card-accent-blue" style={{ marginBottom: "0.75rem" }}>
-                <div className="card-inst">{g.institucion || g.fuente}</div>
-                <h4 className="card-title">{g.titulo || g.nombre}</h4>
-                <p className="card-desc">{g.descripcion || g.descripcion_corta}</p>
-                {g.url && (
+          <section>
+            <h2 className="section-heading">Portales de Becas y Movilidad</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+              {becas.map((b) => (
+                <article key={b.id} className="apoc-card apoc-card--interactive accent-pink">
+                  <div className="card-inst">{b.institucion}</div>
+                  <h3 className="card-title">{b.nombre}</h3>
                   <div className="card-actions">
-                    <a href={g.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                      Consultar portal <ExternalLink size={13} />
+                    <a
+                      href={b.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-quiet"
+                    >
+                      Ir al portal
+                      <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   </div>
-                )}
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="section-heading">Colegiatura y Representación Profesional</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+              {gremio.map((g) => (
+                <article key={g.id} className="apoc-card apoc-card--interactive accent-blue">
+                  <div className="card-inst">{g.institucion || g.fuente}</div>
+                  <h3 className="card-title">{g.titulo || g.nombre}</h3>
+                  <p className="card-desc">{g.descripcion || g.descripcion_corta}</p>
+                  {g.url && (
+                    <div className="card-actions">
+                      <a
+                        href={g.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
+                      >
+                        Consultar portal
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       )}
     </div>

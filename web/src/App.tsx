@@ -1,20 +1,57 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { RotateCcw } from "lucide-react";
 import { Layout } from "./components/Layout";
 import { loadApocunaBundle } from "./lib/dataService";
 import type { ApocunaBundle, ThemeMode } from "./types/apocuna";
 import { HomePage } from "./pages/HomePage";
-import { NormasPage } from "./pages/NormasPage";
-import { NormaDetailPage } from "./pages/NormaDetailPage";
-import { DatosPage } from "./pages/DatosPage";
-import { FichaDetailPage } from "./pages/FichaDetailPage";
-import { FenPage } from "./pages/FenPage";
-import { BibliotecaPage } from "./pages/BibliotecaPage";
-import { NotaDetailPage } from "./pages/NotaDetailPage";
-import { EscuelaPage } from "./pages/EscuelaPage";
-import { SobrePage } from "./pages/SobrePage";
+
+const NormasPage = lazy(() =>
+  import("./pages/NormasPage").then((m) => ({ default: m.NormasPage }))
+);
+const NormaDetailPage = lazy(() =>
+  import("./pages/NormaDetailPage").then((m) => ({ default: m.NormaDetailPage }))
+);
+const DatosPage = lazy(() =>
+  import("./pages/DatosPage").then((m) => ({ default: m.DatosPage }))
+);
+const FichaDetailPage = lazy(() =>
+  import("./pages/FichaDetailPage").then((m) => ({ default: m.FichaDetailPage }))
+);
+const FenPage = lazy(() =>
+  import("./pages/FenPage").then((m) => ({ default: m.FenPage }))
+);
+const BibliotecaPage = lazy(() =>
+  import("./pages/BibliotecaPage").then((m) => ({ default: m.BibliotecaPage }))
+);
+const NotaDetailPage = lazy(() =>
+  import("./pages/NotaDetailPage").then((m) => ({ default: m.NotaDetailPage }))
+);
+const EscuelaPage = lazy(() =>
+  import("./pages/EscuelaPage").then((m) => ({ default: m.EscuelaPage }))
+);
+const SobrePage = lazy(() =>
+  import("./pages/SobrePage").then((m) => ({ default: m.SobrePage }))
+);
 
 const THEME_STORAGE_KEY = "apocuna_theme_mode";
+
+function resolveEffectiveTheme(mode: ThemeMode): "light" | "dark" {
+  if (mode === "dark" || mode === "light") return mode;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+const RouteFallback: React.FC = () => (
+  <div className="panel panel-body" role="status" aria-live="polite">
+    <div className="skeleton-stack" style={{ marginTop: 0 }} aria-hidden="true">
+      <div className="skeleton-line w-50" />
+      <div className="skeleton-line w-75" />
+    </div>
+    <span className="sr-only">Cargando sección…</span>
+  </div>
+);
 
 export const App: React.FC = () => {
   const [bundle, setBundle] = useState<ApocunaBundle | null>(null);
@@ -25,22 +62,64 @@ export const App: React.FC = () => {
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
+    const apply = () => {
+      const resolved = resolveEffectiveTheme(theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-resolved-theme", resolved);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", resolved === "dark" ? "#121614" : "#FAF7E9");
+    };
+
+    apply();
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+
+    if (theme !== "auto" || !window.matchMedia) return;
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const listener = () => apply();
+    mql.addEventListener("change", listener);
+    return () => mql.removeEventListener("change", listener);
   }, [theme]);
 
-  useEffect(() => {
+  const fetchData = useCallback(() => {
+    setError(null);
     loadApocunaBundle((liveBundle) => setBundle(liveBundle))
       .then((data) => setBundle(data))
-      .catch((err) => setError(err instanceof Error ? err.message : "Error cargando datos."));
+      .catch((err) =>
+        setError(
+          err instanceof Error
+            ? err.message
+            : "No se pudo conectar con el catálogo de Apocuna Hub."
+        )
+      );
   }, []);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   if (error) {
     return (
-      <div className="page-container">
-        <div className="apoc-card">
-          <h2 className="card-title">No se pudo cargar Apocuna Hub</h2>
-          <p className="card-desc">{error}</p>
+      <div className="page-container state-screen">
+        <div className="panel panel-framed">
+          <div className="kene-strip" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="panel-body">
+            <h1 className="page-title">No se pudo cargar Apocuna Hub</h1>
+            <p className="page-lead">
+              Ocurrió un problema al descargar el catálogo verificado ({error}). Verifica tu
+              conexión e inténtalo nuevamente.
+            </p>
+            <div className="action-row">
+              <button type="button" className="btn-primary" onClick={fetchData}>
+                <RotateCcw size={15} aria-hidden="true" />
+                Reintentar carga
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -48,18 +127,24 @@ export const App: React.FC = () => {
 
   if (!bundle) {
     return (
-      <div className="page-container" style={{ paddingTop: "3rem" }}>
-        <div className="apoc-card card-accent-blue">
+      <div className="page-container state-screen" role="status" aria-live="polite">
+        <div className="panel panel-framed">
           <div className="kene-strip" aria-hidden="true">
             <span />
             <span />
             <span />
             <span />
           </div>
-          <h2 className="card-title" style={{ marginTop: "0.75rem" }}>
-            Cargando Apocuna Hub...
-          </h2>
-          <p className="card-desc">Conectando catálogo verificado y feeds institucionales.</p>
+          <div className="panel-body">
+            <h1 className="page-title">Preparando Apocuna Hub…</h1>
+            <p className="page-lead">
+              Cargando catálogo de microdatos, normativa diaria y biblioteca académica.
+            </p>
+            <div className="skeleton-stack" aria-hidden="true">
+              <div className="skeleton-line w-75" />
+              <div className="skeleton-line w-50" />
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -68,19 +153,21 @@ export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <Layout bundle={bundle} theme={theme} onChangeTheme={setTheme}>
-        <Routes>
-          <Route path="/" element={<HomePage bundle={bundle} />} />
-          <Route path="/normas" element={<NormasPage bundle={bundle} />} />
-          <Route path="/norma/:id" element={<NormaDetailPage bundle={bundle} />} />
-          <Route path="/datos" element={<DatosPage bundle={bundle} />} />
-          <Route path="/ficha/:id" element={<FichaDetailPage bundle={bundle} />} />
-          <Route path="/fen" element={<FenPage bundle={bundle} />} />
-          <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
-          <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
-          <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />
-          <Route path="/sobre" element={<SobrePage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage bundle={bundle} />} />
+            <Route path="/normas" element={<NormasPage bundle={bundle} />} />
+            <Route path="/norma/:id" element={<NormaDetailPage bundle={bundle} />} />
+            <Route path="/datos" element={<DatosPage bundle={bundle} />} />
+            <Route path="/ficha/:id" element={<FichaDetailPage bundle={bundle} />} />
+            <Route path="/fen" element={<FenPage bundle={bundle} />} />
+            <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
+            <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
+            <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />
+            <Route path="/sobre" element={<SobrePage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </Layout>
     </BrowserRouter>
   );

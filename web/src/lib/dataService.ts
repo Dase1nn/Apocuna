@@ -1,5 +1,3 @@
-import { doc, getDoc } from "firebase/firestore";
-import { getFirebaseDb } from "./firebase";
 import type { ApocunaBundle, FichaTecnica, NormaOficial } from "../types/apocuna";
 
 let memoryCache: ApocunaBundle | null = null;
@@ -27,11 +25,19 @@ export function isNewerOrEqualBundle(
   return true;
 }
 
+/**
+ * Lazy-loads the Firebase/Firestore SDK in a separate chunk so initial page paint
+ * stays lean and unblocked.
+ */
 async function tryLoadFromFirestore(): Promise<ApocunaBundle | null> {
-  const db = getFirebaseDb();
-  if (!db) return null;
-
   try {
+    const [{ getFirebaseDb }, { doc, getDoc }] = await Promise.all([
+      import("./firebase"),
+      import("firebase/firestore"),
+    ]);
+    const db = getFirebaseDb();
+    if (!db) return null;
+
     const [metaSnap, catSnap, fichasSnap, feedsSnap, normasSnap, notasSnap] = await Promise.all([
       getDoc(doc(db, "apocuna_bundles", "meta")),
       getDoc(doc(db, "apocuna_bundles", "catalog")),
@@ -80,7 +86,7 @@ async function tryLoadFromFirestore(): Promise<ApocunaBundle | null> {
 }
 
 async function loadFromSnapshot(): Promise<ApocunaBundle> {
-  const resp = await fetch("/data/apocuna_bundle.json", { cache: "no-cache" });
+  const resp = await fetch("/data/apocuna_bundle.json");
   if (!resp.ok) {
     throw new Error(`No se pudo cargar el catálogo (${resp.status}).`);
   }
@@ -89,42 +95,55 @@ async function loadFromSnapshot(): Promise<ApocunaBundle> {
   return json;
 }
 
+/**
+ * Stale-while-revalidate: resolves immediately with the CDN-cached static bundle
+ * so first render never waits on Firestore, then refreshes silently in background.
+ */
 export async function loadApocunaBundle(
   onLiveFirestore?: (liveBundle: ApocunaBundle) => void
 ): Promise<ApocunaBundle> {
   if (memoryCache) return memoryCache;
 
-  const snapshotPromise = loadFromSnapshot().catch(() => null);
-  const firestorePromise = tryLoadFromFirestore();
-
-  if (onLiveFirestore) {
-    Promise.all([firestorePromise, snapshotPromise]).then(([live, snap]) => {
-      if (!live) return;
-      if (!snap || isNewerOrEqualBundle(live, snap)) {
-        if (memoryCache !== live) {
-          memoryCache = live;
-          onLiveFirestore(live);
-        }
-      }
-    });
+  let snapshot: ApocunaBundle | null = null;
+  try {
+    snapshot = await loadFromSnapshot();
+    memoryCache = snapshot;
+  } catch {
+    snapshot = null;
   }
 
-  const [fromSnapshot, fromFirestore] = await Promise.all([
-    snapshotPromise,
-    Promise.race<ApocunaBundle | null>([
-      firestorePromise,
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
-    ]),
-  ]);
+  if (snapshot) {
+    if (onLiveFirestore) {
+      const scheduleRefresh = () => {
+        tryLoadFromFirestore().then((live) => {
+          if (!live) return;
+          if (!snapshot || isNewerOrEqualBundle(live, snapshot)) {
+            if (memoryCache !== live) {
+              memoryCache = live;
+              onLiveFirestore(live);
+            }
+          }
+        });
+      };
+      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+        (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(
+          scheduleRefresh,
+          { timeout: 1200 }
+        );
+      } else {
+        setTimeout(scheduleRefresh, 250);
+      }
+    }
+    return snapshot;
+  }
 
-  if (fromFirestore && (!fromSnapshot || isNewerOrEqualBundle(fromFirestore, fromSnapshot))) {
+  const fromFirestore = await tryLoadFromFirestore();
+  if (fromFirestore) {
     memoryCache = fromFirestore;
     return fromFirestore;
   }
 
-  const resolvedSnapshot = fromSnapshot ?? (await loadFromSnapshot());
-  memoryCache = resolvedSnapshot;
-  return resolvedSnapshot;
+  throw new Error("No se pudo cargar el catálogo verificado ni conectar con Firestore.");
 }
 
 export function resolveFichaForItem(

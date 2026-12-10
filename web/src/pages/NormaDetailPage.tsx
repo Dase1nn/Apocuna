@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { ApocunaBundle } from "../types/apocuna";
+import { formatEntityName, formatHumanDate } from "../lib/formatters";
+import { CopyButton } from "../components/CopyButton";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -15,14 +17,27 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
 
   const norma = (bundle.live_feeds?.normas_oficiales || []).find((n) => n.id === id);
 
+  const politicasMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const p of bundle.catalog?.politicas_nacionales || []) {
+      map[p.id] = p.nombre;
+    }
+    return map;
+  }, [bundle.catalog]);
+
   if (!norma) {
     return (
-      <div className="apoc-card">
-        <h2 className="card-title">Ficha normativa no encontrada</h2>
-        <p className="card-desc">La norma solicitada (`{id}`) no figura en el índice actual.</p>
-        <div className="card-actions">
+      <div className="panel panel-body" style={{ maxWidth: "640px" }}>
+        <h1 className="page-title" style={{ fontSize: "1.6rem" }}>
+          Ficha normativa no encontrada
+        </h1>
+        <p className="page-lead">
+          La norma solicitada (<code>{id}</code>) no figura en el índice actual.
+        </p>
+        <div className="action-row" style={{ marginTop: "1rem" }}>
           <Link to={backPath} className="btn-primary">
-            <ArrowLeft size={14} /> Volver a Rastrea la Norma
+            <ArrowLeft size={15} aria-hidden="true" />
+            Volver a Rastrea la Norma
           </Link>
         </div>
       </div>
@@ -30,148 +45,171 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
   }
 
   const pns = (norma.politica_nacional || []).filter((p) => p.id && p.id !== "ninguna");
-  const estado = (norma.estado || "borrador IA").toUpperCase();
+  const isPolicy = (norma.eje || "").toLowerCase() === "policy";
+  const normLabel = `${norma.tipo || ""} ${norma.numero_raw || norma.numero || ""}`.trim();
+  const estado = norma.estado || "Borrador IA";
 
   return (
     <div>
-      <div style={{ marginBottom: "0.9rem" }}>
+      <div className="breadcrumb-bar">
         <Link to={backPath} className="btn-secondary">
-          <ArrowLeft size={14} /> Volver a Rastrea la Norma (conservando filtros)
+          <ArrowLeft size={15} aria-hidden="true" />
+          Volver a Rastrea la Norma
         </Link>
       </div>
 
-      <article className="hero-banner">
-        <div className="kene-strip" aria-hidden="true">
+      <header className="page-header">
+        <div className="kene-strip" aria-hidden="true" style={{ marginBottom: "1rem" }}>
           <span />
           <span />
           <span />
           <span />
         </div>
-        <div className="hero-banner-inner">
-          <div className="card-meta-row" style={{ marginBottom: "0.5rem" }}>
-            <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-              <span className="badge badge-blue">{(norma.eje || "NORMA").toUpperCase()}</span>
-              <span className="badge badge-gold">{estado}</span>
-              {norma.subtema && <span className="badge">{norma.subtema}</span>}
-            </div>
-            <span className="badge">{norma.fecha_publicacion}</span>
-          </div>
+        <div className="badge-group" style={{ marginBottom: "0.6rem" }}>
+          <span className={`badge ${isPolicy ? "badge-green" : "badge-blue"}`}>
+            {isPolicy ? "Policy" : "Polity"}
+          </span>
+          <span className="badge badge-gold">{estado}</span>
+          {norma.subtema && <span className="badge">{norma.subtema}</span>}
+          {norma.fecha_publicacion && (
+            <span className="badge badge-mono">{formatHumanDate(norma.fecha_publicacion)}</span>
+          )}
+        </div>
+        <div className="card-inst" style={{ marginBottom: "0.25rem" }}>
+          {formatEntityName(norma.entidad)}
+        </div>
+        <h1 className="page-title">{normLabel}</h1>
+        {norma.sumilla && <p className="page-lead">{norma.sumilla}</p>}
+      </header>
 
-          <div className="card-inst">{norma.entidad}</div>
-          <h1 className="hero-title" style={{ marginTop: "0.25rem" }}>
-            {norma.tipo} {norma.numero_raw || norma.numero}
-          </h1>
-          <p className="hero-subtitle">{norma.sumilla}</p>
+      <div className="read-layout">
+        <article className="read-main">
+          <section className="read-section">
+            <h2>¿Qué dispone esta norma?</h2>
+            <p className="card-desc" style={{ lineHeight: 1.7 }}>
+              {norma.que_dispone || "Sin síntesis disponible; consulta la publicación oficial."}
+            </p>
+          </section>
 
-          <div className="card-actions" style={{ marginTop: "1rem" }}>
+          {(norma.repercusiones_esperadas || []).length > 0 && (
+            <section className="read-section">
+              <h2>Repercusiones esperadas y citas verificadas</h2>
+              {norma.repercusiones_esperadas!.map((rep, i) => (
+                <div key={i} className="repercusion-item">
+                  {rep.articulo && <span className="badge badge-gold">{rep.articulo}</span>}
+                  <p className="card-desc" style={{ marginTop: rep.articulo ? "0.45rem" : 0 }}>
+                    {rep.efecto}
+                  </p>
+                  {rep.cita && (
+                    <blockquote className="quote-citation">«{rep.cita}»</blockquote>
+                  )}
+                </div>
+              ))}
+            </section>
+          )}
+
+          {(norma.normas_citadas || []).length > 0 && (
+            <section className="read-section">
+              <h2>Normas citadas</h2>
+              <ul className="read-list">
+                {norma.normas_citadas!.map((c, idx) => (
+                  <li key={idx}>
+                    <strong>
+                      {c.tipo} {c.numero}
+                      {c.anio ? `-${c.anio}` : ""}
+                    </strong>
+                    {c.relacion_detectada ? ` — ${c.relacion_detectada}` : ""}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {(norma.preguntas_a_verificar || []).length > 0 && (
+            <section className="read-section">
+              <h2>Preguntas de verificación e investigación</h2>
+              <ul className="read-list">
+                {norma.preguntas_a_verificar!.map((preg, idx) => (
+                  <li key={idx}>{preg}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </article>
+
+        <aside className="read-rail" aria-label="Trazabilidad y acciones oficiales">
+          <div className="rail-card accent-blue">
             {norma.url_oficial && (
               <a
                 href={norma.url_oficial}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
+                style={{ width: "100%" }}
               >
-                Consultar publicación oficial en El Peruano <ExternalLink size={14} />
+                Ver publicación en El Peruano
+                <ExternalLink size={15} aria-hidden="true" />
               </a>
             )}
-          </div>
-        </div>
-      </article>
 
-      <div className="grid-2">
-        <section className="apoc-card card-accent-blue">
-          <div>
-            <span className="badge badge-blue">DISPOSICIÓN CENTRAL</span>
-            <h2 className="card-title" style={{ marginTop: "0.45rem" }}>
-              ¿Qué dispone esta norma?
-            </h2>
-            <p className="card-desc" style={{ marginTop: "0.45rem", lineHeight: 1.65 }}>
-              {norma.que_dispone || "Sin síntesis disponible; revisar enlace oficial."}
-            </p>
-          </div>
-        </section>
+            <div>
+              <div className="field-label" style={{ marginBottom: "0.3rem" }}>
+                Identificador de norma
+              </div>
+              <div className="copy-code-box">
+                <code>{normLabel}</code>
+                <CopyButton
+                  text={normLabel}
+                  label="Copiar"
+                  ariaLabel="Copiar identificador de la norma"
+                />
+              </div>
+            </div>
 
-        <section className="apoc-card card-accent-green">
-          <div>
-            <span className="badge badge-green">TRAZABILIDAD Y POLÍTICA NACIONAL</span>
-            <h2 className="card-title" style={{ marginTop: "0.45rem" }}>
-              Alineación CEPLAN y Huella Verificable
-            </h2>
-            <ul style={{ paddingLeft: "1.2rem", marginTop: "0.45rem" }}>
-              {pns.length > 0 ? (
-                pns.map((p, idx) => (
-                  <li key={idx}>
-                    <strong>{p.id}</strong> ({p.tipo_alineacion}): {p.evidencia || "Alineación detectada"}
-                  </li>
-                ))
-              ) : (
-                <li>Sin Política Nacional CEPLAN vinculada explícitamente en el texto.</li>
-              )}
-            </ul>
+            <dl className="meta-dl">
+              <div className="meta-dl-row">
+                <dt>Entidad emisora</dt>
+                <dd>{formatEntityName(norma.entidad) || "No especificada"}</dd>
+              </div>
+              <div className="meta-dl-row">
+                <dt>Fecha de publicación</dt>
+                <dd>{formatHumanDate(norma.fecha_publicacion) || "Reciente"}</dd>
+              </div>
+              <div className="meta-dl-row">
+                <dt>Alineación CEPLAN</dt>
+                <dd>
+                  {pns.length > 0 ? (
+                    pns.map((p, idx) => (
+                      <div key={idx} style={{ marginTop: idx > 0 ? "0.35rem" : 0 }}>
+                        <strong>{politicasMap[p.id] || p.id}</strong>
+                        {p.tipo_alineacion ? ` (${p.tipo_alineacion})` : ""}
+                        {p.evidencia ? `: ${p.evidencia}` : ""}
+                      </div>
+                    ))
+                  ) : (
+                    <span>Sin Política Nacional vinculada explícitamente en el texto.</span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+
             {norma.hash_texto && (
-              <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--text-muted)" }}>
-                SHA-256: {norma.hash_texto}
-              </p>
+              <div>
+                <div className="field-label" style={{ marginBottom: "0.3rem" }}>
+                  Huella verificable SHA-256
+                </div>
+                <div className="copy-code-box">
+                  <code>{norma.hash_texto.slice(0, 18)}…</code>
+                  <CopyButton
+                    text={norma.hash_texto}
+                    label="Copiar"
+                    ariaLabel="Copiar huella SHA-256 completa"
+                  />
+                </div>
+              </div>
             )}
           </div>
-        </section>
-      </div>
-
-      {(norma.repercusiones_esperadas || []).length > 0 && (
-        <section className="apoc-card card-accent-gold" style={{ marginTop: "1rem" }}>
-          <h2 className="card-title">📌 Repercusiones Esperadas y Citas Verificadas</h2>
-          <div className="grid-cards" style={{ marginTop: "0.5rem" }}>
-            {norma.repercusiones_esperadas!.map((rep, i) => (
-              <div key={i} style={{ border: "1px solid var(--surface-border-muted)", padding: "0.7rem" }}>
-                {rep.articulo && <span className="badge badge-gold">{rep.articulo}</span>}
-                <p className="card-desc" style={{ marginTop: "0.35rem" }}>
-                  {rep.efecto}
-                </p>
-                {rep.cita && (
-                  <blockquote
-                    style={{
-                      margin: "0.45rem 0 0 0",
-                      paddingLeft: "0.6rem",
-                      borderLeft: "3px solid var(--kene-blue)",
-                      fontSize: "0.8rem",
-                      color: "var(--text-muted)",
-                    }}
-                  >
-                    «{rep.cita}»
-                  </blockquote>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div className="grid-2" style={{ marginTop: "1rem" }}>
-        <section className="apoc-card">
-          <h2 className="card-title">⚖️ Normas Citadas</h2>
-          <ul style={{ paddingLeft: "1.2rem", margin: 0 }}>
-            {(norma.normas_citadas || []).map((c, idx) => (
-              <li key={idx} style={{ marginBottom: "0.3rem" }}>
-                <strong>
-                  {c.tipo} {c.numero}
-                  {c.anio ? `-${c.anio}` : ""}
-                </strong>{" "}
-                — {c.relacion_detectada}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="apoc-card">
-          <h2 className="card-title">🔎 Preguntas de Verificación / Investigación</h2>
-          <ul style={{ paddingLeft: "1.2rem", margin: 0 }}>
-            {(norma.preguntas_a_verificar || []).map((preg, idx) => (
-              <li key={idx} style={{ marginBottom: "0.35rem" }}>
-                {preg}
-              </li>
-            ))}
-          </ul>
-        </section>
+        </aside>
       </div>
     </div>
   );

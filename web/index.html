@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="auto" data-resolved-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +8,26 @@
       name="description"
       content="Observatorio abierto de políticas públicas, normativa diaria de El Peruano, microdatos verificados con ficha técnica, monitoreo del Fenómeno El Niño y biblioteca académica del Perú."
     />
+    <meta name="theme-color" content="#FAF7E9" />
     <link rel="icon" type="image/svg+xml" href="/assets/apocuna_logo.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("apocuna_theme_mode");
+          var mode = saved === "dark" || saved === "light" || saved === "auto" ? saved : "auto";
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var resolved = mode === "auto" ? (prefersDark ? "dark" : "light") : mode;
+          document.documentElement.setAttribute("data-theme", mode);
+          document.documentElement.setAttribute("data-resolved-theme", resolved);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", resolved === "dark" ? "#121614" : "#FAF7E9");
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
