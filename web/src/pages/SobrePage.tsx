@@ -1,8 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
+import { useSearchParams } from "react-router-dom";
 import { ExternalLink, Mail, Phone } from "lucide-react";
 
 export const SobrePage: React.FC = () => {
-  const [tab, setTab] = useState<"identidad" | "manual" | "leyenda">("identidad");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawTab = searchParams.get("tab");
+  const tab: "identidad" | "manual" | "leyenda" =
+    rawTab === "manual" || rawTab === "leyenda" ? rawTab : "identidad";
+
+  const setTab = (next: "identidad" | "manual" | "leyenda") => {
+    setSearchParams({ tab: next }, { replace: true });
+  };
 
   return (
     <div>

@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   BookMarked,
   BookOpen,
+  ChevronDown,
+  ChevronRight,
   ExternalLink,
   GraduationCap,
   Home,
@@ -16,6 +18,7 @@ import {
   Sun,
   Waves,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import type { ApocunaBundle, ThemeMode } from "../types/apocuna";
 import {
@@ -42,25 +45,135 @@ const QUICK_SEARCH_CHIPS = [
   "Pobreza",
 ];
 
-const NAV_OBSERVATORIO = [
-  { to: "/", label: "Inicio", icon: Home, prefixes: ["/"] },
-  { to: "/normas", label: "Rastrea la Norma", icon: Scale, prefixes: ["/normas", "/norma/"] },
-  { to: "/datos", label: "Políticas y Datos", icon: Landmark, prefixes: ["/datos", "/ficha/"] },
-  { to: "/fen", label: "Monitoreo El Niño", icon: Waves, prefixes: ["/fen"] },
+interface NavSubItem {
+  to: string;
+  label: string;
+  matchTab?: string;
+  matchHash?: string;
+  isDefault?: boolean;
+}
+
+interface NavSectionItem {
+  id: string;
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  prefixes: string[];
+  subItems: NavSubItem[];
+}
+
+const NAV_OBSERVATORIO: NavSectionItem[] = [
+  {
+    id: "inicio",
+    to: "/",
+    label: "Inicio",
+    icon: Home,
+    prefixes: ["/"],
+    subItems: [
+      { to: "/#edicion-diaria", label: "Edición diaria · El Peruano", matchHash: "#edicion-diaria", isDefault: true },
+      { to: "/#acceso-tarea", label: "Acceso por tarea", matchHash: "#acceso-tarea" },
+      { to: "/#radar-noticias", label: "Radar de noticias", matchHash: "#radar-noticias" },
+    ],
+  },
+  {
+    id: "normas",
+    to: "/normas",
+    label: "Rastrea la Norma",
+    icon: Scale,
+    prefixes: ["/normas", "/norma/"],
+    subItems: [
+      { to: "/normas?tab=oficial", label: "Normas de El Peruano", matchTab: "oficial", isDefault: true },
+      { to: "/normas?tab=prensa", label: "Monitoreo en Prensa", matchTab: "prensa" },
+    ],
+  },
+  {
+    id: "datos",
+    to: "/datos",
+    label: "Políticas y Datos",
+    icon: Landmark,
+    prefixes: ["/datos", "/ficha/"],
+    subItems: [
+      { to: "/datos?tab=datos", label: "Datos y Microdatos", matchTab: "datos", isDefault: true },
+      { to: "/datos?tab=ceplan", label: "CEPLAN y Evaluaciones", matchTab: "ceplan" },
+      { to: "/datos?tab=alertas", label: "Alertas e Informes", matchTab: "alertas" },
+    ],
+  },
+  {
+    id: "fen",
+    to: "/fen",
+    label: "Monitoreo El Niño",
+    icon: Waves,
+    prefixes: ["/fen"],
+    subItems: [
+      { to: "/fen?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/fen?tab=radar", label: "Radar Legal y Prensa", matchTab: "radar" },
+      { to: "/fen?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+    ],
+  },
 ];
 
-const NAV_CONOCIMIENTO = [
+const NAV_CONOCIMIENTO: NavSectionItem[] = [
   {
+    id: "biblioteca",
     to: "/biblioteca",
     label: "Biblioteca y Ensayos",
     icon: BookOpen,
     prefixes: ["/biblioteca", "/nota/"],
+    subItems: [
+      { to: "/biblioteca?tab=notas", label: "Notas y Ensayos", matchTab: "notas", isDefault: true },
+      { to: "/biblioteca?tab=revistas", label: "Revistas y Papers", matchTab: "revistas" },
+      { to: "/biblioteca?tab=congresos", label: "Congresos y Memorias", matchTab: "congresos" },
+    ],
   },
-  { to: "/escuela", label: "Escuela y Becas", icon: GraduationCap, prefixes: ["/escuela"] },
+  {
+    id: "escuela",
+    to: "/escuela",
+    label: "Escuela y Becas",
+    icon: GraduationCap,
+    prefixes: ["/escuela"],
+    subItems: [
+      { to: "/escuela?tab=cursos", label: "Cursos y Metodología", matchTab: "cursos", isDefault: true },
+      { to: "/escuela?tab=sistemas", label: "Sistemas Administrativos", matchTab: "sistemas" },
+      { to: "/escuela?tab=becas", label: "Becas y Colegio", matchTab: "becas" },
+    ],
+  },
 ];
+
+const NAV_SOBRE: NavSectionItem = {
+  id: "sobre",
+  to: "/sobre",
+  label: "Sobre Apocuna",
+  icon: Info,
+  prefixes: ["/sobre"],
+  subItems: [
+    { to: "/sobre?tab=identidad", label: "Identidad y Propósito", matchTab: "identidad", isDefault: true },
+    { to: "/sobre?tab=manual", label: "Manual del Sitio", matchTab: "manual" },
+    { to: "/sobre?tab=leyenda", label: "Leyenda de Etiquetas", matchTab: "leyenda" },
+  ],
+};
 
 function isRouteActive(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
+}
+
+function isSubItemActive(
+  sectionActive: boolean,
+  sub: NavSubItem,
+  search: string,
+  hash: string
+): boolean {
+  if (!sectionActive) return false;
+  if (sub.matchHash) {
+    if (hash) return hash === sub.matchHash;
+    return Boolean(sub.isDefault);
+  }
+  if (sub.matchTab) {
+    const params = new URLSearchParams(search);
+    const currentTab = params.get("tab");
+    if (currentTab) return currentTab === sub.matchTab;
+    return Boolean(sub.isDefault);
+  }
+  return Boolean(sub.isDefault);
 }
 
 function shouldShowSecondaryBadge(hit: SearchHit): boolean {
@@ -94,9 +207,104 @@ export const Layout: React.FC<LayoutProps> = ({
   const navigate = useNavigate();
   const location = useLocation();
 
+  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    for (const item of [...NAV_OBSERVATORIO, ...NAV_CONOCIMIENTO, NAV_SOBRE]) {
+      if (isRouteActive(location.pathname, item.prefixes)) {
+        initial[item.id] = true;
+      }
+    }
+    return initial;
+  });
+
   useEffect(() => {
     setDrawerOpen(false);
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, location.hash]);
+
+  useEffect(() => {
+    const all = [...NAV_OBSERVATORIO, ...NAV_CONOCIMIENTO, NAV_SOBRE];
+    const activeSec = all.find((item) => isRouteActive(location.pathname, item.prefixes));
+    if (activeSec) {
+      setExpandedSections((prev) => (prev[activeSec.id] ? prev : { ...prev, [activeSec.id]: true }));
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }, [location.pathname, location.hash]);
+
+  const toggleSectionExpand = (id: string) => {
+    setExpandedSections((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const renderNavSection = (item: NavSectionItem) => {
+    const Icon = item.icon;
+    const active = isRouteActive(location.pathname, item.prefixes);
+    const expanded = Boolean(expandedSections[item.id]);
+    const submenuId = `nav-sub-${item.id}`;
+
+    return (
+      <div key={item.id} className="nav-section">
+        <div className={`nav-item-row ${active ? "active" : ""}`}>
+          <Link
+            to={item.to}
+            className={`nav-item ${active ? "active" : ""}`}
+            aria-current={active ? "page" : undefined}
+            onClick={() => setDrawerOpen(false)}
+          >
+            <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
+            <span>{item.label}</span>
+          </Link>
+          <button
+            type="button"
+            className="nav-expand-btn"
+            aria-expanded={expanded}
+            aria-controls={submenuId}
+            aria-label={
+              expanded
+                ? `Ocultar subgrupos de ${item.label}`
+                : `Mostrar subgrupos de ${item.label}`
+            }
+            onClick={() => toggleSectionExpand(item.id)}
+          >
+            {expanded ? (
+              <ChevronDown size={15} aria-hidden="true" />
+            ) : (
+              <ChevronRight size={15} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        {expanded && (
+          <ul id={submenuId} className="nav-sublist" aria-label={`Subgrupos de ${item.label}`}>
+            {item.subItems.map((sub) => {
+              const subActive = isSubItemActive(active, sub, location.search, location.hash);
+              return (
+                <li key={sub.to}>
+                  <Link
+                    to={sub.to}
+                    className={`nav-subitem ${subActive ? "active" : ""}`}
+                    aria-current={subActive ? "true" : undefined}
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    {sub.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    );
+  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -361,55 +569,17 @@ export const Layout: React.FC<LayoutProps> = ({
         <nav className="sidebar-nav" aria-label="Navegación principal">
           <div className="nav-group">
             <div className="nav-group-label">Observatorio</div>
-            {NAV_OBSERVATORIO.map((item) => {
-              const Icon = item.icon;
-              const active = isRouteActive(location.pathname, item.prefixes);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`nav-item ${active ? "active" : ""}`}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setDrawerOpen(false)}
-                >
-                  <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
+            {NAV_OBSERVATORIO.map(renderNavSection)}
           </div>
 
           <div className="nav-group">
             <div className="nav-group-label">Conocimiento</div>
-            {NAV_CONOCIMIENTO.map((item) => {
-              const Icon = item.icon;
-              const active = isRouteActive(location.pathname, item.prefixes);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`nav-item ${active ? "active" : ""}`}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setDrawerOpen(false)}
-                >
-                  <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
+            {NAV_CONOCIMIENTO.map(renderNavSection)}
           </div>
         </nav>
 
         <div className="sidebar-footer">
-          <Link
-            to="/sobre"
-            className={`nav-item ${location.pathname.startsWith("/sobre") ? "active" : ""}`}
-            aria-current={location.pathname.startsWith("/sobre") ? "page" : undefined}
-            onClick={() => setDrawerOpen(false)}
-          >
-            <Info size={17} strokeWidth={1.75} aria-hidden="true" />
-            <span>Sobre Apocuna</span>
-          </Link>
+          {renderNavSection(NAV_SOBRE)}
 
           <div className="theme-control-wrap">
             <div className="theme-label" id="theme-group-label">

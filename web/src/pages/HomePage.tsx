@@ -105,7 +105,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
       </header>
 
       <section className="home-briefing-grid" aria-label="Briefing diario y accesos por tarea">
-        <div className="spotlight-panel accent-gold">
+        <div id="edicion-diaria" className="spotlight-panel accent-gold">
           <div className="spotlight-body">
             <div className="card-meta-row">
               <span className="badge badge-gold">Edición diaria · El Peruano</span>
@@ -167,7 +167,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
           </div>
         </div>
 
-        <aside className="task-rail-panel" aria-labelledby="task-rail-heading">
+        <aside id="acceso-tarea" className="task-rail-panel" aria-labelledby="task-rail-heading">
           <h2 id="task-rail-heading" className="task-rail-heading">
             Acceso por tarea
           </h2>
