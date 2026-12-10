@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { RotateCcw } from "lucide-react";
 import { Layout } from "./components/Layout";
+import { ApocunaCubeLoader } from "./components/ApocunaCubeLoader";
 import { loadApocunaBundle } from "./lib/dataService";
 import type { ApocunaBundle, ThemeMode } from "./types/apocuna";
 import { HomePage } from "./pages/HomePage";
@@ -43,19 +44,24 @@ function resolveEffectiveTheme(mode: ThemeMode): "light" | "dark" {
     : "light";
 }
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+  );
+}
+
 const RouteFallback: React.FC = () => (
-  <div className="panel panel-body" role="status" aria-live="polite">
-    <div className="skeleton-stack" style={{ marginTop: 0 }} aria-hidden="true">
-      <div className="skeleton-line w-50" />
-      <div className="skeleton-line w-75" />
-    </div>
-    <span className="sr-only">Cargando sección…</span>
-  </div>
+  <ApocunaCubeLoader compact message="Cargando módulo…" />
 );
+
+type SplashPhase = "loading" | "exiting" | "done";
 
 export const App: React.FC = () => {
   const [bundle, setBundle] = useState<ApocunaBundle | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [minDelayDone, setMinDelayDone] = useState<boolean>(() => prefersReducedMotion());
+  const [splashPhase, setSplashPhase] = useState<SplashPhase>("loading");
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     return saved === "dark" || saved === "light" || saved === "auto" ? saved : "auto";
@@ -79,6 +85,25 @@ export const App: React.FC = () => {
     mql.addEventListener("change", listener);
     return () => mql.removeEventListener("change", listener);
   }, [theme]);
+
+  useEffect(() => {
+    if (minDelayDone) return;
+    const timer = window.setTimeout(() => setMinDelayDone(true), 1050);
+    return () => window.clearTimeout(timer);
+  }, [minDelayDone]);
+
+  useEffect(() => {
+    if (bundle && minDelayDone && splashPhase === "loading") {
+      setSplashPhase("exiting");
+    }
+  }, [bundle, minDelayDone, splashPhase]);
+
+  useEffect(() => {
+    if (splashPhase !== "exiting") return;
+    const exitMs = prefersReducedMotion() ? 160 : 300;
+    const timer = window.setTimeout(() => setSplashPhase("done"), exitMs);
+    return () => window.clearTimeout(timer);
+  }, [splashPhase]);
 
   const fetchData = useCallback(() => {
     setError(null);
@@ -125,51 +150,43 @@ export const App: React.FC = () => {
     );
   }
 
-  if (!bundle) {
-    return (
-      <div className="page-container state-screen" role="status" aria-live="polite">
-        <div className="panel panel-framed">
-          <div className="kene-strip" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="panel-body">
-            <h1 className="page-title">Preparando Apocuna Hub…</h1>
-            <p className="page-lead">
-              Cargando catálogo de microdatos, normativa diaria y biblioteca académica.
-            </p>
-            <div className="skeleton-stack" aria-hidden="true">
-              <div className="skeleton-line w-75" />
-              <div className="skeleton-line w-50" />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <BrowserRouter>
-      <Layout bundle={bundle} theme={theme} onChangeTheme={setTheme}>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage bundle={bundle} />} />
-            <Route path="/normas" element={<NormasPage bundle={bundle} />} />
-            <Route path="/norma/:id" element={<NormaDetailPage bundle={bundle} />} />
-            <Route path="/datos" element={<DatosPage bundle={bundle} />} />
-            <Route path="/ficha/:id" element={<FichaDetailPage bundle={bundle} />} />
-            <Route path="/fen" element={<FenPage bundle={bundle} />} />
-            <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
-            <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
-            <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />
-            <Route path="/sobre" element={<SobrePage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </Layout>
-    </BrowserRouter>
+    <>
+      {bundle && (
+        <BrowserRouter>
+          <Layout
+            bundle={bundle}
+            theme={theme}
+            onChangeTheme={setTheme}
+            revealing={splashPhase !== "loading"}
+          >
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<HomePage bundle={bundle} />} />
+                <Route path="/normas" element={<NormasPage bundle={bundle} />} />
+                <Route path="/norma/:id" element={<NormaDetailPage bundle={bundle} />} />
+                <Route path="/datos" element={<DatosPage bundle={bundle} />} />
+                <Route path="/ficha/:id" element={<FichaDetailPage bundle={bundle} />} />
+                <Route path="/fen" element={<FenPage bundle={bundle} />} />
+                <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
+                <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
+                <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />
+                <Route path="/sobre" element={<SobrePage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </Layout>
+        </BrowserRouter>
+      )}
+
+      {splashPhase !== "done" && (
+        <ApocunaCubeLoader
+          fullScreen
+          exiting={splashPhase === "exiting"}
+          message="Cargando evidencia, normativa y datos públicos…"
+        />
+      )}
+    </>
   );
 };
 

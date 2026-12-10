@@ -33,6 +33,7 @@ interface LayoutProps {
   bundle: ApocunaBundle;
   theme: ThemeMode;
   onChangeTheme: (mode: ThemeMode) => void;
+  revealing?: boolean;
   children: React.ReactNode;
 }
 
@@ -188,6 +189,7 @@ export const Layout: React.FC<LayoutProps> = ({
   bundle,
   theme,
   onChangeTheme,
+  revealing = false,
   children,
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -206,6 +208,14 @@ export const Layout: React.FC<LayoutProps> = ({
 
   const navigate = useNavigate();
   const location = useLocation();
+  const initialPathRef = useRef(location.pathname);
+  const [hasNavigated, setHasNavigated] = useState(false);
+
+  useEffect(() => {
+    if (location.pathname !== initialPathRef.current) {
+      setHasNavigated(true);
+    }
+  }, [location.pathname]);
 
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
@@ -512,7 +522,7 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${revealing ? "app-shell--revealing" : ""}`}>
       <a href="#main-content" className="skip-link">
         Saltar al contenido principal
       </a>
@@ -802,7 +812,12 @@ export const Layout: React.FC<LayoutProps> = ({
         </header>
 
         <main id="main-content" className="page-container" tabIndex={-1}>
-          {children}
+          <div
+            key={location.pathname}
+            className={hasNavigated ? "apoc-route-view" : undefined}
+          >
+            {children}
+          </div>
         </main>
 
         <footer className="app-footer">

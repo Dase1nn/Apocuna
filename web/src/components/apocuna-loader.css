@@ -1,0 +1,541 @@
+/* ==========================================================================
+   APOCUNA HUB — CUBO ISOMÉTRICO 3×3×3 "APOCUNOSO" + TRANSICIÓN SUAVE
+   Adaptado de Paul Grant (codepen.io/cssinate/pen/vXEwmX) a paleta Kené
+   y revelado escalonado GPU-composited (transform + opacity).
+   ========================================================================== */
+
+.apoc-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 2rem 1.25rem;
+  background-color: var(--surface-bg);
+  color: var(--text-title);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.apoc-splash--exiting {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+}
+
+.apoc-loader-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 3rem 1.5rem;
+  min-height: 260px;
+}
+
+.apoc-loader-stage {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apoc-loader-stage--compact {
+  width: 148px;
+  height: 148px;
+}
+
+.apoc-cube-container {
+  position: relative;
+  height: 100px;
+  width: 86px;
+  transform: scale(0.56);
+  transform-origin: center center;
+}
+
+.apoc-loader-stage--compact .apoc-cube-container {
+  transform: scale(0.38);
+}
+
+.apoc-cube {
+  position: absolute;
+  width: 86px;
+  height: 100px;
+  will-change: transform;
+}
+
+.apoc-cube-face {
+  height: 50px;
+  width: 50px;
+  position: absolute;
+  transform-origin: 0 0;
+  box-shadow: inset 0 0 0 1px rgba(23, 27, 24, 0.28);
+}
+
+:root[data-resolved-theme="dark"] .apoc-cube-face {
+  box-shadow: inset 0 0 0 1px rgba(12, 15, 13, 0.55);
+}
+
+.apoc-cube-right {
+  background: var(--kene-gold);
+  transform: rotate(-30deg) skewX(-30deg) translate(49px, 65px) scaleY(0.86);
+}
+
+.apoc-cube-left {
+  background: var(--kene-pink);
+  transform: rotate(90deg) skewX(-30deg) scaleY(0.86) translate(25px, -50px);
+}
+
+.apoc-cube-top {
+  background: var(--kene-blue-strip);
+  transform: rotate(210deg) skew(-30deg) translate(-75px, -22px) scaleY(0.86);
+  z-index: 2;
+}
+
+.apoc-splash-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.apoc-splash-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-title);
+}
+
+.apoc-splash-strip {
+  width: 96px;
+  height: 4px;
+}
+
+.apoc-splash-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 46ch;
+  text-wrap: balance;
+}
+.apoc-cube-h1w1l1 { z-index: -1; animation: apocCube_1_1_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_1_1 {
+  0% { transform: translate(0%, -100%); }
+  14% { transform: translate(-50%, -125%); }
+  28% { transform: translate(0%, -150%); }
+  43% { transform: translate(0%, -200%); }
+  57% { transform: translate(50%, -175%); }
+  71% { transform: translate(0%, -150%); }
+  85% { transform: translate(0%, -100%); }
+  100% { transform: translate(0%, -100%); }
+}
+.apoc-cube-h1w1l2 { z-index: -1; animation: apocCube_1_1_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_1_2 {
+  0% { transform: translate(50%, -75%); }
+  14% { transform: translate(50%, -75%); }
+  28% { transform: translate(100%, -100%); }
+  43% { transform: translate(100%, -150%); }
+  57% { transform: translate(100%, -150%); }
+  71% { transform: translate(50%, -125%); }
+  85% { transform: translate(50%, -75%); }
+  100% { transform: translate(50%, -75%); }
+}
+.apoc-cube-h1w1l3 { z-index: -1; animation: apocCube_1_1_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_1_3 {
+  0% { transform: translate(100%, -50%); }
+  14% { transform: translate(150%, -25%); }
+  28% { transform: translate(200%, -50%); }
+  43% { transform: translate(200%, -100%); }
+  57% { transform: translate(150%, -125%); }
+  71% { transform: translate(100%, -100%); }
+  85% { transform: translate(100%, -50%); }
+  100% { transform: translate(100%, -50%); }
+}
+.apoc-cube-h1w2l1 { z-index: -1; animation: apocCube_1_2_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_2_1 {
+  0% { transform: translate(-50%, -75%); }
+  14% { transform: translate(-100%, -100%); }
+  28% { transform: translate(-100%, -100%); }
+  43% { transform: translate(-100%, -150%); }
+  57% { transform: translate(-50%, -125%); }
+  71% { transform: translate(-50%, -125%); }
+  85% { transform: translate(-50%, -75%); }
+  100% { transform: translate(-50%, -75%); }
+}
+.apoc-cube-h1w2l2 { z-index: -1; animation: apocCube_1_2_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_2_2 {
+  0% { transform: translate(0%, -50%); }
+  14% { transform: translate(0%, -50%); }
+  28% { transform: translate(0%, -50%); }
+  43% { transform: translate(0%, -100%); }
+  57% { transform: translate(0%, -100%); }
+  71% { transform: translate(0%, -100%); }
+  85% { transform: translate(0%, -50%); }
+  100% { transform: translate(0%, -50%); }
+}
+.apoc-cube-h1w2l3 { z-index: -1; animation: apocCube_1_2_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_2_3 {
+  0% { transform: translate(50%, -25%); }
+  14% { transform: translate(100%, 0%); }
+  28% { transform: translate(100%, 0%); }
+  43% { transform: translate(100%, -50%); }
+  57% { transform: translate(50%, -75%); }
+  71% { transform: translate(50%, -75%); }
+  85% { transform: translate(50%, -25%); }
+  100% { transform: translate(50%, -25%); }
+}
+.apoc-cube-h1w3l1 { z-index: -1; animation: apocCube_1_3_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_3_1 {
+  0% { transform: translate(-100%, -50%); }
+  14% { transform: translate(-150%, -75%); }
+  28% { transform: translate(-200%, -50%); }
+  43% { transform: translate(-200%, -100%); }
+  57% { transform: translate(-150%, -75%); }
+  71% { transform: translate(-100%, -100%); }
+  85% { transform: translate(-100%, -50%); }
+  100% { transform: translate(-100%, -50%); }
+}
+.apoc-cube-h1w3l2 { z-index: -1; animation: apocCube_1_3_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_3_2 {
+  0% { transform: translate(-50%, -25%); }
+  14% { transform: translate(-50%, -25%); }
+  28% { transform: translate(-100%, 0%); }
+  43% { transform: translate(-100%, -50%); }
+  57% { transform: translate(-100%, -50%); }
+  71% { transform: translate(-50%, -75%); }
+  85% { transform: translate(-50%, -25%); }
+  100% { transform: translate(-50%, -25%); }
+}
+.apoc-cube-h1w3l3 { z-index: -1; animation: apocCube_1_3_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_1_3_3 {
+  0% { transform: translate(0%, 0%); }
+  14% { transform: translate(50%, 25%); }
+  28% { transform: translate(0%, 50%); }
+  43% { transform: translate(0%, 0%); }
+  57% { transform: translate(-50%, -25%); }
+  71% { transform: translate(0%, -50%); }
+  85% { transform: translate(0%, 0%); }
+  100% { transform: translate(0%, 0%); }
+}
+.apoc-cube-h2w1l1 { z-index: -2; animation: apocCube_2_1_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_1_1 {
+  0% { transform: translate(0%, -50%); }
+  14% { transform: translate(-50%, -75%); }
+  28% { transform: translate(0%, -100%); }
+  43% { transform: translate(0%, -100%); }
+  57% { transform: translate(50%, -75%); }
+  71% { transform: translate(0%, -50%); }
+  85% { transform: translate(0%, -50%); }
+  100% { transform: translate(0%, -50%); }
+}
+.apoc-cube-h2w1l2 { z-index: -2; animation: apocCube_2_1_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_1_2 {
+  0% { transform: translate(50%, -25%); }
+  14% { transform: translate(50%, -25%); }
+  28% { transform: translate(100%, -50%); }
+  43% { transform: translate(100%, -50%); }
+  57% { transform: translate(100%, -50%); }
+  71% { transform: translate(50%, -25%); }
+  85% { transform: translate(50%, -25%); }
+  100% { transform: translate(50%, -25%); }
+}
+.apoc-cube-h2w1l3 { z-index: -2; animation: apocCube_2_1_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_1_3 {
+  0% { transform: translate(100%, 0%); }
+  14% { transform: translate(150%, 25%); }
+  28% { transform: translate(200%, 0%); }
+  43% { transform: translate(200%, 0%); }
+  57% { transform: translate(150%, -25%); }
+  71% { transform: translate(100%, 0%); }
+  85% { transform: translate(100%, 0%); }
+  100% { transform: translate(100%, 0%); }
+}
+.apoc-cube-h2w2l1 { z-index: -2; animation: apocCube_2_2_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_2_1 {
+  0% { transform: translate(-50%, -25%); }
+  14% { transform: translate(-100%, -50%); }
+  28% { transform: translate(-100%, -50%); }
+  43% { transform: translate(-100%, -50%); }
+  57% { transform: translate(-50%, -25%); }
+  71% { transform: translate(-50%, -25%); }
+  85% { transform: translate(-50%, -25%); }
+  100% { transform: translate(-50%, -25%); }
+}
+.apoc-cube-h2w2l2 { z-index: -2; animation: apocCube_2_2_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_2_2 {
+  0% { transform: translate(0%, 0%); }
+  14% { transform: translate(0%, 0%); }
+  28% { transform: translate(0%, 0%); }
+  43% { transform: translate(0%, 0%); }
+  57% { transform: translate(0%, 0%); }
+  71% { transform: translate(0%, 0%); }
+  85% { transform: translate(0%, 0%); }
+  100% { transform: translate(0%, 0%); }
+}
+.apoc-cube-h2w2l3 { z-index: -2; animation: apocCube_2_2_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_2_3 {
+  0% { transform: translate(50%, 25%); }
+  14% { transform: translate(100%, 50%); }
+  28% { transform: translate(100%, 50%); }
+  43% { transform: translate(100%, 50%); }
+  57% { transform: translate(50%, 25%); }
+  71% { transform: translate(50%, 25%); }
+  85% { transform: translate(50%, 25%); }
+  100% { transform: translate(50%, 25%); }
+}
+.apoc-cube-h2w3l1 { z-index: -2; animation: apocCube_2_3_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_3_1 {
+  0% { transform: translate(-100%, 0%); }
+  14% { transform: translate(-150%, -25%); }
+  28% { transform: translate(-200%, 0%); }
+  43% { transform: translate(-200%, 0%); }
+  57% { transform: translate(-150%, 25%); }
+  71% { transform: translate(-100%, 0%); }
+  85% { transform: translate(-100%, 0%); }
+  100% { transform: translate(-100%, 0%); }
+}
+.apoc-cube-h2w3l2 { z-index: -2; animation: apocCube_2_3_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_3_2 {
+  0% { transform: translate(-50%, 25%); }
+  14% { transform: translate(-50%, 25%); }
+  28% { transform: translate(-100%, 50%); }
+  43% { transform: translate(-100%, 50%); }
+  57% { transform: translate(-100%, 50%); }
+  71% { transform: translate(-50%, 25%); }
+  85% { transform: translate(-50%, 25%); }
+  100% { transform: translate(-50%, 25%); }
+}
+.apoc-cube-h2w3l3 { z-index: -2; animation: apocCube_2_3_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_2_3_3 {
+  0% { transform: translate(0%, 50%); }
+  14% { transform: translate(50%, 75%); }
+  28% { transform: translate(0%, 100%); }
+  43% { transform: translate(0%, 100%); }
+  57% { transform: translate(-50%, 75%); }
+  71% { transform: translate(0%, 50%); }
+  85% { transform: translate(0%, 50%); }
+  100% { transform: translate(0%, 50%); }
+}
+.apoc-cube-h3w1l1 { z-index: -3; animation: apocCube_3_1_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_1_1 {
+  0% { transform: translate(0%, 0%); }
+  14% { transform: translate(-50%, -25%); }
+  28% { transform: translate(0%, -50%); }
+  43% { transform: translate(0%, 0%); }
+  57% { transform: translate(50%, 25%); }
+  71% { transform: translate(0%, 50%); }
+  85% { transform: translate(0%, 0%); }
+  100% { transform: translate(0%, 0%); }
+}
+.apoc-cube-h3w1l2 { z-index: -3; animation: apocCube_3_1_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_1_2 {
+  0% { transform: translate(50%, 25%); }
+  14% { transform: translate(50%, 25%); }
+  28% { transform: translate(100%, 0%); }
+  43% { transform: translate(100%, 50%); }
+  57% { transform: translate(100%, 50%); }
+  71% { transform: translate(50%, 75%); }
+  85% { transform: translate(50%, 25%); }
+  100% { transform: translate(50%, 25%); }
+}
+.apoc-cube-h3w1l3 { z-index: -3; animation: apocCube_3_1_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_1_3 {
+  0% { transform: translate(100%, 50%); }
+  14% { transform: translate(150%, 75%); }
+  28% { transform: translate(200%, 50%); }
+  43% { transform: translate(200%, 100%); }
+  57% { transform: translate(150%, 75%); }
+  71% { transform: translate(100%, 100%); }
+  85% { transform: translate(100%, 50%); }
+  100% { transform: translate(100%, 50%); }
+}
+.apoc-cube-h3w2l1 { z-index: -3; animation: apocCube_3_2_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_2_1 {
+  0% { transform: translate(-50%, 25%); }
+  14% { transform: translate(-100%, 0%); }
+  28% { transform: translate(-100%, 0%); }
+  43% { transform: translate(-100%, 50%); }
+  57% { transform: translate(-50%, 75%); }
+  71% { transform: translate(-50%, 75%); }
+  85% { transform: translate(-50%, 25%); }
+  100% { transform: translate(-50%, 25%); }
+}
+.apoc-cube-h3w2l2 { z-index: -3; animation: apocCube_3_2_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_2_2 {
+  0% { transform: translate(0%, 50%); }
+  14% { transform: translate(0%, 50%); }
+  28% { transform: translate(0%, 50%); }
+  43% { transform: translate(0%, 100%); }
+  57% { transform: translate(0%, 100%); }
+  71% { transform: translate(0%, 100%); }
+  85% { transform: translate(0%, 50%); }
+  100% { transform: translate(0%, 50%); }
+}
+.apoc-cube-h3w2l3 { z-index: -3; animation: apocCube_3_2_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_2_3 {
+  0% { transform: translate(50%, 75%); }
+  14% { transform: translate(100%, 100%); }
+  28% { transform: translate(100%, 100%); }
+  43% { transform: translate(100%, 150%); }
+  57% { transform: translate(50%, 125%); }
+  71% { transform: translate(50%, 125%); }
+  85% { transform: translate(50%, 75%); }
+  100% { transform: translate(50%, 75%); }
+}
+.apoc-cube-h3w3l1 { z-index: -3; animation: apocCube_3_3_1 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_3_1 {
+  0% { transform: translate(-100%, 50%); }
+  14% { transform: translate(-150%, 25%); }
+  28% { transform: translate(-200%, 50%); }
+  43% { transform: translate(-200%, 100%); }
+  57% { transform: translate(-150%, 125%); }
+  71% { transform: translate(-100%, 100%); }
+  85% { transform: translate(-100%, 50%); }
+  100% { transform: translate(-100%, 50%); }
+}
+.apoc-cube-h3w3l2 { z-index: -3; animation: apocCube_3_3_2 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_3_2 {
+  0% { transform: translate(-50%, 75%); }
+  14% { transform: translate(-50%, 75%); }
+  28% { transform: translate(-100%, 100%); }
+  43% { transform: translate(-100%, 150%); }
+  57% { transform: translate(-100%, 150%); }
+  71% { transform: translate(-50%, 125%); }
+  85% { transform: translate(-50%, 75%); }
+  100% { transform: translate(-50%, 75%); }
+}
+.apoc-cube-h3w3l3 { z-index: -3; animation: apocCube_3_3_3 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@keyframes apocCube_3_3_3 {
+  0% { transform: translate(0%, 100%); }
+  14% { transform: translate(50%, 125%); }
+  28% { transform: translate(0%, 150%); }
+  43% { transform: translate(0%, 200%); }
+  57% { transform: translate(-50%, 175%); }
+  71% { transform: translate(0%, 150%); }
+  85% { transform: translate(0%, 100%); }
+  100% { transform: translate(0%, 100%); }
+}
+
+/* ==========================================================================
+   REVELADO SUAVE AL TÉRMINO DE CARGA (CHOREOGRAPHY: LEAD -> SUPPORT -> CONTENT)
+   ========================================================================== */
+
+@keyframes apocFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes apocSectionRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-shell--revealing .app-sidebar,
+.app-shell--revealing .topbar-sticky {
+  animation: apocFadeIn 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.app-shell--revealing main#main-content > div > .page-header,
+.app-shell--revealing main#main-content > div > .breadcrumb-bar {
+  animation: apocSectionRise 380ms cubic-bezier(0.23, 1, 0.32, 1) 40ms both;
+}
+
+.app-shell--revealing main#main-content > div > .home-briefing-grid,
+.app-shell--revealing main#main-content > div > .tabs-toolbar,
+.app-shell--revealing main#main-content > div > .read-layout {
+  animation: apocSectionRise 410ms cubic-bezier(0.23, 1, 0.32, 1) 95ms both;
+}
+
+.app-shell--revealing main#main-content > div > .filters-panel,
+.app-shell--revealing main#main-content > div > #radar-noticias,
+.app-shell--revealing main#main-content > div > section,
+.app-shell--revealing main#main-content > div > .grid-2,
+.app-shell--revealing main#main-content > div > .grid-cards,
+.app-shell--revealing main#main-content > div > .data-table-wrap,
+.app-shell--revealing main#main-content > div > .maqueta-shell,
+.app-shell--revealing main#main-content > div > article {
+  animation: apocSectionRise 430ms cubic-bezier(0.23, 1, 0.32, 1) 140ms both;
+}
+
+/* Transición sutil entre vistas internas (sin bloquear interacción) */
+@keyframes apocRouteEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apoc-route-view {
+  animation: apocRouteEnter 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apoc-splash {
+    transition: opacity 160ms ease;
+    transform: none;
+  }
+  .apoc-splash--exiting {
+    transform: none;
+  }
+  .apoc-cube {
+    animation: none !important;
+  }
+  .app-shell--revealing .app-sidebar,
+  .app-shell--revealing .topbar-sticky,
+  .app-shell--revealing main#main-content > div > *,
+  .apoc-route-view {
+    animation: apocFadeIn 160ms ease both !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apoc-cube-h1w1l1 { transform: translate(0%, -100%); }
+  .apoc-cube-h1w1l2 { transform: translate(50%, -75%); }
+  .apoc-cube-h1w1l3 { transform: translate(100%, -50%); }
+  .apoc-cube-h1w2l1 { transform: translate(-50%, -75%); }
+  .apoc-cube-h1w2l2 { transform: translate(0%, -50%); }
+  .apoc-cube-h1w2l3 { transform: translate(50%, -25%); }
+  .apoc-cube-h1w3l1 { transform: translate(-100%, -50%); }
+  .apoc-cube-h1w3l2 { transform: translate(-50%, -25%); }
+  .apoc-cube-h1w3l3 { transform: translate(0%, 0%); }
+  .apoc-cube-h2w1l1 { transform: translate(0%, -50%); }
+  .apoc-cube-h2w1l2 { transform: translate(50%, -25%); }
+  .apoc-cube-h2w1l3 { transform: translate(100%, 0%); }
+  .apoc-cube-h2w2l1 { transform: translate(-50%, -25%); }
+  .apoc-cube-h2w2l2 { transform: translate(0%, 0%); }
+  .apoc-cube-h2w2l3 { transform: translate(50%, 25%); }
+  .apoc-cube-h2w3l1 { transform: translate(-100%, 0%); }
+  .apoc-cube-h2w3l2 { transform: translate(-50%, 25%); }
+  .apoc-cube-h2w3l3 { transform: translate(0%, 50%); }
+  .apoc-cube-h3w1l1 { transform: translate(0%, 0%); }
+  .apoc-cube-h3w1l2 { transform: translate(50%, 25%); }
+  .apoc-cube-h3w1l3 { transform: translate(100%, 50%); }
+  .apoc-cube-h3w2l1 { transform: translate(-50%, 25%); }
+  .apoc-cube-h3w2l2 { transform: translate(0%, 50%); }
+  .apoc-cube-h3w2l3 { transform: translate(50%, 75%); }
+  .apoc-cube-h3w3l1 { transform: translate(-100%, 50%); }
+  .apoc-cube-h3w3l2 { transform: translate(-50%, 75%); }
+  .apoc-cube-h3w3l3 { transform: translate(0%, 100%); }
+}
