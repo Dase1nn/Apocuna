@@ -1,10 +1,15 @@
 import React, { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ExternalLink, RotateCcw } from "lucide-react";
-import type { ApocunaBundle } from "../types/apocuna";
+import { AlertTriangle, ExternalLink, RotateCcw } from "lucide-react";
+import type { ApocunaBundle, CursoItem } from "../types/apocuna";
 import { normalizeText } from "../lib/searchEngine";
-import { isUnverifiedStatus } from "../lib/formatters";
+import { formatHumanDate, isUnverifiedStatus } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+
+type CursoExtended = CursoItem & {
+  descripcion_corta?: string;
+  verificado_en?: string;
+};
 
 interface Props {
   bundle: ApocunaBundle;
@@ -29,7 +34,7 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
   const sistemas = subMap["est_sub_5"]?.apuntes || [];
   const tools = subMap["est_sub_2"]?.tarjetas || [];
   const gremio = subMap["est_sub_4"]?.tarjetas || [];
-  const cursos = bundle.catalog?.cursos || [];
+  const cursos = (bundle.catalog?.cursos || []) as CursoExtended[];
   const becas = bundle.catalog?.becas || [];
 
   const updateParam = (key: string, val: string) => {
@@ -54,7 +59,9 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
       if (modalidad !== "Todas" && c.modalidad !== modalidad) return false;
       if (costo !== "Todos" && c.costo !== costo) return false;
       if (qNorm) {
-        const blob = normalizeText(`${c.nombre} ${c.proveedor} ${c.tema || ""}`);
+        const blob = normalizeText(
+          `${c.nombre} ${c.proveedor} ${c.tema || ""} ${c.descripcion_corta || ""}`
+        );
         if (!blob.includes(qNorm)) return false;
       }
       return true;
@@ -199,7 +206,22 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
                       {c.idioma ? ` · ${c.idioma}` : ""}
                     </div>
                     <h2 className="card-title">{c.nombre}</h2>
-                    {c.tema && <p className="card-desc">{c.tema}</p>}
+                    {(c.descripcion_corta || c.tema) && (
+                      <p className="card-desc">{c.descripcion_corta || c.tema}</p>
+                    )}
+                    {(c.certificacion || c.verificado_en) && (
+                      <div className="card-footnote">
+                        {c.certificacion && (
+                          <span>
+                            <strong>Certificación:</strong> {c.certificacion}
+                          </span>
+                        )}
+                        {c.certificacion && c.verificado_en && " · "}
+                        {c.verificado_en && (
+                          <span>Verificado: {formatHumanDate(c.verificado_en)}</span>
+                        )}
+                      </div>
+                    )}
                     <div className="card-actions">
                       <a
                         href={c.url}
@@ -261,34 +283,39 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
             Referencia rápida de entes rectores, marco legal y formación especializada por sistema.
           </p>
           <div className="grid-cards">
-            {sistemas.map((sis) => (
-              <article key={sis.id} className="apoc-card apoc-card--interactive accent-green">
-                <div className="card-meta-row">
-                  <span className="badge badge-green">Sistema LOPE</span>
-                  {sis.curso && <span className="badge">{sis.curso}</span>}
-                </div>
-                <h3 className="card-title">{sis.sistema || sis.titulo}</h3>
-                <p className="card-desc">{sis.resumen}</p>
-                {sis.normativa && (
-                  <div className="card-footnote">
-                    <strong>Normativa rectora:</strong> {sis.normativa}
+            {sistemas.map((sis) => {
+              const displayTitle = sis.titulo || sis.sistema || "Sistema Administrativo";
+              const showSistemaLabel = Boolean(sis.sistema && sis.sistema !== displayTitle);
+              return (
+                <article key={sis.id} className="apoc-card apoc-card--interactive accent-green">
+                  <div className="card-meta-row">
+                    <span className="badge badge-green">Sistema LOPE</span>
+                    {sis.curso && <span className="badge">{sis.curso}</span>}
                   </div>
-                )}
-                {sis.url && (
-                  <div className="card-actions">
-                    <a
-                      href={sis.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-quiet"
-                    >
-                      Normativa / Curso
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                  </div>
-                )}
-              </article>
-            ))}
+                  {showSistemaLabel && <div className="card-inst">{sis.sistema}</div>}
+                  <h3 className="card-title">{displayTitle}</h3>
+                  <p className="card-desc">{sis.resumen}</p>
+                  {sis.normativa && (
+                    <div className="card-footnote">
+                      <strong>Normativa rectora:</strong> {sis.normativa}
+                    </div>
+                  )}
+                  {sis.url && (
+                    <div className="card-actions">
+                      <a
+                        href={sis.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
+                      >
+                        Normativa / Curso
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
       )}
@@ -300,8 +327,27 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
             <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
               {becas.map((b) => (
                 <article key={b.id} className="apoc-card apoc-card--interactive accent-pink">
+                  <div className="card-meta-row">
+                    {b.tipo && <span className="badge badge-pink">{b.tipo}</span>}
+                    {b.verificado_en && (
+                      <span className="badge badge-mono">
+                        Verificado: {formatHumanDate(b.verificado_en)}
+                      </span>
+                    )}
+                  </div>
                   <div className="card-inst">{b.institucion}</div>
                   <h3 className="card-title">{b.nombre}</h3>
+                  <div
+                    className="card-footnote"
+                    style={{ display: "flex", alignItems: "flex-start", gap: "0.45rem" }}
+                  >
+                    <AlertTriangle
+                      size={14}
+                      aria-hidden="true"
+                      style={{ flexShrink: 0, marginTop: "0.15rem" }}
+                    />
+                    <span>Confirma plazos, bases y requisitos vigentes en el portal oficial.</span>
+                  </div>
                   <div className="card-actions">
                     <a
                       href={b.url}

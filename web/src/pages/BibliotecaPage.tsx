@@ -1,7 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, ExternalLink, RotateCcw } from "lucide-react";
-import type { ApocunaBundle } from "../types/apocuna";
+import { ArrowRight, ChevronDown, ChevronUp, Clock, ExternalLink, RotateCcw } from "lucide-react";
+import type { ApocunaBundle, NotaEnsayo } from "../types/apocuna";
 import { normalizeText } from "../lib/searchEngine";
 import {
   formatHumanDate,
@@ -10,6 +10,28 @@ import {
   truncateWords,
 } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+
+type NotaExtended = NotaEnsayo & {
+  lectura_min?: number;
+  palabras?: number;
+};
+
+function getNotaReadingStats(nota: NotaExtended): { lecturaMin: number; palabras: number } {
+  const rawWords = stripMarkdown(nota.contenido_md || nota.resumen || "")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const palabras = typeof nota.palabras === "number" && nota.palabras > 0 ? nota.palabras : rawWords;
+  const lecturaMin =
+    typeof nota.lectura_min === "number" && nota.lectura_min > 0
+      ? nota.lectura_min
+      : Math.max(1, Math.round(palabras / 220));
+  return { lecturaMin, palabras };
+}
+
+function isContinuousDeadline(raw?: string): boolean {
+  const s = (raw || "").toLowerCase();
+  return s.includes("continua") || s.includes("permanente");
+}
 
 interface Props {
   bundle: ApocunaBundle;
@@ -57,23 +79,54 @@ const RubikKeneVisual: React.FC = () => (
 
 export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [showAllAcademico, setShowAllAcademico] = useState(false);
 
   // Notas y Ensayos propios lideran por defecto
   const tab = (searchParams.get("tab") as "notas" | "revistas" | "congresos") || "notas";
   const qRev = searchParams.get("q") || "";
   const alcance = (searchParams.get("alcance") as "Todos" | "Perú" | "LatAm") || "Todos";
+  const qEv = searchParams.get("q_ev") || "";
+  const tipoEv = searchParams.get("tipo_ev") || "Todos";
 
   const revistas = bundle.catalog?.revistas_gestion?.revistas || [];
   const papers = bundle.catalog?.revistas_gestion?.papers_ensayos || [];
   const memorias = bundle.catalog?.revistas_gestion?.memorias_congresos || [];
   const rawAcademico = bundle.live_feeds?.academico || [];
+  const rawEventosAlertas = bundle.live_feeds?.eventos_alertas || [];
   const eventos = bundle.catalog?.eventos || [];
-  const notas = bundle.notas || [];
+  const notas = (bundle.notas || []) as NotaExtended[];
 
   const academico = useMemo(
     () => rawAcademico.filter((a) => !isImplausibleFutureDate(a.fecha_iso)),
     [rawAcademico]
   );
+
+  const eventosAlertas = useMemo(
+    () => rawEventosAlertas.filter((a) => !isImplausibleFutureDate(a.fecha_iso)),
+    [rawEventosAlertas]
+  );
+
+  const eventoTipos = useMemo(
+    () => [
+      "Todos",
+      ...Array.from(new Set(["congreso", "revista", ...eventos.map((e) => e.tipo).filter(Boolean)])),
+    ],
+    [eventos]
+  );
+
+  const filteredEventos = useMemo(() => {
+    const qNorm = normalizeText(qEv);
+    return eventos.filter((ev) => {
+      if (tipoEv !== "Todos" && normalizeText(ev.tipo) !== normalizeText(tipoEv)) return false;
+      if (qNorm) {
+        const blob = normalizeText(`${ev.titulo} ${ev.tematica} ${ev.descripcion} ${ev.tipo}`);
+        if (!blob.includes(qNorm)) return false;
+      }
+      return true;
+    });
+  }, [eventos, qEv, tipoEv]);
+
+  const visibleAcademico = showAllAcademico ? academico : academico.slice(0, 6);
 
   const updateParam = (key: string, val: string) => {
     const next = new URLSearchParams(searchParams);
@@ -146,6 +199,7 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
         <div className="grid-2">
           {notas.map((nota) => {
             const cleanExcerpt = truncateWords(stripMarkdown(nota.resumen), 210);
+            const { lecturaMin, palabras } = getNotaReadingStats(nota);
             return (
               <article key={nota.id} className="apoc-card apoc-card--interactive accent-pink">
                 <div className="card-meta-row">
@@ -195,6 +249,18 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
 
                 <h2 className="card-title card-title-editorial">{nota.titulo}</h2>
                 <p className="card-desc">{cleanExcerpt}</p>
+                <div
+                  className="card-footnote"
+                  style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.45rem" }}
+                >
+                  {nota.autor && <span>{nota.autor}</span>}
+                  {nota.autor && <span aria-hidden="true">·</span>}
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
+                    <Clock size={13} aria-hidden="true" />
+                    {lecturaMin} min de lectura
+                    {palabras > 0 ? ` (${palabras} palabras)` : ""}
+                  </span>
+                </div>
 
                 <div className="card-actions">
                   <Link to={`/nota/${nota.id}`} className="btn-primary">
@@ -285,6 +351,7 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
                     </div>
                     <h3 className="card-title">{r.titulo}</h3>
                     <p className="card-desc">{r.descripcion}</p>
+                    {r.acceso && <div className="card-footnote">{r.acceso}</div>}
                     <div className="card-actions">
                       <a
                         href={r.url}
@@ -336,15 +403,39 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
 
           {academico.length > 0 && (
             <section aria-labelledby="openalex-heading" style={{ marginTop: "2.25rem" }}>
-              <h2 id="openalex-heading" className="section-heading">
-                Radar Académico Automatizado (OpenAlex)
-              </h2>
-              <p className="section-sub">
-                Indexación reciente de artículos abiertos vinculados a gestión y políticas en el
-                Perú.
-              </p>
+              <div className="section-head-bar">
+                <div>
+                  <h2 id="openalex-heading" className="section-heading">
+                    Radar Académico Automatizado (OpenAlex · {academico.length})
+                  </h2>
+                  <p className="section-sub">
+                    Indexación reciente de artículos abiertos vinculados a gestión y políticas en el
+                    Perú.
+                  </p>
+                </div>
+                {academico.length > 6 && (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    aria-expanded={showAllAcademico}
+                    onClick={() => setShowAllAcademico((prev) => !prev)}
+                  >
+                    {showAllAcademico ? (
+                      <>
+                        Mostrar menos
+                        <ChevronUp size={15} aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        Ver todos ({academico.length})
+                        <ChevronDown size={15} aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
               <div className="grid-cards">
-                {academico.slice(0, 6).map((a) => {
+                {visibleAcademico.map((a) => {
                   const sourceLabel =
                     a.autores ||
                     (a.fuente && a.fuente.toLowerCase() !== "openalex" ? a.fuente : "");
@@ -379,64 +470,174 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
       )}
 
       {tab === "congresos" && (
-        <div className="grid-2">
-          <section>
-            <h2 className="section-heading">Memorias de Congresos ({memorias.length})</h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-              {memorias.map((m) => (
-                <article key={m.id} className="apoc-card apoc-card--interactive accent-blue">
-                  <div className="card-meta-row">
-                    <span className="badge">{m.tipo}</span>
-                    <span className="badge badge-gold">{m.alcance}</span>
-                  </div>
-                  <div className="card-inst">{m.institucion}</div>
-                  <h3 className="card-title">{m.titulo}</h3>
-                  <p className="card-desc">{m.descripcion}</p>
-                  <div className="card-actions">
-                    <a
-                      href={m.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-quiet"
-                    >
-                      Consultar memorias
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+        <>
+          {eventosAlertas.length > 0 && (
+            <section aria-labelledby="convocatorias-alertas-heading" style={{ marginBottom: "2rem" }}>
+              <h2 id="convocatorias-alertas-heading" className="section-heading">
+                Novedades y Convocatorias ({eventosAlertas.length})
+              </h2>
+              <p className="section-sub">
+                Seguimiento automatizado de anuncios académicos, coloquios y llamados a ponencias.
+              </p>
+              <div className="grid-cards">
+                {eventosAlertas.map((alerta) => (
+                  <article key={alerta.id} className="apoc-card apoc-card--interactive accent-gold">
+                    <div className="card-meta-row">
+                      <span className="badge badge-gold">{alerta.fuente || "Convocatoria"}</span>
+                      {alerta.fecha_iso && (
+                        <span className="badge badge-mono">
+                          {formatHumanDate(alerta.fecha_iso)}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="card-title">{alerta.titulo}</h3>
+                    <div className="card-actions">
+                      <a
+                        href={alerta.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
+                      >
+                        Ver novedad
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
-          <section>
-            <h2 className="section-heading">Congresos y Convocatorias ({eventos.length})</h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-              {eventos.map((ev) => (
-                <article key={ev.id} className="apoc-card apoc-card--interactive accent-green">
-                  <div className="card-meta-row">
-                    <span className="badge badge-green">{ev.tipo}</span>
-                    {ev.fecha_limite && (
-                      <span className="badge badge-mono">{ev.fecha_limite}</span>
-                    )}
+          <div className="grid-2">
+            <section>
+              <h2 className="section-heading">Memorias de Congresos ({memorias.length})</h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                {memorias.map((m) => (
+                  <article key={m.id} className="apoc-card apoc-card--interactive accent-blue">
+                    <div className="card-meta-row">
+                      <span className="badge">{m.tipo}</span>
+                      <span className="badge badge-gold">{m.alcance}</span>
+                    </div>
+                    <div className="card-inst">{m.institucion}</div>
+                    <h3 className="card-title">{m.titulo}</h3>
+                    <p className="card-desc">{m.descripcion}</p>
+                    <div className="card-actions">
+                      <a
+                        href={m.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-quiet"
+                      >
+                        Consultar memorias
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <h2 className="section-heading">
+                Congresos y Convocatorias ({filteredEventos.length})
+              </h2>
+
+              <div className="filters-panel" style={{ marginBottom: "1rem" }}>
+                <div className="filter-controls-row">
+                  <div className="field-group">
+                    <label htmlFor="eventos-search-input" className="field-label">
+                      Buscar por temática o congreso
+                    </label>
+                    <input
+                      id="eventos-search-input"
+                      type="search"
+                      className="input-field"
+                      value={qEv}
+                      onChange={(e) => updateParam("q_ev", e.target.value)}
+                      placeholder="CLAD, ALACIP, SIEP, gobernanza…"
+                    />
                   </div>
-                  <h3 className="card-title">{ev.titulo}</h3>
-                  <p className="card-desc">{ev.descripcion}</p>
-                  <div className="card-actions">
-                    <a
-                      href={ev.enlace}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-quiet"
+                  <div className="field-group">
+                    <label htmlFor="eventos-tipo-select" className="field-label">
+                      Categoría
+                    </label>
+                    <select
+                      id="eventos-tipo-select"
+                      className="select-field"
+                      value={tipoEv}
+                      onChange={(e) =>
+                        updateParam("tipo_ev", e.target.value === "Todos" ? "" : e.target.value)
+                      }
                     >
-                      Ver convocatoria
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
+                      {eventoTipos.map((t) => (
+                        <option key={t} value={t}>
+                          {t === "Todos"
+                            ? "Todas las categorías"
+                            : t.charAt(0).toUpperCase() + t.slice(1)}
+                        </option>
+                      ))}
+                    </select>
                   </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        </div>
+                  {(qEv || tipoEv !== "Todos") && (
+                    <div>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={() => setSearchParams({ tab: "congresos" }, { replace: true })}
+                      >
+                        <RotateCcw size={14} aria-hidden="true" />
+                        Limpiar filtros
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {filteredEventos.length === 0 ? (
+                <EmptyFilterState
+                  title="No hay congresos o convocatorias con ese filtro"
+                  onReset={() => setSearchParams({ tab: "congresos" }, { replace: true })}
+                />
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                  {filteredEventos.map((ev) => {
+                    const isContinua = isContinuousDeadline(ev.fecha_limite);
+                    return (
+                      <article key={ev.id} className="apoc-card apoc-card--interactive accent-green">
+                        <div className="card-meta-row">
+                          <span className="badge badge-blue">{ev.tipo}</span>
+                          {ev.fecha_limite && (
+                            <span
+                              className={`badge ${
+                                isContinua ? "badge-green" : "badge-gold badge-mono"
+                              }`}
+                            >
+                              {ev.fecha_limite}
+                            </span>
+                          )}
+                        </div>
+                        {ev.tematica && <div className="card-inst">{ev.tematica}</div>}
+                        <h3 className="card-title">{ev.titulo}</h3>
+                        <p className="card-desc">{ev.descripcion}</p>
+                        <div className="card-actions">
+                          <a
+                            href={ev.enlace}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-quiet"
+                          >
+                            Ver convocatoria
+                            <ExternalLink size={14} aria-hidden="true" />
+                          </a>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </div>
+        </>
       )}
     </div>
   );

@@ -2164,6 +2164,160 @@ textarea::placeholder {
 }
 
 /* ==========================================================================
+   SOBRE APOCUNA: REFERENCIAS APA, MANUAL OPERATIVO Y LEYENDA DE ETIQUETAS
+   ========================================================================== */
+
+.sobre-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sobre-prose {
+  max-width: var(--measure-read);
+  font-size: 0.94rem;
+  line-height: 1.64;
+  color: var(--text-body);
+}
+
+.sobre-prose p {
+  margin: 0.55rem 0 0;
+  text-wrap: pretty;
+}
+
+.sobre-prose p:first-child {
+  margin-top: 0;
+}
+
+.sobre-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.sobre-refs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.15rem;
+  margin-top: 0.85rem;
+}
+
+.sobre-ref-item {
+  padding: 0.7rem 0.9rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border-subtle);
+  border-left: 3px solid var(--kene-blue);
+  border-radius: var(--radius-sm);
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+.sobre-ref-author {
+  color: var(--text-title);
+  font-weight: 700;
+}
+
+.sobre-contact-list {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sobre-contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--text-body);
+}
+
+.sobre-contact-icon {
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.sobre-kbd-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.sobre-kbd-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.sobre-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.44rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-title);
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border-ui);
+  border-radius: var(--radius-sm);
+}
+
+.sobre-module-foot {
+  margin-top: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--surface-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sobre-legend-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.sobre-legend-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.92fr) minmax(0, 1.38fr);
+  gap: 0.6rem 0.95rem;
+  align-items: start;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--surface-border-subtle);
+}
+
+.sobre-legend-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sobre-legend-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sobre-legend-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
    BREAKPOINTS RESPONSIVOS (1200 / 960 / 640 / 320)
    ========================================================================== */
 
@@ -2229,6 +2383,9 @@ textarea::placeholder {
   .read-layout {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+  .sobre-refs-grid {
+    grid-template-columns: 1fr;
   }
   .read-rail {
     position: static;
@@ -2301,7 +2458,8 @@ textarea::placeholder {
   .grid-2,
   .grid-3,
   .grid-cards,
-  .filter-controls-row {
+  .filter-controls-row,
+  .sobre-legend-row {
     grid-template-columns: 1fr;
   }
   .tab-btn {

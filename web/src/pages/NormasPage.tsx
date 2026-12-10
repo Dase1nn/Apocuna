@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
+  AlertTriangle,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -20,6 +21,74 @@ interface Props {
 
 const PAGE_SIZE = 25;
 
+const AXIS_OPTIONS: Array<{ key: string; label: string }> = [
+  { key: "polity", label: "Polity (Estado)" },
+  { key: "policy", label: "Policy (Política pública)" },
+  { key: "mixto", label: "Mixto" },
+  { key: "otro", label: "Otro" },
+];
+
+function normalizeEjeKey(eje?: string): string {
+  const norm = (eje || "").trim().toLowerCase();
+  if (norm === "polity" || norm === "policy" || norm === "mixto" || norm === "otro") {
+    return norm;
+  }
+  return "otro";
+}
+
+function getEjeMeta(eje?: string): { label: string; badgeClass: string; accentClass: string } {
+  const key = normalizeEjeKey(eje);
+  if (key === "policy") {
+    return { label: "Policy", badgeClass: "badge-green", accentClass: "accent-green" };
+  }
+  if (key === "polity") {
+    return { label: "Polity", badgeClass: "badge-blue", accentClass: "accent-blue" };
+  }
+  if (key === "mixto") {
+    return { label: "Mixto", badgeClass: "badge-gold", accentClass: "accent-gold" };
+  }
+  return { label: "Otro", badgeClass: "badge-neutral", accentClass: "accent-pink" };
+}
+
+function getEditorialStatus(estado?: string): { label: string; badgeClass: string } {
+  const norm = (estado || "").trim().toLowerCase();
+  if (norm === "revisado por persona" || norm === "revisado") {
+    return { label: "Revisado", badgeClass: "badge-green" };
+  }
+  if (norm === "borrador ia") {
+    return { label: "Borrador IA", badgeClass: "badge-gold" };
+  }
+  return { label: "Radar sin IA", badgeClass: "badge-blue" };
+}
+
+function extractPipelineAlert(
+  estadoPipeline?: Record<string, unknown>
+): { estado: string; ultimoIntento?: string; detalle?: string } | null {
+  if (!estadoPipeline || typeof estadoPipeline !== "object") return null;
+  const fuentes = estadoPipeline.fuentes as Record<string, unknown> | undefined;
+  const diario =
+    (fuentes && typeof fuentes === "object"
+      ? (fuentes.normas_diario as Record<string, unknown> | undefined)
+      : undefined) ||
+    (estadoPipeline.normas_diario as Record<string, unknown> | undefined);
+
+  if (!diario || typeof diario !== "object") return null;
+  const rawEstado = typeof diario.ultimo_estado === "string" ? diario.ultimo_estado.trim() : "";
+  const lower = rawEstado.toLowerCase();
+  if (!lower || lower === "ok" || lower === "activo" || lower === "listo" || lower === "success") {
+    return null;
+  }
+  const ultimoIntento =
+    typeof diario.ultimo_intento === "string" ? diario.ultimo_intento.trim() : undefined;
+  const detalle =
+    typeof diario.mensaje === "string"
+      ? diario.mensaje.trim()
+      : typeof diario.error === "string"
+      ? diario.error.trim()
+      : undefined;
+  return { estado: rawEstado, ultimoIntento, detalle };
+}
+
 export const NormasPage: React.FC<Props> = ({ bundle }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [showFlow, setShowFlow] = useState(false);
@@ -31,6 +100,9 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
   const rawAxes = searchParams.get("ejes") || "";
   const selectedMonth = searchParams.get("mes") || searchParams.get("meses") || "";
   const selectedEntity = searchParams.get("entidad") || searchParams.get("entidades") || "";
+  const selectedPolitica = searchParams.get("politica") || "";
+  const selectedSubtema = searchParams.get("subtema") || "";
+  const includeLowPriority = searchParams.get("baja") !== "0";
 
   const selectedAxes = useMemo(
     () => rawAxes.split(",").filter(Boolean),
@@ -39,6 +111,10 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
 
   const oficiales = bundle.live_feeds?.normas_oficiales || [];
   const prensa = bundle.live_feeds?.normas_prensa || [];
+  const pipelineAlert = useMemo(
+    () => extractPipelineAlert(bundle.meta?.estado_pipeline),
+    [bundle.meta?.estado_pipeline]
+  );
 
   const politicasMap = useMemo(() => {
     const map: Record<string, string> = {};
@@ -67,6 +143,33 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
       .map(([name, count]) => ({ name, label: formatEntityName(name), count }));
   }, [oficiales]);
 
+  const subtemas = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const n of oficiales) {
+      const sub = (n.subtema || "").trim();
+      if (sub) counts[sub] = (counts[sub] || 0) + 1;
+    }
+    return Object.entries(counts)
+      .sort((a, b) => a[0].localeCompare(b[0], "es"))
+      .map(([name, count]) => ({ name, count }));
+  }, [oficiales]);
+
+  const presentPoliticas = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const n of oficiales) {
+      const seen = new Set<string>();
+      for (const p of n.politica_nacional || []) {
+        if (p.id && p.id !== "ninguna" && !seen.has(p.id)) {
+          seen.add(p.id);
+          counts[p.id] = (counts[p.id] || 0) + 1;
+        }
+      }
+    }
+    return Object.entries(counts)
+      .sort((a, b) => (politicasMap[a[0]] || a[0]).localeCompare(politicasMap[b[0]] || b[0], "es"))
+      .map(([id, count]) => ({ id, label: politicasMap[id] || id, count }));
+  }, [oficiales, politicasMap]);
+
   const updateParam = (key: string, val: string) => {
     const next = new URLSearchParams(searchParams);
     if (key === "mes") next.delete("meses");
@@ -89,12 +192,23 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
     setSearchParams(tab === "prensa" ? { tab: "prensa" } : {}, { replace: true });
   };
 
-  const hasFilters = Boolean(q || selectedAxes.length > 0 || selectedMonth || selectedEntity);
+  const hasFilters = Boolean(
+    q ||
+      selectedAxes.length > 0 ||
+      selectedMonth ||
+      selectedEntity ||
+      selectedPolitica ||
+      selectedSubtema ||
+      !includeLowPriority
+  );
 
   const filteredOficiales = useMemo(() => {
     const qNorm = normalizeText(q);
     return oficiales.filter((n) => {
-      if (selectedAxes.length > 0 && !selectedAxes.includes((n.eje || "").toLowerCase())) {
+      if (!includeLowPriority && n.prioridad === "baja prioridad") {
+        return false;
+      }
+      if (selectedAxes.length > 0 && !selectedAxes.includes(normalizeEjeKey(n.eje))) {
         return false;
       }
       if (selectedMonth) {
@@ -105,6 +219,19 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
         const entList = selectedEntity.split("|");
         if (!entList.includes(n.entidad || "")) return false;
       }
+      if (selectedSubtema && (n.subtema || "").trim() !== selectedSubtema) {
+        return false;
+      }
+      if (selectedPolitica) {
+        const pids = (n.politica_nacional || [])
+          .map((p) => p.id)
+          .filter((id): id is string => Boolean(id && id !== "ninguna"));
+        if (selectedPolitica === "__CON_ALINEACION__") {
+          if (pids.length === 0) return false;
+        } else if (!pids.includes(selectedPolitica)) {
+          return false;
+        }
+      }
       if (qNorm) {
         const blob = normalizeText(
           `${n.numero_raw || ""} ${n.tipo || ""} ${n.entidad || ""} ${n.sumilla || ""} ${n.que_dispone || ""} ${n.subtema || ""}`
@@ -113,7 +240,16 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
       }
       return true;
     });
-  }, [oficiales, selectedAxes, selectedMonth, selectedEntity, q]);
+  }, [
+    oficiales,
+    includeLowPriority,
+    selectedAxes,
+    selectedMonth,
+    selectedEntity,
+    selectedSubtema,
+    selectedPolitica,
+    q,
+  ]);
 
   const filteredPrensa = useMemo(() => {
     const qNorm = normalizeText(q);
@@ -205,6 +341,25 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
           </div>
         )}
       </header>
+
+      {pipelineAlert && (
+        <div
+          className="panel panel-body accent-gold"
+          role="status"
+          aria-live="polite"
+          style={{ marginBottom: "1rem", display: "flex", gap: "0.75rem", alignItems: "flex-start" }}
+        >
+          <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: "0.15rem" }} aria-hidden="true" />
+          <p className="card-desc" style={{ margin: 0 }}>
+            <strong>
+              Incidencia en el último ciclo del radar diario ({pipelineAlert.estado}
+              {pipelineAlert.ultimoIntento ? ` · ${pipelineAlert.ultimoIntento}` : ""}).
+            </strong>{" "}
+            No se publicaron fichas fallidas; se muestran los registros validados previos.
+            {pipelineAlert.detalle ? ` Detalle: ${pipelineAlert.detalle}` : ""}
+          </p>
+        </div>
+      )}
 
       <div className="tabs-toolbar">
         <div className="tabs-bar" role="tablist" aria-label="Fuentes del radar normativo">
@@ -309,6 +464,45 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                   ))}
                 </select>
               </div>
+
+              <div className="field-group">
+                <label htmlFor="normas-subtema-select" className="field-label">
+                  Subtema
+                </label>
+                <select
+                  id="normas-subtema-select"
+                  className="select-field"
+                  value={selectedSubtema}
+                  onChange={(e) => updateParam("subtema", e.target.value)}
+                >
+                  <option value="">Todos los subtemas ({subtemas.length})</option>
+                  {subtemas.map((sub) => (
+                    <option key={sub.name} value={sub.name}>
+                      {sub.name} ({sub.count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="normas-politica-select" className="field-label">
+                  Política Nacional CEPLAN
+                </label>
+                <select
+                  id="normas-politica-select"
+                  className="select-field"
+                  value={selectedPolitica}
+                  onChange={(e) => updateParam("politica", e.target.value)}
+                >
+                  <option value="">Todas las políticas</option>
+                  <option value="__CON_ALINEACION__">Solo con alineación detectada</option>
+                  {presentPoliticas.map((pol) => (
+                    <option key={pol.id} value={pol.id}>
+                      {pol.label} ({pol.count})
+                    </option>
+                  ))}
+                </select>
+              </div>
             </>
           )}
         </div>
@@ -316,22 +510,40 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
         {tab === "oficial" && (
           <div className="filter-chips-row">
             <span className="filter-chips-label">Eje temático:</span>
-            <button
-              type="button"
-              className={`filter-chip ${selectedAxes.includes("polity") ? "selected" : ""}`}
-              aria-pressed={selectedAxes.includes("polity")}
-              onClick={() => toggleAxis("polity")}
+            {AXIS_OPTIONS.map((axis) => {
+              const selected = selectedAxes.includes(axis.key);
+              return (
+                <button
+                  key={axis.key}
+                  type="button"
+                  className={`filter-chip ${selected ? "selected" : ""}`}
+                  aria-pressed={selected}
+                  onClick={() => toggleAxis(axis.key)}
+                >
+                  {axis.label}
+                </button>
+              );
+            })}
+
+            <label
+              htmlFor="normas-low-priority-toggle"
+              className="filter-chips-label"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.45rem",
+                cursor: "pointer",
+                marginLeft: "0.35rem",
+              }}
             >
-              Polity (Estado)
-            </button>
-            <button
-              type="button"
-              className={`filter-chip ${selectedAxes.includes("policy") ? "selected" : ""}`}
-              aria-pressed={selectedAxes.includes("policy")}
-              onClick={() => toggleAxis("policy")}
-            >
-              Policy (Política pública)
-            </button>
+              <input
+                id="normas-low-priority-toggle"
+                type="checkbox"
+                checked={includeLowPriority}
+                onChange={(e) => updateParam("baja", e.target.checked ? "" : "0")}
+              />
+              <span>Incluir transferencias de baja prioridad</span>
+            </label>
 
             {hasFilters && (
               <button
@@ -388,7 +600,9 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                       const pns = (n.politica_nacional || []).filter(
                         (p) => p.id && p.id !== "ninguna"
                       );
-                      const isPolicy = (n.eje || "").toLowerCase() === "policy";
+                      const ejeMeta = getEjeMeta(n.eje);
+                      const statusMeta = getEditorialStatus(n.estado);
+                      const isLowPriority = n.prioridad === "baja prioridad";
                       const detailHref = `/norma/${n.id}${
                         backQuery ? `?from=${encodeURIComponent(backQuery)}` : ""
                       }`;
@@ -398,9 +612,14 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                             {formatHumanDate(n.fecha_publicacion || n.fecha)}
                           </td>
                           <td data-label="Eje">
-                            <span className={`badge ${isPolicy ? "badge-green" : "badge-blue"}`}>
-                              {isPolicy ? "Policy" : "Polity"}
-                            </span>
+                            <div className="badge-group">
+                              <span className={`badge ${ejeMeta.badgeClass}`}>
+                                {ejeMeta.label}
+                              </span>
+                              <span className={`badge ${statusMeta.badgeClass}`}>
+                                {statusMeta.label}
+                              </span>
+                            </div>
                           </td>
                           <td data-label="Norma">
                             <div className="norma-table-entity">
@@ -410,11 +629,16 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                               {n.tipo} {n.numero_raw || n.numero}
                             </Link>
                             {n.sumilla && <p className="norma-table-sumilla">{n.sumilla}</p>}
-                            {pns.length > 0 && (
-                              <div style={{ marginTop: "0.45rem" }}>
-                                <span className="badge badge-gold">
-                                  CEPLAN: {politicasMap[pns[0].id] || pns[0].id}
-                                </span>
+                            {(pns.length > 0 || isLowPriority) && (
+                              <div className="badge-group" style={{ marginTop: "0.45rem" }}>
+                                {pns.length > 0 && (
+                                  <span className="badge badge-gold">
+                                    CEPLAN: {politicasMap[pns[0].id] || pns[0].id}
+                                  </span>
+                                )}
+                                {isLowPriority && (
+                                  <span className="badge badge-neutral">Baja prioridad</span>
+                                )}
                               </div>
                             )}
                           </td>
@@ -449,21 +673,26 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                   const pns = (n.politica_nacional || []).filter(
                     (p) => p.id && p.id !== "ninguna"
                   );
-                  const isPolicy = (n.eje || "").toLowerCase() === "policy";
+                  const ejeMeta = getEjeMeta(n.eje);
+                  const statusMeta = getEditorialStatus(n.estado);
+                  const isLowPriority = n.prioridad === "baja prioridad";
                   const detailHref = `/norma/${n.id}${
                     backQuery ? `?from=${encodeURIComponent(backQuery)}` : ""
                   }`;
                   return (
                     <article
                       key={n.id}
-                      className={`apoc-card apoc-card--interactive ${
-                        isPolicy ? "accent-green" : "accent-blue"
-                      }`}
+                      className={`apoc-card apoc-card--interactive ${ejeMeta.accentClass}`}
                     >
                       <div className="card-meta-row">
-                        <span className={`badge ${isPolicy ? "badge-green" : "badge-blue"}`}>
-                          {isPolicy ? "Policy" : "Polity"}
-                        </span>
+                        <div className="badge-group">
+                          <span className={`badge ${ejeMeta.badgeClass}`}>
+                            {ejeMeta.label}
+                          </span>
+                          <span className={`badge ${statusMeta.badgeClass}`}>
+                            {statusMeta.label}
+                          </span>
+                        </div>
                         <span className="badge badge-mono">
                           {formatHumanDate(n.fecha_publicacion || n.fecha)}
                         </span>
@@ -473,10 +702,17 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                         {n.tipo} {n.numero_raw || n.numero}
                       </h2>
                       <p className="card-desc">{n.sumilla}</p>
-                      {pns.length > 0 && (
-                        <span className="badge badge-gold">
-                          CEPLAN: {politicasMap[pns[0].id] || pns[0].id}
-                        </span>
+                      {(pns.length > 0 || isLowPriority) && (
+                        <div className="badge-group">
+                          {pns.length > 0 && (
+                            <span className="badge badge-gold">
+                              CEPLAN: {politicasMap[pns[0].id] || pns[0].id}
+                            </span>
+                          )}
+                          {isLowPriority && (
+                            <span className="badge badge-neutral">Baja prioridad</span>
+                          )}
+                        </div>
                       )}
                       <div className="card-actions">
                         <Link to={detailHref} className="btn-secondary">

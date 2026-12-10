@@ -1,11 +1,16 @@
 import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ExternalLink, FileText, LayoutGrid, List, RotateCcw } from "lucide-react";
-import type { ApocunaBundle } from "../types/apocuna";
+import type { ApocunaBundle, FenImpactCard } from "../types/apocuna";
 import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+
+type FenImpactExtended = FenImpactCard & {
+  url_secundaria?: string;
+  label_secundaria?: string;
+};
 
 interface Props {
   bundle: ApocunaBundle;
@@ -22,6 +27,10 @@ const HERO_VISORS = [
     metricas: ["GOES-19 Banda 13 IR", "Tope nuboso (°C)", "Precipitación 24 h", "Quebradas"],
     url: "https://www.senamhi.gob.pe/?p=satelites-goes19",
     btn: "Abrir GOES-19 SENAMHI",
+    enlaces_secundarios: [
+      { label: "Avisos Meteorológicos", url: "https://www.senamhi.gob.pe/?p=avisos-meteorologicos" },
+      { label: "Monitoreo Hidrológico", url: "https://www.senamhi.gob.pe/?p=monitoreo-hidrologico" },
+    ],
   },
   {
     entidad: "Windy · ECMWF / GFS",
@@ -33,6 +42,7 @@ const HERO_VISORS = [
     metricas: ["Modelo ECMWF", "Modelo GFS NOAA", "Anomalía SST", "Lluvias"],
     url: "https://www.windy.com/-9.190/-75.015?temp,-9.190,-75.015,5",
     btn: "Abrir mapa Windy",
+    enlaces_secundarios: [] as Array<{ label: string; url: string }>,
   },
   {
     entidad: "ENFEN · IMARPE · NOAA",
@@ -44,6 +54,12 @@ const HERO_VISORS = [
     metricas: ["Índice ICEN / ONI", "Región Niño 1+2", "Región Niño 3.4", "Ondas Kelvin"],
     url: "https://enfen.imarpe.gob.pe/",
     btn: "Portal oficial ENFEN",
+    enlaces_secundarios: [
+      {
+        label: "NOAA ENSO Diagnostic",
+        url: "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/",
+      },
+    ],
   },
   {
     entidad: "SUNASS · CAMI Yaku",
@@ -55,6 +71,9 @@ const HERO_VISORS = [
     metricas: ["Cuencas aportantes", "50 EPS", "Turbidez", "Continuidad"],
     url: "https://www.gob.pe/institucion/sunass/campa%C3%B1as/21633-cami-yaku",
     btn: "Abrir CAMI Yaku",
+    enlaces_secundarios: [
+      { label: "Portal Institucional SUNASS", url: "https://www.gob.pe/sunass" },
+    ],
   },
 ];
 
@@ -73,6 +92,10 @@ const SIGRID_VISOR = {
   ],
   url: "https://sigrid.cenepred.gob.pe/sigridv3/",
   btn: "Abrir visor SIGRID v3",
+  enlaces_secundarios: [
+    { label: "INDECI / Reportes COEN", url: "https://www.gob.pe/indeci" },
+    { label: "Portal CENEPRED", url: "https://www.gob.pe/cenepred" },
+  ],
 };
 
 const FEN_KEYWORDS = [
@@ -101,7 +124,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
   const rawCats = searchParams.get("cats") || "";
   const selectedCats = useMemo(() => rawCats.split("|").filter(Boolean), [rawCats]);
 
-  const impactCards = bundle.catalog?.fen_catalogo?.impact_cards || [];
+  const impactCards = (bundle.catalog?.fen_catalogo?.impact_cards || []) as FenImpactExtended[];
   const masterTools = bundle.catalog?.fen_catalogo?.master_tools || [];
   const fichas = bundle.catalog?.fichas_tecnicas || [];
 
@@ -238,6 +261,18 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                     {v.btn}
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>
+                  {v.enlaces_secundarios.map((sec) => (
+                    <a
+                      key={sec.url}
+                      href={sec.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-quiet"
+                    >
+                      {sec.label}
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
               </article>
             ))}
@@ -282,6 +317,18 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                     {SIGRID_VISOR.btn}
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>
+                  {SIGRID_VISOR.enlaces_secundarios.map((sec) => (
+                    <a
+                      key={sec.url}
+                      href={sec.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-quiet"
+                    >
+                      {sec.label}
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -321,6 +368,24 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                   className="btn-secondary"
                 >
                   Reportes COEN / INDECI
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://busquedas.elperuano.pe/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  El Peruano (Normas)
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.gob.pe/anin"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  ANIN (Infraestructura)
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
@@ -418,6 +483,15 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                     </div>
                     <h3 className="card-title">{c.titulo}</h3>
                     <p className="card-desc">{c.descripcion}</p>
+                    {c.indicadores && c.indicadores.length > 0 && (
+                      <div className="badge-group">
+                        {c.indicadores.map((ind) => (
+                          <span key={ind} className="badge">
+                            {ind}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <div className="card-actions">
                       <a
                         href={c.url}
@@ -433,6 +507,17 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                           <FileText size={14} aria-hidden="true" />
                           Ficha técnica
                         </Link>
+                      )}
+                      {c.url_secundaria && (
+                        <a
+                          href={c.url_secundaria}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-quiet"
+                        >
+                          {c.label_secundaria || "Portal adicional"}
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
                       )}
                     </div>
                   </article>

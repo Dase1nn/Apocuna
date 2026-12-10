@@ -23,9 +23,11 @@ import {
 import type { ApocunaBundle, ThemeMode } from "../types/apocuna";
 import {
   PERU_ACRONYMS,
+  getSearchModuleGroup,
   normalizeText,
   searchApocunaGlobal,
   type SearchHit,
+  type SearchModuleFilter,
 } from "../lib/searchEngine";
 import { formatSyncTimestamp } from "../lib/formatters";
 
@@ -45,6 +47,17 @@ const QUICK_SEARCH_CHIPS = [
   "Gasto público",
   "Pobreza",
 ];
+
+const SEARCH_MODULE_PILLS: { id: SearchModuleFilter; label: string }[] = [
+  { id: "todos", label: "Todos" },
+  { id: "normas", label: "Normas" },
+  { id: "datos", label: "Datos" },
+  { id: "biblioteca", label: "Biblioteca" },
+  { id: "escuela", label: "Escuela" },
+  { id: "fen", label: "FEN" },
+];
+
+const INITIAL_SEARCH_VISIBLE = 20;
 
 interface NavSubItem {
   to: string;
@@ -196,6 +209,8 @@ export const Layout: React.FC<LayoutProps> = ({
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchModuleFilter, setSearchModuleFilter] = useState<SearchModuleFilter>("todos");
+  const [visibleLimit, setVisibleLimit] = useState(INITIAL_SEARCH_VISIBLE);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [glossaryQuery, setGlossaryQuery] = useState("");
@@ -385,18 +400,46 @@ export const Layout: React.FC<LayoutProps> = ({
     }
   }, [drawerOpen, glossaryOpen]);
 
-  const hits = useMemo(() => {
+  const allHits = useMemo(() => {
     if (!deferredQuery.trim()) return [];
-    return searchApocunaGlobal(bundle, deferredQuery, 20);
+    return searchApocunaGlobal(bundle, deferredQuery, Infinity);
   }, [bundle, deferredQuery]);
 
+  const moduleCounts = useMemo(() => {
+    const counts: Record<SearchModuleFilter, number> = {
+      todos: allHits.length,
+      normas: 0,
+      datos: 0,
+      biblioteca: 0,
+      escuela: 0,
+      fen: 0,
+    };
+    for (const h of allHits) {
+      const grp = getSearchModuleGroup(h.module);
+      if (grp !== "otros") {
+        counts[grp] += 1;
+      }
+    }
+    return counts;
+  }, [allHits]);
+
+  const filteredHits = useMemo(() => {
+    if (searchModuleFilter === "todos") return allHits;
+    return allHits.filter((h) => getSearchModuleGroup(h.module) === searchModuleFilter);
+  }, [allHits, searchModuleFilter]);
+
+  const visibleHits = useMemo(
+    () => filteredHits.slice(0, visibleLimit),
+    [filteredHits, visibleLimit]
+  );
+
   const directHits = useMemo(
-    () => hits.filter((h) => h.matchType === "directo"),
-    [hits]
+    () => visibleHits.filter((h) => h.matchType === "directo"),
+    [visibleHits]
   );
   const associatedHits = useMemo(
-    () => hits.filter((h) => h.matchType === "asociado"),
-    [hits]
+    () => visibleHits.filter((h) => h.matchType === "asociado"),
+    [visibleHits]
   );
 
   const orderedHits = useMemo(
@@ -406,7 +449,14 @@ export const Layout: React.FC<LayoutProps> = ({
 
   useEffect(() => {
     setActiveIndex(-1);
+    setSearchModuleFilter("todos");
+    setVisibleLimit(INITIAL_SEARCH_VISIBLE);
   }, [deferredQuery]);
+
+  useEffect(() => {
+    setActiveIndex(-1);
+    setVisibleLimit(INITIAL_SEARCH_VISIBLE);
+  }, [searchModuleFilter]);
 
   const filteredAcronyms = useMemo(() => {
     const qNorm = normalizeText(glossaryQuery);
@@ -713,8 +763,8 @@ export const Layout: React.FC<LayoutProps> = ({
 
               <div className="sr-only" aria-live="polite">
                 {searchOpen && deferredQuery.trim()
-                  ? orderedHits.length > 0
-                    ? `${orderedHits.length} resultados para ${deferredQuery}`
+                  ? filteredHits.length > 0
+                    ? `${filteredHits.length} resultados para ${deferredQuery}`
                     : `Sin resultados para ${deferredQuery}`
                   : ""}
               </div>
@@ -748,7 +798,7 @@ export const Layout: React.FC<LayoutProps> = ({
                         ))}
                       </div>
                     </div>
-                  ) : orderedHits.length === 0 ? (
+                  ) : allHits.length === 0 ? (
                     <div className="search-suggestions-panel">
                       <p className="search-suggestions-hint">
                         No encontramos coincidencias directas ni asociadas para «{deferredQuery}».
@@ -769,25 +819,134 @@ export const Layout: React.FC<LayoutProps> = ({
                     </div>
                   ) : (
                     <>
-                      {directHits.length > 0 && (
-                        <div>
-                          <div className="search-group-header">
-                            <span>Coincidencias directas</span>
-                            <span>{directHits.length}</span>
-                          </div>
-                          {directHits.map((hit, idx) => renderHitRow(hit, idx))}
-                        </div>
-                      )}
-                      {associatedHits.length > 0 && (
-                        <div>
-                          <div className="search-group-header search-group-header--asociado">
-                            <span>Recursos temáticamente asociados</span>
-                            <span>{associatedHits.length}</span>
-                          </div>
-                          {associatedHits.map((hit, idx) =>
-                            renderHitRow(hit, directHits.length + idx)
+                      <div
+                        style={{
+                          padding: "0.6rem 0.9rem",
+                          borderBottom: "1px solid var(--surface-border-subtle)",
+                          background: "var(--surface-tint)",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "0.45rem",
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            flexWrap: "wrap",
+                            gap: "0.4rem",
+                            fontSize: "0.78rem",
+                            color: "var(--text-muted)",
+                          }}
+                        >
+                          <span>
+                            Mostrando <strong>{orderedHits.length}</strong> de{" "}
+                            <strong>{filteredHits.length}</strong>{" "}
+                            {filteredHits.length === 1 ? "resultado" : "resultados"}
+                            {searchModuleFilter !== "todos" && ` (${allHits.length} en total)`}
+                          </span>
+                          {searchModuleFilter !== "todos" && (
+                            <button
+                              type="button"
+                              className="btn-quiet"
+                              style={{ minHeight: "26px", padding: "0.1rem 0.45rem", fontSize: "0.76rem" }}
+                              onClick={() => setSearchModuleFilter("todos")}
+                            >
+                              Ver todos los módulos
+                            </button>
                           )}
                         </div>
+                        <div
+                          className="filter-chips-row"
+                          role="group"
+                          aria-label="Filtrar resultados por módulo"
+                        >
+                          {SEARCH_MODULE_PILLS.map((pill) => {
+                            const count = moduleCounts[pill.id];
+                            const selected = searchModuleFilter === pill.id;
+                            return (
+                              <button
+                                key={pill.id}
+                                type="button"
+                                className={`filter-chip ${selected ? "selected" : ""}`}
+                                style={{ minHeight: "30px", padding: "0.2rem 0.55rem", fontSize: "0.76rem" }}
+                                aria-pressed={selected}
+                                disabled={pill.id !== "todos" && count === 0}
+                                onClick={() => setSearchModuleFilter(pill.id)}
+                              >
+                                <span>{pill.label}</span>
+                                <span style={{ opacity: 0.85 }}>({count})</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {orderedHits.length === 0 ? (
+                        <div className="search-suggestions-panel">
+                          <p className="search-suggestions-hint" style={{ marginBottom: 0 }}>
+                            Sin coincidencias en este módulo para «{deferredQuery}». Selecciona{" "}
+                            <strong>Todos</strong> para ver los {allHits.length} resultados.
+                          </p>
+                        </div>
+                      ) : (
+                        <>
+                          {directHits.length > 0 && (
+                            <div>
+                              <div className="search-group-header">
+                                <span>Coincidencias directas</span>
+                                <span>{directHits.length}</span>
+                              </div>
+                              {directHits.map((hit, idx) => renderHitRow(hit, idx))}
+                            </div>
+                          )}
+                          {associatedHits.length > 0 && (
+                            <div>
+                              <div className="search-group-header search-group-header--asociado">
+                                <span>Recursos temáticamente asociados</span>
+                                <span>{associatedHits.length}</span>
+                              </div>
+                              {associatedHits.map((hit, idx) =>
+                                renderHitRow(hit, directHits.length + idx)
+                              )}
+                            </div>
+                          )}
+                          {filteredHits.length > visibleLimit && (
+                            <div
+                              style={{
+                                padding: "0.65rem 0.9rem",
+                                borderTop: "1px solid var(--surface-border-subtle)",
+                                background: "var(--surface-elevated)",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: "0.6rem",
+                                flexWrap: "wrap",
+                              }}
+                            >
+                              <button
+                                type="button"
+                                className="btn-secondary"
+                                style={{ minHeight: "34px", padding: "0.3rem 0.75rem", fontSize: "0.82rem" }}
+                                onClick={() => setVisibleLimit((prev) => prev + INITIAL_SEARCH_VISIBLE)}
+                              >
+                                Mostrar {Math.min(INITIAL_SEARCH_VISIBLE, filteredHits.length - visibleLimit)} más (
+                                {filteredHits.length - visibleLimit} restantes)
+                              </button>
+                              {filteredHits.length - visibleLimit > INITIAL_SEARCH_VISIBLE && (
+                                <button
+                                  type="button"
+                                  className="btn-quiet"
+                                  style={{ minHeight: "34px", fontSize: "0.82rem" }}
+                                  onClick={() => setVisibleLimit(filteredHits.length)}
+                                >
+                                  Ver todos ({filteredHits.length})
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </>
                       )}
                     </>
                   )}

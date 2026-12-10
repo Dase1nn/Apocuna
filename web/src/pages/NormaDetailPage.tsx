@@ -1,12 +1,73 @@
 import React, { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CheckCircle2, ExternalLink, Flag, Info } from "lucide-react";
 import type { ApocunaBundle } from "../types/apocuna";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { CopyButton } from "../components/CopyButton";
 
 interface Props {
   bundle: ApocunaBundle;
+}
+
+function getEditorialStatus(estado?: string): {
+  label: string;
+  badgeClass: string;
+  kind: "revisado" | "ia" | "radar";
+} {
+  const norm = (estado || "").trim().toLowerCase();
+  if (norm === "revisado por persona" || norm === "revisado") {
+    return { label: "Revisado", badgeClass: "badge-green", kind: "revisado" };
+  }
+  if (norm === "borrador ia") {
+    return { label: "Borrador IA", badgeClass: "badge-gold", kind: "ia" };
+  }
+  return { label: "Radar sin IA", badgeClass: "badge-blue", kind: "radar" };
+}
+
+function getEjeMeta(eje?: string): { label: string; badgeClass: string } {
+  const norm = (eje || "").trim().toLowerCase();
+  if (norm === "policy") return { label: "Policy", badgeClass: "badge-green" };
+  if (norm === "polity") return { label: "Polity", badgeClass: "badge-blue" };
+  if (norm === "mixto") return { label: "Mixto", badgeClass: "badge-gold" };
+  return { label: "Otro", badgeClass: "badge-neutral" };
+}
+
+function parseEvidencia(
+  evidencia: unknown
+): { articulo?: string; cita?: string; text?: string } | null {
+  if (!evidencia) return null;
+  if (typeof evidencia === "string") {
+    const trimmed = evidencia.trim();
+    return trimmed ? { text: trimmed } : null;
+  }
+  if (typeof evidencia === "object") {
+    const rec = evidencia as Record<string, unknown>;
+    const articulo =
+      typeof rec.articulo === "string" ? rec.articulo.trim() : "";
+    const cita = typeof rec.cita === "string" ? rec.cita.trim() : "";
+    if (articulo || cita) {
+      return { articulo: articulo || undefined, cita: cita || undefined };
+    }
+  }
+  return null;
+}
+
+function buildReportErrorUrl(
+  normaId: string,
+  normLabel: string,
+  fechaPublicacion?: string,
+  urlOficial?: string
+): string {
+  const title = `Error en ficha de norma: ${normLabel || normaId} (${normaId})`;
+  const body = [
+    `Ficha ID: \`${normaId}\``,
+    `Fecha de publicación: ${fechaPublicacion || "N/D"}`,
+    `Fuente oficial: ${urlOficial || "N/D"}`,
+    "",
+    "Describe brevemente el error detectado:",
+  ].join("\n");
+  const params = new URLSearchParams({ title, body });
+  return `https://github.com/Dase1nn/Apocuna/issues/new?${params.toString()}`;
 }
 
 export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
@@ -45,9 +106,17 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
   }
 
   const pns = (norma.politica_nacional || []).filter((p) => p.id && p.id !== "ninguna");
-  const isPolicy = (norma.eje || "").toLowerCase() === "policy";
+  const ejeMeta = getEjeMeta(norma.eje);
+  const statusMeta = getEditorialStatus(norma.estado);
+  const isLowPriority = norma.prioridad === "baja prioridad";
   const normLabel = `${norma.tipo || ""} ${norma.numero_raw || norma.numero || ""}`.trim();
-  const estado = norma.estado || "Borrador IA";
+  const reportErrorUrl = buildReportErrorUrl(
+    norma.id,
+    normLabel,
+    norma.fecha_publicacion || norma.fecha,
+    norma.url_oficial
+  );
+  const iaDateLabel = formatHumanDate(norma.fecha_ia || norma.fecha_publicacion || norma.fecha);
 
   return (
     <div>
@@ -66,10 +135,9 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
           <span />
         </div>
         <div className="badge-group" style={{ marginBottom: "0.6rem" }}>
-          <span className={`badge ${isPolicy ? "badge-green" : "badge-blue"}`}>
-            {isPolicy ? "Policy" : "Polity"}
-          </span>
-          <span className="badge badge-gold">{estado}</span>
+          <span className={`badge ${ejeMeta.badgeClass}`}>{ejeMeta.label}</span>
+          <span className={`badge ${statusMeta.badgeClass}`}>{statusMeta.label}</span>
+          {isLowPriority && <span className="badge badge-neutral">Baja prioridad</span>}
           {norma.subtema && <span className="badge">{norma.subtema}</span>}
           {norma.fecha_publicacion && (
             <span className="badge badge-mono">{formatHumanDate(norma.fecha_publicacion)}</span>
@@ -84,6 +152,58 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
 
       <div className="read-layout">
         <article className="read-main">
+          {statusMeta.kind === "ia" && (
+            <div
+              className="panel panel-body accent-gold"
+              role="note"
+              aria-label="Aviso de síntesis asistida por inteligencia artificial"
+              style={{ marginBottom: "1.25rem", display: "flex", gap: "0.75rem", alignItems: "flex-start" }}
+            >
+              <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: "0.15rem" }} aria-hidden="true" />
+              <p className="card-desc" style={{ margin: 0 }}>
+                <strong>
+                  Generado con IA
+                  {norma.modelo || iaDateLabel
+                    ? ` (${[norma.modelo, iaDateLabel].filter(Boolean).join(" · ")})`
+                    : ""}
+                  .
+                </strong>{" "}
+                Puede contener errores u omisiones. No constituye texto oficial ni asesoría legal;
+                verifica siempre en la publicación original de El Peruano.
+              </p>
+            </div>
+          )}
+
+          {statusMeta.kind === "radar" && (
+            <div
+              className="panel panel-body accent-blue"
+              role="note"
+              aria-label="Ficha en modo radar determinístico"
+              style={{ marginBottom: "1.25rem", display: "flex", gap: "0.75rem", alignItems: "flex-start" }}
+            >
+              <Info size={18} style={{ flexShrink: 0, marginTop: "0.15rem" }} aria-hidden="true" />
+              <p className="card-desc" style={{ margin: 0 }}>
+                <strong>Modo Radar sin IA.</strong> Esta ficha fue indexada y clasificada de forma
+                determinística desde el cuadernillo oficial, sin síntesis generada por IA.
+              </p>
+            </div>
+          )}
+
+          {statusMeta.kind === "revisado" && (
+            <div
+              className="panel panel-body accent-green"
+              role="note"
+              aria-label="Ficha revisada por persona"
+              style={{ marginBottom: "1.25rem", display: "flex", gap: "0.75rem", alignItems: "flex-start" }}
+            >
+              <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: "0.15rem" }} aria-hidden="true" />
+              <p className="card-desc" style={{ margin: 0 }}>
+                <strong>Versión revisada por persona.</strong> Esta ficha cuenta con verificación
+                editorial humana contrastada contra el boletín oficial.
+              </p>
+            </div>
+          )}
+
           <section className="read-section">
             <h2>¿Qué dispone esta norma?</h2>
             <p className="card-desc" style={{ lineHeight: 1.7 }}>
@@ -152,6 +272,18 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
               </a>
             )}
 
+            <a
+              href={reportErrorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              style={{ width: "100%" }}
+            >
+              <Flag size={14} aria-hidden="true" />
+              Reportar error en esta ficha
+              <ExternalLink size={13} aria-hidden="true" />
+            </a>
+
             <div>
               <div className="field-label" style={{ marginBottom: "0.3rem" }}>
                 Identificador de norma
@@ -176,16 +308,29 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
                 <dd>{formatHumanDate(norma.fecha_publicacion) || "Reciente"}</dd>
               </div>
               <div className="meta-dl-row">
+                <dt>Estado editorial</dt>
+                <dd>{statusMeta.label}</dd>
+              </div>
+              <div className="meta-dl-row">
                 <dt>Alineación CEPLAN</dt>
                 <dd>
                   {pns.length > 0 ? (
-                    pns.map((p, idx) => (
-                      <div key={idx} style={{ marginTop: idx > 0 ? "0.35rem" : 0 }}>
-                        <strong>{politicasMap[p.id] || p.id}</strong>
-                        {p.tipo_alineacion ? ` (${p.tipo_alineacion})` : ""}
-                        {p.evidencia ? `: ${p.evidencia}` : ""}
-                      </div>
-                    ))
+                    pns.map((p, idx) => {
+                      const evid = parseEvidencia(p.evidencia);
+                      return (
+                        <div key={idx} style={{ marginTop: idx > 0 ? "0.45rem" : 0 }}>
+                          <strong>{politicasMap[p.id] || p.id}</strong>
+                          {p.tipo_alineacion ? ` (${p.tipo_alineacion})` : ""}
+                          {evid?.text && <span>: {evid.text}</span>}
+                          {(evid?.articulo || evid?.cita) && (
+                            <div className="card-footnote" style={{ marginTop: "0.2rem" }}>
+                              {evid.articulo && <em>{evid.articulo}: </em>}
+                              {evid.cita && <span>«{evid.cita}»</span>}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
                   ) : (
                     <span>Sin Política Nacional vinculada explícitamente en el texto.</span>
                   )}

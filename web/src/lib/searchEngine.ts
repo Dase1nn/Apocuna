@@ -1,4 +1,31 @@
 import type { ApocunaBundle } from "../types/apocuna";
+import { resolveFichaForItem } from "./dataService";
+
+export type SearchModuleFilter =
+  | "todos"
+  | "normas"
+  | "datos"
+  | "biblioteca"
+  | "escuela"
+  | "fen";
+
+export function getSearchModuleGroup(moduleName: string): SearchModuleFilter | "otros" {
+  const m = normalizeText(moduleName);
+  if (m.includes("norma")) return "normas";
+  if (m.includes("datos") || m.includes("ficha") || m.includes("ceplan") || m.includes("politica")) {
+    return "datos";
+  }
+  if (m.includes("biblioteca") || m.includes("revista") || m.includes("congreso")) {
+    return "biblioteca";
+  }
+  if (m.includes("escuela") || m.includes("lope") || m.includes("beca")) {
+    return "escuela";
+  }
+  if (m.includes("nino") || m.includes("fen")) {
+    return "fen";
+  }
+  return "otros";
+}
 
 export interface SearchHit {
   id: string;
@@ -1377,6 +1404,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
 
   // 3. Cursos y Becas
   for (const c of bundle.catalog.cursos || []) {
+    const descCorta = (c as { descripcion_corta?: string }).descripcion_corta || "";
     pushHit(
       {
         id: `cur_${c.id}`,
@@ -1388,7 +1416,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
         externalUrl: c.url,
       },
       `${c.nombre} ${c.proveedor}`,
-      `${c.tema || ""} ${c.modalidad} ${c.certificacion || ""}`
+      `${descCorta} ${c.tema || ""} ${c.modalidad} ${c.certificacion || ""}`
     );
   }
 
@@ -1428,7 +1456,10 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
   }
 
   // 5. Fichas Técnicas
-  for (const ft of bundle.catalog.fichas_tecnicas || []) {
+  const fichasTecnicas = bundle.catalog.fichas_tecnicas || [];
+  for (const ft of fichasTecnicas) {
+    const modulosPrincipales = (ft.contenido_variables?.modulos_principales || []).join(" ");
+    const varsDesc = ft.contenido_variables?.descripcion || "";
     pushHit(
       {
         id: `ft_${ft.id}`,
@@ -1440,7 +1471,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
         externalUrl: ft.url_oficial,
       },
       `${ft.nombre} ${ft.institucion} ${(ft.aliases || []).join(" ")} ${ft.categoria || ""}`,
-      `${ft.resumen_ejecutivo || ""} ${ft.alcance_cobertura?.llaves_cruce || ""} ${(ft.usos_aplicaciones || []).join(" ")}`,
+      `${ft.resumen_ejecutivo || ""} ${varsDesc} ${modulosPrincipales} ${ft.alcance_cobertura?.llaves_cruce || ""} ${(ft.usos_aplicaciones || []).join(" ")}`,
       3
     );
   }
@@ -1499,6 +1530,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
 
   // 8. Herramientas FEN & Tarjetas de Impacto
   for (const tool of bundle.catalog.fen_catalogo?.master_tools || []) {
+    const ficha = resolveFichaForItem(fichasTecnicas, tool.id, tool.url);
     pushHit(
       {
         id: `fen_${tool.id}`,
@@ -1506,7 +1538,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
         badge: tool.categoria.toUpperCase(),
         title: tool.nombre,
         subtitle: `${tool.institucion} · ${tool.utilidad.slice(0, 100)}`,
-        to: "/fen?tab=catalogo",
+        to: ficha ? `/ficha/${ficha.id}` : "/fen?tab=catalogo",
         externalUrl: tool.url,
       },
       `${tool.nombre} ${tool.institucion} ${tool.categoria}`,
@@ -1516,6 +1548,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
   }
 
   for (const card of bundle.catalog.fen_catalogo?.impact_cards || []) {
+    const ficha = resolveFichaForItem(fichasTecnicas, card.id, card.url);
     pushHit(
       {
         id: `fen_card_${card.id}`,
@@ -1523,7 +1556,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
         badge: `FEN · ${card.eje.toUpperCase()}`,
         title: card.titulo,
         subtitle: `${card.institucion} · ${card.descripcion.slice(0, 100)}`,
-        to: "/fen?tab=visores",
+        to: ficha ? `/ficha/${ficha.id}` : "/fen?tab=catalogo",
         externalUrl: card.url,
       },
       `${card.titulo} ${card.institucion} ${card.eje}`,
@@ -1531,19 +1564,21 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
     );
   }
 
-  // 9. Notas, Revistas y Papers
+  // 9. Notas, Revistas, Papers, Memorias y Congresos
   for (const nota of bundle.notas || []) {
+    const bodyExcerpt = (nota.contenido_md || "").slice(0, 4000);
     pushHit(
       {
         id: `nota_${nota.id}`,
         module: "Biblioteca y Revistas",
         badge: "ENSAYO",
         title: nota.titulo,
-        subtitle: nota.resumen.slice(0, 110),
+        subtitle: `${nota.autor ? `${nota.autor} · ` : ""}${nota.resumen.slice(0, 110)}`,
         to: `/nota/${nota.id}`,
       },
-      `${nota.titulo} ${nota.tipo}`,
-      `${nota.resumen}`
+      `${nota.titulo} ${nota.autor || ""} ${nota.tipo}`,
+      `${nota.resumen} ${bodyExcerpt}`,
+      2
     );
   }
 
@@ -1560,6 +1595,38 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
       },
       `${rev.titulo} ${rev.institucion}`,
       `${rev.descripcion} ${rev.tipo} ${rev.pais_alcance}`
+    );
+  }
+
+  for (const mem of bundle.catalog.revistas_gestion?.memorias_congresos || []) {
+    pushHit(
+      {
+        id: `mem_${mem.id}`,
+        module: "Biblioteca y Revistas",
+        badge: "MEMORIA CONGRESO",
+        title: mem.titulo,
+        subtitle: `${mem.institucion} · ${mem.alcance}`,
+        to: "/biblioteca?tab=congresos",
+        externalUrl: mem.url,
+      },
+      `${mem.titulo} ${mem.institucion} ${mem.alcance}`,
+      `${mem.descripcion} ${mem.tipo}`
+    );
+  }
+
+  for (const ev of bundle.catalog.eventos || []) {
+    pushHit(
+      {
+        id: `evt_${ev.id}`,
+        module: "Biblioteca y Revistas",
+        badge: (ev.tipo || "CONGRESO").toUpperCase(),
+        title: ev.titulo,
+        subtitle: `${ev.tematica} · ${ev.fecha_limite}`,
+        to: "/biblioteca?tab=congresos",
+        externalUrl: ev.enlace,
+      },
+      `${ev.titulo} ${ev.tematica} ${ev.tipo}`,
+      `${ev.descripcion} ${ev.fecha_limite}`
     );
   }
 
@@ -1595,8 +1662,97 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
     );
   }
 
+  // 10. Informes Sectoriales
+  for (const inf of bundle.catalog.informes_sectoriales || []) {
+    const ficha = inf.ficha_id
+      ? fichasTecnicas.find((f) => f.id === inf.ficha_id)
+      : resolveFichaForItem(fichasTecnicas, inf.id, inf.url);
+    pushHit(
+      {
+        id: `inf_${inf.id}`,
+        module: "Políticas y Datos",
+        badge: (inf.tipo || "INFORME").toUpperCase(),
+        title: inf.nombre,
+        subtitle: `${inf.institucion} · ${inf.bloque}`,
+        to: ficha ? `/ficha/${ficha.id}` : "/datos?tab=alertas",
+        externalUrl: inf.url,
+      },
+      `${inf.nombre} ${inf.institucion} ${inf.bloque}`,
+      `${inf.descripcion_corta} ${inf.tipo}`
+    );
+  }
+
+  // 11. Feeds en vivo (Noticias, Prensa Legal, Alertas de Políticas y Alertas de Eventos)
+  for (const item of bundle.live_feeds.noticias || []) {
+    pushHit(
+      {
+        id: `not_${item.id}`,
+        module: "Noticias y Coyuntura",
+        badge: (item.grupo || item.categoria || "NOTICIA").toUpperCase(),
+        title: item.titulo,
+        subtitle: `${item.fuente || "Radar"} · ${item.fecha_iso || ""}`.replace(/ · $/, ""),
+        to: "/#radar-noticias",
+        externalUrl: item.url,
+      },
+      `${item.titulo} ${item.fuente || ""} ${item.grupo || ""} ${item.categoria || ""}`,
+      `${item.resumen || ""}`
+    );
+  }
+
+  for (const item of bundle.live_feeds.normas_prensa || []) {
+    pushHit(
+      {
+        id: `npr_${item.id}`,
+        module: "Rastrea la Norma",
+        badge: "PRENSA LEGAL",
+        title: item.titulo,
+        subtitle: `${item.fuente || item.entidad || "Prensa"} · ${item.tipo_norma || item.fecha_iso || ""}`.replace(/ · $/, ""),
+        to: "/normas?tab=prensa",
+        externalUrl: item.url,
+      },
+      `${item.titulo} ${item.fuente || ""} ${item.entidad || ""} ${item.tipo_norma || ""}`,
+      `${item.resumen || ""} ${item.categoria || ""}`
+    );
+  }
+
+  for (const item of bundle.live_feeds.polity_alertas || []) {
+    pushHit(
+      {
+        id: `pal_${item.id}`,
+        module: "Políticas y Datos",
+        badge: "ALERTA POLÍTICAS",
+        title: item.titulo,
+        subtitle: `${item.fuente || item.entidad || "Alerta"} · ${item.fecha_iso || ""}`.replace(/ · $/, ""),
+        to: "/datos?tab=alertas",
+        externalUrl: item.url,
+      },
+      `${item.titulo} ${item.fuente || ""} ${item.entidad || ""} ${item.categoria || ""}`,
+      `${item.resumen || ""}`
+    );
+  }
+
+  for (const item of bundle.live_feeds.eventos_alertas || []) {
+    pushHit(
+      {
+        id: `eal_${item.id}`,
+        module: "Biblioteca y Revistas",
+        badge: "ALERTA EVENTO",
+        title: item.titulo,
+        subtitle: `${item.fuente || "Convocatoria"} · ${item.fecha_iso || ""}`.replace(/ · $/, ""),
+        to: "/biblioteca?tab=congresos",
+        externalUrl: item.url,
+      },
+      `${item.titulo} ${item.fuente || ""} ${item.categoria || ""}`,
+      `${item.resumen || ""}`
+    );
+  }
+
   const directHits = hits.filter((h) => h.matchType === "directo").sort((a, b) => b.score - a.score);
   const associatedHits = hits.filter((h) => h.matchType === "asociado").sort((a, b) => b.score - a.score);
+
+  if (!Number.isFinite(limit) || limit <= 0) {
+    return [...directHits, ...associatedHits];
+  }
 
   if (directHits.length > 0 && associatedHits.length > 0) {
     const minAssocTarget = Math.min(associatedHits.length, Math.max(6, Math.floor(limit * 0.4)));
