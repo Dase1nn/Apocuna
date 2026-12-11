@@ -357,6 +357,6 @@ export async function callAssistantApi(
   return {
     answer: payload.answer,
     quota: payload.quota,
-    model: payload.model || "gemini-2.5-flash",
+    model: payload.model || "gemini-3.5-flash-lite",
   };
 }

@@ -33,7 +33,7 @@ export interface AssistantAnswer {
   advertencia_alcance?: string;
 }
 
-const PRIMARY_MODEL = "gemini-2.5-flash";
+const PRIMARY_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_MODEL = "gemini-2.5-flash-lite";
 
 function parseAllowedOrigins(raw: string): string[] {
@@ -425,7 +425,11 @@ export default {
     let usedModel = PRIMARY_MODEL;
     let geminiResult = await callGeminiModel(PRIMARY_MODEL, env.GEMINI_API_KEY, query, ragContext);
 
-    if (geminiResult.status === 429 || geminiResult.status === 503) {
+    if (
+      geminiResult.status === 429 ||
+      geminiResult.status === 503 ||
+      geminiResult.status === 404
+    ) {
       usedModel = FALLBACK_MODEL;
       geminiResult = await callGeminiModel(FALLBACK_MODEL, env.GEMINI_API_KEY, query, ragContext);
     }
