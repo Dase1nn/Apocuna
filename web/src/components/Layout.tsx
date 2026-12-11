@@ -15,12 +15,15 @@ import {
   Moon,
   Scale,
   Search,
+  Sparkles,
   Sun,
+  User,
   Waves,
   X,
   type LucideIcon,
 } from "lucide-react";
 import type { ApocunaBundle, ThemeMode } from "../types/apocuna";
+import { useAuth } from "../context/AuthContext";
 import {
   PERU_ACRONYMS,
   getSearchModuleGroup,
@@ -64,6 +67,7 @@ interface NavSubItem {
   label: string;
   matchTab?: string;
   matchHash?: string;
+  matchPath?: string;
   isDefault?: boolean;
 }
 
@@ -73,6 +77,7 @@ interface NavSectionItem {
   label: string;
   icon: LucideIcon;
   prefixes: string[];
+  badge?: string;
   subItems: NavSubItem[];
 }
 
@@ -166,6 +171,75 @@ const NAV_SOBRE: NavSectionItem = {
   ],
 };
 
+const NAV_GRD_MAIN: NavSectionItem[] = [
+  {
+    id: "inicio",
+    to: "/",
+    label: "Inicio · Briefing GRD",
+    icon: Home,
+    prefixes: ["/"],
+    subItems: [
+      { to: "/#grd-radar", label: "Radar FEN & GRD en vivo", matchHash: "#grd-radar", isDefault: true },
+      { to: "/#grd-normas", label: "Normas y Alertas GRD", matchHash: "#grd-normas" },
+      { to: "/#grd-sistemas", label: "Sistemas LOPE clave", matchHash: "#grd-sistemas" },
+      { to: "/#grd-datos", label: "Datos Territoriales y Tesis", matchHash: "#grd-datos" },
+    ],
+  },
+  {
+    id: "fen",
+    to: "/fen",
+    label: "Monitoreo El Niño y GRD",
+    icon: Waves,
+    prefixes: ["/fen"],
+    badge: "Prioritario",
+    subItems: [
+      { to: "/fen?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/fen?tab=catalogo", label: "Impacto PP 0068", matchTab: "catalogo" },
+      { to: "/fen?tab=radar", label: "Catálogo de Datos FEN", matchTab: "radar" },
+    ],
+  },
+  {
+    id: "datos",
+    to: "/datos",
+    label: "Datos Territoriales y Microdatos",
+    icon: Landmark,
+    prefixes: ["/datos", "/ficha/"],
+    subItems: [
+      { to: "/datos?tab=datos", label: "Datos y Microdatos", matchTab: "datos", isDefault: true },
+      { to: "/datos?tab=ceplan", label: "CEPLAN y Evaluaciones", matchTab: "ceplan" },
+      { to: "/datos?tab=alertas", label: "Alertas e Informes", matchTab: "alertas" },
+    ],
+  },
+  {
+    id: "normas",
+    to: "/normas",
+    label: "Rastrea la Norma (GRD)",
+    icon: Scale,
+    prefixes: ["/normas", "/norma/"],
+    subItems: [
+      { to: "/normas?tab=oficial", label: "Normas de El Peruano", matchTab: "oficial", isDefault: true },
+      { to: "/normas?tab=prensa", label: "Monitoreo en Prensa", matchTab: "prensa" },
+    ],
+  },
+  {
+    id: "escuela",
+    to: "/escuela?tab=sistemas",
+    label: "Escuela y Sistemas LOPE",
+    icon: GraduationCap,
+    prefixes: ["/escuela", "/sistema/"],
+    subItems: [
+      { to: "/escuela?tab=sistemas", label: "Sistemas LOPE (Vista general)", matchTab: "sistemas", isDefault: true },
+      { to: "/sistema/apunte_004", label: "Invierte.pe · Prevención", matchPath: "/sistema/apunte_004" },
+      { to: "/sistema/apunte_001", label: "Presupuesto · PP 0068", matchPath: "/sistema/apunte_001" },
+      { to: "/sistema/apunte_003", label: "SINAPLAN / CEPLAN", matchPath: "/sistema/apunte_003" },
+      { to: "/sistema/apunte_005", label: "Control Gubernamental", matchPath: "/sistema/apunte_005" },
+      { to: "/escuela?tab=cursos", label: "Cursos R / Python", matchTab: "cursos" },
+    ],
+  },
+];
+
+const NAV_GRD_OTHER: NavSectionItem[] = [NAV_CONOCIMIENTO[0], NAV_SOBRE];
+
 function isRouteActive(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
 }
@@ -173,21 +247,33 @@ function isRouteActive(pathname: string, prefixes: string[]): boolean {
 function isSubItemActive(
   sectionActive: boolean,
   sub: NavSubItem,
+  pathname: string,
   search: string,
   hash: string
 ): boolean {
   if (!sectionActive) return false;
+  if (sub.matchPath) {
+    return pathname === sub.matchPath;
+  }
   if (sub.matchHash) {
     if (hash) return hash === sub.matchHash;
     return Boolean(sub.isDefault);
   }
   if (sub.matchTab) {
+    if (pathname.startsWith("/sistema/")) return false;
     const params = new URLSearchParams(search);
     const currentTab = params.get("tab");
     if (currentTab) return currentTab === sub.matchTab;
     return Boolean(sub.isDefault);
   }
   return Boolean(sub.isDefault);
+}
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "A";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 }
 
 function shouldShowSecondaryBadge(hit: SearchHit): boolean {
@@ -205,7 +291,9 @@ export const Layout: React.FC<LayoutProps> = ({
   revealing = false,
   children,
 }) => {
+  const { user, profile, isPersonalizedActive, toggleViewMode, openLoginModal } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [otherSectionsOpen, setOtherSectionsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -247,12 +335,20 @@ export const Layout: React.FC<LayoutProps> = ({
   }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
-    const all = [...NAV_OBSERVATORIO, ...NAV_CONOCIMIENTO, NAV_SOBRE];
+    const all = isPersonalizedActive
+      ? [...NAV_GRD_MAIN, ...NAV_GRD_OTHER]
+      : [...NAV_OBSERVATORIO, ...NAV_CONOCIMIENTO, NAV_SOBRE];
     const activeSec = all.find((item) => isRouteActive(location.pathname, item.prefixes));
     if (activeSec) {
       setExpandedSections((prev) => (prev[activeSec.id] ? prev : { ...prev, [activeSec.id]: true }));
     }
-  }, [location.pathname]);
+    if (
+      isPersonalizedActive &&
+      NAV_GRD_OTHER.some((item) => isRouteActive(location.pathname, item.prefixes))
+    ) {
+      setOtherSectionsOpen(true);
+    }
+  }, [location.pathname, isPersonalizedActive]);
 
   useEffect(() => {
     if (location.hash) {
@@ -287,6 +383,7 @@ export const Layout: React.FC<LayoutProps> = ({
           >
             <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
             <span>{item.label}</span>
+            {item.badge && <span className="nav-priority-badge">{item.badge}</span>}
           </Link>
           <button
             type="button"
@@ -311,7 +408,13 @@ export const Layout: React.FC<LayoutProps> = ({
         {expanded && (
           <ul id={submenuId} className="nav-sublist" aria-label={`Subgrupos de ${item.label}`}>
             {item.subItems.map((sub) => {
-              const subActive = isSubItemActive(active, sub, location.search, location.hash);
+              const subActive = isSubItemActive(
+                active,
+                sub,
+                location.pathname,
+                location.search,
+                location.hash
+              );
               return (
                 <li key={sub.to}>
                   <Link
@@ -626,20 +729,131 @@ export const Layout: React.FC<LayoutProps> = ({
           <span />
         </div>
 
-        <nav className="sidebar-nav" aria-label="Navegación principal">
-          <div className="nav-group">
-            <div className="nav-group-label">Observatorio</div>
-            {NAV_OBSERVATORIO.map(renderNavSection)}
-          </div>
+        <div className={`mode-switch-box ${isPersonalizedActive ? "is-active" : ""}`}>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isPersonalizedActive}
+            className="mode-switch-trigger"
+            onClick={toggleViewMode}
+          >
+            <span className="mode-switch-copy">
+              <span className="mode-switch-title">
+                <Sparkles size={14} aria-hidden="true" />
+                <span>Modo Personalizado</span>
+              </span>
+              <span className="mode-switch-sub">
+                {isPersonalizedActive
+                  ? "GRD, Clima y Territorio"
+                  : profile
+                  ? "Modo Base activo"
+                  : "Activar vista GRD"}
+              </span>
+            </span>
+            <span
+              className={`mode-switch-track ${isPersonalizedActive ? "checked" : ""}`}
+              aria-hidden="true"
+            >
+              <span className="mode-switch-thumb" />
+            </span>
+          </button>
 
-          <div className="nav-group">
-            <div className="nav-group-label">Conocimiento</div>
-            {NAV_CONOCIMIENTO.map(renderNavSection)}
-          </div>
+          {user ? (
+            <Link
+              to="/cuenta"
+              className={`mode-switch-account-chip ${location.pathname === "/cuenta" ? "active" : ""}`}
+              onClick={() => setDrawerOpen(false)}
+            >
+              {user.photoURL ? (
+                <img
+                  src={user.photoURL}
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="mode-switch-avatar-img"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <span className="mode-switch-avatar" aria-hidden="true">
+                  {getInitials(profile?.displayName || user.displayName || "E")}
+                </span>
+              )}
+              <span className="mode-switch-account-name">
+                {profile?.displayName || user.displayName || "Mi cuenta"}
+              </span>
+              {user.isDemo && <span className="mode-switch-demo-tag">Demo</span>}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className="mode-switch-account-btn"
+              onClick={() => {
+                setDrawerOpen(false);
+                openLoginModal();
+              }}
+            >
+              <User size={14} aria-hidden="true" />
+              <span>Personalizar / Acceder</span>
+            </button>
+          )}
+        </div>
+
+        <nav
+          className="sidebar-nav"
+          aria-label={
+            isPersonalizedActive
+              ? "Navegación personalizada GRD, Clima y Territorio"
+              : "Navegación principal"
+          }
+        >
+          {isPersonalizedActive ? (
+            <>
+              <div className="nav-group">
+                <div className="nav-group-label nav-group-label--grd">
+                  Tu Ruta: GRD, Clima y Territorio
+                </div>
+                {NAV_GRD_MAIN.map(renderNavSection)}
+              </div>
+
+              <div className="nav-group nav-group-collapsible">
+                <button
+                  type="button"
+                  className="nav-collapse-toggle"
+                  aria-expanded={otherSectionsOpen}
+                  aria-controls="nav-grd-other-sections"
+                  onClick={() => setOtherSectionsOpen((prev) => !prev)}
+                >
+                  <span>Otras secciones (Catálogo base)</span>
+                  {otherSectionsOpen ? (
+                    <ChevronDown size={14} aria-hidden="true" />
+                  ) : (
+                    <ChevronRight size={14} aria-hidden="true" />
+                  )}
+                </button>
+                {otherSectionsOpen && (
+                  <div id="nav-grd-other-sections" className="nav-collapse-body">
+                    {NAV_GRD_OTHER.map(renderNavSection)}
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="nav-group">
+                <div className="nav-group-label">Observatorio</div>
+                {NAV_OBSERVATORIO.map(renderNavSection)}
+              </div>
+
+              <div className="nav-group">
+                <div className="nav-group-label">Conocimiento</div>
+                {NAV_CONOCIMIENTO.map(renderNavSection)}
+              </div>
+            </>
+          )}
         </nav>
 
         <div className="sidebar-footer">
-          {renderNavSection(NAV_SOBRE)}
+          {!isPersonalizedActive && renderNavSection(NAV_SOBRE)}
 
           <div className="theme-control-wrap">
             <div className="theme-label" id="theme-group-label">
@@ -967,6 +1181,48 @@ export const Layout: React.FC<LayoutProps> = ({
               <BookMarked size={16} strokeWidth={1.75} aria-hidden="true" />
               <span className="glossary-btn-label">Siglas</span>
             </button>
+
+            {user ? (
+              <Link
+                to="/cuenta"
+                className={`topbar-account-chip ${isPersonalizedActive ? "is-grd" : ""}`}
+                aria-label="Gestionar perfil y preferencias"
+                title={
+                  isPersonalizedActive
+                    ? "Modo Personalizado GRD activo — Ir a Mi cuenta"
+                    : "Ir a Mi cuenta"
+                }
+              >
+                {user.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt=""
+                    width={22}
+                    height={22}
+                    className="mode-switch-avatar-img"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <span className="mode-switch-avatar" aria-hidden="true">
+                    {getInitials(profile?.displayName || user.displayName || "E")}
+                  </span>
+                )}
+                <span className="topbar-account-label">
+                  {(profile?.displayName || user.displayName || "Cuenta").split(" ")[0]}
+                </span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="topbar-account-btn"
+                onClick={openLoginModal}
+                aria-label="Personalizar vista o acceder con cuenta"
+                title="Personalizar experiencia GRD o acceder"
+              >
+                <Sparkles size={15} strokeWidth={1.75} aria-hidden="true" />
+                <span className="topbar-account-label">Acceder</span>
+              </button>
+            )}
           </div>
         </header>
 

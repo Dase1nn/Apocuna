@@ -1,14 +1,23 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  AlertTriangle,
   ArrowRight,
   BookOpen,
+  Compass,
   Database,
   ExternalLink,
+  GraduationCap,
+  Layers,
   Scale,
+  Settings2,
+  ShieldAlert,
+  Sparkles,
   Waves,
 } from "lucide-react";
-import type { ApocunaBundle, FeedItem } from "../types/apocuna";
+import type { ApocunaBundle, FeedItem, FichaTecnica, NormaOficial } from "../types/apocuna";
+import { useAuth } from "../context/AuthContext";
+import { normalizeText } from "../lib/searchEngine";
 import {
   cleanNewsSummary,
   formatEntityName,
@@ -21,19 +30,187 @@ interface Props {
 
 type NewsTab = "gestion" | "politicas_publicas" | "politica";
 
+const GRD_KEYWORDS = [
+  "emergencia",
+  "riesgo",
+  "desastre",
+  "nino",
+  "fen",
+  "lluvia",
+  "inundaci",
+  "cenepred",
+  "indeci",
+  "senamhi",
+  "anin",
+  "clima",
+  "ambient",
+  "agua",
+  "territori",
+  "pp 0068",
+  "infraestructura",
+  "gobierno regional",
+];
+
+const GRD_VISOR_CARDS = [
+  {
+    id: "enfen",
+    entidad: "ENFEN · IMARPE",
+    estado: "Alerta oficial",
+    titulo: "Estado del Sistema de Alerta El Niño (ICEN / Niño 1+2)",
+    descripcion:
+      "Comunicados oficiales sobre temperatura superficial del mar, ondas Kelvin y probabilidad de eventos El Niño / La Niña.",
+    url: "https://enfen.imarpe.gob.pe/",
+    cta: "Abrir ENFEN",
+  },
+  {
+    id: "senamhi",
+    entidad: "SENAMHI · GOES-19",
+    estado: "Tiempo real",
+    titulo: "Satélite GOES-19, Avisos Meteorológicos e Hidrología",
+    descripcion:
+      "Imágenes infrarrojas cada 10 minutos, alertas de lluvias intensas, activación de quebradas y monitoreo de caudales.",
+    url: "https://www.senamhi.gob.pe/?p=satelites-goes19",
+    cta: "Abrir SENAMHI",
+  },
+  {
+    id: "sigrid",
+    entidad: "CENEPRED · SIGRID v3",
+    estado: "Geoespacial",
+    titulo: "SIGRID — Escenarios de Riesgo y Población Expuesta",
+    descripcion:
+      "Visor cartográfico oficial del SINAGERD para cruzar peligros por inundación o movimientos en masa con viviendas e infraestructura.",
+    url: "https://sigrid.cenepred.gob.pe/sigridv3/",
+    cta: "Abrir SIGRID v3",
+  },
+  {
+    id: "coen",
+    entidad: "INDECI · COEN / SINPAD",
+    estado: "Emergencias",
+    titulo: "Reportes COEN y Registro Nacional de Emergencias",
+    descripcion:
+      "Seguimiento operativo de declaratorias de emergencia, daños a medios de vida y respuesta humanitaria en regiones.",
+    url: "https://www.gob.pe/indeci",
+    cta: "Abrir COEN / INDECI",
+  },
+] as const;
+
+const GRD_LOPE_ROUTE = [
+  {
+    id: "apunte_004",
+    to: "/sistema/apunte_004",
+    tag: "Inversión Pública",
+    titulo: "Invierte.pe",
+    enfoque: "Proyectos de prevención, IOARR de emergencia y reconstrucción con resiliencia.",
+  },
+  {
+    id: "apunte_001",
+    to: "/sistema/apunte_001",
+    tag: "Finanzas y PP 0068",
+    titulo: "Presupuesto Público",
+    enfoque: "Programa Presupuestal PP 0068 (PREVAED) y créditos suplementarios ante desastres.",
+  },
+  {
+    id: "apunte_003",
+    to: "/sistema/apunte_003",
+    tag: "Planeamiento",
+    titulo: "SINAPLAN / CEPLAN",
+    enfoque: "Política Nacional de GRD al 2050 (PNGRD) y planes de desarrollo territorial.",
+  },
+  {
+    id: "apunte_005",
+    to: "/sistema/apunte_005",
+    tag: "Integridad",
+    titulo: "Control Gubernamental",
+    enfoque: "Control concurrente de la Contraloría en obras de prevención y compras de emergencia.",
+  },
+] as const;
+
+function matchesGrdKeywords(text: string): boolean {
+  const normalized = normalizeText(text);
+  return GRD_KEYWORDS.some((kw) => normalized.includes(kw));
+}
+
 export const HomePage: React.FC<Props> = ({ bundle }) => {
+  const { profile, isPersonalizedActive, setViewMode } = useAuth();
   const [newsTab, setNewsTab] = useState<NewsTab>("politicas_publicas");
   const [visibleLimit, setVisibleLimit] = useState(6);
 
   const noticias = bundle.live_feeds?.noticias || [];
   const oficiales = bundle.live_feeds?.normas_oficiales || [];
+  const polityAlertas = bundle.live_feeds?.polity_alertas || [];
   const fuentes = bundle.catalog?.fuentes || [];
+  const fichas = bundle.catalog?.fichas_tecnicas || [];
   const cursos = bundle.catalog?.cursos || [];
   const becas = bundle.catalog?.becas || [];
   const eventos = bundle.catalog?.eventos || [];
   const oportunidadesTotal = cursos.length + becas.length + eventos.length;
 
   const latestNorms = useMemo(() => oficiales.slice(0, 3), [oficiales]);
+
+  const grdNormsData = useMemo(() => {
+    const matched: NormaOficial[] = [];
+    const matchedIds = new Set<string>();
+    for (const n of oficiales) {
+      const blob = `${n.entidad || ""} ${n.sumilla || ""} ${n.subtema || ""} ${n.que_dispone || ""} ${n.motivo_clasificacion || ""}`;
+      if (matchesGrdKeywords(blob)) {
+        matched.push(n);
+        matchedIds.add(n.id);
+      }
+    }
+    const usedFallback = matched.length < 3;
+    const items: Array<{ norm: NormaOficial; isFallback: boolean }> = matched
+      .slice(0, 5)
+      .map((norm) => ({ norm, isFallback: false }));
+
+    if (usedFallback) {
+      const highPriority = oficiales.filter(
+        (n) => !matchedIds.has(n.id) && (n.prioridad || "").toLowerCase() === "alta"
+      );
+      const rest = oficiales.filter(
+        (n) => !matchedIds.has(n.id) && (n.prioridad || "").toLowerCase() !== "alta"
+      );
+      for (const candidate of [...highPriority, ...rest]) {
+        if (items.length >= 4) break;
+        items.push({ norm: candidate, isFallback: true });
+      }
+    }
+    return { items, matchedCount: matched.length, usedFallback };
+  }, [oficiales]);
+
+  const grdAlerts = useMemo(() => {
+    const combined = [...polityAlertas, ...noticias];
+    const matched = combined.filter((item) =>
+      matchesGrdKeywords(`${item.titulo} ${item.resumen || ""} ${item.fuente || ""} ${item.entidad || ""}`)
+    );
+    if (matched.length >= 2) {
+      return { items: matched.slice(0, 4), isFallback: false };
+    }
+    const seen = new Set(matched.map((x) => x.id));
+    const fallback = combined.filter((x) => !seen.has(x.id)).slice(0, Math.max(0, 4 - matched.length));
+    return { items: [...matched, ...fallback].slice(0, 4), isFallback: matched.length === 0 };
+  }, [noticias, polityAlertas]);
+
+  const grdFichas = useMemo(() => {
+    const scored = fichas.map((f: FichaTecnica) => {
+      const blob = normalizeText(
+        `${f.nombre} ${f.institucion} ${f.categoria || ""} ${f.resumen_ejecutivo || ""} ${(f.aliases || []).join(" ")}`
+      );
+      let score = 0;
+      if (matchesGrdKeywords(blob)) score += 3;
+      if (blob.includes("sigrid") || blob.includes("cenepred") || blob.includes("senamhi") || blob.includes("enfen")) score += 4;
+      if (blob.includes("siaf") || blob.includes("mef") || blob.includes("ceplan") || blob.includes("inei") || blob.includes("enaho")) score += 2;
+      return { f, score };
+    });
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 4).map((x) => x.f);
+  }, [fichas]);
+
+  const methodCoursesCount = useMemo(() => {
+    return cursos.filter((c) => {
+      const blob = normalizeText(`${c.nombre} ${c.tema || ""} ${c.proveedor}`);
+      return blob.includes("python") || blob.includes(" r ") || blob.includes("datos") || blob.includes("estad") || blob.includes("politic");
+    }).length;
+  }, [cursos]);
 
   const groupedNews = useMemo(() => {
     const groups: Record<NewsTab, FeedItem[]> = {
@@ -67,6 +244,395 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
     setNewsTab(next);
     setVisibleLimit(6);
   };
+
+  if (isPersonalizedActive && profile) {
+    const firstName = (profile.displayName || "Estudiante").trim().split(/\s+/)[0];
+    const focusLabel = profile.subEnfoqueLabel || "Riesgo de Desastres, Clima y Territorio";
+
+    return (
+      <div className="grd-home">
+        <header className="page-header grd-hero">
+          <div className="kene-strip" aria-hidden="true" style={{ marginBottom: "1rem" }}>
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+
+          <div className="grd-hero-top">
+            <div className="badge-group">
+              <span className="badge badge-green">
+                <Sparkles size={12} aria-hidden="true" />
+                Estudiante · {focusLabel}
+              </span>
+              <span className="badge badge-blue">Modo Personalizado</span>
+            </div>
+
+            <div className="grd-hero-actions">
+              <Link to="/cuenta" className="btn-secondary">
+                <Settings2 size={14} aria-hidden="true" />
+                Mi perfil
+              </Link>
+              <button
+                type="button"
+                className="btn-quiet"
+                onClick={() => setViewMode("base")}
+              >
+                Ver en Modo Base
+              </button>
+            </div>
+          </div>
+
+          <h1 className="page-title">
+            Hola, {firstName}. Tu Briefing de Riesgo de Desastres, Clima y Territorio
+          </h1>
+          <p className="page-lead">
+            Vista curada para estudio e investigación aplicada en GRD: visores ENFEN, SENAMHI,
+            SIGRID y COEN en vivo, normativa de emergencias, los 4 Sistemas Administrativos clave
+            (LOPE) y datos territoriales para tu tesis o curso.
+          </p>
+
+          <div className="metric-strip" aria-label="Resumen de tu ruta GRD">
+            <a href="#grd-radar" className="metric-inline-link">
+              <strong>4</strong>
+              <span>visores críticos en vivo</span>
+            </a>
+            <a href="#grd-normas" className="metric-inline-link">
+              <strong>{grdNormsData.matchedCount}</strong>
+              <span>normas GRD detectadas</span>
+            </a>
+            <a href="#grd-sistemas" className="metric-inline-link">
+              <strong>4</strong>
+              <span>sistemas LOPE clave</span>
+            </a>
+            <a href="#grd-datos" className="metric-inline-link">
+              <strong>{grdFichas.length}</strong>
+              <span>fichas territoriales destacadas</span>
+            </a>
+          </div>
+        </header>
+
+        {/* BLOQUE 1 (Protagonista): Radar FEN & GRD en vivo */}
+        <section id="grd-radar" className="grd-section" aria-labelledby="grd-radar-heading">
+          <div className="section-head-bar">
+            <div>
+              <div className="grd-section-eyebrow">Bloque 1 · Monitoreo Prioritario</div>
+              <h2 id="grd-radar-heading" className="section-heading">
+                Radar FEN &amp; GRD en vivo
+              </h2>
+              <p className="section-sub" style={{ marginBottom: 0 }}>
+                Acceso directo a las cuatro plataformas oficiales de alerta climática, riesgo
+                geoespacial y respuesta ante emergencias en el Perú.
+              </p>
+            </div>
+            <Link to="/fen" className="btn-secondary">
+              Panel completo FEN
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grd-visor-grid">
+            {GRD_VISOR_CARDS.map((v) => (
+              <article key={v.id} className="apoc-card apoc-card--interactive accent-blue grd-visor-card">
+                <div className="card-meta-row">
+                  <span className="badge badge-blue">{v.entidad}</span>
+                  <span className="badge badge-green">{v.estado}</span>
+                </div>
+                <h3 className="card-title">{v.titulo}</h3>
+                <p className="card-desc">{v.descripcion}</p>
+                <div className="card-actions">
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                  >
+                    {v.cta}
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="grd-pp68-banner">
+            <div className="grd-pp68-copy">
+              <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
+                <span className="badge badge-gold">PP 0068 · PREVAED</span>
+                <span className="badge badge-mono">Presupuesto y Catálogo FEN</span>
+              </div>
+              <h3 className="grd-pp68-title">
+                Audita el Programa Presupuestal 0068 y las herramientas de datos FEN
+              </h3>
+              <p className="card-desc" style={{ marginBottom: 0 }}>
+                Consulta el seguimiento de ejecución presupuestal de reducción de vulnerabilidad y
+                atención de emergencias junto al catálogo maestro de herramientas hidrometeorológicas.
+              </p>
+            </div>
+            <div className="grd-pp68-actions">
+              <Link to="/fen?tab=catalogo" className="btn-primary">
+                <Waves size={15} aria-hidden="true" />
+                Ir a PP 0068 y Catálogo FEN
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* BLOQUE 2: Normas y Alertas de Emergencia, Clima y Territorio */}
+        <section id="grd-normas" className="grd-section" aria-labelledby="grd-normas-heading">
+          <div className="section-head-bar">
+            <div>
+              <div className="grd-section-eyebrow">Bloque 2 · Seguimiento Diario</div>
+              <h2 id="grd-normas-heading" className="section-heading">
+                Normas y Alertas de Emergencia, Clima y Territorio
+              </h2>
+              <p className="section-sub" style={{ marginBottom: 0 }}>
+                Filtrado automático de <strong>El Peruano</strong> y alertas por palabras clave de
+                emergencia, FEN, CENEPRED, INDECI, SENAMHI, agua, territorio e infraestructura.
+              </p>
+            </div>
+            <Link to="/normas" className="btn-secondary">
+              Ver todas las normas
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grd-norms-split">
+            <div className="spotlight-panel accent-gold">
+              <div className="spotlight-body">
+                <div className="card-meta-row">
+                  <span className="badge badge-gold">
+                    <ShieldAlert size={12} aria-hidden="true" />
+                    Normas Oficiales · El Peruano
+                  </span>
+                  {grdNormsData.usedFallback && (
+                    <span className="badge">
+                      Incluye prioridad alta del día ({grdNormsData.matchedCount} directas GRD)
+                    </span>
+                  )}
+                </div>
+
+                {grdNormsData.items.length > 0 ? (
+                  <ul className="daily-norm-list" aria-label="Normas priorizadas para GRD">
+                    {grdNormsData.items.map(({ norm: n, isFallback }) => {
+                      const isPolicy = (n.eje || "").toLowerCase() === "policy";
+                      return (
+                        <li key={n.id} className="daily-norm-item">
+                          <Link to={`/norma/${n.id}`} className="daily-norm-link">
+                            <div className="daily-norm-top">
+                              <span className="daily-norm-num">
+                                {n.tipo} {n.numero_raw || n.numero}
+                              </span>
+                              <div className="badge-group">
+                                {isFallback ? (
+                                  <span className="badge badge-gold">Prioridad alta</span>
+                                ) : (
+                                  <span className="badge badge-green">GRD / Clima</span>
+                                )}
+                                <span className={`badge ${isPolicy ? "badge-green" : "badge-blue"}`}>
+                                  {isPolicy ? "Policy" : "Polity"}
+                                </span>
+                                {n.fecha_publicacion && (
+                                  <span className="badge badge-mono">
+                                    {formatHumanDate(n.fecha_publicacion)}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <span className="card-inst">{formatEntityName(n.entidad)}</span>
+                            {n.sumilla && <span className="daily-norm-sumilla">{n.sumilla}</span>}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <p className="card-desc">
+                    No hay normas indexadas disponibles en este corte. Revisa el módulo completo de
+                    Rastrea la Norma.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <aside className="task-rail-panel" aria-label="Alertas y coyuntura territorial">
+              <div className="card-meta-row" style={{ marginBottom: 0 }}>
+                <span className="badge badge-blue">
+                  <AlertTriangle size={12} aria-hidden="true" />
+                  Alertas y Prensa GRD
+                </span>
+                {grdAlerts.isFallback && <span className="badge">Coyuntura reciente</span>}
+              </div>
+              <div className="grd-alerts-list">
+                {grdAlerts.items.map((item) => {
+                  const summary = cleanNewsSummary(item.titulo, item.resumen);
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="grd-alert-row"
+                    >
+                      <div className="grd-alert-meta">
+                        <span className="badge">{item.fuente || item.entidad || "Alerta"}</span>
+                        {item.fecha_iso && (
+                          <span className="badge badge-mono">
+                            {formatHumanDate(item.fecha_iso)}
+                          </span>
+                        )}
+                      </div>
+                      <span className="grd-alert-title">{item.titulo}</span>
+                      {summary && <span className="grd-alert-summary">{summary}</span>}
+                    </a>
+                  );
+                })}
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        {/* BLOQUE 3: Ruta de Estudio — 4 Sistemas Administrativos clave para GRD */}
+        <section id="grd-sistemas" className="grd-section" aria-labelledby="grd-sistemas-heading">
+          <div className="section-head-bar">
+            <div>
+              <div className="grd-section-eyebrow">Bloque 3 · Marco Institucional LOPE</div>
+              <h2 id="grd-sistemas-heading" className="section-heading">
+                Ruta de Estudio: Sistemas Administrativos clave para GRD
+              </h2>
+              <p className="section-sub" style={{ marginBottom: 0 }}>
+                Los cuatro sistemas rectores que explican cómo el Estado planifica, financia,
+                ejecuta y controla la prevención y reconstrucción ante desastres.
+              </p>
+            </div>
+            <Link to="/escuela?tab=sistemas" className="btn-secondary">
+              Ver los 11 Sistemas LOPE
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grd-lope-grid">
+            {GRD_LOPE_ROUTE.map((sys, idx) => (
+              <Link key={sys.id} to={sys.to} className="apoc-card apoc-card--interactive grd-lope-card">
+                <div className="card-meta-row">
+                  <span className="badge badge-mono">0{idx + 1}</span>
+                  <span className="badge badge-blue">{sys.tag}</span>
+                </div>
+                <h3 className="card-title">{sys.titulo}</h3>
+                <p className="card-desc">{sys.enfoque}</p>
+                <span className="grd-lope-cta">
+                  Abrir guía del sistema
+                  <ArrowRight size={14} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* BLOQUE 4: Datos Territoriales y Herramientas para tu Tesis/Curso */}
+        <section id="grd-datos" className="grd-section" aria-labelledby="grd-datos-heading">
+          <div className="section-head-bar">
+            <div>
+              <div className="grd-section-eyebrow">Bloque 4 · Evidencia y Metodología</div>
+              <h2 id="grd-datos-heading" className="section-heading">
+                Datos Territoriales y Herramientas para tu Tesis o Curso
+              </h2>
+              <p className="section-sub" style={{ marginBottom: 0 }}>
+                Fichas técnicas listas para citar y recursos de análisis cuantitativo en R y Python.
+              </p>
+            </div>
+          </div>
+
+          <div className="grd-data-layout">
+            <div className="grd-fichas-grid">
+              {grdFichas.map((ficha) => (
+                <Link
+                  key={ficha.id}
+                  to={`/ficha/${ficha.id}`}
+                  className="apoc-card apoc-card--interactive grd-ficha-card"
+                >
+                  <div className="card-meta-row">
+                    <span className="badge badge-green">{ficha.institucion}</span>
+                    {ficha.frecuencia && (
+                      <span className="badge badge-mono">{ficha.frecuencia}</span>
+                    )}
+                  </div>
+                  <h3 className="card-title">{ficha.nombre}</h3>
+                  {ficha.resumen_ejecutivo && (
+                    <p className="card-desc">{ficha.resumen_ejecutivo}</p>
+                  )}
+                  <span className="grd-lope-cta">
+                    Ver ficha metodológica
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <aside className="task-rail-panel grd-tools-rail" aria-label="Accesos rápidos de investigación">
+              <h3 className="task-rail-heading">Herramientas para tu investigación</h3>
+              <div className="task-list">
+                <Link to="/datos" className="task-link-row">
+                  <span className="task-link-left">
+                    <Database size={18} className="task-link-icon" aria-hidden="true" />
+                    <span>
+                      <span className="task-link-title">Catálogo de Datos Territoriales</span>
+                      <span className="task-link-sub">
+                        {fuentes.length} fuentes oficiales y microdatos con guía de descarga
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+
+                <Link to="/escuela?tab=cursos" className="task-link-row">
+                  <span className="task-link-left">
+                    <GraduationCap size={18} className="task-link-icon" aria-hidden="true" />
+                    <span>
+                      <span className="task-link-title">Cursos de Metodología R / Python</span>
+                      <span className="task-link-sub">
+                        {methodCoursesCount > 0
+                          ? `${methodCoursesCount} recursos seleccionados de análisis de datos públicos`
+                          : "Cursos abiertos de ciencia de datos y evaluación de políticas"}
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+
+                <Link to="/datos?tab=ceplan" className="task-link-row">
+                  <span className="task-link-left">
+                    <Compass size={18} className="task-link-icon" aria-hidden="true" />
+                    <span>
+                      <span className="task-link-title">Políticas Nacionales CEPLAN</span>
+                      <span className="task-link-sub">
+                        PNGRD al 2050, evaluaciones de impacto y reportes territoriales
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+
+                <Link to="/fen?tab=radar" className="task-link-row">
+                  <span className="task-link-left">
+                    <Layers size={18} className="task-link-icon" aria-hidden="true" />
+                    <span>
+                      <span className="task-link-title">Radar Legal y Prensa FEN</span>
+                      <span className="task-link-sub">
+                        Cruza declaratorias de emergencia con cobertura regional
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div>
