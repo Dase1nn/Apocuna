@@ -283,13 +283,10 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
             </div>
           </div>
 
-          <h1 className="page-title">
-            Hola, {firstName}. Tu Briefing de Riesgo de Desastres, Clima y Territorio
-          </h1>
+          <h1 className="page-title">Tu espacio GRD y Clima</h1>
           <p className="page-lead">
-            Vista curada para estudio e investigación aplicada en GRD: visores ENFEN, SENAMHI,
-            SIGRID y COEN en vivo, normativa de emergencias, los 4 Sistemas Administrativos clave
-            (LOPE) y datos territoriales para tu tesis o curso.
+            Hola, {firstName}. Monitoreo del Fenómeno El Niño y normativa clave de gestión del
+            riesgo.
           </p>
 
           <div className="metric-strip" aria-label="Resumen de tu ruta GRD">
@@ -643,11 +640,9 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
           <span />
           <span />
         </div>
-        <h1 className="page-title">Apocuna Hub: Evidencia, Normativa y Datos Públicos</h1>
+        <h1 className="page-title">Apocuna Hub</h1>
         <p className="page-lead">
-          Observatorio abierto que articula el seguimiento diario de <strong>El Peruano</strong>,
-          microdatos con ficha metodológica, políticas nacionales CEPLAN, vigilancia del Fenómeno El
-          Niño y biblioteca académica aplicada.
+          Normativa oficial y datos públicos del Perú, organizados para investigar y decidir.
         </p>
 
         <div className="metric-strip" aria-label="Resumen del catálogo activo">

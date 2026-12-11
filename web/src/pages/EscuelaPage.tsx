@@ -73,10 +73,9 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
   return (
     <div>
       <header className="page-header">
-        <h1 className="page-title">Escuela Pública y Becas</h1>
+        <h1 className="page-title">Escuela y Becas</h1>
         <p className="page-lead">
-          Cursos abiertos de referencia (MIT OCW, ENAP-SERVIR, BID, CEPAL), guías metodológicas en R
-          y Python, los 11 Sistemas Administrativos del Estado (LOPE) y portales de becas.
+          Cursos abiertos de gestión pública y guías de los 11 sistemas LOPE.
         </p>
       </header>
 

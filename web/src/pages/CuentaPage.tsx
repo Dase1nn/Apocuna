@@ -156,11 +156,9 @@ export const CuentaPage: React.FC = () => {
           <div className="page-header-row">
             <div>
               <span className="badge badge-neutral">Modo Base activo · Acceso abierto</span>
-              <h1 className="page-title">Mi Cuenta y Personalización</h1>
+              <h1 className="page-title">Mi Cuenta</h1>
               <p className="page-lead">
-                Actualmente navegas Apocuna Hub en <strong>Modo Base</strong> (100%
-                abierto sin cuenta). Activa un perfil opcional para ordenar el Hub en torno
-                a <strong>Riesgo de Desastres, Clima y Territorio</strong>.
+                Gestiona tu perfil personalizado y tus preferencias de apariencia.
               </p>
             </div>
           </div>
@@ -245,8 +243,7 @@ export const CuentaPage: React.FC = () => {
             </div>
             <h1 className="page-title">Mi Cuenta</h1>
             <p className="page-lead">
-              Controla tu modo de visualización, tus focos de estudio GRD y la privacidad
-              de tus datos (Ley N° 29733).
+              Gestiona tu perfil personalizado y tus preferencias de apariencia.
             </p>
           </div>
           <Link to="/" className="btn-secondary">

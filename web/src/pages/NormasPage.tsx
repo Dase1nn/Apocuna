@@ -270,9 +270,7 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
           <div>
             <h1 className="page-title">Rastrea la Norma</h1>
             <p className="page-lead">
-              Seguimiento diario de <strong>El Peruano</strong> clasificado en{" "}
-              <strong>Polity</strong> (organización del Estado) y <strong>Policy</strong>{" "}
-              (políticas sectoriales y programas públicos).
+              Normas diarias de <strong>El Peruano</strong> y monitoreo en prensa legal.
             </p>
           </div>
           <button

@@ -176,10 +176,9 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
   return (
     <div>
       <header className="page-header">
-        <h1 className="page-title">Monitoreo Fenómeno El Niño (FEN)</h1>
+        <h1 className="page-title">Monitoreo El Niño</h1>
         <p className="page-lead">
-          Visores satelitales y oceanográficos oficiales, seguimiento normativo y climático, y
-          plataformas para auditar el Programa Presupuestal 0068 (PREVAED).
+          Visores oficiales en vivo y seguimiento presupuestal PP 0068.
         </p>
       </header>
 

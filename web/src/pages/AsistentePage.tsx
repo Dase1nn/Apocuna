@@ -167,12 +167,9 @@ export const AsistentePage: React.FC<Props> = ({ bundle }) => {
                 </span>
               )}
             </div>
-            <h1 className="page-title">Asistente de Investigación y Políticas Públicas</h1>
+            <h1 className="page-title">Asistente de Investigación</h1>
             <p className="page-lead">
-              Formula tu pregunta de investigación, tesis o problema público. El asistente consulta
-              primero la normativa de El Peruano, los 11 sistemas LOPE, las políticas CEPLAN y las
-              fichas técnicas reales de Apocuna Hub para proponerte una ruta verificada sin inventar
-              enlaces.
+              Convierte tu pregunta en una ruta de normativa y datos reales de Apocuna.
             </p>
           </div>
         </div>

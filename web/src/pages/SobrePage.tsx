@@ -329,10 +329,9 @@ export const SobrePage: React.FC = () => {
   return (
     <div>
       <header className="page-header">
-        <h1 className="page-title">Sobre Apocuna Hub</h1>
+        <h1 className="page-title">Sobre Apocuna</h1>
         <p className="page-lead">
-          Propósito institucional, sustento histórico y politológico, manual operativo de módulos y
-          sistema editorial <strong>Apocunoso v3</strong>.
+          Identidad del proyecto y manual rápido de uso.
         </p>
       </header>
 

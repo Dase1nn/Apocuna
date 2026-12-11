@@ -153,10 +153,9 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
   return (
     <div>
       <header className="page-header">
-        <h1 className="page-title">Biblioteca, Notas y Revistas</h1>
+        <h1 className="page-title">Biblioteca y Ensayos</h1>
         <p className="page-lead">
-          Ensayos propios con maquetas interactivas de Apocuna, revistas arbitradas en ciencia
-          política y gestión pública de Perú y Latinoamérica, y actas de congresos.
+          Notas metodológicas propias y radar académico (OpenAlex y Crossref).
         </p>
       </header>
 

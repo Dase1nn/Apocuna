@@ -135,10 +135,10 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
   return (
     <div>
       <header className="page-header">
-        <h1 className="page-title">Políticas y Datos Abiertos</h1>
+        <h1 className="page-title">Políticas y Datos</h1>
         <p className="page-lead">
-          {fuentes.length} fuentes verificadas con auditoría semanal de enlaces y ficha
-          metodológica, catálogo CEPLAN del SINAPLAN, evaluaciones de impacto y alertas de control.
+          Microdatos verificados con ficha técnica ({fuentes.length}) y políticas nacionales
+          CEPLAN.
         </p>
       </header>
 

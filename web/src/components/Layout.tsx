@@ -136,7 +136,7 @@ const NAV_CONOCIMIENTO: NavSectionItem[] = [
   {
     id: "biblioteca",
     to: "/biblioteca",
-    label: "Biblioteca y Ensayos",
+    label: "Biblioteca",
     icon: BookOpen,
     prefixes: ["/biblioteca", "/nota/"],
     subItems: [
@@ -185,7 +185,7 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
   {
     id: "inicio",
     to: "/",
-    label: "Inicio · Briefing GRD",
+    label: "Inicio GRD",
     icon: Home,
     prefixes: ["/"],
     subItems: [
@@ -198,10 +198,10 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
   {
     id: "fen",
     to: "/fen",
-    label: "Monitoreo El Niño y GRD",
+    label: "El Niño",
     icon: Waves,
     prefixes: ["/fen"],
-    badge: "Prioritario",
+    badge: "Clave",
     subItems: [
       { to: "/fen?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
       { to: "/fen?tab=catalogo", label: "Impacto PP 0068", matchTab: "catalogo" },
@@ -211,7 +211,7 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
   {
     id: "datos",
     to: "/datos",
-    label: "Datos Territoriales y Microdatos",
+    label: "Datos y Territorio",
     icon: Landmark,
     prefixes: ["/datos", "/ficha/"],
     subItems: [
@@ -223,7 +223,7 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
   {
     id: "normas",
     to: "/normas",
-    label: "Rastrea la Norma (GRD)",
+    label: "Normas GRD",
     icon: Scale,
     prefixes: ["/normas", "/norma/"],
     subItems: [
@@ -234,7 +234,7 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
   {
     id: "escuela",
     to: "/escuela?tab=sistemas",
-    label: "Escuela y Sistemas LOPE",
+    label: "Sistemas LOPE",
     icon: GraduationCap,
     prefixes: ["/escuela", "/sistema/"],
     subItems: [
@@ -397,6 +397,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <Link
             to={item.to}
             className={`nav-item ${active ? "active" : ""}`}
+            title={item.label}
             aria-current={active ? "page" : undefined}
             onClick={() => setDrawerOpen(false)}
           >
@@ -844,7 +845,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   aria-controls="nav-grd-other-sections"
                   onClick={() => setOtherSectionsOpen((prev) => !prev)}
                 >
-                  <span>Otras secciones (Catálogo base)</span>
+                  <span>Más secciones</span>
                   {otherSectionsOpen ? (
                     <ChevronDown size={14} aria-hidden="true" />
                   ) : (
@@ -968,7 +969,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     setSearchOpen(true);
                   }}
                   onKeyDown={handleSearchKeyDown}
-                  placeholder="Buscar norma, microdato o sigla (LOPE, CEPLAN, pobreza)…"
+                  placeholder="Buscar normas, datos o siglas…"
                 />
                 {!query && (
                   <kbd className="search-kbd-hint" aria-hidden="true">
