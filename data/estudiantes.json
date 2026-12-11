@@ -58,34 +58,34 @@
         "sistema": "Presupuesto Público",
         "curso": "Finanzas Públicas",
         "titulo": "Sistema Nacional de Presupuesto Público (D.L. N° 1440)",
-        "resumen": "Principios del Presupuesto por Resultados (PpR): la asignación condicionada a metas físicas y productos comprobables en beneficio del ciudadano.",
+        "resumen": "Conduce el proceso presupuestario de todas las entidades del Estado bajo la lógica del Presupuesto por Resultados (PpR), vinculando los créditos presupuestarios a productos y resultados medibles en consistencia con la sostenibilidad fiscal.",
         "normativa": "D.L. 1440",
-        "url": "https://www.mef.gob.pe/"
+        "url": "https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=100751&lang=es-ES&view=category&id=655"
       },
       {
         "id": "apunte_002",
         "sistema": "Modernización del Estado",
         "curso": "Gestión Pública I",
-        "titulo": "Política Nacional de Modernización de la Gestión Pública al 2030",
-        "resumen": "Pilares de la modernización: Políticas públicas y planes, presupuesto por resultados, gestión por procesos, servicio civil y seguimiento-evaluación.",
+        "titulo": "Sistema Administrativo de Modernización de la Gestión Pública (Ley N° 27658 y PNMGP al 2030 — D.S. N° 103-2022-PCM)",
+        "resumen": "Sistema administrativo rector de la calidad de la gestión interna, la mejora regulatoria, la gestión por resultados y el Estado Abierto, orientado desde la PNMGP al 2030 a generar valor público centrado en las personas.",
         "normativa": "D.S. 103-2022-PCM",
-        "url": "https://www.gob.pe/institucion/pcm/normas-legales/3361746-103-2022-pcm"
+        "url": "https://www.gob.pe/institucion/pcm/campañas/13926-politica-nacional-de-modernizacion-de-la-gestion-publica"
       },
       {
         "id": "apunte_003",
         "sistema": "Planeamiento Estratégico",
         "curso": "Políticas Públicas",
-        "titulo": "Sistema Nacional de Planeamiento Estratégico (SINAPLAN / CEPLAN)",
-        "resumen": "Cadena de planes: Plan Estratégico de Desarrollo Nacional (PEDN), PESEM, PDC y articulación con POI/PEI institucional.",
+        "titulo": "Sistema Nacional de Planeamiento Estratégico (SINAPLAN / CEPLAN — D.L. N° 1088)",
+        "resumen": "Sistema administrativo rector de la planificación estratégica y prospectiva del Estado peruano que articula la Visión al 2050, el PEDN y los planes sectoriales, territoriales e institucionales (PEI/POI) con la asignación presupuestaria.",
         "normativa": "D.L. 1088",
-        "url": "https://www.gob.pe/ceplan"
+        "url": "https://www.ceplan.gob.pe/sinaplan/"
       },
       {
         "id": "apunte_004",
         "sistema": "Inversión Pública",
         "curso": "Proyectos de Inversión",
-        "titulo": "Sistema Nacional de Programación Multianual y Gestión de Inversiones (Invierte.pe)",
-        "resumen": "Ciclo de inversión: Programación Multianual de Inversiones (PMI), formulación y evaluación (fichas técnicas), ejecución y funcionamiento.",
+        "titulo": "Sistema Nacional de Programación Multianual y Gestión de Inversiones — Invierte.pe (D.L. N° 1252)",
+        "resumen": "Orienta y regula el Ciclo de Inversión Pública (PMI, Formulación y Evaluación, Ejecución y Funcionamiento) bajo la rectoría de la DGPMI-MEF para priorizar proyectos e IOARR que cierren brechas de infraestructura y servicios públicos.",
         "normativa": "D.L. 1252",
         "url": "https://www.mef.gob.pe/es/inversion-publica"
       },
@@ -94,25 +94,25 @@
         "sistema": "Control Gubernamental",
         "curso": "Derecho Administrativo",
         "titulo": "Sistema Nacional de Control (Ley N° 27785)",
-        "resumen": "Modalidades de control gubernamental: control previo, control simultáneo (visitas de control y control concurrente) y control posterior (auditorías).",
+        "resumen": "Conjunto de órganos de control, normas, métodos y procedimientos conducidos por la Contraloría General de la República para supervisar la legalidad, eficiencia y transparencia en el uso de los recursos públicos mediante control previo, simultáneo y posterior.",
         "normativa": "Ley 27785",
-        "url": "https://www.gob.pe/contraloria"
+        "url": "https://buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/inicio.html"
       },
       {
         "id": "apunte_006",
         "sistema": "Servicio Civil",
         "curso": "Recursos Humanos en el Estado",
-        "titulo": "Sistema Administrativo de Gestión de Recursos Humanos (SERVIR)",
-        "resumen": "Régimen del Servicio Civil (Ley N° 30057), subsistemas de planificación de políticas de RRHH, organización del trabajo y evaluación del desempeño.",
+        "titulo": "Sistema Administrativo de Gestión de Recursos Humanos (SERVIR — D.L. N° 1023 y Ley N° 30057)",
+        "resumen": "Sistema administrativo rector de la gestión del talento humano en el Estado peruano, estructurado en 7 subsistemas bajo la rectoría de SERVIR para consolidar un servicio civil meritocrático y profesional.",
         "normativa": "Ley 30057",
-        "url": "https://www.gob.pe/servir"
+        "url": "https://www.servir.gob.pe/rectoria/"
       },
       {
         "id": "apunte_007",
         "sistema": "Abastecimiento",
         "curso": "Contrataciones del Estado",
-        "titulo": "Sistema Nacional de Abastecimiento (D.L. N° 1439 y Ley de Contrataciones)",
-        "resumen": "Cadena de abastecimiento público: programación multianual de bienes, servicios y obras, gestión de adquisiciones y administración de bienes.",
+        "titulo": "Sistema Nacional de Abastecimiento (D.L. N° 1439 y Ley General de Contrataciones Públicas N° 32069)",
+        "resumen": "Regula la Cadena de Abastecimiento Público —programación multianual, gestión de adquisiciones y administración de bienes— articulando el D.L. N° 1439, el SIGA MEF y el nuevo régimen de la Ley N° 32069 bajo supervisión del OECE.",
         "normativa": "D.L. 1439",
         "url": "https://www.mef.gob.pe/es/abastecimiento"
       },
@@ -121,16 +121,16 @@
         "sistema": "Tesorería",
         "curso": "Administración Financiera",
         "titulo": "Sistema Nacional de Tesorería (D.L. N° 1441)",
-        "resumen": "Gestión centralizada de los fondos públicos mediante la Cuenta Única del Tesoro (CUT), programación de caja y ejecución financiera de pagos del Estado.",
+        "resumen": "Ejecuta la gestión integral del flujo financiero del Estado, administrando la liquidez y los pagos mediante la Cuenta Única del Tesoro (CUT), así como los activos financieros y los riesgos fiscales del Sector Público No Financiero.",
         "normativa": "D.L. 1441",
-        "url": "https://www.mef.gob.pe/es/tesoro-publico"
+        "url": "https://www.mef.gob.pe/es/tesoro-publico-sp-9932"
       },
       {
         "id": "apunte_009",
         "sistema": "Contabilidad",
         "curso": "Administración Financiera",
         "titulo": "Sistema Nacional de Contabilidad (D.L. N° 1438)",
-        "resumen": "Normativa, principios y registro contable integrado de los hechos económicos del sector público para la elaboración de la Cuenta General de la República.",
+        "resumen": "Regula el registro contable integrado de los hechos económicos, financieros y patrimoniales del sector público bajo estándares NICSP para consolidar la Cuenta General de la República y las estadísticas de finanzas públicas.",
         "normativa": "D.L. 1438",
         "url": "https://www.mef.gob.pe/es/contabilidad-publica-sp-15226"
       },
@@ -139,18 +139,18 @@
         "sistema": "Endeudamiento Público",
         "curso": "Finanzas Públicas",
         "titulo": "Sistema Nacional de Endeudamiento Público (D.L. N° 1437)",
-        "resumen": "Programación, concertación, desembolso y servicio de operaciones de endeudamiento interno y externo del Estado bajo reglas de sostenibilidad fiscal.",
+        "resumen": "Conduce la gestión de pasivos financieros del Sector Público —operaciones de endeudamiento interno y externo, administración de deuda y garantías APP— preservando la capacidad de pago y la sostenibilidad fiscal.",
         "normativa": "D.L. 1437",
-        "url": "https://www.mef.gob.pe/es/endeudamiento-publico-sp-16075"
+        "url": "https://www.mef.gob.pe/es/deuda-publica-sp-14826"
       },
       {
         "id": "apunte_011",
         "sistema": "Defensa Judicial del Estado",
         "curso": "Derecho Administrativo",
         "titulo": "Sistema Administrativo de Defensa Jurídica del Estado (D.L. N° 1326)",
-        "resumen": "Regula la defensa de los intereses del Estado en sede judicial, fiscal, arbitral y constitucional bajo la rectoría de la Procuraduría General del Estado (PGE).",
+        "resumen": "Conjunto de principios, normas, procedimientos, técnicas e instrumentos mediante los cuales la Procuraduría General del Estado y los procuradores públicos defienden los intereses estatales en sede judicial, fiscal, arbitral, constitucional y supranacional.",
         "normativa": "D.L. 1326",
-        "url": "https://www.gob.pe/procuraduria"
+        "url": "https://www.gob.pe/institucion/procuraduria/normas-legales"
       }
     ]
   }

@@ -1,0 +1,306 @@
+{
+  "id": "apunte_007",
+  "slug": "abastecimiento-contrataciones",
+  "sistema": "Abastecimiento",
+  "titulo_oficial": "Sistema Nacional de Abastecimiento (D.L. N° 1439 y Ley General de Contrataciones Públicas N° 32069)",
+  "normativa_base": "Decreto Legislativo N° 1439 (Reglamento D.S. N° 217-2019-EF) y Ley N° 32069 (Reglamento D.S. N° 009-2025-EF)",
+  "ente_rector": "Dirección General de Abastecimiento (DGA) — MEF (con supervisión especializada del OECE)",
+  "ambito_afsp": "Integrante de la Administración Financiera del Sector Público (D.L. N° 1436)",
+  "curso_referencia": "Contrataciones del Estado",
+  "url_oficial": "https://www.mef.gob.pe/es/abastecimiento",
+  "url_oficial_label": "Portal del Sistema Nacional de Abastecimiento (DGA — MEF)",
+  "url_auditoria_nota": "Enlace específico auditado (HTTP 200) de la Dirección General de Abastecimiento del MEF, evitando portadas genéricas; se complementa en recursos oficiales con el nuevo OECE (gob.pe/oece), la normativa de la Ley N° 32069 y D.S. N° 009-2025-EF, el buscador público del SEACE y el portal del SIGA MEF.",
+  "soportes_informaticos": [
+    "SIGA MEF (Sistema Integrado de Gestión Administrativa)",
+    "PLADICOP / SEACE (Plataforma Digital y Sistema Electrónico de Contrataciones)",
+    "RNP (Registro Nacional de Proveedores)",
+    "CUBSO (Catálogo Único de Bienes, Servicios y Obras)"
+  ],
+  "principios_clave": [
+    "Economía y Valor por Dinero",
+    "Eficacia y Eficiencia",
+    "Oportunidad y Predictibilidad",
+    "Competencia y Transparencia",
+    "Sostenibilidad Ambiental, Social y Económica",
+    "Centralización Normativa y Descentralización Operativa"
+  ],
+  "resumen_corto": "Regula la Cadena de Abastecimiento Público —programación multianual, gestión de adquisiciones y administración de bienes— articulando el D.L. N° 1439, el SIGA MEF y el nuevo régimen de la Ley N° 32069 bajo supervisión del OECE.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Normativa y Directivas de la DGA (MEF)",
+      "tipo": "Normativa",
+      "url": "https://www.mef.gob.pe/es/normativa-de-abastecimiento",
+      "descripcion": "Compendio oficial de directivas sobre Programación Multianual de Bienes, Servicios y Obras (CMN), almacenes y gestión patrimonial."
+    },
+    {
+      "titulo": "Organismo Especializado para las Contrataciones Públicas Eficientes (OECE)",
+      "tipo": "Portal oficial",
+      "url": "https://www.gob.pe/oece",
+      "descripcion": "Portal institucional del OECE (sucesor del OSCE desde abril de 2025 bajo Ley N° 32069), encargado de supervisión, certificación de compradores y RNP."
+    },
+    {
+      "titulo": "Buscador Público del SEACE / PLADICOP",
+      "tipo": "Datos abiertos",
+      "url": "https://prod2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml",
+      "descripcion": "Consulta abierta de convocatorias, bases, postores, adjudicaciones, contratos y órdenes de compra o servicio del Estado peruano."
+    },
+    {
+      "titulo": "Portal del SIGA MEF",
+      "tipo": "Aplicativo",
+      "url": "https://www.mef.gob.pe/es/siga-mef",
+      "descripcion": "Manuales, actualizaciones y documentación operativa del Sistema Integrado de Gestión Administrativa, herramienta informática obligatoria de la CAP."
+    },
+    {
+      "titulo": "Reglamento de la Ley N° 32069 (D.S. N° 009-2025-EF)",
+      "tipo": "Normativa",
+      "url": "https://www.gob.pe/institucion/mef/normas-legales/6397577-009-2025-ef",
+      "descripcion": "Texto oficial del Reglamento de la nueva Ley General de Contrataciones Públicas, vigente desde el 22 de abril de 2025."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Contraloría General de la República — Control Gubernamental, Hitos de Control y OECE",
+      "ruta_interna": "/ficha/f_011",
+      "nota": "Aporta informes de control concurrente y posterior sobre contrataciones públicas, fraccionamiento y riesgos en adjudicaciones."
+    },
+    {
+      "titulo": "INCORE — Índice de Competitividad Regional e Informes Económicos (IPE)",
+      "ruta_interna": "/ficha/f_019",
+      "nota": "Incluye diagnósticos regionales sobre compras menores a 8 UIT, procesos con postor único y riesgos de integridad subnacional."
+    },
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Permite cruzar el gasto en bienes, servicios y obras (genéricas 2.3 y 2.6) con la actividad contractual de cada entidad."
+    },
+    {
+      "titulo": "Plataforma Nacional de Datos Abiertos del Perú (PNDA — PCM)",
+      "ruta_interna": "/ficha/f_001",
+      "nota": "Aloja datasets descargables de órdenes de compra y servicio, proveedores sancionados y contrataciones registradas en SEACE."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Recorre los componentes de la Cadena de Abastecimiento Público, su articulación con la AFSP y los nudos críticos de atomización, fraccionamiento y competencia.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Programación Multianual de Bienes, Servicios y Obras (PMBSO)",
+        "periodo": "Horizonte trianual (actualización anual previa al PIA)",
+        "actor_responsable": "Áreas Usuarias y Oficina de Abastecimiento (bajo reglas DGA)",
+        "insumos": [
+          "Programación Multianual de Inversiones (PMI) y POI",
+          "Catálogo Único de Bienes, Servicios y Obras (CUBSO)",
+          "Información consolidada del Registro Nacional de Proveedores (RNP)"
+        ],
+        "productos": [
+          "Cuadro Multianual de Necesidades (CMN) a 3 años",
+          "Determinación de costos de operación y mantenimiento de activos"
+        ],
+        "soporte_ti": "SIGA MEF (Módulo de Programación)",
+        "explicacion": "Determina de manera anticipada qué bienes, servicios y obras requiere la entidad para funcionar y mantener los activos generados por la inversión pública, evitando compras improvisadas y alineando la demanda al techo presupuestal."
+      },
+      {
+        "orden": 2,
+        "nombre": "Actuaciones Preparatorias y Gestión de Adquisiciones",
+        "periodo": "Durante el año fiscal (según PAC / CMN aprobado)",
+        "actor_responsable": "Dependencia Encargada de las Contrataciones (DEC / OEC) y Comités",
+        "insumos": [
+          "Requerimiento técnico del área usuaria y estudio de mercado",
+          "Certificación de Crédito Presupuestario (SIAF-RP)",
+          "Reglas de la Ley N° 32069 y D.S. N° 009-2025-EF"
+        ],
+        "productos": [
+          "Convocatoria y selección competitiva (o contrato menor <= 8 UIT)",
+          "Formalización y registro del contrato u orden de compra/servicio"
+        ],
+        "soporte_ti": "PLADICOP / SEACE / Perú Compras / SIGA MEF",
+        "explicacion": "Comprende la convocatoria, selección del proveedor bajo enfoque de valor por dinero, formalización contractual y registro obligatorio en plataforma digital. La Ley N° 32069 prohíbe expresamente fraccionar necesidades previsibles para eludir procedimientos competitivos."
+      },
+      {
+        "orden": 3,
+        "nombre": "Ejecución y Gestión de Contratos",
+        "periodo": "Desde la suscripción hasta la conformidad y liquidación",
+        "actor_responsable": "Áreas Usuarias, OEC / DEC y Supervisores de Obra o Servicio",
+        "insumos": [
+          "Contrato suscrito, garantías y cronogramas de entrega",
+          "Informes de supervisión y control concurrente"
+        ],
+        "productos": [
+          "Entregables verificados y actas de conformidad",
+          "Gestión de adendas, penalidades o solución de controversias"
+        ],
+        "soporte_ti": "PLADICOP / SEACE / SIAF-RP",
+        "explicacion": "Monitorea y administra el cumplimiento efectivo de las prestaciones de bienes, servicios y obras hasta su culminación, habilitando el devengado presupuestal y contable."
+      },
+      {
+        "orden": 4,
+        "nombre": "Almacenamiento, Distribución y Mantenimiento",
+        "periodo": "Permanente durante el ciclo de vida del bien",
+        "actor_responsable": "Unidades de Almacén, Patrimonio y Servicios Generales",
+        "insumos": [
+          "Bienes adquiridos ingresados con guía y orden de compra",
+          "Estándares técnicos de custodia y control de stocks"
+        ],
+        "productos": [
+          "Recepción, verificación de calidad, internamiento y control de inventarios",
+          "Distribución a usuarios finales y mantenimiento preventivo/correctivo"
+        ],
+        "soporte_ti": "SIGA MEF (Módulos de Almacén y Patrimonio)",
+        "explicacion": "Asegura la recepción con control de calidad, custodia física, control de stocks, asignación oportuna a los servicios públicos (como medicamentos o útiles escolares) y mantenimiento para preservar la vida útil del activo."
+      },
+      {
+        "orden": 5,
+        "nombre": "Disposición Final de Bienes",
+        "periodo": "Al término de la vida útil o obsolescencia",
+        "actor_responsable": "Oficina de Control Patrimonial y OGA (normativa DGA)",
+        "insumos": [
+          "Informes técnicos de estado situacional y tasación",
+          "Saneamiento físico-legal y contable"
+        ],
+        "productos": [
+          "Actos de reasignación, transferencia, donación, subasta o baja definitiva",
+          "Actualización patrimonial en SIGA y SIAF Contable"
+        ],
+        "soporte_ti": "SIGA MEF / SINABIP",
+        "explicacion": "Regula el destino final de los bienes muebles e inmuebles estatales cuando dejan de ser útiles para la entidad, cerrando el ciclo de la Cadena de Abastecimiento Público y depurando el patrimonio estatal."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público",
+        "direccion": "bidireccional",
+        "mecanismo": "Cuadro Multianual de Necesidades (CMN) y Certificación de Crédito Presupuestario",
+        "explicacion": "El CMN alimenta la programación presupuestaria y, a su vez, ninguna contratación puede convocarse ni formalizarse sin certificación de crédito presupuestario emitida en el SIAF-RP."
+      },
+      {
+        "sistema_id": "apunte_004",
+        "sistema_nombre": "Inversión Pública (Invierte.pe)",
+        "direccion": "entrada",
+        "mecanismo": "Cartera de Inversiones (PMI) y Expedientes Técnicos para contratación de obras",
+        "explicacion": "Las metas de ejecución física de Invierte.pe se traducen en requerimientos de contratación de consultorías, supervisión y ejecución de obras dentro del SNA."
+      },
+      {
+        "sistema_id": "apunte_009",
+        "sistema_nombre": "Contabilidad",
+        "direccion": "salida",
+        "mecanismo": "Conciliación de inventarios, almacenes y altas/bajas patrimoniales",
+        "explicacion": "La información de existencias y activos fijos registrada en el SIGA MEF se integra al módulo contable del SIAF-RP para reflejar el patrimonio real del Estado en la Cuenta General."
+      },
+      {
+        "sistema_id": "apunte_005",
+        "sistema_nombre": "Control Gubernamental",
+        "direccion": "salida",
+        "mecanismo": "Control simultáneo, concurrente y posterior sobre contrataciones",
+        "explicacion": "Los procesos registrados en SEACE/PLADICOP y las compras menores a 8 UIT son el principal objeto de alertas de control concurrente y auditorías de cumplimiento por fraccionamiento o direccionamiento."
+      },
+      {
+        "sistema_id": "apunte_008",
+        "sistema_nombre": "Tesorería",
+        "direccion": "salida",
+        "mecanismo": "Conformidad contractual que habilita el devengado y giro de pagos",
+        "explicacion": "Solo tras la recepción verificada del bien o conformidad del servicio en el SNA se autoriza el pago al proveedor desde la Cuenta Única del Tesoro."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Economía Política de la Corrupción y Captura del Estado",
+        "sectores_estado": [
+          "Gobiernos Regionales y Municipalidades",
+          "Infraestructura y Obras Públicas",
+          "Salud (adquisición de medicamentos e insumos)"
+        ],
+        "conceptos": [
+          "Problema principal-agente",
+          "Rent-seeking y direccionamiento",
+          "Banderas rojas (red flags) de contratación"
+        ],
+        "explicacion": "Las compras públicas representan la principal interfaz monetaria entre el Estado y el mercado privado. Cuando las especificaciones técnicas se diseñan a medida o se atomizan compras bajo 8 UIT, se configura captura burocrática y extracción de rentas en detrimento del bienestar ciudadano."
+      },
+      {
+        "area_cp": "Implementación de Políticas Públicas y Provisión de Servicios",
+        "sectores_estado": [
+          "Salud (abastecimiento hospitalario y CENARES)",
+          "Educación (material educativo e infraestructura)",
+          "Programas Sociales y Gestión del Riesgo de Desastres"
+        ],
+        "conceptos": [
+          "Cadena logística estatal",
+          "Valor por dinero (value for money)",
+          "Capacidad operativa de última milla"
+        ],
+        "explicacion": "Una política pública fracasa en la última milla si el abastecimiento falla: desabastecimiento de medicinas en postas, demoras en textos escolares o compras de emergencia tardías ante El Niño son fallas directas de programación logística y gestión contractual."
+      },
+      {
+        "area_cp": "Burocracia Weberiana y Profesionalización del Comprador Público",
+        "sectores_estado": [
+          "Dirección General de Abastecimiento (MEF)",
+          "Organismo Especializado para las Contrataciones Públicas Eficientes (OECE)",
+          "Oficinas de Logística a nivel nacional"
+        ],
+        "conceptos": [
+          "Autonomía enraizada",
+          "Formalismo defensivo (miedo a la firma)",
+          "Certificación meritocrática"
+        ],
+        "explicacion": "El diseño punitivo tradicional incentivó una burocracia enfocada en el cumplimiento procedimental antes que en el resultado. La reforma de la Ley N° 32069 y la certificación del comprador público por el OECE buscan migrar hacia discrecionalidad técnica responsable con rendición de cuentas."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Atomización y fraccionamiento indebido mediante contratos menores (<= 8 UIT)",
+        "fase_afectada": "Actuaciones Preparatorias y Gestión de Adquisiciones",
+        "sintoma": "Multiplicación de órdenes de compra y servicio directas justo por debajo del tope de 8 UIT (S/ 42,800 en 2025; S/ 44,000 en 2026), eludiendo licitaciones y concursos públicos.",
+        "causa_institucional": "Deficiente formulación del Cuadro Multianual de Necesidades combinada con incentivos políticos para acelerar adjudicaciones discrecionales sin pluralidad de postores.",
+        "evidencia_dato": "Estudios del Instituto Peruano de Economía (IPE) advierten que en diversas regiones del país las contrataciones menores a 8 UIT llegan a superar el 60% del valor total contratado por determinadas entidades subnacionales, elevando significativamente el riesgo de fraccionamiento prohibido por el artículo 50 de la Ley N° 32069 (IPE, 2024; Ley N° 32069).",
+        "palanca_mejora": "Registro obligatorio y trazable de contratos menores en la PLADICOP, analítica automatizada de alertas de fraccionamiento por el OECE y compras corporativas obligatorias vía Perú Compras."
+      },
+      {
+        "escenario": "Baja competencia efectiva y alta incidencia de adjudicaciones con postor único",
+        "fase_afectada": "Actuaciones Preparatorias y Gestión de Adquisiciones",
+        "sintoma": "Procesos de selección formalmente públicos donde solo se presenta o califica un único proveedor, adjudicándose a precios cercanos al valor referencial.",
+        "causa_institucional": "Especificaciones técnicas restrictivas o 'a la medida', plazos estrechos, baja profundidad del mercado local en regiones alejadas y desconfianza de proveedores formales ante demoras de pago.",
+        "evidencia_dato": "Los diagnósticos de integridad y competitividad regional del IPE (INCORE) y las evaluaciones de la OCDE y el BID (2023–2025) identifican la alta proporción de procesos adjudicados a postor único —especialmente en gobiernos regionales y locales— como una bandera roja crítica de sobrecosto y direccionamiento (IPE, 2024; OCDE/BID, 2024).",
+        "palanca_mejora": "Estandarización de requerimientos (homologación), interacción temprana con el mercado regulada por el D.S. N° 009-2025-EF y supervisión basada en riesgos del OECE."
+      },
+      {
+        "escenario": "Brecha de implementación digital y transición institucional del OSCE al OECE",
+        "fase_afectada": "Programación Multianual de Bienes, Servicios y Obras (PMBSO)",
+        "sintoma": "Desconexión operativa entre el SIGA MEF, el SIAF-RP y la nueva plataforma PLADICOP en cientos de municipalidades pequeñas, con personal logístico no certificado.",
+        "causa_institucional": "Implementación asimétrica del SIGA y alta rotación de jefes de logística tras cambios de autoridades subnacionales, dificultando la adopción de la Ley N° 32069 vigente desde abril de 2025.",
+        "evidencia_dato": "La entrada en vigencia de la Ley N° 32069 y su Reglamento (D.S. N° 009-2025-EF) el 22 de abril de 2025 inauguró el despliegue progresivo del OECE y de la PLADICOP, en un escenario donde el BID y el MEF reconocen brechas tecnológicas persistentes en gobiernos locales (MEF, 2025; OECE, 2025).",
+        "palanca_mejora": "Despliegue asistido del SIGA Web y PLADICOP interoperable, acompañado de certificación progresiva de compradores públicos y asistencia técnica focalizada a municipalidades."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Atomización de compras bajo 8 UIT, baja competencia (postor único) y desafío de transición hacia la Ley N° 32069 y el OECE",
+    "resumen_evidencia": "El Sistema Nacional de Abastecimiento enfrenta una tensión estructural entre agilidad y control: la proliferación de contratos menores (<= 8 UIT, equivalentes a S/ 42,800 en 2025 y S/ 44,000 en 2026) —que en diversas entidades regionales superan el 60% del valor contratado según el IPE— convive con una elevada incidencia de adjudicaciones a postor único. Para superar el enfoque meramente procedimental de la derogada Ley N° 30225, el 22 de abril de 2025 entró en vigencia la Ley N° 32069 (Reglamento D.S. N° 009-2025-EF), reemplazando al OSCE por el OECE y apostando por el principio de valor por dinero y la plataforma PLADICOP, cuya efectividad depende de cerrar las brechas de capacidad subnacional.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Umbral de contratos menores (8 UIT)",
+        "valor": "S/ 42,800 (2025) / S/ 44,000 (2026)",
+        "fuente_anio": "MEF — UIT oficial (2025–2026)"
+      },
+      {
+        "etiqueta": "Peso de compras <= 8 UIT en regiones críticas",
+        "valor": "> 60% del valor contratado",
+        "fuente_anio": "IPE — Índices de Riesgo (2024)"
+      },
+      {
+        "etiqueta": "Vigencia Ley N° 32069 y transición al OECE",
+        "valor": "22 de abril de 2025",
+        "fuente_anio": "MEF — D.S. N° 009-2025-EF"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEl Sistema Nacional de Abastecimiento (SNA), creado mediante el Decreto Legislativo N° 1439 y reglamentado por el Decreto Supremo N° 217-2019-EF, constituye el engranaje logístico de la Administración Financiera del Sector Público (AFSP, D.L. N° 1436). Su finalidad consiste en asegurar la provisión oportuna y eficiente de bienes, servicios y obras orientados al logro de resultados y valor público. Bajo el principio de centralización normativa y descentralización operativa de la Ley Orgánica del Poder Ejecutivo (LOPE), la rectoría recae en la Dirección General de Abastecimiento (DGA), órgano de línea del Ministerio de Economía y Finanzas (MEF), mientras que las oficinas de abastecimiento operan en cada entidad pública del país.\n\nA diferencia de la visión que reducía el abastecimiento al trámite de licitación, el D.L. N° 1439 articula una **Cadena de Abastecimiento Público (CAP)** con tres componentes interdependientes. El primero es la **Programación Multianual de Bienes, Servicios y Obras (PMBSO)**, orientada a determinar los costos de funcionamiento institucional y de mantenimiento de activos en un horizonte trianual mediante el **Cuadro Multianual de Necesidades (CMN)**, alimentado por la Programación Multianual de Inversiones (PMI), el **Catálogo Único de Bienes, Servicios y Obras (CUBSO)** y el **Registro Nacional de Proveedores (RNP)**. El segundo es la **Gestión de Adquisiciones**, que abarca convocatoria, selección, formalización, registro y gestión de contratos hasta su culminación. El tercero es la **Administración de Bienes**, que comprende recepción con control de calidad, internamiento, custodia y control de stocks, distribución, mantenimiento y disposición final (reasignación, venta o baja).\n\nEn el plano informático, el registro en el **Sistema Integrado de Gestión Administrativa (SIGA MEF)** es obligatorio para las entidades públicas como soporte de la CAP. Sin embargo, el componente de adquisiciones vivió en 2025 una reforma histórica: el **22 de abril de 2025** entraron en vigencia la **Ley N° 32069, Ley General de Contrataciones Públicas**, y su Reglamento (**D.S. N° 009-2025-EF**), sustituyendo a la Ley N° 30225. Esta norma reemplazó al OSCE por el **Organismo Especializado para las Contrataciones Públicas Eficientes (OECE)** —adscrito al MEF—, instauró el principio de **valor por dinero** por encima del mero formalismo del menor precio, y creó la **Plataforma Digital para las Contrataciones Públicas (PLADICOP)** para unificar e interoperar el SEACE, el RNP y los catálogos electrónicos.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nDesde la ciencia política, el SNA es un escenario clave para estudiar la relación entre **capacidad estatal, burocracia y economía política de la corrupción**. Las compras públicas son el principal canal de transferencia de recursos fiscales hacia actores privados y condensan el problema *principal-agente*: la ciudadanía y el Estado (principal) delegan en funcionarios (agentes) la selección de proveedores en contextos de asimetría de información. Cuando fallan la transparencia y la competencia, prosperan el *rent-seeking*, la colusión y la captura de oficinas logísticas.\n\nEl SNA también expone el dilema entre **control ex ante y eficacia operativa**. Multiplicar requisitos formales y sanciones incentivó una *burocracia defensiva* («miedo a la firma»), donde los funcionarios priorizan el cumplimiento procedimental sobre el resultado. Este fenómeno golpea directamente a los sectores del Estado: en **Salud**, fallas en la programación o gestión de contratos y almacenes generan desabastecimiento de medicamentos en hospitales y postas; en **Educación**, retrasan textos escolares y mantenimiento de colegios; en **Infraestructura y Gestión del Riesgo de Desastres**, impiden contratar expedientes de calidad u obras preventivas frente a El Niño. De allí el valor politológico de la Ley N° 32069: profesionalizar compradores públicos certificados capaces de maximizar valor público bajo rendición de cuentas.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nEl problema estructural más crítico del SNA es la **atomización del gasto mediante compras menores a 8 UIT, la baja competencia efectiva (alta incidencia de postor único) y las brechas subnacionales en plena transición hacia la Ley N° 32069 y el OECE**. Aunque la ley excluye de procedimientos competitivos a los contratos menores iguales o inferiores a **8 UIT** —S/ 39,600 en 2023, S/ 41,200 en 2024, **S/ 42,800 en 2025** y **S/ 44,000 en 2026**— para agilizar compras cotidianas, en la práctica este umbral funciona como válvula de discrecionalidad. Diagnósticos de riesgos del **Instituto Peruano de Economía (IPE)** entre 2023 y 2025 revelan que las órdenes menores o iguales a 8 UIT concentran un volumen masivo de operaciones y, en diversas regiones y entidades subnacionales, llegan a superar el **60 % del valor total contratado** (IPE, 2024).\n\nEsta atomización alimenta dos patologías documentadas por la Contraloría, el IPE, el BID y la OCDE. La primera es el **fraccionamiento indebido**, prohibido por el artículo 50 de la Ley N° 32069: dividir artificialmente una necesidad anual previsible en múltiples órdenes menores a 8 UIT para eludir licitaciones abiertas y escrutinio público. La segunda, crítica en los procesos superiores a 8 UIT, es la **adjudicación con postor único**. Los reportes de integridad regional del IPE (INCORE) y las evaluaciones de la OCDE y el BID (2023–2025) alertan que una elevada proporción de procesos competitivos —sobre todo en gobiernos regionales y locales— culmina con un único postor válido, bandera roja clásica de requisitos a medida y sobrecostos fiscales (IPE, 2024; OCDE/BID, 2024). Aunque la vigencia de la Ley N° 32069 y el D.S. N° 009-2025-EF en abril de 2025 creó al OECE y ordenó la trazabilidad digital de contratos menores en la PLADICOP, su despliegue enfrenta brechas del SIGA MEF y alta rotación de personal logístico municipal.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nLas contrataciones públicas peruanas ofrecen una de las bases administrativas más ricas de América Latina para la investigación empírica. La fuente primaria es el **Buscador Público del SEACE / PLADICOP** (OECE) y los datasets de la **Plataforma Nacional de Datos Abiertos (PNDA)** (`/ficha/f_001`), que permiten analizar millones de convocatorias, número de postores, valores referenciales frente a adjudicados, órdenes menores a 8 UIT y proveedores sancionados.\n\nCon estos microdatos es posible construir indicadores de *banderas rojas* (tasa de postor único por entidad, concentración de proveedores por RUC, repunte de órdenes bajo 8 UIT en el último trimestre) y cruzarlos con la ejecución presupuestal de **Consulta Amigable SIAF** (`/ficha/f_044`), los diagnósticos de **INCORE — IPE** (`/ficha/f_019`) y los informes de control de la **Contraloría** (`/ficha/f_011`). Una agenda clave para 2025–2027 es evaluar cuasi-experimentalmente si la Ley N° 32069, la certificación del OECE y la PLADICOP reducen la incidencia de postor único y fraccionamiento.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nAnalizar políticas públicas desde el SNA requiere cuatro claves prácticas. Primero, **observar la cadena completa y no solo la licitación**: una compra ágil fracasa si el CMN estuvo mal programado o el bien se deteriora en almacén. Segundo, **monitorear el peso de las compras menores a 8 UIT y la tasa de postor único** como termómetros directos de competencia y riesgo de captura. Tercero, **evaluar el valor por dinero más allá del menor precio**: ofertas temerarias sin respaldo técnico suelen derivar en adendas, arbitrajes y paralizaciones. Cuarto, **vigilar la capacidad burocrática subnacional**: el éxito de la Ley N° 32069 y del OECE dependerá de profesionalizar compradores públicos y consolidar el SIGA MEF en municipalidades y regiones.",
+  "referencias_apa": [
+    "Congreso de la República del Perú. (2024). Ley N° 32069: Ley General de Contrataciones Públicas. Diario Oficial El Peruano. https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/5698233-32069",
+    "Instituto Peruano de Economía. (2024). Índice de Competitividad Regional (INCORE) y reportes de riesgos en contrataciones públicas subnacionales. IPE. https://incoreperu.pe/",
+    "Ministerio de Economía y Finanzas. (2018). Decreto Legislativo N° 1439: Decreto Legislativo del Sistema Nacional de Abastecimiento (y Reglamento aprobado por D.S. N° 217-2019-EF). https://www.mef.gob.pe/es/abastecimiento",
+    "Ministerio de Economía y Finanzas. (2025). Decreto Supremo N° 009-2025-EF: Reglamento de la Ley N° 32069, Ley General de Contrataciones Públicas. Diario Oficial El Peruano. https://www.gob.pe/institucion/mef/normas-legales/6397577-009-2025-ef",
+    "Organismo Especializado para las Contrataciones Públicas Eficientes. (2025). Portal institucional, transición al marco de la Ley N° 32069 y plataforma PLADICOP / SEACE. OECE — MEF. https://www.gob.pe/oece",
+    "Organización para la Cooperación y el Desarrollo Económicos & Banco Interamericano de Desarrollo. (2024). Diagnósticos y asistencia técnica para la modernización de la contratación pública y la profesionalización del comprador público en el Perú. OCDE / BID."
+  ]
+}

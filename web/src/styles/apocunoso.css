@@ -2524,3 +2524,796 @@ textarea::placeholder {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   SISTEMAS ADMINISTRATIVOS (LOPE) — FICHA EDITORIAL + GUÍA INTERACTIVA
+   ========================================================================== */
+
+.sis-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sis-section {
+  margin-top: 1.75rem;
+}
+
+.sis-hero-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+  margin-top: 1.1rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.sis-hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.sis-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+}
+
+.sis-audit-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border-subtle);
+  border-left: 3px solid var(--kene-green);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.sis-audit-note strong {
+  color: var(--text-title);
+}
+.sis-audit-icon {
+  color: var(--text-green);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+/* Ficha técnica */
+.sis-tech-grid {
+  align-items: stretch;
+}
+
+.sis-tech-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sis-tech-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.sis-tech-title svg {
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.sis-tech-subtitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.sis-tech-subtitle svg {
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.sis-principles-list {
+  margin: 0.15rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.sis-ti-badge {
+  background: var(--surface-tint);
+  border-color: var(--surface-border-ui);
+}
+
+.sis-apocuna-links {
+  margin-top: 0.75rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--surface-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sis-apocuna-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sis-apocuna-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-body);
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+}
+.sis-apocuna-item:hover {
+  border-color: var(--surface-border-ui);
+  background: var(--surface-hover);
+}
+.sis-apocuna-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--text-accent);
+}
+.sis-apocuna-item-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-title);
+}
+.sis-apocuna-item-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+.sis-resources-block {
+  margin-top: 1.2rem;
+}
+
+.sis-resource-card {
+  text-decoration: none;
+  color: inherit;
+}
+.sis-resource-ext {
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+/* Guía Interactiva */
+.sis-guide-shell {
+  overflow: hidden;
+}
+
+.sis-guide-header {
+  padding: 1.15rem 1.35rem 0.85rem;
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--surface-border-subtle);
+}
+
+.sis-guide-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--text-title);
+  letter-spacing: -0.015em;
+}
+
+.sis-guide-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: var(--measure-read);
+}
+
+.sis-guide-tabs-wrap {
+  padding: 0 1rem;
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--surface-border-subtle);
+}
+
+.sis-guide-body {
+  padding: 1.25rem 1.35rem;
+  background: var(--surface-card);
+}
+
+.sis-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Stepper de Ciclo y Subsistemas */
+.sis-stepper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.sis-step-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  text-align: left;
+  min-height: 52px;
+  padding: 0.6rem 0.7rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+}
+.sis-step-btn:hover {
+  border-color: var(--surface-border-ui);
+  background: var(--surface-hover);
+}
+.sis-step-btn.active {
+  background: var(--surface-active-tab);
+  border-color: var(--surface-active-tab);
+  color: var(--text-on-active-tab);
+}
+:root[data-resolved-theme="dark"] .sis-step-btn.active {
+  border-color: var(--kene-gold);
+}
+
+.sis-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.12rem 0.36rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--text-title);
+  border: 1px solid var(--surface-border-subtle);
+  flex-shrink: 0;
+}
+.sis-step-btn.active .sis-step-num {
+  background: var(--kene-gold);
+  color: var(--on-gold);
+  border-color: var(--kene-gold);
+}
+
+.sis-step-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Tarjeta de detalle dentro de la guía */
+.sis-detail-card {
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-border-subtle);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sis-detail-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sis-detail-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-accent);
+  margin-bottom: 0.2rem;
+}
+
+.sis-detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-title);
+  text-wrap: balance;
+}
+
+.sis-step-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.sis-step-arrow {
+  min-height: 36px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+}
+.sis-step-arrow:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sis-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.sis-meta-cell {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.sis-meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sis-meta-val {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-title);
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.sis-meta-mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.sis-detail-prose {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+.sis-io-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sis-io-box {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border-subtle);
+  border-left: 3px solid var(--kene-blue);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+}
+.sis-io-box--out {
+  border-left-color: var(--kene-green);
+}
+
+.sis-io-heading {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+.sis-io-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+/* Mapa Intersistémico y Ciencia Política + Trabas (layout 2 columnas) */
+.sis-mapa-stack {
+  gap: 1.5rem;
+}
+
+.sis-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.sis-subblock + .sis-subblock {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.sis-subblock-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sis-subblock-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.sis-subblock-title svg {
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.sis-subblock-hint {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.sis-split-interactive {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.35fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.sis-selector-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sis-choice-card {
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.85rem;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--text-body);
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+}
+.sis-choice-card:hover {
+  border-color: var(--surface-border-ui);
+  background: var(--surface-hover);
+}
+.sis-choice-card.active {
+  background: var(--surface-elevated);
+  border-color: var(--surface-border-strong);
+  box-shadow: var(--shadow-interactive);
+}
+
+.sis-choice-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sis-choice-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-title);
+  line-height: 1.3;
+}
+
+.sis-choice-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+.sis-mechanism-box {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.sis-chip-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Trabas operativas */
+.sis-traba-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sis-traba-box {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sis-evidence-callout,
+.sis-lever-callout {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.sis-evidence-callout {
+  border-left: 3px solid var(--kene-gold);
+}
+.sis-lever-callout {
+  border-left: 3px solid var(--kene-green);
+}
+
+.sis-callout-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.sis-evidence-callout .sis-callout-head svg {
+  color: var(--kene-gold);
+}
+.sis-lever-callout .sis-callout-head svg {
+  color: var(--text-green);
+}
+
+/* Banner Problema Crítico */
+.sis-problem-banner {
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background: var(--surface-card);
+}
+
+.sis-problem-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sis-problem-title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--text-title);
+  text-wrap: balance;
+}
+
+.sis-problem-lead {
+  margin: 0;
+  max-width: var(--measure-read);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+.sis-indicators-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.sis-indicator-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sis-indicator-val {
+  font-family: var(--font-mono);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text-title);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.sis-indicator-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-body);
+  line-height: 1.38;
+}
+
+.sis-indicator-source {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+/* Ensayo + APA + Rail */
+.sis-essay-panel .markdown-prose h2:first-child {
+  margin-top: 0;
+}
+
+.sis-apa-section {
+  margin-top: 1.25rem;
+}
+
+.sis-apa-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-title);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--surface-border-subtle);
+}
+
+.sis-apa-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sis-apa-item {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+.sis-apa-link {
+  word-break: break-word;
+}
+
+.sis-rail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sis-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.sis-copy-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sis-prevnext-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sis-prevnext-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-title);
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+}
+.sis-prevnext-link:hover {
+  border-color: var(--surface-border-ui);
+  background: var(--surface-hover);
+}
+.sis-prevnext-link--next {
+  text-align: right;
+}
+.sis-prevnext-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sis-prevnext-link--next .sis-prevnext-dir {
+  justify-content: flex-end;
+}
+.sis-prevnext-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  line-height: 1.3;
+}
+
+@media (max-width: 960px) {
+  .sis-split-interactive {
+    grid-template-columns: 1fr;
+  }
+  .sis-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sis-hero-meta,
+  .sis-io-grid,
+  .sis-traba-grid {
+    grid-template-columns: 1fr;
+  }
+  .sis-guide-header,
+  .sis-guide-body,
+  .sis-problem-banner {
+    padding: 1rem;
+  }
+  .sis-guide-tabs-wrap {
+    padding: 0 0.5rem;
+  }
+  .sis-detail-card {
+    padding: 0.95rem;
+  }
+  .sis-stepper {
+    grid-template-columns: 1fr;
+  }
+  .sis-step-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

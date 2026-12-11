@@ -1,0 +1,300 @@
+{
+  "id": "apunte_010",
+  "slug": "endeudamiento-publico",
+  "sistema": "Endeudamiento Público",
+  "titulo_oficial": "Sistema Nacional de Endeudamiento Público (D.L. N° 1437)",
+  "normativa_base": "Decreto Legislativo N° 1437",
+  "ente_rector": "Dirección General del Tesoro Público (DGTP) — MEF",
+  "ambito_afsp": "Integrante de la Administración Financiera del Sector Público (D.L. N° 1436)",
+  "curso_referencia": "Finanzas Públicas",
+  "url_oficial": "https://www.mef.gob.pe/es/deuda-publica-sp-14826",
+  "url_oficial_label": "Portal Oficial de Deuda Pública — DGTP (MEF)",
+  "url_auditoria_nota": "Actualiza la referencia anterior https://www.mef.gob.pe/es/endeudamiento-publico-sp-16075 hacia el portal estructurado de Deuda Pública del MEF (deuda-publica-sp-14826), que centraliza estadísticas oficiales de deuda del Gobierno Nacional, gobiernos subnacionales y empresas públicas, reportes trimestrales de análisis de deuda, normativa del D.L. N° 1437 y acceso a la Consulta de Deuda Pública.",
+  "soportes_informaticos": [
+    "SIAF-RP (Módulo de Deuda Pública)",
+    "Portal de Consulta de Deuda Pública (Transparencia Económica MEF)",
+    "Sistema de Subastas y Mercado de Bonos Soberanos (MEF / BCRP)",
+    "Registro de Garantías y Pasivos Contingentes APP"
+  ],
+  "principios_clave": [
+    "Capacidad de pago",
+    "Eficiencia y prudencia",
+    "Transparencia activa y pasiva, y predictibilidad",
+    "Sostenibilidad y responsabilidad fiscal (regla de deuda)",
+    "Centralización normativa y descentralización operativa"
+  ],
+  "resumen_corto": "Conduce la gestión de pasivos financieros del Sector Público —operaciones de endeudamiento interno y externo, administración de deuda y garantías APP— preservando la capacidad de pago y la sostenibilidad fiscal.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Portal Oficial de Deuda Pública y Reportes Trimestrales (DGTP — MEF)",
+      "tipo": "Portal oficial",
+      "url": "https://www.mef.gob.pe/es/deuda-publica-sp-14826",
+      "descripcion": "Repositorio oficial con boletines trimestrales de deuda pública bruta, informes anuales ante el Congreso, estadísticas por nivel de gobierno y perfil de riesgos del portafolio."
+    },
+    {
+      "titulo": "Consulta de Deuda Pública — Transparencia Económica MEF",
+      "tipo": "Aplicativo",
+      "url": "https://www.mef.gob.pe/index.php?option=com_content&view=article&id=2622&Itemid=101375&lang=es",
+      "descripcion": "Herramienta interactiva para consultar saldos adeudados (stock), desembolsos y servicio de deuda proyectado interno y externo del Gobierno Nacional, Regional y Local."
+    },
+    {
+      "titulo": "Sección Normativa de Endeudamiento Público (D.L. N° 1437) — MEF",
+      "tipo": "Normativa",
+      "url": "https://www.mef.gob.pe/es/endeudamiento-publico-sp-16075",
+      "descripcion": "Compendia el Decreto Legislativo N° 1437, las leyes anuales de endeudamiento del sector público, decretos supremos y directivas de la DGTP."
+    },
+    {
+      "titulo": "Marco Macroeconómico Multianual (MMM) — Trayectoria de Deuda Pública",
+      "tipo": "Datos abiertos",
+      "url": "https://www.mef.gob.pe/es/politica-economica-y-social-sp-2661/marco-macroeconomico-multianual",
+      "descripcion": "Establece las metas fiscales multianuales y los techos de endeudamiento que enmarcan la Ley Anual de Endeudamiento del Sector Público."
+    },
+    {
+      "titulo": "Consejo Fiscal del Perú — Evaluaciones de Sostenibilidad de Deuda",
+      "tipo": "Guía / Manual",
+      "url": "https://cf.gob.pe/",
+      "descripcion": "Publica análisis técnicos independientes sobre la trayectoria de la deuda bruta y neta del SPNF, el impacto de leyes de gasto y el riesgo de calificación soberana."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "BCRPData — Base de Datos de Series Estadísticas",
+      "ruta_interna": "/ficha/f_045",
+      "nota": "Provee series históricas oficiales de deuda pública bruta y neta (% del PBI), deuda interna y externa, intereses del SPNF y spread EMBIG Perú."
+    },
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Permite rastrear la ejecución presupuestal de la función Deuda Pública (amortización e intereses) y proyectos financiados por Recursos por Operaciones Oficiales de Crédito (ROOC)."
+    },
+    {
+      "titulo": "CEPALSTAT — Portal, API y Repositorio Estadístico de América Latina",
+      "ruta_interna": "/ficha/f_021",
+      "nota": "Facilita la comparación regional del ratio deuda pública/PBI y carga de intereses del Perú frente a otros países de América Latina."
+    },
+    {
+      "titulo": "Open Knowledge Repository (OKR) — Banco Mundial",
+      "ruta_interna": "/ficha/f_028",
+      "nota": "Reúne estudios técnicos sobre sostenibilidad de deuda soberana, gestión de pasivos contingentes y mercados de bonos en economías emergentes."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Recorre las fases del ciclo de endeudamiento público, las operaciones de administración de deuda y los riesgos que presionan la calificación soberana del Perú.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Programación y Ley Anual de Endeudamiento",
+        "periodo": "Segundo semestre del año previo (aprobación parlamentaria junto al Presupuesto)",
+        "actor_responsable": "DGTP (MEF), Consejo de Ministros y Congreso de la República",
+        "insumos": [
+          "Metas de déficit y deuda del Marco Macroeconómico Multianual (MMM)",
+          "Requerimientos de financiamiento de proyectos de inversión, programas presupuestales y garantías APP"
+        ],
+        "productos": [
+          "Ley Anual de Endeudamiento del Sector Público (monto máximo de endeudamiento interno y externo, destino general y tope de garantías APP)",
+          "Estrategia de Gestión Integral de Activos y Pasivos (EGIAF)"
+        ],
+        "soporte_ti": "SIAF-RP y modelos de sostenibilidad fiscal DGTP",
+        "explicacion": "Fija el techo anual de nuevo endeudamiento de mediano y largo plazo del Gobierno Nacional, sus destinos autorizados y el límite de garantías para Asociaciones Público-Privadas en coherencia con la regla fiscal."
+      },
+      {
+        "orden": 2,
+        "nombre": "Concertación y Emisión de Deuda",
+        "periodo": "Durante el año fiscal (según calendario y ventanas de mercado)",
+        "actor_responsable": "DGTP (MEF) como representante del Estado peruano",
+        "insumos": [
+          "Autorización de la Ley Anual de Endeudamiento y evaluación de capacidad de pago",
+          "Contratos de préstamo con multilaterales (BID, BM, CAF) o prospectos de emisión de Bonos Soberanos y Globales"
+        ],
+        "productos": [
+          "Contratos de endeudamiento externo o interno (> 1 año) y operaciones de corto plazo",
+          "Colocaciones de bonos en mercado local e internacional"
+        ],
+        "soporte_ti": "SIAF-RP (Módulo de Deuda) y plataformas de subastas",
+        "explicacion": "Formaliza la obtención de financiamiento reembolsable bajo condiciones financieras competitivas. En el mercado de capitales y créditos multilaterales predominan condiciones estandarizadas, donde la reputación macrofiscal define el costo financiero (spread)."
+      },
+      {
+        "orden": 3,
+        "nombre": "Desembolso y Asignación a Destinos Autorizados",
+        "periodo": "Plurianual (según avance físico de proyectos o metas)",
+        "actor_responsable": "DGTP (MEF) y Unidades Ejecutoras beneficiarias",
+        "insumos": [
+          "Contratos vigentes y cumplimiento de hitos de inversión o metas de Programas Presupuestales",
+          "Solicitudes de desembolso certificadas en el SIAF-RP"
+        ],
+        "productos": [
+          "Acreditación de Recursos por Operaciones Oficiales de Crédito (ROOC) en la CUT",
+          "Financiamiento efectivo de proyectos de inversión, balanza de pagos, defensa/orden interno/previsional o metas PpR"
+        ],
+        "soporte_ti": "SIAF-RP y Cuenta Única del Tesoro (CUT)",
+        "explicacion": "Canaliza los recursos concertados hacia la CUT y los presupuestos de las entidades ejecutoras estrictamente para los destinos permitidos por el D.L. N° 1437, prohibiendo financiar gasto corriente ordinario sin respaldo legal."
+      },
+      {
+        "orden": 4,
+        "nombre": "Servicio de la Deuda (Amortización e Intereses)",
+        "periodo": "Continuo según cronogramas de vencimiento",
+        "actor_responsable": "DGTP (MEF) y entidades subnacionales o empresas obligadas",
+        "insumos": [
+          "Cronogramas contractuales de principal, intereses y comisiones",
+          "Créditos presupuestarios en la función Deuda Pública y liquidez en la CUT"
+        ],
+        "productos": [
+          "Pago puntual de amortizaciones e intereses a acreedores internos y externos",
+          "Actualización del stock de deuda pública y reportes trimestrales de transparencia activa"
+        ],
+        "soporte_ti": "SIAF-RP (Módulo de Deuda Pública) y Consulta de Deuda Pública",
+        "explicacion": "Atiende oportunamente los compromisos de capital e intereses para preservar la reputación crediticia soberana. En los créditos de largo plazo, el peso de los intereses resulta especialmente sensible a la duración y tasa implícita del portafolio."
+      },
+      {
+        "orden": 5,
+        "nombre": "Operaciones de Administración de Deuda y Garantías APP",
+        "periodo": "Oportunista / Estratégica (gestión activa de portafolio)",
+        "actor_responsable": "DGTP (MEF) y Comité de Asuntos Fiscales",
+        "insumos": [
+          "Curva de rendimientos soberana, condiciones de tasas internacionales y riesgo cambiario",
+          "Solicitudes de garantías en contratos de concesión APP y evaluación de pasivos contingentes"
+        ],
+        "productos": [
+          "Refinanciaciones, reestructuraciones, prepagos, recompras, intercambios o canjes, conversiones y coberturas de riesgo",
+          "Autorizaciones de garantías soberanas para proyectos APP dentro del límite anual"
+        ],
+        "soporte_ti": "Sistemas de gestión de portafolio DGTP y registro de garantías",
+        "explicacion": "Optimiza el perfil de vencimientos, extiende la vida media de la deuda, solariza pasivos para reducir riesgo cambiario y administra las garantías estatales otorgadas para viabilizar inversiones en infraestructura mediante APP."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_008",
+        "sistema_nombre": "Tesorería (D.L. N° 1441)",
+        "direccion": "bidireccional",
+        "mecanismo": "Rectoría compartida (DGTP), Planeación Financiera y Gestión de Activos y Pasivos",
+        "explicacion": "La planeación financiera de Tesorería determina las necesidades de financiamiento que Endeudamiento cubre en el mercado o con multilaterales; los desembolsos ingresan a la CUT y el servicio de deuda se paga desde ella."
+      },
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público (D.L. N° 1440)",
+        "direccion": "bidireccional",
+        "mecanismo": "Trilogía anual de leyes fiscales (Presupuesto, Equilibrio y Endeudamiento)",
+        "explicacion": "El presupuesto incorpora los Recursos por Operaciones Oficiales de Crédito (ROOC) como fuente de financiamiento y asigna los créditos obligatorios para el pago anual del servicio de la deuda."
+      },
+      {
+        "sistema_id": "apunte_004",
+        "sistema_nombre": "Inversión Pública (Invierte.pe)",
+        "direccion": "salida",
+        "mecanismo": "Financiamiento de proyectos viables de gran escala y garantías APP",
+        "explicacion": "Las operaciones de endeudamiento orientadas a proyectos de inversión requieren previamente viabilidad técnica bajo Invierte.pe, asegurando que la deuda pública financie activos productivos y cierre de brechas."
+      },
+      {
+        "sistema_id": "apunte_009",
+        "sistema_nombre": "Contabilidad (D.L. N° 1438)",
+        "direccion": "salida",
+        "mecanismo": "Registro patrimonial de pasivos financieros y Cuenta General de la República",
+        "explicacion": "Todo desembolso, amortización, devengo de intereses, operación de canje o garantía ejecutada se consolida en los estados financieros del Sector Público para garantizar trazabilidad patrimonial."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Economía Política Internacional (EPI) y Mercados Soberanos",
+        "sectores_estado": [
+          "MEF (DGTP)",
+          "BCRP",
+          "Congreso de la República"
+        ],
+        "conceptos": [
+          "Riesgo soberano y grado de inversión",
+          "Disciplina de mercado frente a volatilidad política",
+          "Condicionalidad multilateral y credibilidad fiscal"
+        ],
+        "explicacion": "Examina cómo la inestabilidad política doméstica y la fragmentación parlamentaria se traducen directamente en rebajas de calificación crediticia (como el descenso a BBB- por S&P en 2024) y en mayores tasas de interés que encarecen el financiamiento del Estado."
+      },
+      {
+        "area_cp": "Justicia Intergeneracional y Gobernanza Fiscal",
+        "sectores_estado": [
+          "MEF",
+          "Consejo Fiscal",
+          "Sectores de Infraestructura, Educación y Salud"
+        ],
+        "conceptos": [
+          "Sostenibilidad intertemporal de la deuda",
+          "Regla de oro del endeudamiento (deuda para inversión)",
+          "Desplazamiento fiscal (crowding-out) por servicio de deuda"
+        ],
+        "explicacion": "Plantea el dilema distributivo central del endeudamiento: financiar infraestructura que eleve la productividad futura genera bienestar intergeneracional, mientras que endeudarse para cubrir gasto corriente rígido o rescates recurrentes traslada costos a generaciones futuras."
+      },
+      {
+        "area_cp": "Transparencia, Rendición de Cuentas y Empresas Públicas",
+        "sectores_estado": [
+          "Empresas estatales (Petroperú / FONAFE)",
+          "ProInversión (APP)",
+          "Gobiernos Regionales y Locales"
+        ],
+        "conceptos": [
+          "Transparencia activa y pasiva",
+          "Riesgo moral (moral hazard) en garantías soberanas",
+          "Supervisión parlamentaria del endeudamiento"
+        ],
+        "explicacion": "Evalúa cómo las garantías soberanas en contratos APP o en empresas públicas pueden crear incentivos de riesgo moral si no existe transparencia activa ni límites estrictos de responsabilidad patrimonial."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Rebaja soberana al límite inferior del grado de inversión y sensibilidad a la incertidumbre política",
+        "fase_afectada": "Concertación y Emisión de Deuda",
+        "sintoma": "Aumento relativo en el costo de financiamiento soberano y estrechamiento del margen de tolerancia de las agencias calificadoras frente a desvíos fiscales.",
+        "causa_institucional": "Prolongada fragmentación política, conflictividad Ejecutivo–Legislativo y promulgación de leyes que debilitan la base fiscal y la confianza de los inversionistas.",
+        "evidencia_dato": "En abril de 2024, S&P Global Ratings rebajó la calificación soberana del Perú en moneda extranjera a BBB- (límite inferior del grado de inversión), ratificándola en BBB- con perspectiva estable hacia fines de 2025 condicionada a la consolidación fiscal.",
+        "palanca_mejora": "Cumplir creíblemente la senda de convergencia del déficit y blindar la autonomía técnica del MEF y del Consejo Fiscal para recuperar margen dentro del grado de inversión."
+      },
+      {
+        "escenario": "Presión de rescates y garantías a Petroperú sobre el endeudamiento y los pasivos soberanos",
+        "fase_afectada": "Operaciones de Administración de Deuda y Garantías",
+        "sintoma": "Necesidad recurrente de emitir Decretos de Urgencia para capitalizar, respaldar cartas de garantía o asumir obligaciones financieras de la petrolera estatal.",
+        "causa_institucional": "Deterioro estructural de liquidez y gobernanza corporativa en Petroperú, que convierte un pasivo empresarial en contingencia directa del Tesoro Público.",
+        "evidencia_dato": "Entre 2024 y 2026 se dictaron sucesivos Decretos de Urgencia (D.U. 013-2024, D.U. 010-2025 y D.U. 003-2026) para sostener a Petroperú mediante emisiones internas y garantías; IPE y CCL estiman que los apoyos acumulados superan los S/ 32,000 millones.",
+        "palanca_mejora": "Ejecutar una reorganización patrimonial vinculante con participación privada supervisada por ProInversión y prohibir nuevas garantías soberanas sin metas auditables de autosostenibilidad."
+      },
+      {
+        "escenario": "Crecimiento del servicio de deuda y persistencia del stock por encima del ancla de 30% del PBI",
+        "fase_afectada": "Programación y Servicio de la Deuda",
+        "sintoma": "Mayor absorción de recursos del presupuesto nacional para cubrir amortizaciones e intereses, restando espacio fiscal a inversión social e infraestructura.",
+        "causa_institucional": "Acumulación de déficits fiscales post-pandemia combinada con tasas de interés globales más altas y presiones legislativas sobre el gasto corriente permanente.",
+        "evidencia_dato": "La deuda pública bruta se ubicó en torno a 32.1% del PBI en 2024–2025 (deuda neta ~23.5%–24.0% del PBI), mientras el servicio de la deuda presupuestado a través del MEF para 2025 superó los S/ 26,700 millones (MEF / Consejo Fiscal, 2025).",
+        "palanca_mejora": "Intensificar operaciones activas de administración de deuda (canjes, solarización y extensión de plazos) y retornar gradualmente la deuda bruta hacia el límite de 30% del PBI."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Vulnerabilidad del grado de inversión (BBB-) ante presiones fiscales, rescates a Petroperú y mayor carga del servicio de deuda",
+    "resumen_evidencia": "Aunque la deuda pública bruta del Perú (~32.1% del PBI en 2024–2025) continúa figurando entre las más moderadas de América Latina, la evidencia de 2023–2026 muestra un estrechamiento significativo del margen de seguridad: en abril de 2024 S&P Global Ratings rebajó la calificación soberana a BBB- (piso del grado de inversión), el servicio de la deuda administrado por el MEF superó S/ 26,700 millones en 2025 y los sucesivos rescates y garantías a Petroperú junto a leyes de gasto rígido del Congreso mantienen en alerta al Consejo Fiscal sobre la trayectoria de mediano plazo.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Deuda pública bruta SPNF",
+        "valor": "~32.1% del PBI",
+        "fuente_anio": "Consejo Fiscal / MEF (2024–2025)"
+      },
+      {
+        "etiqueta": "Deuda pública neta SPNF",
+        "valor": "23.5% – 24.0% del PBI",
+        "fuente_anio": "Consejo Fiscal (2025)"
+      },
+      {
+        "etiqueta": "Calificación soberana S&P",
+        "valor": "BBB- (Estable)",
+        "fuente_anio": "S&P Global Ratings (abr. 2024 / ratif. 2025)"
+      },
+      {
+        "etiqueta": "Servicio de deuda (MEF 2025)",
+        "valor": "> S/ 26,700 millones",
+        "fuente_anio": "MEF — Presupuesto 2025"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEl **Sistema Nacional de Endeudamiento Público**, regulado por el **Decreto Legislativo N° 1437**, conduce la gestión de los pasivos financieros y sus riesgos en el Estado peruano. Integrante de la **Administración Financiera del Sector Público (AFSP, D.L. N° 1436)**, comparte ente rector con Tesorería en la **Dirección General del Tesoro Público (DGTP)** del MEF. Esta rectoría unificada garantiza que la gestión de activos (liquidez) y pasivos (deuda) opere coordinadamente bajo los lineamientos del Comité de Asuntos Fiscales para preservar la sostenibilidad macroeconómica.\n\nEl sistema descansa en tres principios rectores específicos: **capacidad de pago** (obtener financiamiento interno o externo acorde con las posibilidades reales del Gobierno Nacional, gobiernos subnacionales o entidades obligadas para atender el servicio de los pasivos), **eficiencia y prudencia** (óptima aplicación y minimización de costos bajo un grado de riesgo prudente) y **transparencia y predictibilidad**, que integra *transparencia activa* (divulgación proactiva de boletines, calendarios y saldos) y *transparencia pasiva* (respuesta a solicitudes ciudadanas).\n\nAnualmente, el marco operativo se concreta en la **Ley Anual de Endeudamiento del Sector Público**, sancionada junto con las leyes de Presupuesto y Equilibrio Financiero según las metas del Marco Macroeconómico Multianual (MMM). Dicha ley fija el monto máximo de endeudamiento que puede aprobar el Gobierno Nacional, su destino general y el tope de garantías que el MEF puede otorgar o contratar con organismos multilaterales o agencias oficiales de crédito para procesos de promoción de la inversión privada mediante Asociaciones Público-Privadas (APP). El D.L. N° 1437 distingue **operaciones de largo plazo** (>1 año, internas o externas) y de **corto plazo**, restringiendo su destino legal a: proyectos de inversión, apoyo a la balanza de pagos, defensa nacional, orden interno y función previsional, y financiamiento de metas de Programas Presupuestales.\n\nComplementariamente, la DGTP ejecuta **operaciones de administración de deuda** —refinanciación, reestructuración, prepagos, recompra, intercambio o canje, conversión y cobertura de riesgos—. Dado que muchos créditos soberanos operan bajo cláusulas estandarizadas cercanas a contratos de adhesión donde el mercado fija tasas y perfiles de amortización e intereses, esta gestión activa permite suavizar vencimientos, extender la vida media del portafolio y elevar la proporción en soles para reducir el riesgo cambiario.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nDesde la **Economía Política Internacional (EPI)**, el endeudamiento público es el puente más sensible entre la política doméstica y la disciplina de los mercados financieros globales. A diferencia de la tributación interna, que depende de la capacidad extractiva y coercitiva doméstica, la colocación de bonos soberanos y el acceso a crédito multilateral descansan en la *credibilidad institucional* percibida por inversionistas y agencias calificadoras: cuando la fragmentación política, la alta rotación ministerial o la erosión de las reglas fiscales debilitan esa credibilidad, el riesgo soberano aumenta de inmediato y encarece el financiamiento de todo el aparato estatal.\n\nDesde la **teoría política, la justicia intergeneracional y la gobernanza fiscal**, el D.L. N° 1437 encarna una *regla de oro del endeudamiento*: justificar pasivos de largo plazo cuando financian inversión pública, infraestructura concesionada (APP) o programas estratégicos que amplían la capacidad productiva y el bienestar futuro en **transportes, energía, saneamiento, salud y educación**. En cambio, cuando el endeudamiento cubre indirectamente déficits impulsados por gasto corriente rígido o rescates recurrentes a empresas estatales, emergen el **riesgo moral** (*moral hazard*) y el desplazamiento fiscal (*crowding-out*): cada sol absorbido por intereses resta espacio al gasto social y traslada a futuros contribuyentes el costo de decisiones políticas de corto plazo.\n\nAsimismo, la interacción entre el MEF, el Congreso de la República y las entidades subnacionales en torno a la Ley Anual de Endeudamiento constituye un terreno privilegiado de **accountability democrática**: la transparencia activa sobre condiciones financieras, vencimientos y garantías estatales permite a la ciudadanía, los medios y el Consejo Fiscal auditar si los compromisos asumidos respetan la capacidad de pago del país.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nLa evidencia de 2023–2026 revela una paradoja fiscal: el Perú conserva uno de los ratios de deuda más moderados de América Latina, pero enfrenta una **creciente vulnerabilidad de su grado de inversión ante presiones fiscales, rescates a Petroperú y mayor carga del servicio de deuda**.\n\nSegún el **Consejo Fiscal** y el **MEF (2024–2025)**, la **deuda pública bruta del SPNF** se situó alrededor del **32.1% del PBI** (deuda neta entre **23.5% y 24.0% del PBI**), por encima del ancla prudencial de 30% del PBI. Aunque el crecimiento del PBI nominal contuvo temporalmente el ratio, en **abril de 2024** **S&P Global Ratings** rebajó la calificación soberana en moneda extranjera a **BBB-** —el piso del grado de inversión—, citando el impacto de la prolongada incertidumbre y fragmentación política sobre la confianza y el espacio fiscal. Hacia fines de **2025**, S&P ratificó **BBB- con perspectiva estable** al observar una convergencia parcial del déficit hacia ~2.2% del PBI, pero sin margen ante nuevos desvíos.\n\nDos presiones sostienen las alertas del Consejo Fiscal. Primero, el peso del **servicio de la deuda**: en el presupuesto 2025, el Gobierno Nacional destinó a través del MEF más de **S/ 26,700 millones** a amortizaciones e intereses bajo tasas internacionales aún restrictivas. Segundo, el salvataje recurrente de **Petroperú**: mediante sucesivos Decretos de Urgencia (D.U. 013-2024, D.U. 010-2025 y D.U. 003-2026), el Estado asumió garantías soberanas, capitalizaciones y emisiones internas que, según estimaciones del IPE y la CCL, acumulan apoyos superiores a **S/ 32,000 millones**. Sumado a las leyes de gasto rígido del Congreso, el Consejo Fiscal advierte que, sin consolidación estructural, la trayectoria de la deuda podría comprometer el grado de inversión.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nEl estudio empírico de la deuda pública dispone de fuentes abiertas robustas. El portal de **Deuda Pública del MEF** y su **Consulta de Deuda Pública** desagregan stock interno y externo, desembolsos y servicio proyectado por nivel de gobierno, moneda, tasa y acreedor. En Apocuna Hub, **BCRPData** (`/ficha/f_045`) ofrece series históricas de deuda bruta y neta (% del PBI), intereses del SPNF y spread EMBIG Perú.\n\nPara rastrear el uso del financiamiento, **Consulta Amigable MEF** (`/ficha/f_044`) permite filtrar la fuente *Recursos por Operaciones Oficiales de Crédito (ROOC)* y comparar la función *Deuda Pública* frente a Salud o Educación. Asimismo, **CEPALSTAT** (`/ficha/f_021`) y el **Open Knowledge Repository del Banco Mundial** (`/ficha/f_028`) permiten comparar el desempeño peruano con pares regionales en solvencia, solarización y costos de financiamiento.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nEvaluar la sostenibilidad de políticas e inversiones públicas desde el endeudamiento exige cinco criterios: (1) distinguir **deuda bruta** de **deuda neta** para medir solvencia real; (2) revisar la **composición por moneda y tasa** del portafolio para estimar exposición cambiaria y financiera; (3) auditar **pasivos contingentes** —garantías APP y obligaciones respaldadas de empresas públicas como Petroperú— que pueden golpear súbitamente la caja fiscal; (4) comparar el **crecimiento del servicio de deuda** con los ingresos tributarios permanentes para detectar desplazamiento del gasto social; y (5) exigir que todo financiamiento de largo plazo respalde inversiones viables en Invierte.pe o metas verificables de Programas Presupuestales.",
+  "referencias_apa": [
+    "Banco Central de Reserva del Perú. (2025). Series estadísticas de finanzas públicas y deuda del Sector Público No Financiero (BCRPData). BCRP. https://estadisticas.bcrp.gob.pe/estadisticas/series/",
+    "Consejo Fiscal del Perú. (2025). Informe de seguimiento macrofiscal y sostenibilidad de la deuda pública del SPNF 2024–2025. Consejo Fiscal. https://cf.gob.pe/",
+    "Decreto Legislativo N° 1437. (2018, 16 de septiembre). Decreto Legislativo del Sistema Nacional de Endeudamiento Público. Diario Oficial El Peruano. https://www.mef.gob.pe/es/endeudamiento-publico-sp-16075",
+    "Ministerio de Economía y Finanzas. (2025). Reportes trimestrales de análisis de la deuda pública bruta y Presupuesto del Sector Público 2025. Dirección General del Tesoro Público — MEF. https://www.mef.gob.pe/es/deuda-publica-sp-14826",
+    "S&P Global Ratings. (2024, 25 de abril). Peru Long-Term Foreign Currency Rating Lowered To 'BBB-' On Political Uncertainty; Outlook Stable. S&P Global. https://www.spglobal.com/ratings/"
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "id": "apunte_008",
+  "slug": "tesoreria",
+  "sistema": "Tesorería",
+  "titulo_oficial": "Sistema Nacional de Tesorería (D.L. N° 1441)",
+  "normativa_base": "Decreto Legislativo N° 1441",
+  "ente_rector": "Dirección General del Tesoro Público (DGTP) — MEF",
+  "ambito_afsp": "Integrante de la Administración Financiera del Sector Público (D.L. N° 1436)",
+  "curso_referencia": "Administración Financiera",
+  "url_oficial": "https://www.mef.gob.pe/es/tesoro-publico-sp-9932",
+  "url_oficial_label": "Portal Oficial de Tesoro Público — DGTP (MEF)",
+  "url_auditoria_nota": "Reemplaza la ruta anterior https://www.mef.gob.pe/es/tesoro-publico por la categoría oficial estructurada de Tesoro Público (tesoro-publico-sp-9932), que agrupa la normatividad vigente del D.L. N° 1441, operaciones de la Cuenta Única del Tesoro (CUT), Letras del Tesoro, gestión de pagos a proveedores y administración de activos y riesgos fiscales.",
+  "soportes_informaticos": [
+    "SIAF-RP (Módulo de Tesorería y Pagaduría)",
+    "CUT (Cuenta Única del Tesoro Público — BCRP / Banco de la Nación)",
+    "Código de Cuenta Interbancario (CCI) y Pagos Electrónicos",
+    "Módulo de Seguimiento de Riesgos Fiscales y Flujo de Caja"
+  ],
+  "principios_clave": [
+    "Unidad de caja (administración centralizada en la CUT)",
+    "Fungibilidad (cobertura de descalces temporales de caja)",
+    "Eficiencia y prudencia",
+    "Oportunidad en la percepción y acreditación de fondos",
+    "Veracidad en el sustento documentado del devengado y pago"
+  ],
+  "resumen_corto": "Ejecuta la gestión integral del flujo financiero del Estado, administrando la liquidez y los pagos mediante la Cuenta Única del Tesoro (CUT), así como los activos financieros y los riesgos fiscales del Sector Público No Financiero.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Categoría Oficial de Tesoro Público (DGTP — MEF)",
+      "tipo": "Portal oficial",
+      "url": "https://www.mef.gob.pe/es/tesoro-publico-sp-9932",
+      "descripcion": "Sección oficial de la DGTP con normativa de tesorería, resoluciones directorales sobre la CUT, Letras del Tesoro Público, pagaduría electrónica y gestión de activos y pasivos."
+    },
+    {
+      "titulo": "Marco Macroeconómico Multianual (MMM) — Capítulo de Riesgos Fiscales",
+      "tipo": "Normativa",
+      "url": "https://www.mef.gob.pe/es/politica-economica-y-social-sp-2661/marco-macroeconomico-multianual",
+      "descripcion": "Publica las proyecciones de ingresos, financiamiento, saldo del Fondo de Estabilización Fiscal (FEF) y la matriz oficial de riesgos macroeconómicos y pasivos contingentes."
+    },
+    {
+      "titulo": "Consulta Amigable — Seguimiento de Ejecución (Devengado y Girado)",
+      "tipo": "Aplicativo",
+      "url": "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx",
+      "descripcion": "Permite verificar el tránsito entre el gasto devengado y el gasto efectivamente girado/pagado por cada pliego y unidad ejecutora en el SIAF-RP."
+    },
+    {
+      "titulo": "Consejo Fiscal del Perú — Informes de Activos, FEF y Riesgos Fiscales",
+      "tipo": "Guía / Manual",
+      "url": "https://cf.gob.pe/",
+      "descripcion": "Evaluaciones técnicas independientes sobre la suficiencia de los activos financieros del SPNF, el saldo del FEF y la materialización de contingencias fiscales."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Permite auditar la brecha entre devengado y girado por unidad ejecutora y fuente de financiamiento."
+    },
+    {
+      "titulo": "BCRPData — Base de Datos de Series Estadísticas",
+      "ruta_interna": "/ficha/f_045",
+      "nota": "Aporta series mensuales y trimestrales de operaciones del SPNF, depósitos del sector público, financiamiento neto y activos fiscales."
+    },
+    {
+      "titulo": "Portal de Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+      "ruta_interna": "/ficha/f_043",
+      "nota": "Provee bases descargables de ingresos recaudados, transferencias y gasto girado para modelar estacionalidad de caja."
+    },
+    {
+      "titulo": "Contraloría General de la República — Control Gubernamental y Hitos de Control",
+      "ruta_interna": "/ficha/f_011",
+      "nota": "Documenta hallazgos de control sobre custodia de fondos públicos, pagos irregulares, encargos y cuentas bancarias no autorizadas."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Explora cómo la DGTP transforma el presupuesto aprobado en liquidez real a través de la Cuenta Única del Tesoro (CUT) y gestiona los riesgos fiscales que amenazan la caja del Estado.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Planeación Financiera",
+        "periodo": "Multianual y anual (revisión continua)",
+        "actor_responsable": "DGTP (MEF) en coordinación con DGPP y el Comité de Asuntos Fiscales",
+        "insumos": [
+          "Proyecciones de ingresos por fuente de financiamiento y clasificadores presupuestarios",
+          "PIA/PIM, Programación Multianual de Inversiones, gastos de funcionamiento y compromisos de APP",
+          "Cronograma de obligaciones financieras y servicio de deuda"
+        ],
+        "productos": [
+          "Estructuración financiera del Presupuesto del Sector Público",
+          "Plan de requerimientos de capital de corto y mediano plazo y estrategia de inversión de excedentes de caja"
+        ],
+        "soporte_ti": "SIAF-RP y modelos de flujo de caja DGTP",
+        "explicacion": "Determina de manera estratégica cómo se financiará el presupuesto en el corto y mediano plazo, integrando proyecciones vinculantes del año vigente con escenarios indicativos multianuales en línea con el Marco Macroeconómico Multianual."
+      },
+      {
+        "orden": 2,
+        "nombre": "Gestión Integral de Activos y Pasivos Financieros",
+        "periodo": "Permanente",
+        "actor_responsable": "DGTP (MEF) y Comité de Asuntos Fiscales (con apoyo operativo del BCRP)",
+        "insumos": [
+          "Saldos de activos financieros del SPNF y Fondo de Estabilización Fiscal (FEF)",
+          "Perfil de vencimientos, tasas de interés y monedas de los pasivos públicos"
+        ],
+        "productos": [
+          "Estrategia de Gestión Global de Activos y Pasivos Financieros",
+          "Lineamientos de inversión de excedentes de liquidez y colocación de Letras del Tesoro"
+        ],
+        "soporte_ti": "Sistemas de gestión de portafolio DGTP / BCRP",
+        "explicacion": "Coordina de forma conjunta los activos financieros (como los depósitos en el BCRP y el FEF) y los pasivos del Sector Público No Financiero para maximizar el rendimiento financiero dentro de un grado de riesgo prudente y asegurar liquidez ante choques."
+      },
+      {
+        "orden": 3,
+        "nombre": "Gestión de Ingresos y Centralización en la CUT",
+        "periodo": "Diaria / Permanente",
+        "actor_responsable": "DGTP (MEF), SUNAT, Banco de la Nación y oficinas de tesorería de las entidades",
+        "insumos": [
+          "Recaudación tributaria, recursos directamente recaudados, canon, transferencias y desembolsos",
+          "Directivas de centralización y prohibición de cuentas bancarias no autorizadas"
+        ],
+        "productos": [
+          "Acreditación oportuna de fondos públicos en la Cuenta Única del Tesoro (CUT)",
+          "Registro individualizado por titularidad y fuente sin perder la unidad de caja"
+        ],
+        "soporte_ti": "CUT (BCRP / Banco de la Nación) y SIAF-RP",
+        "explicacion": "Consolida los fondos públicos de cualquier origen en la Cuenta Única del Tesoro respetando la titularidad y el registro de cada entidad. La centralización elimina saldos ociosos fragmentados en múltiples cuentas bancarias y reduce el costo de financiamiento de corto plazo."
+      },
+      {
+        "orden": 4,
+        "nombre": "Gestión de Liquidez y Pagaduría",
+        "periodo": "Diaria / Mensual",
+        "actor_responsable": "DGTP (MEF) y Tesoreros de las Unidades Ejecutoras",
+        "insumos": [
+          "Registro del gasto devengado debidamente formalizado y sustentado en el SIAF-RP",
+          "Programación de caja mensual y validación del Código de Cuenta Interbancario (CCI)"
+        ],
+        "productos": [
+          "Autorizaciones de giro y transferencias electrónicas nominativas a proveedores, servidores y beneficiarios",
+          "Cobertura de descalces temporales de caja mediante el principio de fungibilidad"
+        ],
+        "soporte_ti": "SIAF-RP (Módulo de Tesorería) y Sistema de Pagos Electrónicos",
+        "explicacion": "Garantiza la disponibilidad de efectivo para pagar oportunamente obligaciones devengadas. Bajo el principio de fungibilidad, la DGTP cubre descalces temporales entre fuentes en la CUT, mientras que las transferencias nominativas restringen el uso de efectivo y previenen desvíos."
+      },
+      {
+        "orden": 5,
+        "nombre": "Gestión de Riesgos Fiscales",
+        "periodo": "Permanente (reportes periódicos en el MMM)",
+        "actor_responsable": "DGTP (MEF), Comité de Asuntos Fiscales y entidades reportantes",
+        "insumos": [
+          "Escenarios macroeconómicos (PBI, términos de intercambio, tipo de cambio, tasas)",
+          "Inventarios de procesos judiciales, arbitrajes, garantías APP, empresas públicas y desastres"
+        ],
+        "productos": [
+          "Ciclo de identificación (leve, moderado, grave), medición, mitigación y monitoreo de riesgos fiscales",
+          "Informes de riesgos fiscales y pasivos contingentes del Sector Público"
+        ],
+        "soporte_ti": "Módulo de Riesgos Fiscales y reportes MMM",
+        "explicacion": "Adopta medidas preventivas y correctivas para mitigar eventos que generen desvíos entre los resultados fiscales observados y los previstos, abarcando riesgos macroeconómicos, riesgos específicos (litigios, garantías, desastres) y riesgos institucionales o estructurales."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público (D.L. N° 1440)",
+        "direccion": "entrada",
+        "mecanismo": "Crédito presupuestario, PCA y registro del devengado",
+        "explicacion": "Tesorería solo puede girar y pagar obligaciones que cuenten previamente con crédito presupuestario autorizado y devengado formalizado en el SIAF-RP; a la vez, la planeación financiera retroalimenta los límites de caja del presupuesto."
+      },
+      {
+        "sistema_id": "apunte_010",
+        "sistema_nombre": "Endeudamiento Público (D.L. N° 1437)",
+        "direccion": "bidireccional",
+        "mecanismo": "Rectoría compartida en la DGTP y Estrategia de Activos y Pasivos",
+        "explicacion": "Ambos sistemas comparten ente rector (DGTP): cuando la planeación financiera identifica necesidades de financiamiento que exceden los ingresos corrientes, se activan operaciones de endeudamiento o emisiones de Letras del Tesoro, cuyo servicio se paga desde la CUT."
+      },
+      {
+        "sistema_id": "apunte_009",
+        "sistema_nombre": "Contabilidad (D.L. N° 1438)",
+        "direccion": "salida",
+        "mecanismo": "Conciliación bancaria, saldos de la CUT y registro patrimonial SIAF-RP",
+        "explicacion": "Cada movimiento de recaudación, giro, devolución o inversión de excedentes en tesorería genera registros contables trazables que sustentan los estados financieros y la Cuenta General de la República."
+      },
+      {
+        "sistema_id": "apunte_011",
+        "sistema_nombre": "Defensa Judicial del Estado (D.L. N° 1326)",
+        "direccion": "entrada",
+        "mecanismo": "Reporte de contingencias judiciales y arbitrales para la Gestión de Riesgos Fiscales",
+        "explicacion": "Las demandas, sentencias con calidad de cosa juzgada y arbitrajes nacionales o internacionales defendidos por las procuradurías constituyen pasivos contingentes explícitos que Tesorería debe medir y provisionar."
+      },
+      {
+        "sistema_id": "apunte_005",
+        "sistema_nombre": "Control Gubernamental (Ley N° 27785)",
+        "direccion": "salida",
+        "mecanismo": "Auditoría de custodia de fondos, cuentas bancarias y veracidad del pago",
+        "explicacion": "La Contraloría fiscaliza que el principio de veracidad no sea vulnerado mediante pagos sin sustento documentario, cuentas paralelas fuera de la CUT o uso indebido de encargos y caja chica."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Economía Política de la Estabilidad Macroeconómica",
+        "sectores_estado": [
+          "Ministerio de Economía y Finanzas (DGTP)",
+          "Banco Central de Reserva del Perú (BCRP)",
+          "Empresas Públicas (FONAFE / Petroperú)"
+        ],
+        "conceptos": [
+          "Aislamiento tecnocrático (bureaucratic insulation)",
+          "Restricción presupuestaria blanda (soft budget constraint)",
+          "Ahorro precautorio y fondos soberanos"
+        ],
+        "explicacion": "Analiza cómo la prudencia en la administración de la caja fiscal y del FEF depende de reglas institucionales capaces de resistir presiones políticas para rescatar empresas estatales deficitarias o gastar ahorros contracíclicos en coyunturas de corto plazo."
+      },
+      {
+        "area_cp": "Accountability Horizontal e Integridad Financiera",
+        "sectores_estado": [
+          "Gobiernos Locales y Regionales",
+          "Unidades Ejecutoras sectoriales",
+          "Contraloría General de la República"
+        ],
+        "conceptos": [
+          "Trazabilidad del gasto público",
+          "Captura de rentas y desvío de fondos",
+          "Centralización normativa frente a autonomía subnacional"
+        ],
+        "explicacion": "La centralización en la CUT y los pagos electrónicos nominativos son reformas institucionales contra la corrupción administrativa: reducen la discrecionalidad sobre el efectivo en municipalidades y entidades con débil control interno."
+      },
+      {
+        "area_cp": "Gestión del Riesgo de Desastres y Gobernanza Climática",
+        "sectores_estado": [
+          "MEF",
+          "INDECI / CENEPRED",
+          "Sectores de Infraestructura y Agricultura"
+        ],
+        "conceptos": [
+          "Resiliencia fiscal ante choques exógenos",
+          "Financiamiento contingente",
+          "Capacidad de respuesta estatal"
+        ],
+        "explicacion": "Ante eventos recurrentes como el Fenómeno El Niño, la disponibilidad inmediata de liquidez (FEF y líneas de crédito contingente) determina la velocidad con que el Estado protege vidas, infraestructura crítica y servicios básicos."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Estancamiento del colchón de ahorro soberano (FEF) frente a choques fiscales recurrentes",
+        "fase_afectada": "Gestión Integral de Activos y Pasivos Financieros",
+        "sintoma": "Reconstrucción lenta de los saldos del Fondo de Estabilización Fiscal tras crisis previas, reduciendo el margen de maniobra ante recesiones o emergencias climáticas.",
+        "causa_institucional": "Déficits fiscales persistentes que impiden transferir superávits fiscales al FEF, haciendo que el fondo crezca casi exclusivamente por rendimientos financieros y recursos de concesiones.",
+        "evidencia_dato": "Según reportes oficiales del MEF y del Consejo Fiscal (2024–2025), el FEF cerró 2024 en US$ 3,212.19 millones (+US$ 7.83 millones frente a 2023) y cerró 2025 en US$ 3,213.94 millones, alrededor de 1.0% del PBI.",
+        "palanca_mejora": "Restablecer la convergencia fiscal para reactivar aportes ordinarios al FEF y mantener una cartera diversificada de líneas de crédito contingente y seguros paramétricos."
+      },
+      {
+        "escenario": "Materialización de riesgos fiscales específicos por rescates a empresas públicas y litigios",
+        "fase_afectada": "Gestión de Riesgos Fiscales y Planeación Financiera",
+        "sintoma": "Desembolsos extraordinarios no previstos en el PIA que tensan la liquidez del Tesoro y obligan a reasignar recursos o emitir bonos para honrar garantías.",
+        "causa_institucional": "Restricción presupuestaria blanda en empresas estatales como Petroperú, sumada a una elevada litigiosidad laboral, contractual y arbitral (incluidos arbitrajes de inversión ante el CIADI).",
+        "evidencia_dato": "El MMM (2025–2026) y el Consejo Fiscal identifican a Petroperú y a los pasivos contingentes judiciales y arbitrales como riesgos críticos; analistas e instituciones como el IPE y la CCL estiman apoyos acumulados a la petrolera superiores a S/ 32,000 millones, con sucesivos Decretos de Urgencia (D.U. 013-2024, D.U. 010-2025 y D.U. 003-2026).",
+        "palanca_mejora": "Aplicar gobierno corporativo independiente en empresas públicas, reestructuración patrimonial vinculante y provisiones fiscales obligatorias por riesgo arbitral y judicial."
+      },
+      {
+        "escenario": "Descalces operativos de pagaduría, cuentas no autorizadas y vulneración de la veracidad en entidades descentralizadas",
+        "fase_afectada": "Gestión de Ingresos, Centralización en la CUT y Pagaduría",
+        "sintoma": "Retrasos en pagos a proveedores o personal pese a existir recursos, convivencia de saldos ociosos fuera de la CUT y observaciones de control por desembolsos sin sustento completo.",
+        "causa_institucional": "Debilidad de las oficinas de tesorería en gobiernos locales, alta rotación de responsables de manejo de cuentas y resistencia operativa a la centralización total de fondos.",
+        "evidencia_dato": "La DGTP del MEF ha reiterado mediante resoluciones directorales vigentes (2023–2025) la prohibición de mantener cuentas bancarias no autorizadas y la obligatoriedad de transferir saldos a la CUT y ejecutar pagos exclusivamente nominativos.",
+        "palanca_mejora": "Automatizar validaciones cruzadas entre SIAF-RP, SUNAT y Registro Nacional de Proveedores, y certificar competencias técnicas de los tesoreros subnacionales."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Colchón de liquidez estancado (FEF ~1% del PBI) bajo creciente presión de riesgos fiscales y pasivos contingentes",
+    "resumen_evidencia": "Entre 2023 y 2026, el Sistema Nacional de Tesorería ha demostrado solidez técnica en la centralización de la CUT y la pagaduría electrónica, pero enfrenta un desafío macrofinanciero creciente: el Fondo de Estabilización Fiscal permanece prácticamente estancado en torno a US$ 3,214 millones (~1.0% del PBI) mientras se materializan riesgos fiscales específicos de gran magnitud —en particular rescates y garantías financieras a Petroperú, sentencias judiciales, arbitrajes internacionales y choques climáticos— que estrechan el margen de liquidez del Estado.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Saldo del FEF (cierre 2025)",
+        "valor": "US$ 3,213.94 millones",
+        "fuente_anio": "MEF (2025)"
+      },
+      {
+        "etiqueta": "Peso del FEF sobre el PBI",
+        "valor": "~1.0% del PBI",
+        "fuente_anio": "Consejo Fiscal / MEF (2025)"
+      },
+      {
+        "etiqueta": "Variación FEF 2023–2024",
+        "valor": "+US$ 7.83 millones",
+        "fuente_anio": "MEF (2024)"
+      },
+      {
+        "etiqueta": "Apoyos acumulados a Petroperú",
+        "valor": "> S/ 32,000 millones",
+        "fuente_anio": "IPE / CCL / D.U. 2024–2026"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nSi el Presupuesto Público decide en qué y cuánto puede gastar el Estado, el **Sistema Nacional de Tesorería**, regulado por el **Decreto Legislativo N° 1441**, convierte esas autorizaciones en flujo financiero real. Integrado en la **Administración Financiera del Sector Público (AFSP, D.L. N° 1436)** bajo la rectoría de la **Dirección General del Tesoro Público (DGTP)** del MEF, su finalidad es estructurar el financiamiento del presupuesto público, gestionar la liquidez y la pagaduría estatal, administrar los activos financieros del Sector Público No Financiero y conducir la gestión de los riesgos fiscales.\n\nSu diseño combina **centralización normativa y descentralización operativa**: en el nivel central, la DGTP dicta directivas, administra la Cuenta Única del Tesoro Público (CUT) y coordina con el Comité de Asuntos Fiscales la estrategia de activos, pasivos y riesgos; en el nivel descentralizado, las tesorerías de pliegos y unidades ejecutoras recaudan, custodian y giran pagos mediante el **SIAF-RP**. El sistema descansa en cinco principios: **unidad de caja** (administración centralizada de los fondos públicos respetando titularidad y registro), **fungibilidad** (uso temporal de saldos en la CUT para cubrir descalces de caja), **eficiencia y prudencia** (optimizar recursos y minimizar costos bajo riesgo prudente, lejos de urgencias políticas), **oportunidad** (acreditación y disponibilidad en plazo) y **veracidad** (sustento documentario legal de toda operación).\n\nOperativamente, el D.L. N° 1441 integra cuatro bloques. Primero, la **Planeación Financiera**, que proyecta requerimientos de capital de corto y mediano plazo y planes de inversión de excedentes a partir de ingresos por fuente, PIA/PIM, inversiones, flujos APP y servicio de deuda. Segundo, la **Gestión Integral de Activos y Pasivos Financieros**, orientada a maximizar el retorno de los activos soberanos bajo riesgo prudente. Tercero, la **Gestión de Tesorería** —gestión de ingresos hacia la CUT, gestión de liquidez y gestión de pagos nominativos sobre la base del devengado formalizado, prohibiendo cuentas bancarias paralelas no autorizadas—. Cuarto, la **Gestión de Riesgos Fiscales**, organizada en identificación (leve, moderado o grave), medición, mitigación y monitoreo de riesgos macroeconómicos, específicos (garantías, procesos judiciales y arbitrales, contingentes contractuales y desastres naturales) e institucionales.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nLa tesorería pública ocupa un lugar clave en la ciencia política contemporánea. Desde la **economía política de la estabilidad macroeconómica**, la consolidación de la CUT y del Fondo de Estabilización Fiscal (FEF) ilustra el *aislamiento tecnocrático* (*bureaucratic insulation*): al centralizar la caja fiscal bajo reglas técnicas transparentes y desvincularla de la discrecionalidad inmediata de ministerios o municipios, el Estado redujo crisis de liquidez y ganó credibilidad soberana. Sin embargo, esa arquitectura sufre la tensión de la **restricción presupuestaria blanda** (*soft budget constraint*), cuando empresas estatales o entidades descentralizadas acumulan obligaciones insostenibles confiando en que el Tesoro Público terminará rescatándolas para evitar costos políticos o paralizaciones de servicios esenciales.\n\nEn el ámbito de la **accountability horizontal y la integridad pública**, la pagaduría electrónica nominativa desde la CUT —articulada con el SIAF-RP y el Registro Nacional de Proveedores— transforma la relación entre el centro normativo y la periferia operativa. Al restringir el manejo de efectivo, prohibir transferencias a cuentas personales de funcionarios (salvo supuestos estrictamente regulados como viáticos, encargos o caja chica) y cerrar cuentas bancarias fuera del radar del MEF, el sistema reduce espacios clásicos de peculado y desvío en sectores de alto volumen de pagos como **salud, educación, infraestructura y municipalidades rurales**. Finalmente, desde la **gobernanza de crisis y gestión del riesgo de desastres**, la capacidad de la DGTP para movilizar liquidez inmediata ante eventos como el Fenómeno El Niño —combinando ahorros precautorios y líneas de crédito contingente— condiciona directamente la velocidad de respuesta estatal en agricultura, transportes, vivienda y defensa civil.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nLa evidencia verificada de 2023–2026 muestra que, pese a la solidez técnica de la CUT en la pagaduría cotidiana, el Sistema Nacional de Tesorería enfrenta un problema estructural crítico: **el estancamiento de los colchones de liquidez soberana frente a la creciente materialización de riesgos fiscales específicos y pasivos contingentes**.\n\nSegún los reportes del **MEF (2024, 2025)** y el **Consejo Fiscal (2025)**, el **Fondo de Estabilización Fiscal (FEF)** —principal ahorro precautorio ante choques macroeconómicos o desastres— cerró 2024 en **US$ 3,212.19 millones** (apenas +US$ 7.83 millones frente a 2023, por rendimientos financieros y concesiones) y culminó 2025 en **US$ 3,213.94 millones**, alrededor de **1.0% del PBI**. Debido a los déficits fiscales consecutivos, el FEF no recibe aportes ordinarios significativos y opera como un amortiguador mucho más estrecho que en la década previa.\n\nEn paralelo, los **riesgos fiscales específicos** monitoreados en el Marco Macroeconómico Multianual (MMM) 2024–2026 se han materializado con fuerza. Sobresale la crisis financiera de **Petroperú**, que obligó al Ejecutivo a emitir sucesivos Decretos de Urgencia (D.U. 013-2024, D.U. 010-2025 y D.U. 003-2026) para aportes de capital, liquidez y garantías; estimaciones del IPE y la CCL sitúan los apoyos acumulados por encima de **S/ 32,000 millones**, presionando la caja del Tesoro. A ello se suman pasivos contingentes por **sentencias judiciales desfavorables**, **arbitrajes internacionales de inversión (CIADI)** en contratos de concesión y APP, y gastos extraordinarios por emergencias climáticas. En el frente operativo descentralizado, las reiteradas resoluciones directorales de la DGTP entre 2023 y 2025 prohibiendo cuentas no autorizadas y ordenando revertir saldos a la CUT confirman que la disciplina de unidad de caja aún exige vigilancia constante.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nInvestigar empíricamente la tesorería pública requiere cruzar ejecución financiera, series macrofiscales y control gubernamental. En Apocuna Hub, **Consulta Amigable MEF** (`/ficha/f_044`) permite medir la brecha entre gasto *devengado* y *girado* por unidad ejecutora y fuente, detectando atrasos de pagos a proveedores o descalces de caja. **BCRPData** (`/ficha/f_045`) aporta series mensuales y trimestrales sobre operaciones del SPNF, depósitos públicos y financiamiento neto.\n\nEl **Portal de Datos Abiertos del MEF** (`/ficha/f_043`) facilita modelar la estacionalidad mensual de ingresos y egresos por fuente (Recursos Ordinarios, Canon), mientras el **MMM** y el **Consejo Fiscal** publican la cuantificación oficial del FEF y de los riesgos fiscales. Cruzar estos datos con los informes de la **Contraloría General de la República** (`/ficha/f_011`) permite investigar observaciones recurrentes en tesorerías locales, como uso irregular de encargos, custodia deficiente de fondos o cuentas fuera de la CUT.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nIncorporar la perspectiva de tesorería al análisis de políticas públicas exige cinco criterios: (1) distinguir **crédito presupuestario** de **liquidez real**, pues una partida aprobada en el PIM puede frenarse por descalces de caja; (2) monitorear la razón **girado/devengado** al evaluar proveedores en salud, educación o infraestructura, ya que atrasos crónicos encarecen futuros contratos; (3) revisar el **capítulo de Riesgos Fiscales del MMM** antes de proyectar la sostenibilidad de nuevas políticas, identificando contingencias judiciales, arbitrales y de empresas públicas; (4) seguir el saldo del **FEF** y las líneas contingentes como indicador de resiliencia ante el Fenómeno El Niño; y (5) valorar la **unidad de caja y el pago nominativo en la CUT** como infraestructura esencial de integridad y eficiencia estatal.",
+  "referencias_apa": [
+    "Consejo Fiscal del Perú. (2025). Opinión del Consejo Fiscal sobre el Marco Macroeconómico Multianual y análisis de activos financieros y riesgos fiscales del SPNF. Consejo Fiscal. https://cf.gob.pe/",
+    "Decreto Legislativo N° 1441. (2018, 16 de septiembre). Decreto Legislativo del Sistema Nacional de Tesorería. Diario Oficial El Peruano. https://www.mef.gob.pe/es/tesoro-publico-sp-9932",
+    "Ministerio de Economía y Finanzas. (2024). Balance e Informe Trimestral del Fondo de Estabilización Fiscal (FEF) — Cierre 2024. Dirección General del Tesoro Público — MEF. https://www.mef.gob.pe/es/tesoro-publico-sp-9932",
+    "Ministerio de Economía y Finanzas. (2025). Balance e Informe Trimestral del Fondo de Estabilización Fiscal (FEF) — Cierre 2025. Dirección General del Tesoro Público — MEF. https://www.mef.gob.pe/es/tesoro-publico-sp-9932",
+    "Ministerio de Economía y Finanzas. (2025). Marco Macroeconómico Multianual 2026–2029: Reglas fiscales, activos financieros y riesgos fiscales. MEF. https://www.mef.gob.pe/es/politica-economica-y-social-sp-2661/marco-macroeconomico-multianual"
+  ]
+}

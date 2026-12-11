@@ -31,6 +31,9 @@ const NotaDetailPage = lazy(() =>
 const EscuelaPage = lazy(() =>
   import("./pages/EscuelaPage").then((m) => ({ default: m.EscuelaPage }))
 );
+const SistemaDetailPage = lazy(() =>
+  import("./pages/SistemaDetailPage").then((m) => ({ default: m.SistemaDetailPage }))
+);
 const SobrePage = lazy(() =>
   import("./pages/SobrePage").then((m) => ({ default: m.SobrePage }))
 );
@@ -171,6 +174,7 @@ export const App: React.FC = () => {
                 <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
                 <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
                 <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />
+                <Route path="/sistema/:id" element={<SistemaDetailPage bundle={bundle} />} />
                 <Route path="/sobre" element={<SobrePage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>

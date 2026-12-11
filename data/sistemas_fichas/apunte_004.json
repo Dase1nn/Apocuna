@@ -1,0 +1,297 @@
+{
+  "id": "apunte_004",
+  "slug": "inversion-publica-invierte-pe",
+  "sistema": "Inversión Pública",
+  "titulo_oficial": "Sistema Nacional de Programación Multianual y Gestión de Inversiones — Invierte.pe (D.L. N° 1252)",
+  "normativa_base": "Decreto Legislativo N° 1252 (TUO D.S. N° 242-2018-EF y Directiva General N° 001-2019-EF/63.01)",
+  "ente_rector": "Dirección General de Programación Multianual de Inversiones (DGPMI) — Viceministerio de Economía, MEF",
+  "ambito_afsp": "Integrante de la Administración Financiera del Sector Público (D.L. N° 1436)",
+  "curso_referencia": "Proyectos de Inversión",
+  "url_oficial": "https://www.mef.gob.pe/es/inversion-publica",
+  "url_oficial_label": "Portal de Inversión Pública — Invierte.pe (DGPMI — MEF)",
+  "url_auditoria_nota": "Enlace específico auditado (HTTP 200) del portal de Inversión Pública (Invierte.pe) de la DGPMI del MEF, evitando portadas genéricas; se complementa con el compendio normativo de Invierte.pe, el Sistema de Seguimiento de Inversiones (SSI), la Consulta Avanzada del Banco de Inversiones e INFOBRAS.",
+  "soportes_informaticos": [
+    "Banco de Inversiones",
+    "SSI (Sistema de Seguimiento de Inversiones)",
+    "SIAF-RP / SEACE (interoperabilidad)",
+    "INFOBRAS (Contraloría General de la República)",
+    "Plan BIM Perú"
+  ],
+  "principios_clave": [
+    "Cierre de Brechas de Infraestructura y Acceso a Servicios",
+    "Vinculación con el Planeamiento Estratégico (SINAPLAN) y MMM",
+    "Eficiencia y Sostenibilidad en Operación y Mantenimiento",
+    "Transparencia y Trazabilidad del Ciclo de Inversión",
+    "Evaluación Ex Ante, Intermedia y Ex Post",
+    "Centralización Normativa y Descentralización Operativa"
+  ],
+  "resumen_corto": "Orienta y regula el Ciclo de Inversión Pública (PMI, Formulación y Evaluación, Ejecución y Funcionamiento) bajo la rectoría de la DGPMI-MEF para priorizar proyectos e IOARR que cierren brechas de infraestructura y servicios públicos.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Normativa y Directiva General de Invierte.pe (DGPMI — MEF)",
+      "tipo": "Normativa",
+      "url": "https://www.mef.gob.pe/es/normativa-invierte-pe",
+      "descripcion": "Compendio oficial del TUO del D.L. N° 1252, su reglamento, la Directiva N° 001-2019-EF/63.01, formatos (incluido el Formato N° 12-B) y guías metodológicas."
+    },
+    {
+      "titulo": "Sistema de Seguimiento de Inversiones (SSI — MEF)",
+      "tipo": "Aplicativo",
+      "url": "https://ofi5.mef.gob.pe/ssi/",
+      "descripcion": "Plataforma pública para consultar por Código Único de Inversión (CUI) el avance físico y financiero, articulando Banco de Inversiones, SIAF-RP y SEACE."
+    },
+    {
+      "titulo": "Consulta Avanzada del Banco de Inversiones (MEF)",
+      "tipo": "Datos abiertos",
+      "url": "https://ofi5.mef.gob.pe/inviertePub/ConsultaPublica/ConsultaAvanzada",
+      "descripcion": "Buscador avanzado de proyectos de inversión e IOARR por departamento, sector, estado de viabilidad, monto actualizado y unidad formuladora/ejecutora."
+    },
+    {
+      "titulo": "INFOBRAS — Sistema de Información de Obras Públicas (Contraloría)",
+      "tipo": "Portal oficial",
+      "url": "https://apps.contraloria.gob.pe/ciudadano/",
+      "descripcion": "Portal ciudadano de la CGR para monitorear obras en ejecución, paralizadas o concluidas en todo el territorio nacional."
+    },
+    {
+      "titulo": "Portal de Datos Abiertos del MEF",
+      "tipo": "Datos abiertos",
+      "url": "https://datosabiertos.mef.gob.pe/",
+      "descripcion": "Descarga masiva de datasets de cartera de inversiones, ejecución financiera por CUI y programación multianual."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Portal de Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+      "ruta_interna": "/ficha/f_043",
+      "nota": "Aporta microdatos de la cartera de inversiones (CUI), costos actualizados y devengado acumulado para análisis territorial."
+    },
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Permite seguir la ejecución anual de proyectos de inversión (genérica 2.6 Adquisición de Activos No Financieros) por pliego y departamento."
+    },
+    {
+      "titulo": "Contraloría General de la República — Control Gubernamental e Informes",
+      "ruta_interna": "/ficha/f_011",
+      "nota": "Fuente oficial de los reportes periódicos de Obras Públicas Paralizadas en el territorio nacional y alertas de control concurrente."
+    },
+    {
+      "titulo": "Open Knowledge Repository (OKR) — Banco Mundial",
+      "ruta_interna": "/ficha/f_028",
+      "nota": "Reúne evaluaciones sobre calidad del gasto público, atomización de la inversión subnacional y desempeño de Invierte.pe en el Perú."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Recorre las 4 fases del Ciclo de Inversión Pública, sus órganos responsables (OPMI, UF, UEI) y las causas estructurales de las obras paralizadas en el Perú.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Programación Multianual de Inversiones (PMI)",
+        "periodo": "Proyección trianual (actualización anual previa al presupuesto)",
+        "actor_responsable": "Oficina de Programación Multianual de Inversiones (OPMI) de sectores, GORE y GL",
+        "insumos": [
+          "Diagnóstico de brechas de infraestructura y acceso a servicios",
+          "Objetivos del SINAPLAN (PEDN, PESEM, PDC, PEI)",
+          "Proyecciones fiscales del Marco Macroeconómico Multianual (MMM)"
+        ],
+        "productos": [
+          "Indicadores de brechas y criterios de priorización",
+          "Cartera de Inversiones del PMI a 3 años articulada al PIA"
+        ],
+        "soporte_ti": "Módulo de Programación Multianual de Inversiones (MEF)",
+        "explicacion": "Articula interinstitucional e intergubernamentalmente las inversiones prioritarias con los fondos proyectados en el MMM. Su objetivo rector es cerrar brechas concretas de infraestructura y acceso a servicios públicos, evitando inversiones aisladas."
+      },
+      {
+        "orden": 2,
+        "nombre": "Formulación y Evaluación",
+        "periodo": "Preinversión (antes de la elaboración del expediente técnico)",
+        "actor_responsable": "Unidades Formuladoras (UF)",
+        "insumos": [
+          "Ideas de inversión priorizadas en la Cartera del PMI",
+          "Parámetros sectoriales, fichas técnicas y metodologías DGPMI",
+          "Estimación de costos de operación, mantenimiento y financiamiento"
+        ],
+        "productos": [
+          "Ficha Técnica (simplificada, estándar o de mediana complejidad) o Estudio de Perfil",
+          "Declaración de viabilidad (proyectos) o aprobación (IOARR) registrada en el Banco de Inversiones"
+        ],
+        "soporte_ti": "Banco de Inversiones (Invierte.pe)",
+        "explicacion": "Evalúa la pertinencia técnica, económica y social de las propuestas para alcanzar las metas del PMI. Solo proyectos de alta complejidad requieren estudios de perfil detallados; los demás se formulan mediante fichas técnicas y se registran en el Banco de Inversiones."
+      },
+      {
+        "orden": 3,
+        "nombre": "Ejecución",
+        "periodo": "Desde el expediente técnico hasta la liquidación y cierre",
+        "actor_responsable": "Unidades Ejecutoras de Inversiones (UEI)",
+        "insumos": [
+          "Proyecto viable o IOARR aprobada con Código Único de Inversión (CUI)",
+          "Crédito presupuestario asignado y proceso de contratación (SNA)"
+        ],
+        "productos": [
+          "Expediente técnico o documento equivalente aprobado",
+          "Ejecución física y financiera monitoreada con Formato N° 12-B",
+          "Liquidación técnica-financiera y cierre de la inversión"
+        ],
+        "soporte_ti": "SSI (vinculado a Banco de Inversiones, SIAF-RP y SEACE) / INFOBRAS",
+        "explicacion": "Comprende la elaboración del expediente técnico y la ejecución física y financiera de la obra o equipamiento. El seguimiento se realiza en el Sistema de Seguimiento de Inversiones (SSI), integrando datos del Banco de Inversiones, SIAF-RP y SEACE."
+      },
+      {
+        "orden": 4,
+        "nombre": "Funcionamiento",
+        "periodo": "Permanente durante la vida útil del activo generado",
+        "actor_responsable": "Entidad titular de los activos y OPMI (evaluación ex post)",
+        "insumos": [
+          "Infraestructura o activo concluido, liquidado y transferido",
+          "Presupuesto multianual de operación y mantenimiento (O&M)"
+        ],
+        "productos": [
+          "Prestación efectiva del servicio público a la población",
+          "Reportes de estado situacional de activos y evaluaciones ex post"
+        ],
+        "soporte_ti": "Banco de Inversiones / SIGA Patrimonio / SIAF-RP",
+        "explicacion": "Abarca la operación y el mantenimiento sostenido de los activos creados para garantizar que la inversión produzca el servicio público previsto, junto con evaluaciones ex post que retroalimentan el cierre real de brechas."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_003",
+        "sistema_nombre": "Planeamiento Estratégico (CEPLAN)",
+        "direccion": "entrada",
+        "mecanismo": "Alineación del PMI con el PEDN, PESEM, PDC y PEI",
+        "explicacion": "La programación multianual de inversiones vincula los objetivos territoriales y sectoriales definidos en el SINAPLAN con la cartera priorizada de cierre de brechas."
+      },
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público",
+        "direccion": "bidireccional",
+        "mecanismo": "Articulación Cartera PMI – Asignación Multianual y PIA/PIM",
+        "explicacion": "Las inversiones priorizadas en el PMI orientan la asignación de gasto de capital en el presupuesto anual; a su vez, los techos fiscales del MMM y la DGPP condicionan qué proyectos reciben financiamiento efectivo."
+      },
+      {
+        "sistema_id": "apunte_007",
+        "sistema_nombre": "Abastecimiento",
+        "direccion": "salida",
+        "mecanismo": "Contratación de expedientes técnicos, supervisión y ejecución de obras (Ley N° 32069)",
+        "explicacion": "La fase de Ejecución de Invierte.pe depende directamente de los procesos de contratación pública del SNA y del mantenimiento posterior programado en el Cuadro Multianual de Necesidades."
+      },
+      {
+        "sistema_id": "apunte_009",
+        "sistema_nombre": "Contabilidad",
+        "direccion": "salida",
+        "mecanismo": "Liquidación financiera y transferencia de Construcciones en Curso a activos fijos",
+        "explicacion": "El cierre de inversiones en Invierte.pe permite depurar la cuenta contable de construcciones en curso y reconocer el activo público en los estados financieros bajo NICSP."
+      },
+      {
+        "sistema_id": "apunte_005",
+        "sistema_nombre": "Control Gubernamental",
+        "direccion": "salida",
+        "mecanismo": "Control concurrente e Inventario de Obras Paralizadas (INFOBRAS)",
+        "explicacion": "La Contraloría supervisa hitos críticos de expedientes técnicos y obras en ejecución, alertando paralizaciones, mayores metrados y riesgos de arbitraje."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Descentralización Fiscal y Gobernanza Multinivel",
+        "sectores_estado": [
+          "Gobiernos Regionales",
+          "Municipalidades Provinciales y Distritales",
+          "Ministerio de Economía y Finanzas (DGPMI)"
+        ],
+        "conceptos": [
+          "Fragmentación territorial",
+          "Canon y rentas extractivas",
+          "Asimetría de capacidades subnacionales"
+        ],
+        "explicacion": "El diseño descentralizado peruano asigna altos volúmenes de recursos de inversión (como canon minero y gasífero) a cientos de municipalidades pequeñas sin masa crítica técnica. Esto produce fragmentación extrema de la cartera, miniproyectos inconexos y baja capacidad de ejecución estratégica."
+      },
+      {
+        "area_cp": "Economía Política del Ciclo Electoral y Clientelismo de Infraestructura",
+        "sectores_estado": [
+          "Transportes y Comunicaciones",
+          "Vivienda, Construcción y Saneamiento",
+          "Gobiernos Locales"
+        ],
+        "conceptos": [
+          "Ciclo político-presupuestal",
+          "Cortoplacismo electoral (inauguración vs. mantenimiento)",
+          "Pork-barrel politics"
+        ],
+        "explicacion": "Los incentivos electorales premian colocar «primeras piedras» de obras visibles antes que financiar expedientes técnicos rigurosos, concluir proyectos heredados de gestiones rivales o presupuestar operación y mantenimiento en la fase de Funcionamiento."
+      },
+      {
+        "area_cp": "Implementación de Políticas Sectoriales y Cierre de Brechas",
+        "sectores_estado": [
+          "Salud (hospitales y establecimientos de primer nivel)",
+          "Educación (infraestructura educativa)",
+          "Agricultura y Riego / Prevención ante Desastres (ANIN)"
+        ],
+        "conceptos": [
+          "Paradoja del gasto público",
+          "Capacidades gerenciales (PMO y BIM)",
+          "Bienes públicos territoriales"
+        ],
+        "explicacion": "Aunque el Perú destina proporciones relevantes de su PBI a inversión pública, las fallas en el ciclo de inversión impiden que el cemento se traduzca en agua potable continua, hospitales equipados o colegios seguros, perpetuando brechas territoriales y malestar ciudadano."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Acumulación crónica de obras públicas paralizadas por deficiencias en expedientes técnicos",
+        "fase_afectada": "Ejecución",
+        "sintoma": "Miles de proyectos superan seis meses o más sin avance físico, atrapados en adicionales de obra, resoluciones contractuales, arbitrajes o falta de presupuesto.",
+        "causa_institucional": "Debilitamiento de los estudios de preinversión y asignación de presupuestos insuficientes para expedientes técnicos de calidad, que luego colapsan en terreno al detectarse errores de diseño o saneamiento físico-legal.",
+        "evidencia_dato": "La Contraloría reportó 2,476 obras públicas paralizadas al cierre de 2024 por más de S/ 43,118 millones (1,782 en gobiernos locales, 384 en gobierno nacional y 310 en regionales) y 2,215 obras detenidas a septiembre de 2025 por más de S/ 42,325 millones, de las cuales cerca de 1,398 no tuvieron presupuesto asignado en el año (Contraloría General de la República, 2025).",
+        "palanca_mejora": "Implementación obligatoria del Plan BIM Perú, profesionalización mediante Oficinas de Gestión de Proyectos (PMO) y reglas de reactivación de obras paralizadas con financiamiento protegido."
+      },
+      {
+        "escenario": "Atomización extrema de la cartera de inversiones en miniproyectos subnacionales",
+        "fase_afectada": "Programación Multianual de Inversiones (PMI)",
+        "sintoma": "Pulverización del presupuesto de capital en decenas de miles de microobras locales desconectadas entre sí, en lugar de proyectos integrales de impacto regional.",
+        "causa_institucional": "Incentivos políticos locales de distribución territorial del gasto y débil articulación vinculante entre el PMI trianual y el presupuesto anual finalmente aprobado.",
+        "evidencia_dato": "Informes del Banco Mundial y diagnósticos del BID y la OCDE (2023–2025) advierten que una proporción masiva de los proyectos subnacionales en el Perú tiene montos inferiores a un millón de soles, elevando los costos de transacción y diluyendo el impacto real en el cierre de brechas de infraestructura (Banco Mundial, 2024; BID, 2024).",
+        "palanca_mejora": "Mecanismos de inversión mancomunada, incentivos fiscales para proyectos integrales de alcance provincial/regional y filtros más estrictos de priorización en la Cartera PMI."
+      },
+      {
+        "escenario": "Flexibilización excesiva en la formulación (fichas simplificadas) y descuido de la fase de Funcionamiento",
+        "fase_afectada": "Formulación y Evaluación",
+        "sintoma": "Declaratoria masiva de viabilidad con fichas técnicas someras sin análisis costo-beneficio robusto, seguida de obras terminadas sin presupuesto de operación, mantenimiento ni cierre contable.",
+        "causa_institucional": "Reformas orientadas a acelerar aprobaciones al reemplazar el antiguo SNIP por Invierte.pe redujeron filtros técnicos ex ante, mientras el sistema evalúa el éxito por devengado anual antes que por servicios operativos.",
+        "evidencia_dato": "Diagnósticos del Banco Mundial (2023–2024) documentan que la mayoría de proyectos viables bajo Invierte.pe se aprueban mediante fichas técnicas simplificadas sin diseños de ingeniería ni evaluación socioeconómica rigurosa, lo que alimenta sobrecostos y la acumulación de activos sin cierre (Banco Mundial, 2024; MEF, 2025).",
+        "palanca_mejora": "Actualización de guías metodológicas sectoriales de la DGPMI, control de calidad ex ante aleatorio sobre Unidades Formuladoras y financiamiento garantizado de O&M antes de aprobar nuevos proyectos."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Paradoja de la inversión pública: más de 2,200 obras paralizadas, atomización subnacional y expedientes técnicos deficientes",
+    "resumen_evidencia": "Pese a que el Perú invierte proporciones significativas de su PBI en infraestructura pública, la evidencia 2023–2026 de la Contraloría, el Banco Mundial y el BID demuestra una profunda ineficacia en la conversión del gasto en servicios: al cierre de 2024 se registraron 2,476 obras paralizadas por más de S/ 43,118 millones, y a septiembre de 2025 persistían 2,215 obras detenidas por más de S/ 42,325 millones (casi 1,400 sin presupuesto asignado). Más del 70% de las obras paralizadas en número corresponde a gobiernos locales, pero el mayor peso financiero se concentra en el Gobierno Nacional y los Gobiernos Regionales, agravado por expedientes técnicos deficientes y la pulverización de recursos en miniproyectos.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Obras paralizadas al cierre de 2024",
+        "valor": "2,476 obras (> S/ 43,118 M)",
+        "fuente_anio": "Contraloría General (2025)"
+      },
+      {
+        "etiqueta": "Obras paralizadas a septiembre de 2025",
+        "valor": "2,215 obras (> S/ 42,325 M)",
+        "fuente_anio": "Contraloría General / ComexPerú (2025)"
+      },
+      {
+        "etiqueta": "Obras paralizadas sin presupuesto en 2025",
+        "valor": "~1,398 obras",
+        "fuente_anio": "Contraloría General (2025)"
+      },
+      {
+        "etiqueta": "Peso local en cantidad de obras detenidas",
+        "valor": "> 70% del total (1,782 en 2024)",
+        "fuente_anio": "Contraloría General (2025)"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEl Sistema Nacional de Programación Multianual y Gestión de Inversiones —conocido como **Invierte.pe**— fue creado por el Decreto Legislativo N° 1252 (cuyo Texto Único Ordenado fue aprobado por el Decreto Supremo N° 242-2018-EF y regulado operativamente por la Directiva General N° 001-2019-EF/63.01) en reemplazo del antiguo Sistema Nacional de Inversión Pública (SNIP). Integrado en la Administración Financiera del Sector Público (AFSP, D.L. N° 1436), su finalidad es orientar el uso de los recursos públicos destinados a la inversión hacia la efectiva prestación de servicios y la provisión de infraestructura necesaria para el desarrollo del país, teniendo como criterio rector el **cierre de brechas de infraestructura o de acceso a servicios públicos**.\n\nBajo la regla de centralización normativa y descentralización operativa de la Ley Orgánica del Poder Ejecutivo (LOPE), el ente rector del sistema es la **Dirección General de Programación Multianual de Inversiones (DGPMI)**, órgano de línea adscrito al Viceministerio de Economía del Ministerio de Economía y Finanzas (MEF). En el plano descentralizado, el sistema se sostiene sobre tres órganos especializados dentro de cada sector, gobierno regional y gobierno local: la **Oficina de Programación Multianual de Inversiones (OPMI)**, encargada de diagnosticar brechas y priorizar la cartera; las **Unidades Formuladoras (UF)**, responsables de formular, evaluar y declarar la viabilidad de proyectos o aprobar IOARR (Inversiones de Optimización, Ampliación Marginal, Rehabilitación y Reposición); y las **Unidades Ejecutoras de Inversiones (UEI)**, a cargo de elaborar los expedientes técnicos y ejecutar físicamente y financieramente las obras.\n\nSu lógica operativa se organiza en cuatro fases secuenciales que conforman el **Ciclo de Inversión**. Primero, la **Programación Multianual de Inversiones (PMI)** establece una cartera priorizada con horizonte trianual, articulando los objetivos nacionales, regionales y locales del SINAPLAN (CEPLAN) con las proyecciones fiscales del Marco Macroeconómico Multianual (MMM). Segundo, la **Formulación y Evaluación** analiza la pertinencia técnica, económica y de sostenibilidad (operación y mantenimiento) de las inversiones priorizadas mediante fichas técnicas —reservando estudios de perfil detallados solo para proyectos de alta complejidad— y registra su viabilidad en el **Banco de Inversiones**. Tercero, la **Ejecución** abarca el expediente técnico o documento equivalente y la ejecución física y financiera, monitoreada mediante el Formato N° 12-B y el **Sistema de Seguimiento de Inversiones (SSI)**, herramienta que enlaza el Banco de Inversiones con el SIAF-RP y el SEACE. Cuarto, el **Funcionamiento** comprende la operación, el mantenimiento de los activos creados y la evaluación ex post del servicio prestado. Intersistémicamente, Invierte.pe se articula con la AFSP mediante tres procesos: programación multianual, gestión y seguimiento-evaluación de la inversión pública.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nEn la ciencia política y la economía política del desarrollo, el sistema de inversión pública constituye un observatorio privilegiado de la **capacidad estatal, la descentralización fiscal y los incentivos electorales**. El diseño descentralizado del Perú transfirió una fracción sustancial del presupuesto de capital —en buena medida financiado por canon minero, gasífero y transferencias intergubernamentales— a 25 gobiernos regionales y más de 1,800 municipalidades con capacidades administrativas profundamente desiguales. El resultado ilustra una tensión clásica de la gobernanza multinivel: la asignación de recursos fiscales sin construcción previa de capacidades burocráticas locales produce fragmentación territorial, baja calidad técnica y alta vulnerabilidad frente a redes de clientelismo.\n\nAdicionalmente, Invierte.pe opera en el corazón del **ciclo político-presupuestal** (*pork-barrel politics*). Los alcaldes y gobernadores, sujetos a mandatos de cuatro años sin reelección inmediata, enfrentan incentivos estructurales para priorizar obras pequeñas y visibles de inauguración rápida antes que megaproyectos de maduración multianual, culminación de obras heredadas de antecesores políticos o financiamiento silencioso de operación y mantenimiento en la fase de Funcionamiento. Esta dinámica impacta directamente en los sectores estratégicos del Estado: en **Salud**, se traduce en hospitales paralizados o centros de salud construidos sin equipamiento ni personal; en **Educación**, en colegios inconclusos o deteriorados por falta de mantenimiento; en **Saneamiento y Transportes**, en proyectos de agua potable, carreteras y drenaje pluvial que se entrampan en arbitrajes mientras persisten brechas críticas de acceso y vulnerabilidad frente al Fenómeno El Niño. Así, el desempeño de Invierte.pe determina en gran medida la legitimidad cotidiana del Estado frente a la ciudadanía.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nEl problema estructural más crítico de Invierte.pe es la **paradoja de la inversión pública peruana**: el país destina recursos relevantes de su PBI a inversión de capital, pero una fracción masiva se inmoviliza en **obras públicas paralizadas**, miniproyectos atomizados y expedientes técnicos deficientes que impiden cerrar las brechas sociales y de infraestructura. La evidencia verificada del periodo 2023–2026 es contundente. Según el *Informe de Obras Públicas Paralizadas en el Territorio Nacional* de la **Contraloría General de la República**, al cierre de diciembre de 2024 se registraron **2,476 obras públicas paralizadas** (con seis meses o más sin avance físico) por un costo de inversión superior a **S/ 43,118 millones**: 1,782 correspondían a gobiernos locales (S/ 9,798 millones), 384 al Gobierno Nacional (S/ 15,837 millones) y 310 a gobiernos regionales (S/ 17,482 millones), destacando Arequipa, La Libertad, Lima, Piura, Cajamarca y Cusco entre las regiones con mayor volumen financiero inmovilizado (Contraloría General de la República, 2025).\n\nLos cortes de 2025 y 2026 confirman la persistencia crónica del fenómeno. A septiembre de 2025, la Contraloría reportó **2,215 obras paralizadas** que representaban más de **S/ 42,325 millones** de capital inmovilizado, advirtiendo que cerca de **1,398 proyectos** ni siquiera habían recibido presupuesto asignado durante todo el año, con Cusco y Puno liderando el número de obras detenidas y los gobiernos locales concentrando más del 70 % de los casos (Contraloría General de la República, 2025; ComexPerú, 2025). Incluso la discusión parlamentaria de la Cuenta General de la República 2025 en 2026 promovió la creación del *Inventario Nacional de Obras Públicas Paralizadas*, alertando una cartera detenida de **2,416 obras** por alrededor de **S/ 67,000 millones**. Las causas identificadas por la Contraloría coinciden con los diagnósticos recientes del **Banco Mundial, el BID y la OCDE (2023–2025)**: primero, **deficiencias severas en expedientes técnicos y preinversión**, agravadas por la flexibilización de filtros bajo Invierte.pe —donde la mayoría de proyectos viables se aprueba con fichas técnicas simplificadas sin ingeniería detallada ni evaluación costo-beneficio rigurosa— y por honorarios insuficientes para estudios definitivos; segundo, **atomización presupuestal**, con una cartera subnacional dominada por microproyectos inferiores a un millón de soles que impiden economías de escala; y tercero, incumplimientos contractuales y falta de continuidad presupuestaria (Banco Mundial, 2024; BID, 2024).\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nInvierte.pe cuenta con una de las infraestructuras de datos públicos más transparentes y granulares del Estado peruano, ideal para investigación cuantitativa y territorial. La puerta de entrada es el **Sistema de Seguimiento de Inversiones (SSI)** (`ofi5.mef.gob.pe/ssi/`) y la **Consulta Avanzada del Banco de Inversiones**, que permiten rastrear cada proyecto mediante su **Código Único de Inversión (CUI)** desde su viabilidad hasta su costo actualizado, avance físico (Formato N° 12-B), contrataciones vinculadas en SEACE y devengado histórico en SIAF-RP. Para análisis masivos en R o Python, el **Portal de Datos Abiertos del MEF** (fichado en Apocuna Hub en `/ficha/f_043`) y **Consulta Amigable SIAF** (`/ficha/f_044`) ofrecen bases descargables por año, nivel de gobierno, función y distrito.\n\nCruzar estos datos con **INFOBRAS** y los reportes de obras paralizadas de la **Contraloría General de la República** (`/ficha/f_011`), así como con los documentos técnicos del **Banco Mundial (OKR)** (`/ficha/f_028`), habilita agendas de investigación de alto impacto: medir sobrecostos entre el monto viable y el costo actualizado por tipo de ficha técnica, estimar el efecto del cambio de autoridades subnacionales sobre la probabilidad de paralización de obras, o evaluar si las inversiones priorizadas en el PMI realmente se concentran en los distritos con mayores brechas de agua, salud o educación según ENAHO/ENAPRES.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nEvaluar la gestión de inversiones públicas bajo Invierte.pe requiere cuatro claves analíticas. Primero, **abandonar el fetiche del porcentaje de ejecución financiera anual (devengado/PIM)**: gastar rápido en expedientes mal hechos o en miniproyectos atomizados destruye valor público y engrosa el inventario de obras paralizadas. Segundo, **mirar la brecha entre costo viable y costo actualizado, así como el estado físico real en el SSI e INFOBRAS**: ahí emergen los sobrecostos, adendas y arbitrajes ocultos en las cifras agregadas. Tercero, **verificar la fase de Funcionamiento desde el diseño**: un hospital o sistema de agua potable sin financiamiento asegurado de operación y mantenimiento es una inversión condenada al deterioro prematuro. Cuarto, **impulsar capacidades gerenciales y estándares colaborativos**: la adopción efectiva del **Plan BIM Perú**, el uso de Oficinas de Gestión de Proyectos (PMO) y la mancomunidad de inversiones subnacionales son condiciones indispensables para que Invierte.pe supere la inercia del cemento inconcluso y cierre efectivamente brechas ciudadanas.",
+  "referencias_apa": [
+    "Banco Interamericano de Desarrollo. (2024). Gestión de la inversión pública y cierre de brechas de infraestructura en América Latina y el Perú. BID. https://publications.iadb.org/",
+    "Banco Mundial. (2024). Diagnósticos de gestión fiscal, atomización de la inversión pública y desempeño de Invierte.pe en el Perú. World Bank Open Knowledge Repository. https://openknowledge.worldbank.org/",
+    "ComexPerú. (2025). Análisis de obras públicas paralizadas y ejecución de la inversión pública al tercer trimestre de 2025. Sociedad de Comercio Exterior del Perú. https://www.comexperu.org.pe/",
+    "Contraloría General de la República. (2025). Informe de Obras Públicas Paralizadas en el Territorio Nacional (cierres diciembre 2024 y septiembre 2025). Contraloría General de la República del Perú. https://apps.contraloria.gob.pe/ciudadano/",
+    "Ministerio de Economía y Finanzas. (2018). Decreto Supremo N° 242-2018-EF: Texto Único Ordenado del Decreto Legislativo N° 1252, Decreto Legislativo que crea el Sistema Nacional de Programación Multianual y Gestión de Inversiones. https://www.mef.gob.pe/es/inversion-publica",
+    "Ministerio de Economía y Finanzas — Dirección General de Programación Multianual de Inversiones. (2025). Directiva General N° 001-2019-EF/63.01 (y modificatorias) y Sistema de Seguimiento de Inversiones (SSI). MEF. https://www.mef.gob.pe/es/normativa-invierte-pe"
+  ]
+}

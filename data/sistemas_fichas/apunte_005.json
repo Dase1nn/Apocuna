@@ -1,0 +1,320 @@
+{
+  "id": "apunte_005",
+  "slug": "control-gubernamental",
+  "sistema": "Control Gubernamental",
+  "titulo_oficial": "Sistema Nacional de Control (Ley N° 27785)",
+  "normativa_base": "Ley N° 27785 (Ley Orgánica del Sistema Nacional de Control y de la Contraloría General de la República) y modificatorias (Ley N° 30742 y Ley N° 31358)",
+  "ente_rector": "Contraloría General de la República (CGR) — Organismo Constitucionalmente Autónomo",
+  "ambito_afsp": "Fuera de la AFSP; única excepción constitucional a la rectoría del Poder Ejecutivo sobre sistemas administrativos (art. 46 LOPE y art. 82 Constitución)",
+  "curso_referencia": "Derecho Administrativo",
+  "url_oficial": "https://buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/inicio.html",
+  "url_oficial_label": "Buscador de Informes de Servicios de Control — Contraloría General de la República",
+  "url_auditoria_nota": "Se reemplazó la portada institucional genérica (https://www.gob.pe/contraloria) por el Buscador de Informes de Servicios de Control de la CGR, que permite consultar y descargar en abierto informes de control previo, simultáneo (concurrente) y posterior por entidad, región, código CUI y tipo de servicio.",
+  "soportes_informaticos": [
+    "Buscador de Informes de Servicios de Control (CGR)",
+    "INFOBRAS (Sistema de Información de Obras Públicas)",
+    "Observatorio Nacional Anticorrupción (INCO)",
+    "SINAD (Sistema Nacional de Atención de Denuncias)",
+    "Sistema de Control Interno (SCI)"
+  ],
+  "principios_clave": [
+    "Autonomía constitucional y funcional del ente rector (fuera del Poder Ejecutivo)",
+    "Centralización normativa y descentralización operativa",
+    "Universalidad e integralidad del control sobre bienes y recursos públicos",
+    "Oportunidad (cautela previa, control simultáneo y verificación posterior)",
+    "Legalidad y debido proceso de control",
+    "Eficiencia, eficacia y economía en la gestión de recursos públicos",
+    "Objetividad, materialidad y carácter selectivo",
+    "Publicidad y participación ciudadana en la vigilancia estatal"
+  ],
+  "resumen_corto": "Conjunto de órganos de control, normas, métodos y procedimientos conducidos por la Contraloría General de la República para supervisar la legalidad, eficiencia y transparencia en el uso de los recursos públicos mediante control previo, simultáneo y posterior.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Buscador de Informes de Servicios de Control (CGR)",
+      "tipo": "Aplicativo",
+      "url": "https://buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/inicio.html",
+      "descripcion": "Repositorio abierto para buscar y descargar informes de control concurrente, visitas de control, auditorías de cumplimiento y servicios de control específico por entidad, región o código CUI."
+    },
+    {
+      "titulo": "Observatorio Nacional Anticorrupción e Índice INCO",
+      "tipo": "Datos abiertos",
+      "url": "https://observatorioanticorrupcion.contraloria.gob.pe/",
+      "descripcion": "Plataforma analítica de la CGR que difunde el Índice de Riesgos de Corrupción e Inconducta Funcional (INCO), estimaciones del perjuicio económico anual y estudios empíricos sobre integridad."
+    },
+    {
+      "titulo": "INFOBRAS — Sistema de Información de Obras Públicas",
+      "tipo": "Portal oficial",
+      "url": "https://apps.contraloria.gob.pe/ciudadano/",
+      "descripcion": "Plataforma pública para rastrear el avance físico y financiero, contratistas, ubicación georreferenciada y estado de paralización de obras públicas ejecutadas en los tres niveles de gobierno."
+    },
+    {
+      "titulo": "Normas y Documentos Legales de la Contraloría (Ley N° 27785 y directivas)",
+      "tipo": "Normativa",
+      "url": "https://www.gob.pe/institucion/contraloria/normas-legales",
+      "descripcion": "Compilación oficial de resoluciones de Contraloría, directivas de control simultáneo y posterior, normas generales de control gubernamental y lineamientos del Sistema de Control Interno."
+    },
+    {
+      "titulo": "Informes y Publicaciones Técnicas de la CGR",
+      "tipo": "Guía / Manual",
+      "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones",
+      "descripcion": "Acceso a reportes periódicos de obras paralizadas, balances de gestión del control gubernamental, manuales metodológicos y diagnósticos sectoriales."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Contraloría General de la República — Control Gubernamental, Hitos de Control y OECE",
+      "ruta_interna": "/ficha/f_011",
+      "nota": "Integra el acceso directo al Buscador de Informes de Control, alertas de control concurrente, reportes de obras paralizadas y llaves de cruce por CUI y UBIGEO."
+    },
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Permite triangular el devengado financiero reportado en SIAF contra el avance físico real y las alertas de paralización documentadas por la CGR."
+    },
+    {
+      "titulo": "Plataforma Nacional de Datos Abiertos del Perú (PNDA — PCM / SGTD)",
+      "ruta_interna": "/ficha/f_001",
+      "nota": "Provee datasets estructurados de contrataciones, inversiones y transparencia gubernamental útiles para construir indicadores de riesgo de inconducta funcional."
+    },
+    {
+      "titulo": "Portal Integrado de Microdatos INEI (ENAHO — Módulo 85 Gobernabilidad)",
+      "ruta_interna": "/ficha/f_005",
+      "nota": "Aporta series microeconómicas sobre percepción de corrupción, victimización por sobornos y confianza ciudadana en las instituciones públicas a nivel regional."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Explora la estructura del Sistema Nacional de Control, las modalidades de control gubernamental, sus vínculos intersistémicos y la tensión entre prevención anticorrupción y parálisis burocrática.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Control Interno (Previo y Simultáneo Institucional)",
+        "periodo": "Permanente (a cargo de la propia entidad)",
+        "actor_responsable": "Titular de la entidad, gerentes y servidores públicos",
+        "insumos": [
+          "Normas de Control Interno (CGR)",
+          "Mapa de procesos y riesgos institucionales",
+          "Planes operativos (POI) y presupuestos asignados"
+        ],
+        "productos": [
+          "Controles previos integrados en procedimientos administrativos",
+          "Entregables del Sistema de Control Interno (SCI)",
+          "Planes de remediación interna"
+        ],
+        "soporte_ti": "Aplicativo del Sistema de Control Interno (SCI)",
+        "explicacion": "Es la primera línea de defensa administrativa: corresponde al titular del pliego y a su propio personal cautelar la legalidad y eficiencia antes y durante la ejecución de los actos de gestión. No reemplaza al control externo, pero su debilidad sobrecarga la fiscalización posterior."
+      },
+      {
+        "orden": 2,
+        "nombre": "Control Externo Previo",
+        "periodo": "Antes de ejecutar actos u operaciones de alto impacto fiscal",
+        "actor_responsable": "Contraloría General de la República (exclusivo)",
+        "insumos": [
+          "Solicitudes de autorización de adicionales de obra mayores al 15%",
+          "Operaciones de endeudamiento público o garantías estatales",
+          "Expedientes técnicos y sustentos presupuestales"
+        ],
+        "productos": [
+          "Autorizaciones previas vinculantes",
+          "Informes previos sobre operaciones que comprometen el crédito público"
+        ],
+        "soporte_ti": "SGC / Mesa de Partes Digital CGR",
+        "explicacion": "Facultad exclusiva de la CGR para autorizar o emitir opinión vinculante antes de que se ejecuten operaciones financieras sensibles, como presupuestos adicionales de obra que superen los umbrales legales o contrataciones de carácter secreto militar."
+      },
+      {
+        "orden": 3,
+        "nombre": "Control Externo Simultáneo (Control Concurrente y Visitas)",
+        "periodo": "Durante la ejecución de inversiones, obras y servicios",
+        "actor_responsable": "CGR y Órganos de Control Institucional (OCI)",
+        "insumos": [
+          "Hitos de control de proyectos de inversión (Ley N° 31358)",
+          "Registros en INFOBRAS, SEACE y SIAF-RP",
+          "Inspecciones de campo y denuncias ciudadanas (SINAD)"
+        ],
+        "productos": [
+          "Informes de Hito de Control con situaciones adversas",
+          "Informes de Visita de Control y Orientación de Oficio",
+          "Planes de acción correctiva del titular de la entidad"
+        ],
+        "soporte_ti": "Buscador de Informes CGR / INFOBRAS",
+        "explicacion": "Acompaña en tiempo real procesos en curso —en especial obras públicas y compras estratégicas— para alertar oportunamente sobre situaciones adversas que ponen en riesgo el objetivo público. Su carácter es preventivo y no paraliza por sí mismo la gestión, aunque exige acciones correctivas documentadas."
+      },
+      {
+        "orden": 4,
+        "nombre": "Control Externo Posterior (Auditorías y Control Específico)",
+        "periodo": "Después de ejecutados los actos, contratos o ejercicios fiscales",
+        "actor_responsable": "CGR, Órganos de Control Institucional (OCI) y Sociedades de Auditoría (SOA)",
+        "insumos": [
+          "Estados financieros y Cuenta General de la República",
+          "Expedientes de contratación, valorizaciones y pagos ejecutados",
+          "Alertas no subsanadas del control simultáneo y denuncias"
+        ],
+        "productos": [
+          "Informes de Auditoría de Cumplimiento, Financiera y de Desempeño",
+          "Informes de Servicio de Control Específico a Hechos con Presunta Irregularidad",
+          "Identificación de presuntas responsabilidades administrativas, civiles y penales"
+        ],
+        "soporte_ti": "Buscador de Informes CGR / SGC",
+        "explicacion": "Evalúa ex post la legalidad, razonabilidad financiera y resultados de la gestión pública. Incluye las auditorías financieras anuales encargadas a Sociedades de Auditoría externas independientes (SOA) designadas por la CGR y los informes que fundamentan procesos sancionadores o judiciales."
+      },
+      {
+        "orden": 5,
+        "nombre": "Seguimiento de Recomendaciones y Deslinde de Responsabilidades",
+        "periodo": "Post-emisión del informe de control",
+        "actor_responsable": "OCI, CGR (Procedimiento Administrativo Sancionador), Procuraduría Pública y Ministerio Público",
+        "insumos": [
+          "Informes de control posterior con recomendaciones vinculantes",
+          "Evidencia probatoria de perjuicio económico o inconducta funcional"
+        ],
+        "productos": [
+          "Inicio de Procedimiento Administrativo Sancionador (PAS) ante la CGR",
+          "Demandas civiles de indemnización y denuncias penales vía Procuraduría",
+          "Seguimiento de implementación de recomendaciones de mejora de gestión"
+        ],
+        "soporte_ti": "SGC / RNSSC (SERVIR)",
+        "explicacion": "Cierra el ciclo del control gubernamental verificando que las entidades corrijan las fallas sistémicas y activando las vías administrativas, civiles o penales cuando se acredita perjuicio al Estado, en articulación directa con el Sistema de Defensa Jurídica del Estado."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_004",
+        "sistema_nombre": "Inversión Pública (Invierte.pe)",
+        "direccion": "bidireccional",
+        "mecanismo": "Control concurrente obligatorio en proyectos de inversión (Ley N° 31358) y seguimiento en INFOBRAS",
+        "explicacion": "La CGR financia y despliega control concurrente sobre proyectos de inversión pública a partir del código CUI generado en Invierte.pe, y sus reportes de obras paralizadas retroalimentan el diagnóstico sectorial de brechas y ejecución."
+      },
+      {
+        "sistema_id": "apunte_007",
+        "sistema_nombre": "Abastecimiento (SNA)",
+        "direccion": "entrada",
+        "mecanismo": "Supervisión de procesos de selección, contrataciones directas y ejecución contractual",
+        "explicacion": "Las bases de compras públicas y adendas contractuales constituyen el principal insumo de riesgo analizado por el INCO y las auditorías de cumplimiento, donde se concentra una parte sustancial del perjuicio económico anual."
+      },
+      {
+        "sistema_id": "apunte_009",
+        "sistema_nombre": "Contabilidad Pública",
+        "direccion": "bidireccional",
+        "mecanismo": "Auditoría de la Cuenta General de la República y estados financieros por SOA",
+        "explicacion": "Por mandato constitucional (art. 81), la CGR audita anualmente la Cuenta General de la República elaborada por la DGCP-MEF y supervisa la auditoría financiera de entidades públicas mediante Sociedades de Auditoría designadas."
+      },
+      {
+        "sistema_id": "apunte_011",
+        "sistema_nombre": "Defensa Jurídica del Estado (PGE)",
+        "direccion": "salida",
+        "mecanismo": "Derivación de informes de control posterior con presunta responsabilidad civil y penal",
+        "explicacion": "Cuando un informe de auditoría o control específico identifica perjuicio económico o indicios de delito, la CGR remite los actuados a la Procuraduría Pública competente para iniciar acciones civiles de resarcimiento y denuncias penales."
+      },
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público",
+        "direccion": "entrada",
+        "mecanismo": "Fiscalización de la legalidad del gasto devengado y transferencia de recursos para control concurrente",
+        "explicacion": "El presupuesto ejecutado en SIAF-RP sirve de universo auditable para medir la incidencia del perjuicio económico y canalizar las transferencias presupuestarias destinadas a financiar los servicios de control concurrente."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Accountability horizontal e instituciones democráticas",
+        "sectores_estado": [
+          "Gobierno Nacional",
+          "Gobiernos Regionales",
+          "Gobiernos Locales"
+        ],
+        "conceptos": [
+          "Accountability horizontal (O'Donnell)",
+          "Autonomía institucional",
+          "Pesos y contrapesos"
+        ],
+        "explicacion": "A diferencia de los otros diez sistemas administrativos regidos por el Poder Ejecutivo, el Sistema Nacional de Control encarna el núcleo de la rendición de cuentas horizontal: un organismo constitucionalmente autónomo con capacidad legal para supervisar al propio Ejecutivo y a los gobiernos subnacionales sin subordinación jerárquica."
+      },
+      {
+        "area_cp": "Economía política de la corrupción y problema principal-agente",
+        "sectores_estado": [
+          "Transportes y Comunicaciones",
+          "Vivienda, Construcción y Saneamiento",
+          "Salud"
+        ],
+        "conceptos": [
+          "Asimetría de información",
+          "Captura de rentas",
+          "Inconducta funcional"
+        ],
+        "explicacion": "El control gubernamental intenta reducir las asimetrías de información entre el ciudadano-principal y los agentes burocráticos o contratistas, especialmente en sectores intensivos en obra pública e insumos críticos donde la captura de rentas genera sobrecostos y paralizaciones."
+      },
+      {
+        "area_cp": "Capacidad estatal, burocracia y toma de decisiones públicas",
+        "sectores_estado": [
+          "Educación",
+          "Salud",
+          "Agricultura y Riego"
+        ],
+        "conceptos": [
+          "Parálisis decisoria",
+          "Aversión al riesgo burocrático",
+          "Burocracia weberiana"
+        ],
+        "explicacion": "La ciencia política contemporánea estudia el dilema entre control estricto y discrecionalidad gerencial: cuando el control se percibe como hiperlegalista o punitivo sin distinguir error administrativo de dolo, induce parálisis decisoria y merma la capacidad estatal para proveer servicios públicos."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Persistencia del perjuicio económico y riesgos críticos en gobiernos subnacionales",
+        "fase_afectada": "Control Interno y Control Externo Posterior",
+        "sintoma": "A pesar del incremento exponencial de informes de control emitidos anualmente, los montos estimados de pérdida por corrupción e inconducta funcional permanecen en niveles macroeconómicamente críticos.",
+        "causa_institucional": "Debilidad crónica de los Sistemas de Control Interno en municipalidades y gobiernos regionales, alta rotación de cuadros directivos y escasa capacidad de sanción efectiva y oportuna.",
+        "evidencia_dato": "La CGR estimó un perjuicio económico de S/ 24,268 millones en 2023 (12.7% del presupuesto público devengado), con mayor incidencia en Gobiernos Regionales (15.4%) e inversión pública (17.5%); además, el INCO 2024 ubicó a más del 50% de las sedes centrales de gobiernos regionales (16 de 26) y a 321 entidades en riesgo alto o muy alto.",
+        "palanca_mejora": "Fortalecimiento real del control interno basado en analítica de datos (INCO), interoperabilidad preventiva con SEACE/SIAF y profesionalización meritocrática de directivos públicos."
+      },
+      {
+        "escenario": "Parálisis decisoria y sobrecarga administrativa alrededor del control concurrente",
+        "fase_afectada": "Control Externo Simultáneo",
+        "sintoma": "Gestores públicos dilatan aprobaciones de expedientes, adendas o pagos por temor a ser comprendidos en presuntas responsabilidades administrativas o penales tras una alerta de situación adversa.",
+        "causa_institucional": "Expansión masiva del control concurrente sin focalización estricta por riesgo, ambigüedad normativa entre error gerencial subsanable e ilícito doloso, y ausencia de espacios vinculantes de diálogo técnico auditor-gestor.",
+        "evidencia_dato": "Diagnósticos del CIES y organismos multilaterales (BID/OCDE, 2023–2025) y la propia autocrítica de la CGR a fines de 2024 señalaron que la aplicación poco focalizada del control concurrente generó sobrecarga administrativa y retrasos operativos en obras sociales sin resolver de raíz las deficiencias de origen en expedientes técnicos.",
+        "palanca_mejora": "Focalización del control concurrente en proyectos de alta complejidad desde la fase de expediente técnico, protocolos de diálogo técnico y reglas claras de protección a la discrecionalidad técnica debidamente motivada."
+      },
+      {
+        "escenario": "Acumulación estructural de obras públicas paralizadas sin cierre efectivo",
+        "fase_afectada": "Control Externo Simultáneo y Seguimiento de Recomendaciones",
+        "sintoma": "Miles de proyectos de infraestructura social y productiva permanecen detenidos por más de seis meses, inmovilizando recursos públicos y postergando el cierre de brechas de agua, salud y transporte.",
+        "causa_institucional": "Incumplimientos contractuales (25%–27%), falta de recursos financieros (21%–24%), expedientes técnicos deficientes (10%–11%) y controversias arbitrales prolongadas que el control externo puede visibilizar pero no destrabar unilateralmente.",
+        "evidencia_dato": "El reporte consolidado de la Contraloría al primer semestre de 2025 registró 2,428 obras públicas paralizadas a nivel nacional por un monto de inversión actualizado superior a S/ 44,298 millones, concentradas por número en gobiernos locales (1,732 obras) y por monto en gobiernos regionales (S/ 17,339 millones).",
+        "palanca_mejora": "Articulación vinculante entre alertas tempranas de INFOBRAS, mecanismos expeditivos de reactivación de obras (Ley N° 31589) y auditorías de desempeño orientadas a resultados."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "La paradoja del control gubernamental: altísima incidencia de corrupción e inconducta funcional coexistiendo con parálisis decisoria y obras paralizadas",
+    "resumen_evidencia": "La evidencia oficial 2023–2025 muestra una doble brecha estructural en el Sistema Nacional de Control. Por un lado, la corrupción y la inconducta funcional siguen drenando alrededor de uno de cada ocho soles ejecutados por el Estado peruano (S/ 24,268 millones en 2023, equivalentes al 12.7% del devengado), con focos críticos en inversión pública (17.5%), abastecimiento (17.2%) y gobiernos regionales (15.4% de incidencia y más de la mitad de sedes centrales en riesgo alto o muy alto según el INCO 2024). Por otro lado, la expansión masiva de controles sin una distinción operativa clara entre error administrativo y dolo ha alimentado el temor burocrático a firmar y coexiste con 2,428 obras paralizadas por más de S/ 44,298 millones al primer semestre de 2025.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Perjuicio económico estimado (2023)",
+        "valor": "S/ 24,268 millones (12.7% del devengado)",
+        "fuente_anio": "Contraloría General de la República (2024)"
+      },
+      {
+        "etiqueta": "Entidades en riesgo alto/muy alto (INCO 2024)",
+        "valor": "321 de 2,928 entidades (>50% de GORE)",
+        "fuente_anio": "Observatorio Anticorrupción — CGR (2024)"
+      },
+      {
+        "etiqueta": "Obras públicas paralizadas (I Sem. 2025)",
+        "valor": "2,428 obras (S/ 44,298 millones)",
+        "fuente_anio": "Contraloría General de la República (2025)"
+      },
+      {
+        "etiqueta": "Incidencia de pérdida en inversión y compras",
+        "valor": "17.5% en obras y 17.2% en abastecimiento",
+        "fuente_anio": "Contraloría General de la República (2024)"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEn el diseño estatal consagrado por la Ley Orgánica del Poder Ejecutivo (LOPE, Ley N° 29158), los sistemas administrativos regulan el uso de los recursos públicos para promover eficiencia, eficacia y valor público. Sin embargo, el **Sistema Nacional de Control (SNC)** ocupa un lugar constitucionalmente singular entre los once sistemas administrativos: mientras diez se hallan bajo la rectoría del Poder Ejecutivo, el artículo 46 de la LOPE y el artículo 82 de la Constitución consagran la única excepción al asignar la rectoría del control gubernamental a un organismo constitucionalmente autónomo, la **Contraloría General de la República (CGR)**. Esta autonomía es la condición indispensable para supervisar la legalidad del presupuesto, la deuda pública y los actos estatales sin subordinación jerárquica frente a los poderes controlados.\n\nRegulado por la **Ley N° 27785**, el SNC integra órganos de control, normas, métodos y procedimientos para conducir el control gubernamental de manera descentralizada. Opera bajo el principio de **centralización normativa y descentralización operativa**: la CGR dicta normas generales y directivas técnicas nacionales, mientras la ejecución se despliega mediante tres pilares: la propia **Contraloría General de la República**, los **Órganos de Control Institucional (OCI)** —cuya absorción administrativa por la CGR impulsó la Ley N° 30742— y las **Sociedades de Auditoría (SOA)** externas independientes designadas por concurso público.\n\nOperativamente, la Ley N° 27785 distingue dos dimensiones complementarias. El **control interno** recae en el titular del pliego y su propio personal, quienes cautelan de forma previa, simultánea y posterior la legalidad y eficiencia administrativa. El **control externo**, ejercido por el SNC, comprende tres modalidades: el **control previo** (exclusivo de la CGR para autorizar adicionales de obra sobre umbrales legales u operaciones de endeudamiento), el **control simultáneo** —especialmente el **control concurrente** en hitos clave y visitas de verificación expandido por la Ley N° 31358— y el **control posterior**, que abarca auditorías financieras, de cumplimiento, de desempeño y servicios de control específico para deslindar presuntas responsabilidades administrativas, civiles y penales. Todo el sistema se soporta en plataformas digitales como el **Buscador de Informes de Control**, **INFOBRAS**, el **Observatorio Nacional Anticorrupción** y el **SINAD**.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nDesde la ciencia política, el SNC constituye la expresión institucional más nítida de la **accountability horizontal** formulada por Guillermo O'Donnell. Frente a la rendición de cuentas vertical ejercida en elecciones periódicas, la accountability horizontal exige agencias estatales con autoridad legal y autonomía fáctica para supervisar, prevenir y sancionar actos ilícitos de otros órganos públicos. En democracias con partidos fragmentados y alta rotación ministerial, el peso fiscalizador recae fuertemente sobre la Contraloría; sin embargo, la literatura sobre capacidad estatal advierte que el control externo no sustituye una burocracia weberiana meritocrática ni un sistema judicial eficaz.\n\nBajo la economía política de la corrupción y el enfoque **principal-agente**, el SNC busca reducir las asimetrías de información entre la ciudadanía (principal) y los decisores políticos, burócratas y contratistas (agentes). Estas asimetrías se concentran en sectores intensivos en contratos y obra pública: **Transportes y Comunicaciones**, **Vivienda y Saneamiento**, **Salud**, **Educación** y **Agricultura**. Allí, una falla de control no es un mero quebranto contable, sino un déficit directo de derechos: hospitales inconclusos, colegios sin agua o carreteras detenidas.\n\nSimultáneamente, la teoría de la administración pública subraya la tensión entre **control de legalidad y discrecionalidad gerencial**. Cuando la fiscalización adopta un sesgo hiperlegalista que no distingue entre error administrativo subsanable y dolo, induce aversión al riesgo y **parálisis decisoria** («temor a firmar»), mermando la capacidad estatal de implementación justo en las carteras sociales más urgentes.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nLa evidencia empírica de 2023–2025 revela que el SNC enfrenta una **paradoja institucional**: persisten niveles severos de corrupción e inconducta funcional junto con una crisis aguda de paralización de obras y temor burocrático a decidir.\n\nSegún la estimación oficial presentada por la CGR en 2024 sobre el ejercicio 2023, el perjuicio económico extrapolado por corrupción e inconducta funcional alcanzó **S/ 24,268 millones**, equivalentes al **12.7% del presupuesto público devengado** (cerca de trece soles perdidos por cada cien gastados). Aunque la incidencia porcentual descendió frente al 14.9% de 2019, su magnitud sigue siendo crítica y desigual: los **Gobiernos Regionales** registraron la mayor incidencia (15.4%; S/ 7,615 millones), seguidos por **Gobiernos Locales** (13.1%; S/ 4,660 millones) y el **Gobierno Nacional** (11.3%; S/ 11,992 millones). Por rubro, las mayores pérdidas se concentraron en **inversión pública** (17.5%; S/ 8,963 millones) y **abastecimiento** (17.2%; S/ 8,836 millones), muy por encima de recursos humanos (7.3%).\n\nEl **Índice de Riesgos de Corrupción e Inconducta Funcional (INCO) 2024**, aplicado por el Observatorio Nacional Anticorrupción sobre **2,928 entidades públicas** con 24 indicadores, identificó **321 entidades en riesgo alto y muy alto**, constatando que **más del 50% de las sedes centrales de gobiernos regionales (16 de 26)** y más del 40% de las municipalidades de Lima y Callao operan en zonas críticas, junto con sectores sensibles como Educación (20 entidades) y Salud (8 entidades).\n\nEn paralelo, el reporte consolidado de la Contraloría al primer semestre de 2025 registró **2,428 obras públicas paralizadas** por más de **S/ 44,298 millones** (172 proyectos más que en junio de 2024). Los gobiernos locales concentraron el mayor número (1,732 obras) y los regionales el mayor monto (S/ 17,339 millones), afectando principalmente a Transportes (más de S/ 11,800 millones), Vivienda y Saneamiento (más de S/ 8,100 millones), Agricultura (cerca de S/ 7,500 millones) y Salud (S/ 5,400 millones). Frente a ello, diagnósticos del CIES, el BID y la OCDE (2023–2025), seguidos por la autocrítica de la propia CGR a fines de 2024, señalaron que la expansión poco focalizada del control concurrente generó sobrecarga administrativa sin corregir de origen las deficiencias en expedientes técnicos ni disipar la parálisis decisoria.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nEl SNC ofrece uno de los ecosistemas de datos abiertos más completos de la región cuando se triangula con fuentes fiscales y sociales. El punto de partida es el **Buscador de Informes de Servicios de Control** de la CGR —sistematizado en **Apocuna Hub** en [/ficha/f_011](/ficha/f_011)—, que permite construir bases sobre alertas concurrentes, auditorías y presuntas responsabilidades filtrando por entidad, región y **Código Único de Inversiones (CUI)**.\n\nCruzar **INFOBRAS** y el **INCO** con la **Consulta Amigable del MEF** ([/ficha/f_044](/ficha/f_044)) y la **Plataforma Nacional de Datos Abiertos** ([/ficha/f_001](/ficha/f_001)) mediante llaves **UBIGEO** y **CUI** permite evaluar si las entidades con mayor riesgo INCO ejecutan menos inversión o acumulan más obras paralizadas. Asimismo, vincular estos registros objetivos con el **Módulo 85 de Gobernabilidad de la ENAHO** ([/ficha/f_005](/ficha/f_005)) permite contrastar irregularidades administrativas con percepción ciudadana de corrupción y confianza democrática.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nAnalizar políticas públicas en el Perú exige incorporar el control gubernamental con rigor técnico. Primero, debe distinguirse la naturaleza de cada documento: una «situación adversa» de control concurrente es una alerta preventiva subsanable y no equivale a un delito probado, a diferencia de un informe posterior con presunta responsabilidad. Segundo, reformar el SNC supone priorizar el **valor público** sobre el volumen de informes: focalizar el control concurrente en proyectos de alta complejidad desde el expediente técnico, institucionalizar mesas de diálogo auditor-gestor y fortalecer el **control interno**. Finalmente, el control solo disuade efectivamente la corrupción si sus informes posteriores se articulan con una defensa jurídica ágil y sanciones judiciales oportunas.",
+  "referencias_apa": [
+    "Congreso de la República del Perú. (2002). Ley N° 27785, Ley Orgánica del Sistema Nacional de Control y de la Contraloría General de la República. Diario Oficial El Peruano. https://www.gob.pe/institucion/contraloria/normas-legales",
+    "Contraloría General de la República del Perú. (2024). Estimación del tamaño de la corrupción e inconducta funcional en el Perú 2023. Observatorio Nacional Anticorrupción. https://observatorioanticorrupcion.contraloria.gob.pe/",
+    "Contraloría General de la República del Perú. (2024). Índice de Riesgos de Corrupción e Inconducta Funcional — INCO 2024. Observatorio Nacional Anticorrupción. https://observatorioanticorrupcion.contraloria.gob.pe/",
+    "Contraloría General de la República del Perú. (2025). Reporte de obras públicas paralizadas en el territorio nacional (corte al I semestre de 2025). https://www.gob.pe/institucion/contraloria/informes-publicaciones",
+    "O'Donnell, G. (1998). Horizontal accountability in new democracies. Journal of Democracy, 9(3), 112–126. https://doi.org/10.1353/jod.1998.0051",
+    "Organización para la Cooperación y el Desarrollo Económicos (OCDE). (2023). Estudios Económicos de la OCDE: Perú 2023. OECD Publishing. https://www.oecd.org/es/publications/estudios-economicos-de-la-ocde-peru-2023_e2412c71-es.html"
+  ]
+}

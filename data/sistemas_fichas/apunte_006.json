@@ -1,0 +1,329 @@
+{
+  "id": "apunte_006",
+  "slug": "gestion-recursos-humanos-servir",
+  "sistema": "Servicio Civil",
+  "titulo_oficial": "Sistema Administrativo de Gestión de Recursos Humanos (SERVIR — D.L. N° 1023 y Ley N° 30057)",
+  "normativa_base": "Decreto Legislativo N° 1023, Ley N° 30057 (Ley del Servicio Civil), D.S. N° 040-2014-PCM y D.L. N° 1602",
+  "ente_rector": "Autoridad Nacional del Servicio Civil (SERVIR) — Organismo Técnico Especializado adscrito a la PCM",
+  "ambito_afsp": "Sistema Administrativo no financiero del Poder Ejecutivo (Art. 46 de la LOPE, Ley N° 29158) — articulado con la DGGFRH-MEF en materia de planillas y compensaciones (AIRHSP)",
+  "curso_referencia": "Recursos Humanos en el Estado",
+  "url_oficial": "https://www.servir.gob.pe/rectoria/",
+  "url_oficial_label": "Portal de Rectoría del SAGRH — SERVIR (subsistemas, directivas e informes técnicos)",
+  "url_auditoria_nota": "Se reemplazó la portada institucional genérica (https://www.gob.pe/servir) por el portal técnico de Rectoría de SERVIR (https://www.servir.gob.pe/rectoria/), complementado con enlaces directos a la Ley del Servicio Civil, Talento Perú y el Registro Nacional de Sanciones contra Servidores Civiles (RNSSC).",
+  "soportes_informaticos": [
+    "Portal Talento Perú (convocatorias públicas meritocráticas)",
+    "Registro Nacional de Sanciones contra Servidores Civiles (RNSSC)",
+    "AIRHSP (interoperabilidad con DGGFRH — MEF para plazas y planillas)",
+    "Sistema de Gestión de Recursos Humanos / Repositorio de Informes Técnicos SERVIR"
+  ],
+  "principios_clave": [
+    "Mérito e igualdad de oportunidades en el acceso y progresión",
+    "Profesionalización y orientación al servicio del ciudadano",
+    "Eficacia, eficiencia y gestión del rendimiento por metas",
+    "Flexibilidad, transparencia y probidad ética",
+    "Centralización normativa (SERVIR) y ejecución desconcentrada en Oficinas de RRHH",
+    "Protección contra el despido arbitrario y predictibilidad laboral"
+  ],
+  "resumen_corto": "Sistema administrativo rector de la gestión del talento humano en el Estado peruano, estructurado en 7 subsistemas bajo la rectoría de SERVIR para consolidar un servicio civil meritocrático y profesional.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Portal de Rectoría del SAGRH — SERVIR",
+      "tipo": "Portal oficial",
+      "url": "https://www.servir.gob.pe/rectoria/",
+      "descripcion": "Sistematiza los 7 subsistemas del SAGRH, directivas de gestión de RRHH, informes técnicos vinculantes y lineamientos para las Oficinas de Recursos Humanos."
+    },
+    {
+      "titulo": "Portal de la Ley del Servicio Civil (Ley N° 30057 y D.L. N° 1602)",
+      "tipo": "Normativa",
+      "url": "https://www.servir.gob.pe/ley-del-servicio-civil/",
+      "descripcion": "Compendia la normativa del régimen del Servicio Civil, el proceso de tránsito institucional, el Manual de Perfiles de Puestos (MPP) y el Cuadro de Puestos de la Entidad (CPE)."
+    },
+    {
+      "titulo": "Portal Talento Perú — Convocatorias del Estado",
+      "tipo": "Aplicativo",
+      "url": "https://www.servir.gob.pe/talento-peru/",
+      "descripcion": "Plataforma oficial obligatoria que centraliza y transparenta las convocatorias de empleo y prácticas preprofesionales y profesionales en entidades públicas."
+    },
+    {
+      "titulo": "Registro Nacional de Sanciones contra Servidores Civiles (RNSSC)",
+      "tipo": "Datos abiertos",
+      "url": "https://www.servir.gob.pe/rnssc/",
+      "descripcion": "Registro público de inhabilitaciones y destituciones vigentes que impide la reincorporación al Estado de funcionarios sancionados por faltas graves o corrupción."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Portal de Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+      "ruta_interna": "/ficha/f_043",
+      "nota": "Permite analizar el gasto en personal, la distribución presupuestal de planillas y la articulación entre puestos registrados (AIRHSP) y ejecución fiscal."
+    },
+    {
+      "titulo": "Portal Integrado de Microdatos INEI (ENAHO, ENDES y ENAPRES)",
+      "ruta_interna": "/ficha/f_005",
+      "nota": "El módulo 500 de ENAHO permite comparar brechas salariales, formalidad, educación y perfil sociodemográfico entre el empleo público y el sector privado."
+    },
+    {
+      "titulo": "OIT Países Andinos & ILOSTAT Data — Estadísticas Laborales Comparadas",
+      "ruta_interna": "/ficha/f_026",
+      "nota": "Aporta métricas comparadas de empleo en el sector público, negociación colectiva y participación laboral para contextualizar el caso peruano en América Latina."
+    },
+    {
+      "titulo": "Videnza Instituto — Publicaciones y Análisis de Gestión Pública",
+      "ruta_interna": "/ficha/f_020",
+      "nota": "Ofrece estudios aplicados sobre rotación de directivos públicos, capacidad burocrática subnacional y reformas del servicio civil en el Perú."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Recorre los 7 subsistemas del SAGRH definidos por la Directiva N° 002-2014-SERVIR/GDSRH, la clasificación de entidades Tipo A/B y el cuello de botella del tránsito a la Ley N° 30057.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Planificación de Políticas de Recursos Humanos",
+        "periodo": "Multianual y anual (alineado al presupuesto)",
+        "actor_responsable": "Oficinas de Recursos Humanos (ORH), SERVIR y DGGFRH-MEF",
+        "insumos": [
+          "Objetivos estratégicos del PEI y carga de actividades del POI",
+          "Presupuesto Analítico de Personal (PAP) y registro AIRHSP",
+          "Diagnóstico de dotación y brechas de personal"
+        ],
+        "productos": [
+          "Estrategias, políticas y procedimientos internos de RRHH",
+          "Planificación de dotación y propuesta de Cuadro de Puestos de la Entidad (CPE)"
+        ],
+        "soporte_ti": "AIRHSP (MEF) / Aplicativos de tránsito SERVIR",
+        "explicacion": "Define la estrategia de talento y su consistencia presupuestal. Ordena la situación real de las plazas (a través del PAP en el modelo transitorio o del CPE bajo la Ley N° 30057) para evitar contrataciones desfinanciadas o desconectadas de la misión institucional."
+      },
+      {
+        "orden": 2,
+        "nombre": "Organización del Trabajo y su Distribución",
+        "periodo": "Permanente / Actualización orgánica",
+        "actor_responsable": "ORH y áreas usuarias de cada entidad Tipo A o Tipo B",
+        "insumos": [
+          "Reglamento de Organización y Funciones (ROF) y mapa de procesos",
+          "Clasificador de cargos y familias de puestos SERVIR"
+        ],
+        "productos": [
+          "Diseño y perfiles de puestos (Manual de Perfiles de Puestos — MPP)",
+          "Administración de puestos (CAP Provisional o CPE aprobado)"
+        ],
+        "soporte_ti": "Módulo de Perfiles y Puestos SERVIR",
+        "explicacion": "Establece las características técnicas, funciones, requisitos académicos y experiencia que exige cada puesto del Estado. Un diseño riguroso de perfiles es la principal barrera contra el direccionamiento de concursos y el copamiento clientelar."
+      },
+      {
+        "orden": 3,
+        "nombre": "Gestión del Empleo",
+        "periodo": "Ciclo de vida laboral (ingreso, permanencia y salida)",
+        "actor_responsable": "ORH, comités de selección y Secretarías Técnicas del PAD",
+        "insumos": [
+          "Perfiles de puesto aprobados y certificación presupuestal",
+          "Reglamento Interno de Servidores Civiles (RIS) y normas disciplinarias"
+        ],
+        "productos": [
+          "Selección meritocrática, vinculación, inducción y periodo de prueba",
+          "Administración de legajos, control de asistencia, desplazamientos, PAD y desvinculación"
+        ],
+        "soporte_ti": "Portal Talento Perú / RNSSC",
+        "explicacion": "Abarca todos los procesos que regulan el vínculo jurídico del servidor con la entidad desde su incorporación por concurso público hasta su desvinculación, incluyendo los procedimientos administrativos disciplinarios (PAD) que garantizan probidad."
+      },
+      {
+        "orden": 4,
+        "nombre": "Gestión del Rendimiento",
+        "periodo": "Anual (ciclo de evaluación del desempeño)",
+        "actor_responsable": "ORH y evaluadores directos (jefaturas y directivos)",
+        "insumos": [
+          "Metas institucionales del POI y compromisos individuales por puesto",
+          "Indicadores de desempeño y estándares de calidad (incluidos referentes tipo ISO)"
+        ],
+        "productos": [
+          "Evaluación anual del desempeño de todo el personal civil",
+          "Planes de mejora individual y retroalimentación para capacitación o progresión"
+        ],
+        "soporte_ti": "Matriz de Seguimiento de Gestión del Rendimiento (SERVIR)",
+        "explicacion": "Mide de manera objetiva el aporte de cada servidor a las metas institucionales. Busca superar la cultura burocrática basada solo en asistencia formal y orientar el trabajo diario a resultados verificables para el ciudadano."
+      },
+      {
+        "orden": 5,
+        "nombre": "Gestión de la Compensación",
+        "periodo": "Mensual y permanente",
+        "actor_responsable": "ORH en coordinación vinculante con la DGGFRH — MEF",
+        "insumos": [
+          "Valorización de puestos del CPE y escalas remunerativas por régimen (276, 728, CAS, 30057)",
+          "Registro de asistencia, licencias y planilla electrónica"
+        ],
+        "productos": [
+          "Administración de compensaciones económicas y no económicas",
+          "Administración de pensiones y beneficios sociales conforme a ley"
+        ],
+        "soporte_ti": "AIRHSP / SIAF-RP (Módulo de Planillas)",
+        "explicacion": "Administra las contraprestaciones salariales y beneficios del personal público. En la práctica peruana es uno de los subsistemas más complejos debido a la coexistencia de escalas dispares entre regímenes para funciones equivalentes."
+      },
+      {
+        "orden": 6,
+        "nombre": "Gestión del Desarrollo y la Capacitación",
+        "periodo": "Anual y de carrera",
+        "actor_responsable": "ORH y Escuela Nacional de Administración Pública (ENAP — SERVIR)",
+        "insumos": [
+          "Brechas de competencias detectadas en la Gestión del Rendimiento",
+          "Diagnóstico de Necesidades de Capacitación (DNC)"
+        ],
+        "productos": [
+          "Plan de Desarrollo de las Personas (PDP) anual",
+          "Programas de formación laboral/profesional y progresión en la carrera"
+        ],
+        "soporte_ti": "Aula Virtual ENAP / Registro PDP SERVIR",
+        "explicacion": "Cierra brechas de conocimientos y habilidades técnicas para elevar la calidad de los servicios públicos y construir trayectorias de progresión basadas en mérito y aprendizaje continuo."
+      },
+      {
+        "orden": 7,
+        "nombre": "Gestión de Relaciones Humanas y Sociales",
+        "periodo": "Continuo",
+        "actor_responsable": "ORH, comités de SST y representantes sindicales",
+        "insumos": [
+          "Diagnósticos de clima y cultura organizacional",
+          "Normativa de negociación colectiva y Seguridad y Salud en el Trabajo (SST)"
+        ],
+        "productos": [
+          "Gestión de relaciones laborales individuales y colectivas",
+          "Programas de bienestar social, comunicación interna y prevención de riesgos laborales"
+        ],
+        "soporte_ti": "Registros de SST y Negociación Colectiva (SERVIR / MTPE)",
+        "explicacion": "Promueve un clima laboral saludable, la previsión de riesgos ocupacionales y el diálogo social ordenado entre la entidad y las organizaciones sindicales, reduciendo la conflictividad interna."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público (DGPP — MEF)",
+        "direccion": "bidireccional",
+        "mecanismo": "Opinión favorable presupuestal del CPE y financiamiento de planillas (AIRHSP)",
+        "explicacion": "Ninguna entidad puede aprobar su Cuadro de Puestos de la Entidad (CPE) ni convocar plazas sin disponibilidad presupuestal y validación del MEF, lo que enlaza la planificación de RRHH directamente con la sostenibilidad fiscal."
+      },
+      {
+        "sistema_id": "apunte_002",
+        "sistema_nombre": "Modernización de la Gestión Pública (SGP — PCM)",
+        "direccion": "bidireccional",
+        "mecanismo": "Alineamiento ROF / Gestión por Procesos — Manual de Perfiles de Puestos (MPP)",
+        "explicacion": "La estructura orgánica y el mapeo de procesos definidos bajo las reglas de la SGP-PCM son el insumo indispensable para determinar la dotación y diseñar perfiles de puesto coherentes dentro del SAGRH."
+      },
+      {
+        "sistema_id": "apunte_003",
+        "sistema_nombre": "Planeamiento Estratégico (CEPLAN)",
+        "direccion": "entrada",
+        "mecanismo": "Articulación PEI/POI — Gestión del Rendimiento y PDP",
+        "explicacion": "Las metas físicas del POI y los objetivos del PEI proveen los indicadores institucionales sobre los cuales se evalúa el desempeño de los servidores civiles y se priorizan las inversiones en capacitación."
+      },
+      {
+        "sistema_id": "apunte_005",
+        "sistema_nombre": "Control Gubernamental (CGR)",
+        "direccion": "bidireccional",
+        "mecanismo": "Verificación de idoneidad de funcionarios (Ley N° 31419) y régimen sancionador",
+        "explicacion": "La Contraloría audita el cumplimiento de perfiles mínimos para directivos y funcionarios de libre designación, mientras SERVIR administra el RNSSC y el Tribunal del Servicio Civil resuelve controversias disciplinarias."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Burocracia Weberiana, Meritocracia y Capacidad Estatal",
+        "sectores_estado": [
+          "Ministerios del Poder Ejecutivo",
+          "Gobiernos Regionales (DRE / DIRESA)",
+          "Municipalidades Provinciales y Distritales"
+        ],
+        "conceptos": [
+          "Profesionalización burocrática (Evans & Rauch)",
+          "Patronazgo y clientelismo administrativo",
+          "Memoria institucional"
+        ],
+        "explicacion": "En la ciencia política comparada, una burocracia reclutada por mérito y protegida de la arbitrariedad política es la columna vertebral de la capacidad estatal. La fragilidad del servicio civil peruano explica por qué las reformas sectoriales suelen diluirse tras cada cambio ministerial o electoral."
+      },
+      {
+        "area_cp": "Economía Política de las Reformas del Estado",
+        "sectores_estado": [
+          "Congreso de la República",
+          "MEF — DGGFRH",
+          "Sindicatos del Sector Público"
+        ],
+        "conceptos": [
+          "Actores con poder de veto (veto players)",
+          "Costos concentrados y beneficios difusos",
+          "Dependencia de la trayectoria (path dependence)"
+        ],
+        "explicacion": "El estancamiento de más de una década en el tránsito a la Ley N° 30057 ejemplifica cómo las reformas de servicio civil enfrentan resistencias simultáneas: oposición sindical por incertidumbre de derechos, restricciones fiscales del MEF y poco incentivo político de corto plazo para los titulares de pliego."
+      },
+      {
+        "area_cp": "Descentralización y Provisión de Servicios Sociales",
+        "sectores_estado": [
+          "Educación (Carrera Pública Magisterial)",
+          "Salud (Personal asistencial regional)",
+          "Gobiernos Locales"
+        ],
+        "conceptos": [
+          "Burocracia a nivel de calle (street-level bureaucracy)",
+          "Asimetría territorial del empleo público",
+          "Calidad de servicios sociales"
+        ],
+        "explicacion": "El empleo estatal peruano se concentra masivamente en docentes y personal de salud administrados por gobiernos regionales, mientras las municipalidades albergan solo una fracción menor y precaria de cuadros técnicos, generando desigualdades territoriales en la capacidad de implementar políticas."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Estancamiento del tránsito a la Ley N° 30057 y persistencia de la fragmentación de regímenes",
+        "fase_afectada": "Subsistema 1 y Subsistema 2 (Planificación y Organización del Trabajo)",
+        "sintoma": "A más de diez años de promulgada la Ley del Servicio Civil, el grueso de los servidores públicos continúa fragmentado entre carreras especiales, CAS (D.L. N° 1057), D.L. N° 276 y D.L. N° 728, con desigualdades remunerativas para funciones idénticas.",
+        "causa_institucional": "Tránsito complejo y costoso fiscalmente, carácter estrictamente voluntario del traslado de servidores vigentes y resistencias políticas y sindicales.",
+        "evidencia_dato": "Pese a que el D.L. N° 1602 (dic. 2023) obligó a 176 entidades prioritarias del Poder Ejecutivo a presentar sus CPE en 2024–2025, menos del 25% había concluido fases para convocar concursos de absorción, manteniendo a la inmensa mayoría de los más de 1.549 millones de servidores en regímenes previos (SERVIR, 2024; OCDE, 2025).",
+        "palanca_mejora": "Asistencia técnica simplificada del D.L. N° 1602, financiamiento gradual acordado con el MEF e incentivos claros para el tránsito voluntario."
+      },
+      {
+        "escenario": "Asimetría territorial del empleo público y precariedad de las oficinas de RRHH municipales",
+        "fase_afectada": "Subsistema 2 y Subsistema 3 (Diseño de Puestos y Gestión del Empleo)",
+        "sintoma": "Los gobiernos locales concentran apenas el 15% del empleo público nacional y sufren alta rotación tras cada cambio de alcalde, dificultando la formulación de proyectos, la gestión presupuestal y la prestación de servicios locales.",
+        "causa_institucional": "Transferencia de competencias sin profesionalización paralela de cuadros directivos locales y débil presencia operativa de SERVIR fuera de las capitales.",
+        "evidencia_dato": "Según los informes Características del Servicio Civil Peruano (SERVIR, 2023–2024), el Estado supera 1,549,000 servidores (50 por cada 1,000 habitantes), pero el 43% se concentra en el Gobierno Nacional y el 42% en Gobiernos Regionales, dejando solo 15% en casi 1,900 municipalidades.",
+        "palanca_mejora": "Fortalecimiento del Cuerpo de Gerentes Públicos en gobiernos subnacionales y estandarización de perfiles directivos bajo la Ley N° 31419."
+      },
+      {
+        "escenario": "Uso intensivo de regímenes precarios y alta rotación directiva que destruye la memoria institucional",
+        "fase_afectada": "Subsistema 3 y Subsistema 4 (Gestión del Empleo y Rendimiento)",
+        "sintoma": "Entidades públicas dependen de contratos CAS y locadores de servicios para funciones permanentes, mientras los cambios frecuentes de ministros y titulares arrastran equipos técnicos completos.",
+        "causa_institucional": "Rigidez para incorporar personal de carrera en el D.L. N° 276, vacíos legales recurrentes tras la Ley N° 31131 y escaso blindaje meritocrático en puestos de confianza.",
+        "evidencia_dato": "Los Estudios Económicos de la OCDE: Perú (2023, 2025) señalan que la excesiva dependencia de contratos inestables (CAS) y el lento avance de SERVIR provocan alta rotación, pérdida de memoria institucional, menor efectividad en servicios y mayor vulnerabilidad ante la corrupción.",
+        "palanca_mejora": "Concursos meritocráticos para directivos públicos, evaluación efectiva del rendimiento y reducción progresiva de puestos de libre designación."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Estancamiento del tránsito a la Ley del Servicio Civil y fragmentación crónica de regímenes laborales en el Estado",
+    "resumen_evidencia": "Los diagnósticos de SERVIR (2023–2024) y de la OCDE (2023–2025) confirman que el empleo público peruano —más de 1.549 millones de servidores— sigue fracturado entre carreras especiales (~40%), contratos CAS, D.L. N° 276 (~20%) y D.L. N° 728, con una severa asimetría territorial (solo 15% en gobiernos locales). Aunque el D.L. N° 1602 impulsó la obligatoriedad de presentar el CPE para 176 entidades del Ejecutivo en 2024–2025, la incorporación efectiva de servidores al régimen único meritocrático de la Ley N° 30057 continúa siendo minoritaria, perpetuando la alta rotación, la pérdida de memoria institucional y la vulnerabilidad frente a la discrecionalidad política.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Total de servidores civiles en el Perú",
+        "valor": "> 1,549,000",
+        "fuente_anio": "SERVIR — Características del Servicio Civil (2023–2024)"
+      },
+      {
+        "etiqueta": "Distribución Nacional / Regional / Local",
+        "valor": "43% / 42% / 15%",
+        "fuente_anio": "SERVIR (2024)"
+      },
+      {
+        "etiqueta": "Entidades del Ejecutivo obligadas por D.L. 1602",
+        "valor": "176 entidades",
+        "fuente_anio": "SERVIR / D.L. N° 1602 (2024–2025)"
+      },
+      {
+        "etiqueta": "Participación del empleo público en PEA Ocupada",
+        "valor": "8.6%",
+        "fuente_anio": "SERVIR (2023–2024)"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEl Sistema Administrativo de Gestión de Recursos Humanos (SAGRH), creado por el Decreto Legislativo N° 1023 y consolidado mediante la Ley del Servicio Civil (Ley N° 30057) y su Reglamento General (D.S. N° 040-2014-PCM), tiene por finalidad establecer y ejecutar la política estatal de servicio civil para construir una burocracia profesional, meritocrática e íntegra. En el marco del artículo 46 de la LOPE, su ente rector técnico-normativo nacional es la Autoridad Nacional del Servicio Civil (SERVIR), organismo técnico especializado adscrito a la PCM. Para ejercer su rectoría dispone de cinco atribuciones: normativa (directivas e informes técnicos vinculantes), supervisora, sancionadora, interventora y de resolución de controversias en última instancia administrativa mediante el Tribunal del Servicio Civil (TSC).\n\nOrganizacionalmente, el sistema opera de forma desconcentrada a través de las Oficinas de Recursos Humanos (ORH) de cada institución, distinguiendo dos tipos de entidades. Las *Entidades Tipo A* poseen personería jurídica de derecho público y ejercen potestades administrativas (ministerios, gobiernos regionales, municipalidades, organismos autónomos). Las *Entidades Tipo B* son órganos desconcentrados, proyectos, programas o unidades ejecutoras que cumplen cinco criterios: dicha naturaleza orgánica, competencia para contratar, sancionar y despedir conforme a su documento de gestión, oficina propia de RRHH, titular propio y resolución de la Entidad Tipo A que las defina como tales.\n\nOperativamente, la Directiva N° 002-2014-SERVIR/GDSRH organiza el SAGRH en una jerarquía de *subsistemas* (primer nivel de desagregación), *procesos* (actividades interrelacionadas que transforman insumos en servicios internos) y *actividades* (tareas concretas). Comprende siete subsistemas que agrupan 23 procesos fundamentales: 1) Planificación de Políticas de RRHH (Presupuesto Analítico de Personal —PAP— y Cuadro de Puestos de la Entidad —CPE—); 2) Organización del Trabajo y su Distribución (diseño de puestos y Manual de Perfiles de Puestos —MPP—); 3) Gestión del Empleo (selección meritocrática, vinculación, inducción, periodo de prueba, legajos, desplazamientos, procedimientos disciplinarios y desvinculación); 4) Gestión del Rendimiento (evaluación del desempeño de todo el personal civil según indicadores institucionales); 5) Gestión de la Compensación (remuneraciones y pensiones en coordinación con el MEF); 6) Gestión del Desarrollo y la Capacitación (Plan de Desarrollo de las Personas —PDP— y progresión en la carrera); y 7) Gestión de Relaciones Humanas y Sociales (relaciones laborales individuales y colectivas, bienestar y seguridad y salud en el trabajo).\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nPara la ciencia política, el servicio civil constituye el núcleo de la capacidad estatal. Desde el tipo ideal de burocracia weberiana hasta la evidencia comparada de Peter Evans y James Rauch, se demuestra que los Estados con reclutamiento meritocrático y carreras predecibles registran mayor crecimiento, menor corrupción y mejores servicios públicos que aquellos dominados por el patronazgo. En una democracia presidencialista con alta volatilidad partidaria y recambio frecuente de ministros como la peruana, una burocracia profesional cumple una función estabilizadora decisiva: preserva la memoria institucional y sostiene la continuidad de las políticas públicas.\n\nEl SAGRH ilustra además la economía política de las reformas del Estado. Profesionalizar el empleo público impone costos concentrados e inmediatos —resistencia sindical, filtros fiscales del MEF y pérdida de cuotas de designación política—, mientras sus beneficios en calidad de servicios maduran en el mediano plazo. Esta asimetría explica las contrarreformas parciales y la lentitud de la implementación.\n\nEn el plano sectorial, la estructura del empleo estatal peruano muestra el peso decisivo de la «burocracia a nivel de calle» (*street-level bureaucracy*): alrededor del 40% de los servidores pertenece a carreras especiales, principalmente docentes de la Carrera Pública Magisterial (MINEDU / gobiernos regionales) y personal asistencial de salud (MINSA / DIRESAS). La calidad real de la educación, la atención sanitaria y la inversión pública depende directamente de las competencias, estabilidad e incentivos cotidianos de estos servidores y de los equipos técnicos subnacionales.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nLa evidencia empírica reciente (2023–2026) confirma que el problema estructural más crítico del SAGRH es el estancamiento del tránsito hacia la Ley del Servicio Civil (Ley N° 30057) y la persistencia de una profunda fragmentación de regímenes laborales, agravada por una fuerte asimetría territorial. Según los informes *Características del Servicio Civil Peruano* de SERVIR (2023–2024), el Estado peruano supera 1,549,000 servidores civiles —el 8.6% de la PEA Ocupada y cerca de 50 servidores por cada 1,000 habitantes, con paridad de género (50.2% varones y 49.8% mujeres) y 98.4% de presencialidad—. Sin embargo, este universo permanece fracturado entre carreras especiales (~40%), contratos CAS del D.L. N° 1057 (entre 25% y 45% según el universo de cálculo), el régimen tradicional del D.L. N° 276 (~20%) y el D.L. N° 728.\n\nPara destrabar más de una década de avance lento, el Ejecutivo dictó en diciembre de 2023 el Decreto Legislativo N° 1602, fijando plazos obligatorios para que 176 entidades prioritarias del Poder Ejecutivo presentaran su MPP y CPE ante SERVIR y el MEF en 2024–2025. Aunque decenas de ministerios y organismos avanzaron en la presentación y aprobación progresiva de sus CPE, los balances de 2024–2025 muestran que menos del 25% había concluido las fases para convocar concursos de incorporación y que, al mantenerse el pase estrictamente voluntario para el personal vigente, la proporción efectiva de servidores bajo la Ley N° 30057 sigue siendo marginal.\n\nA ello se suma un agudo desequilibrio territorial: el Gobierno Nacional concentra el 43% del empleo público y los Gobiernos Regionales el 42%, dejando apenas el 15% para casi mil novecientas municipalidades. En concordancia, los *Estudios Económicos de la OCDE: Perú* (2023 y 2025) advierten que la fragmentación de regímenes y la excesiva dependencia de contratos inestables (CAS) generan alta rotación, pérdida de memoria institucional, menor efectividad en servicios y mayor vulnerabilidad frente a la corrupción, convirtiendo la reforma del servicio civil en un pendiente crítico para la adhesión a la OCDE.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nInvestigar empíricamente el SAGRH permite articular registros administrativos de SERVIR con microdatos abiertos. Los informes anuales *Características del Servicio Civil Peruano*, el portal *Talento Perú* (para auditar transparencia y requisitos de concursos) y el Registro Nacional de Sanciones contra Servidores Civiles (RNSSC) permiten medir rotación directiva, densidad de empleo público por región e incidencia disciplinaria. Cruzados con el Portal de Datos Abiertos del MEF (`/ficha/f_043`), que vincula ejecución presupuestal y registros del AIRHSP, posibilitan analizar el gasto en planillas por régimen y nivel de gobierno.\n\nComplementariamente, el módulo de empleo e ingresos (módulo 500) de la ENAHO en el Portal de Microdatos del INEI (`/ficha/f_005`) permite estimar brechas salariales público-privadas por educación, género y territorio, mientras ILOSTAT de la OIT (`/ficha/f_026`) y los estudios de Videnza Instituto (`/ficha/f_020`) aportan comparaciones regionales y evidencia sobre capacidad burocrática subnacional.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nAnalizar políticas públicas desde el SAGRH exige cinco claves prácticas. Primero, contrastar el diseño normativo con la capacidad operativa real: asignar competencias complejas a municipalidades que concentran solo el 15% del empleo público sin cuadros estables condena su implementación. Segundo, verificar que los instrumentos (ROF, CAP, PAP o CPE) respalden concursos meritocráticos reales y no meros trámites formales. Tercero, evaluar la sostenibilidad fiscal junto al MEF y el AIRHSP antes de proponer ampliaciones salariales o de plazas. Cuarto, blindar la línea técnica frente a la captura política mediante perfiles claros, transparencia en Talento Perú y filtros del RNSSC. Quinto, articular la gestión del rendimiento y el Plan de Desarrollo de las Personas con las metas del POI para orientar el trabajo diario del servidor civil hacia el valor público.",
+  "referencias_apa": [
+    "Autoridad Nacional del Servicio Civil [SERVIR]. (2024). Características del Servicio Civil Peruano (Informe Técnico 2023–2024). Presidencia del Consejo de Ministros. https://www.servir.gob.pe/rectoria/",
+    "Presidencia de la República del Perú. (2023). Decreto Legislativo N° 1602, que modifica la Ley N° 30057, Ley del Servicio Civil, para fortalecer la gestión pública a través del tránsito de las entidades públicas y promover el acceso meritocrático. Diario Oficial El Peruano. https://www.servir.gob.pe/ley-del-servicio-civil/",
+    "Organización para la Cooperación y el Desarrollo Económicos [OCDE]. (2023). Estudios Económicos de la OCDE: Perú 2023. OECD Publishing. https://doi.org/10.1787/48f12158-es",
+    "Organización para la Cooperación y el Desarrollo Económicos [OCDE]. (2025). Estudios Económicos de la OCDE: Perú 2025. OECD Publishing. https://www.oecd.org/es/publications/estudios-economicos-de-la-ocde-peru-2025.html",
+    "Autoridad Nacional del Servicio Civil [SERVIR]. (2014). Directiva N° 002-2014-SERVIR/GDSRH: Normas para la Gestión del Sistema Administrativo de Gestión de Recursos Humanos en las entidades públicas (Resolución de Presidencia Ejecutiva N° 238-2014-SERVIR-PE). https://www.servir.gob.pe/rectoria/",
+    "Congreso de la República del Perú. (2013). Ley N° 30057, Ley del Servicio Civil. Diario Oficial El Peruano."
+  ]
+}

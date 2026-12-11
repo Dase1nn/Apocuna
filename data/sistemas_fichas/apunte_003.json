@@ -1,0 +1,285 @@
+{
+  "id": "apunte_003",
+  "slug": "planeamiento-estrategico",
+  "sistema": "Planeamiento Estratégico",
+  "titulo_oficial": "Sistema Nacional de Planeamiento Estratégico (SINAPLAN / CEPLAN — D.L. N° 1088)",
+  "normativa_base": "Decreto Legislativo N° 1088 y Directiva N° 001-2024-CEPLAN/PCD",
+  "ente_rector": "Centro Nacional de Planeamiento Estratégico (CEPLAN) — Adscrito a la PCM",
+  "ambito_afsp": "Sistema Administrativo no financiero del Poder Ejecutivo (Art. 46 de la LOPE, Ley N° 29158) — articulado externamente con la AFSP vía programación multianual",
+  "curso_referencia": "Políticas Públicas",
+  "url_oficial": "https://www.ceplan.gob.pe/sinaplan/",
+  "url_oficial_label": "Portal Oficial del SINAPLAN — CEPLAN (arquitectura, cadena de planes y rectoría)",
+  "url_auditoria_nota": "Se reemplazó la portada institucional genérica (https://www.gob.pe/ceplan) por el micrositio específico del SINAPLAN (https://www.ceplan.gob.pe/sinaplan/), complementado con enlaces directos a la Directiva N° 001-2024-CEPLAN/PCD, el PEDN al 2050 y el Observatorio Nacional de Prospectiva.",
+  "soportes_informaticos": [
+    "Aplicativo CEPLAN V.01 (registro y seguimiento de PEI y POI)",
+    "Observatorio Nacional de Prospectiva",
+    "Portal Perú al 2050 (PEDN)",
+    "Pulso SINAPLAN / Módulo de Consulta de Planes"
+  ],
+  "principios_clave": [
+    "Centralización normativa y descentralización operativa",
+    "Enfoque territorial y cierre de brechas",
+    "Prospectiva estratégica y teoría de la complejidad",
+    "Articulación multinivel e intersectorial (cadena de planes)",
+    "Orientación a resultados (cadena de resultados)",
+    "Participación y concertación (Foro del Acuerdo Nacional)"
+  ],
+  "resumen_corto": "Sistema administrativo rector de la planificación estratégica y prospectiva del Estado peruano que articula la Visión al 2050, el PEDN y los planes sectoriales, territoriales e institucionales (PEI/POI) con la asignación presupuestaria.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Portal Oficial del SINAPLAN — CEPLAN",
+      "tipo": "Portal oficial",
+      "url": "https://www.ceplan.gob.pe/sinaplan/",
+      "descripcion": "Explica la arquitectura del sistema, sus integrantes, la cadena de planes estratégicos y el rol técnico-normativo del CEPLAN."
+    },
+    {
+      "titulo": "Directiva N° 001-2024-CEPLAN/PCD — Directiva General de Planeamiento Estratégico del SINAPLAN",
+      "tipo": "Normativa",
+      "url": "https://www.gob.pe/institucion/ceplan/normas-legales/5359736-directiva-n-001-2024-ceplan-pcd",
+      "descripcion": "Regula íntegramente el ciclo de planeamiento estratégico, la articulación de políticas nacionales y planes territoriales/institucionales y las reglas de seguimiento."
+    },
+    {
+      "titulo": "Plan Estratégico de Desarrollo Nacional al 2050 (PEDN — Perú al 2050)",
+      "tipo": "Guía / Manual",
+      "url": "https://peru2050.ceplan.gob.pe/",
+      "descripcion": "Instrumento rector de largo plazo que traduce la Visión del Perú al 2050 en objetivos nacionales, metas e indicadores medibles."
+    },
+    {
+      "titulo": "Observatorio Nacional de Prospectiva — CEPLAN",
+      "tipo": "Datos abiertos",
+      "url": "https://observatorio.ceplan.gob.pe/",
+      "descripcion": "Plataforma de tendencias globales, escenarios de riesgo, análisis de futuro y brechas territoriales para sustentar diagnósticos de políticas públicas."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Permite contrastar las metas físicas y actividades operativas del POI (CEPLAN V.01) con el PIA, PIM y devengado real por función y pliego."
+    },
+    {
+      "titulo": "Portal de Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+      "ruta_interna": "/ficha/f_043",
+      "nota": "Aporta microdatos presupuestales y de cartera de inversiones para evaluar si la programación financiera sigue las prioridades de los PDC y PEI."
+    },
+    {
+      "titulo": "Portal Integrado de Microdatos INEI (ENAHO, ENDES y ENAPRES)",
+      "ruta_interna": "/ficha/f_005",
+      "nota": "Provee indicadores de resultados iniciales, intermedios y finales en pobreza, salud, educación y saneamiento para evaluar el impacto real de los planes."
+    },
+    {
+      "titulo": "INCORE — Índice de Competitividad Regional (IPE)",
+      "ruta_interna": "/ficha/f_019",
+      "nota": "Ofrece métricas comparables de brechas regionales en infraestructura, instituciones, salud y educación útiles para diagnósticos territoriales (PDRC)."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Recorre las 4 fases del ciclo de planeamiento estratégico, su articulación con la cadena de resultados y las brechas críticas entre planes y presupuesto.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Conocimiento integral de la realidad (Análisis de la situación actual)",
+        "periodo": "Permanente / Inicio de ciclo de formulación",
+        "actor_responsable": "Órganos de Planeamiento y Presupuesto de ministerios, GORE y municipalidades, con asistencia del CEPLAN",
+        "insumos": [
+          "Diagnósticos territoriales y brechas de infraestructura y servicios",
+          "Árboles de problemas (causas directas, indirectas y efectos)",
+          "Estadísticas oficiales (INEI, REUNIS, ESCALE, SIAF)"
+        ],
+        "productos": [
+          "Diagnóstico de la realidad territorial o institucional",
+          "Identificación priorizada de problemas públicos y brechas"
+        ],
+        "soporte_ti": "Observatorio Nacional de Prospectiva / Aplicativo CEPLAN V.01",
+        "explicacion": "Busca comprender cómo viven las personas en su territorio, identificando brechas estructurales, actores y causas raíz mediante herramientas analíticas como el árbol de problemas. Un diagnóstico deficiente en esta etapa invalida toda la cadena de resultados posterior."
+      },
+      {
+        "orden": 2,
+        "nombre": "El futuro deseado (Análisis prospectivo)",
+        "periodo": "Horizonte de mediano y largo plazo (hasta 2050)",
+        "actor_responsable": "CEPLAN, Foro del Acuerdo Nacional y equipos técnicos sectoriales y territoriales",
+        "insumos": [
+          "Visión del Perú al 2050 y 35 Políticas de Estado",
+          "Tendencias globales, riesgos, escenarios disruptivos y teoría de la complejidad",
+          "Concertación social y territorial"
+        ],
+        "productos": [
+          "Escenarios contextuales y situacionales futuros",
+          "Imagen del territorio actual y futuro deseado"
+        ],
+        "soporte_ti": "Observatorio Nacional de Prospectiva / Portal Perú al 2050",
+        "explicacion": "Incorpora la prospectiva estratégica de tradición francesa para anticipar riesgos, oportunidades y cambios demográficos, climáticos o tecnológicos. Permite evitar que la planificación se limite a proyectar el pasado de forma inercial."
+      },
+      {
+        "orden": 3,
+        "nombre": "Políticas y planes coordinados (Decisión estratégica y operativa)",
+        "periodo": "Multianual (PEI mínimo 3 años) y Anual (POI articulado al presupuesto)",
+        "actor_responsable": "Titulares de pliego, Comisiones de Planeamiento Estratégico y Oficinas de Planeamiento y Presupuesto",
+        "insumos": [
+          "PEDN al 2050, Políticas Nacionales, PESEM y PDRC/PDLC",
+          "Cadena de resultados (insumos, actividades, productos y resultados iniciales, intermedios y finales)",
+          "Techos presupuestales de la APM del MEF"
+        ],
+        "productos": [
+          "Plan Estratégico Institucional (PEI) con Objetivos y Acciones Estratégicas",
+          "Plan Operativo Institucional (POI) Multianual y Consistenciado con el PIA"
+        ],
+        "soporte_ti": "Aplicativo CEPLAN V.01 (interoperabilidad POI-SIAF)",
+        "explicacion": "Traduce las prioridades nacionales y territoriales en objetivos, acciones estratégicas, actividades operativas e inversiones con metas físicas mensuales y recursos financieros asignados. El POI es la bisagra operativa que debe conectar la estrategia del PEI con el presupuesto anual."
+      },
+      {
+        "orden": 4,
+        "nombre": "Seguimiento y evaluación para la mejora continua",
+        "periodo": "Mensual, semestral y anual (continuo)",
+        "actor_responsable": "Unidades ejecutoras, Oficinas de Planeamiento y CEPLAN",
+        "insumos": [
+          "Registro de avance físico y financiero de actividades operativas",
+          "Informes de evaluación de implementación y resultados",
+          "Alertas de ejecución presupuestal e inversión"
+        ],
+        "productos": [
+          "Reportes de seguimiento del POI y evaluación del PEI",
+          "Informes de evaluación de Políticas Nacionales y planes del SINAPLAN",
+          "Medidas correctivas para retroalimentar el ciclo siguiente"
+        ],
+        "soporte_ti": "Aplicativo CEPLAN V.01 / Pulso SINAPLAN",
+        "explicacion": "Verifica el cumplimiento de metas físicas y el tránsito desde productos hacia resultados iniciales, intermedios y finales. Su finalidad no es punitiva, sino retroalimentar la toma de decisiones y corregir desviaciones en la asignación de recursos."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público (DGPP — MEF)",
+        "direccion": "salida",
+        "mecanismo": "Consistencia POI Multianual — Asignación Presupuestaria Multianual (APM) y PIA",
+        "explicacion": "El PEI y el POI definen los objetivos, acciones estratégicas y actividades operativas que deben orientar la programación presupuestaria y los Programas Presupuestales (PpR), asegurando que el gasto financie metas físicas vinculadas a resultados."
+      },
+      {
+        "sistema_id": "apunte_004",
+        "sistema_nombre": "Inversión Pública (Invierte.pe — DGPMI)",
+        "direccion": "bidireccional",
+        "mecanismo": "Diagnóstico de brechas y Programación Multianual de Inversiones (PMI)",
+        "explicacion": "Los planes sectoriales (PESEM) y territoriales (PDRC/PDLC) establecen los objetivos y prioridades de cierre de brechas que guían la cartera de inversiones del PMI, mientras Invierte.pe retroalimenta el estado físico de los proyectos en el POI."
+      },
+      {
+        "sistema_id": "apunte_002",
+        "sistema_nombre": "Modernización de la Gestión Pública (SGP — PCM)",
+        "direccion": "bidireccional",
+        "mecanismo": "Alineamiento con la PNMGP al 2030 y Gestión por Resultados (GpR)",
+        "explicacion": "El planeamiento estratégico constituye el primer pilar del ciclo de la Gestión por Resultados y se articula con el diseño de políticas nacionales y la cadena de valor público promovida por la Secretaría de Gestión Pública."
+      },
+      {
+        "sistema_id": "apunte_007",
+        "sistema_nombre": "Abastecimiento (DGA — MEF)",
+        "direccion": "salida",
+        "mecanismo": "Vinculación POI — Cuadro Multianual de Necesidades (CMN)",
+        "explicacion": "Las actividades operativas registradas en el POI determinan los bienes, servicios y obras que cada centro de costo requiere programar en su Cuadro Multianual de Necesidades dentro del SIGA-MEF."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Gobernanza Multinivel y Descentralización",
+        "sectores_estado": [
+          "Gobiernos Regionales",
+          "Municipalidades Provinciales y Distritales",
+          "PCM — Descentralización"
+        ],
+        "conceptos": [
+          "Coordinación intergubernamental",
+          "Enfoque territorial",
+          "Asimetría de capacidades estatales"
+        ],
+        "explicacion": "El SINAPLAN es el principal arena institucional donde se negocia la coherencia entre prioridades nacionales (PEDN y Políticas Nacionales) y demandas locales (PDRC y PDLC). Su funcionamiento revela cuán real o meramente formal es la descentralización peruana."
+      },
+      {
+        "area_cp": "Análisis de Políticas Públicas y Capacidad Estatal",
+        "sectores_estado": [
+          "Educación (MINEDU)",
+          "Salud (MINSA)",
+          "Transportes y Saneamiento (MTC / MVCS)"
+        ],
+        "conceptos": [
+          "Teoría de cambio y cadena de resultados",
+          "Planificación prospectiva",
+          "Brecha de implementación"
+        ],
+        "explicacion": "Desde la ciencia política, los planes estratégicos materializan la teoría de cambio estatal frente a problemas públicos complejos. La distancia entre el diseño normativo (planes en papel) y la provisión efectiva de servicios evidencia los límites de la capacidad infraestructural del Estado."
+      },
+      {
+        "area_cp": "Economía Política del Presupuesto y Concertación Democrática",
+        "sectores_estado": [
+          "Foro del Acuerdo Nacional",
+          "MEF",
+          "Congreso de la República"
+        ],
+        "conceptos": [
+          "Horizontes temporales cortos (miopía electoral)",
+          "Consenso intertemporal",
+          "Clientelismo presupuestal"
+        ],
+        "explicacion": "La tensión entre un PEDN al 2050 y ciclos electorales de cuatro o cinco años ilustra un dilema clásico de economía política: cómo blindar inversiones y reformas de largo plazo frente a incentivos políticos de corto plazo y demandas particularistas."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Desactualización masiva de Planes de Desarrollo Local Concertado (PDLC) en municipalidades",
+        "fase_afectada": "Fase 1 y Fase 3 (Diagnóstico y Formulación Territorial)",
+        "sintoma": "Cerca de 1,500 municipalidades arrastran deficiencias severas o carecen de PDLC vigentes con informe técnico favorable, impidiendo articular sus prioridades locales con el ciclo presupuestal.",
+        "causa_institucional": "Precariedad técnica de las oficinas municipales de planeamiento, alta rotación de equipos tras cada cambio de gestión y metodologías complejas para municipalidades rurales pequeñas.",
+        "evidencia_dato": "Ante la persistente brecha de actualización local, el CEPLAN emitió la Resolución de Presidencia de Consejo Directivo N° 074-2025-CEPLAN, autorizando excepcionalmente a municipalidades sin PDLC validado a formular PEI y POI bajo carta de compromiso (CEPLAN, 2025).",
+        "palanca_mejora": "Simplificación metodológica diferenciada por tipología municipal (Directiva N° 001-2024-CEPLAN/PCD) y asistencia técnica descentralizada continua."
+      },
+      {
+        "escenario": "Desacople estructural entre los planes estratégicos (PEI/POI) y el presupuesto ejecutado",
+        "fase_afectada": "Fase 3 (Políticas y planes coordinados)",
+        "sintoma": "Las entidades formulan planes formales para cumplir con el aplicativo CEPLAN V.01, pero la asignación real y las modificaciones presupuestales durante el año responden a urgencias coyunturales o presión política.",
+        "causa_institucional": "Rectoría débil del CEPLAN frente al peso efectivo del MEF en la asignación financiera y ausencia de un presupuesto multianual estrictamente vinculante a la cartera estratégica.",
+        "evidencia_dato": "Los Estudios Económicos de la OCDE: Perú (2023, 2025) advierten que la débil vinculación entre planificación estratégica, selección de inversiones y presupuesto multianual obliga a rejustificar proyectos cada año, generando retrasos crónicos y baja calidad del gasto subnacional.",
+        "palanca_mejora": "Integración obligatoria entre CEPLAN V.01, el SIAF-RP y la Asignación Presupuestaria Multianual (APM) con criterios vinculantes de cierre de brechas."
+      },
+      {
+        "escenario": "Confusión entre alta ejecución nominal del gasto y cierre efectivo de brechas territoriales",
+        "fase_afectada": "Fase 4 (Seguimiento y evaluación)",
+        "sintoma": "Gobiernos regionales y locales concentran picos de devengado en el cuarto trimestre en obras atomizadas de baja rentabilidad social para exhibir altos porcentajes de ejecución, sin mover indicadores de resultados.",
+        "causa_institucional": "Incentivos políticos y evaluaciones públicas centradas en el porcentaje de ejecución financiera del PIM en lugar de metas físicas y resultados intermedios de la cadena de valor.",
+        "evidencia_dato": "Reportes de gestión pública y análisis territoriales 2024–2025 constatan que, pese a récords nominales de inversión subnacional al cierre fiscal, persisten amplias brechas en agua, saneamiento, salud y educación fuera de las capitales (OCDE, 2025; CEPLAN, 2024).",
+        "palanca_mejora": "Publicación obligatoria de tableros de cumplimiento de resultados (Pulso SINAPLAN) y vinculación de incentivos fiscales a metas de cierre de brechas."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "El desacople estructural entre el planeamiento estratégico (SINAPLAN) y la asignación presupuestal y ejecución subnacional",
+    "resumen_evidencia": "Entre 2023 y 2025, la evidencia de CEPLAN y la OCDE confirma que el SINAPLAN sufre una brecha crónica entre la sofisticación formal de sus instrumentos (PEDN al 2050, Directiva N° 001-2024-CEPLAN/PCD) y su capacidad real para orientar el gasto público, especialmente en gobiernos subnacionales: cerca de 1,500 municipalidades presentan rezagos severos en sus instrumentos de planeamiento —lo que obligó a emitir salidas excepcionales en 2025— y la OCDE advierte que la desarticulación entre planes, inversión y presupuesto multianual impide transformar la ejecución financiera en cierre efectivo de brechas.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Municipalidades con rezagos en planes",
+        "valor": "~1,500",
+        "fuente_anio": "CEPLAN / Reportes SINAPLAN (2024–2025)"
+      },
+      {
+        "etiqueta": "Políticas de Estado concertadas",
+        "valor": "35",
+        "fuente_anio": "Foro del Acuerdo Nacional / CEPLAN (2024)"
+      },
+      {
+        "etiqueta": "Horizonte rector vigente (PEDN)",
+        "valor": "Al 2050",
+        "fuente_anio": "CEPLAN — D.S. N° 095-2022-PCM / Directiva 2024"
+      },
+      {
+        "etiqueta": "Excepción habilitada por déficit de PDLC",
+        "valor": "RPCD N° 074-2025",
+        "fuente_anio": "CEPLAN (2025)"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEl Sistema Nacional de Planeamiento Estratégico (SINAPLAN), creado mediante el Decreto Legislativo N° 1088 e integrado en los once sistemas administrativos de la Ley Orgánica del Poder Ejecutivo (LOPE, Ley N° 29158), constituye el conjunto articulado de órganos, principios, normas, procedimientos e instrumentos encargado de viabilizar el desarrollo armónico, sostenible y descentralizado del país. Bajo la premisa rectora de la LOPE —centralización normativa y descentralización operativa—, su ente rector técnico-normativo nacional es el Centro Nacional de Planeamiento Estratégico (CEPLAN), organismo técnico especializado adscrito a la Presidencia del Consejo de Ministros (PCM). A diferencia de los sistemas financieros de la Administración Financiera del Sector Público (D.L. N° 1436), el SINAPLAN opera como el cerebro estratégico transversal del Estado: orienta las decisiones de los tres niveles de gobierno hacia objetivos compartidos.\n\nSu arquitectura institucional descansa en tres pilares: el CEPLAN como ente rector, los órganos de planeamiento y presupuesto de las entidades públicas, y el Foro del Acuerdo Nacional, espacio plural de diálogo y concertación donde se aprueban las 35 Políticas de Estado y donde el CEPLAN actúa como secretario técnico. Esta estructura se materializa en la cadena de planes regulada por la Directiva N° 001-2024-CEPLAN/PCD: en la cúspide se ubican la Visión del Perú al 2050 y el Plan Estratégico de Desarrollo Nacional (PEDN al 2050); en el nivel intermedio, las Políticas Nacionales, los Planes Estratégicos Sectoriales Multianuales (PESEM) y los Planes de Desarrollo Concertado regional (PDRC) y local (PDLC); y en la base institucional, el Plan Estratégico Institucional (PEI) y el Plan Operativo Institucional (POI).\n\nOperativamente, el planeamiento es un proceso sistemático, cíclico, continuo, político, técnico, participativo e intersectorial organizado en cuatro fases: conocimiento integral de la realidad (diagnóstico de brechas y árboles de problemas con causas directas, indirectas y efectos), futuro deseado (análisis prospectivo de tradición francesa y teoría de la complejidad para anticipar escenarios), decisión estratégica (formulación de políticas y planes coordinados) y seguimiento y evaluación. Su lógica se vertebra en la cadena de resultados, que transforma insumos y actividades en productos (bienes y servicios estatales) para generar resultados iniciales (corto plazo), intermedios (mediano plazo) y finales (largo plazo). El POI traduce las acciones estratégicas del PEI en metas físicas mensuales y recursos financieros, registrándose en el Aplicativo CEPLAN V.01.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nPara la ciencia política, el SINAPLAN es una arena clave para estudiar la capacidad estatal, la gobernanza multinivel y la economía política intertemporal. En primer lugar, enfrenta el dilema clásico de la miopía electoral: mientras presidentes, gobernadores y alcaldes operan bajo ciclos de cuatro o cinco años y presiones de visibilidad inmediata, la cadena de planes y el PEDN al 2050 buscan anclar compromisos creíbles que sobrevivan al recambio político. El Foro del Acuerdo Nacional opera así como un mecanismo de consenso intertemporal para amortiguar la volatilidad de las políticas públicas.\n\nEn segundo lugar, el SINAPLAN pone a prueba la gobernanza multinivel y el enfoque territorial. Concebir el territorio como eje integrador de estrategias exige coordinar verticalmente a ministerios nacionales, gobiernos regionales y casi mil novecientas municipalidades. En sectores como salud (MINSA y DIRESAS), educación (MINEDU y DRE/UGEL), transportes y saneamiento (MTC y MVCS) o inclusión social (MIDIS), los problemas públicos son multidimensionales: reducir la anemia infantil o la deserción escolar rural requiere articular agua segura, conectividad, salud y programas sociales sobre un mismo territorio. Cuando falla esta coordinación, predominan intervenciones fragmentadas en silos sectoriales y obras locales desconectadas de las brechas reales.\n\nEn tercer lugar, la relación entre planeamiento y presupuesto refleja la distribución real del poder burocrático intraestatal. Desde el neoinstitucionalismo, la eficacia de un sistema administrativo depende de su capacidad de condicionamiento financiero. Mientras el Ministerio de Economía y Finanzas (MEF) controla la llave fiscal mediante el SIAF y el Presupuesto por Resultados, el CEPLAN ejerce principalmente autoridad técnico-normativa. Esta asimetría explica el riesgo permanente de que la planificación derive en un ejercicio formal desacoplado de las decisiones materiales del gasto.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nLa evidencia empírica reciente (2023–2026) identifica como problema estructural más crítico del SINAPLAN el desacople persistente entre el planeamiento estratégico formal, la asignación presupuestaria y la ejecución real en los gobiernos subnacionales. Pese a modernizar su marco con el PEDN al 2050 y la Directiva N° 001-2024-CEPLAN/PCD, la planificación sigue operando en amplios tramos del Estado como un proceso paralelo que rara vez disciplina la asignación del gasto público.\n\nEl primer síntoma verificable es el rezago masivo del planeamiento territorial local. Reportes institucionales y evaluaciones del periodo 2023–2025 advierten que cerca de 1,500 municipalidades presentan deficiencias severas en sus instrumentos de gestión y carecen de Planes de Desarrollo Local Concertado (PDLC) vigentes y validados. La magnitud del problema quedó confirmada en 2025 cuando el CEPLAN emitió la Resolución de Presidencia de Consejo Directivo N° 074-2025-CEPLAN, autorizando excepcionalmente a municipalidades sin PDLC con informe técnico a formular y aprobar sus PEI y POI bajo una carta de compromiso posterior. Esta salida pragmática evita paralizar la gestión municipal, pero evidencia que la cadena de planes se fractura en la base territorial del Estado.\n\nEl segundo hallazgo proviene de las evaluaciones de la OCDE en el marco del proceso de adhesión peruano. Tanto los *Estudios Económicos de la OCDE: Perú* (2023 y 2025) como sus revisiones sobre desarrollo regional documentan una débil vinculación entre planificación estratégica, selección de inversiones y presupuesto multianual. La necesidad de rejustificar anualmente recursos para proyectos ya priorizados, sumada a la debilidad técnica de las oficinas subnacionales de planeamiento y a la alta rotación de funcionarios, genera retrasos crónicos y fragmentación de la cartera de proyectos.\n\nEl resultado es la paradoja de la ejecución presupuestal observada en 2024–2025: aunque gobiernos regionales y locales alcancen récords nominales de devengado en el cuarto trimestre, esa aceleración del gasto en obras atomizadas de baja rentabilidad social no se traduce proporcionalmente en cierre de brechas de agua, saneamiento, salud o educación. Sin un alineamiento vinculante entre el POI, los Programas Presupuestales y el PMI de Invierte.pe, se planifica en el papel mientras se ejecuta por urgencia coyuntural.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nInvestigar empíricamente el SINAPLAN exige contrastar lo planificado con lo financiado y lo logrado en el territorio. Una primera ruta cruza los registros del Aplicativo CEPLAN V.01 y el portal Pulso SINAPLAN (metas físicas del POI y vigencia de PDRC/PDLC) con la ejecución presupuestal de la Consulta Amigable del MEF (`/ficha/f_044`) y el Portal de Datos Abiertos del MEF (`/ficha/f_043`). Ello permite calcular índices de consistencia plan-presupuesto por pliego o tipología municipal y detectar desviaciones entre el PIA alineado al POI y el PIM modificado durante el año.\n\nUna segunda ruta vincula planificación y resultados sociales. Combinando el Observatorio Nacional de Prospectiva del CEPLAN con microdatos de la ENAHO, ENDES y ENAPRES del INEI (`/ficha/f_005`) y el Índice de Competitividad Regional INCORE del IPE (`/ficha/f_019`), es posible evaluar si los gobiernos subnacionales con planes concertados actualizados logran cierres de brechas más rápidos. Las evaluaciones anuales de Políticas Nacionales del CEPLAN y los informes de control gubernamental complementan estos diseños cuantitativos con evidencia cualitativa sobre capacidades burocráticas.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nAnalizar políticas públicas desde el SINAPLAN requiere cinco criterios operativos. Primero, auditar la teoría de cambio de cada plan: comprobar que el diagnóstico identifique causas raíz (árbol de problemas) y que los productos del POI conduzcan realmente a resultados intermedios. Segundo, verificar la articulación presupuestal: un PEI o PDLC sin anclaje en la Asignación Presupuestaria Multianual (APM) ni en el PMI es solo declarativo. Tercero, distinguir ejecución financiera de impacto territorial, pues un alto devengado puede coexistir con brechas estancadas. Cuarto, aplicar un enfoque territorial diferenciado con asistencia técnica proporcional a la escala de las municipalidades rurales. Quinto, aprovechar la prospectiva del Observatorio del CEPLAN para anticipar choques climáticos, demográficos y fiscales antes de que se conviertan en emergencias presupuestales.",
+  "referencias_apa": [
+    "Centro Nacional de Planeamiento Estratégico [CEPLAN]. (2024). Directiva N° 001-2024-CEPLAN/PCD: Directiva General de Planeamiento Estratégico del Sistema Nacional de Planeamiento Estratégico – SINAPLAN. Presidencia del Consejo de Ministros. https://www.gob.pe/institucion/ceplan/normas-legales/5359736-directiva-n-001-2024-ceplan-pcd",
+    "Centro Nacional de Planeamiento Estratégico [CEPLAN]. (2025). Resolución de Presidencia de Consejo Directivo N° 074-2025-CEPLAN/PCD (Disposiciones excepcionales para la formulación de PEI y POI en municipalidades sin PDLC con informe técnico). https://www.ceplan.gob.pe/sinaplan/",
+    "Centro Nacional de Planeamiento Estratégico [CEPLAN]. (2024). Plan Estratégico de Desarrollo Nacional al 2050 (PEDN) y Observatorio Nacional de Prospectiva. https://peru2050.ceplan.gob.pe/",
+    "Organización para la Cooperación y el Desarrollo Económicos [OCDE]. (2023). Estudios Económicos de la OCDE: Perú 2023. OECD Publishing. https://doi.org/10.1787/48f12158-es",
+    "Organización para la Cooperación y el Desarrollo Económicos [OCDE]. (2025). Estudios Económicos de la OCDE: Perú 2025. OECD Publishing. https://www.oecd.org/es/publications/estudios-economicos-de-la-ocde-peru-2025.html",
+    "Congreso de la República del Perú. (2008). Decreto Legislativo N° 1088, Ley del Sistema Nacional de Planeamiento Estratégico y del Centro Nacional de Planeamiento Estratégico. Diario Oficial El Peruano."
+  ]
+}

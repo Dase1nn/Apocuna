@@ -1392,7 +1392,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
           badge: isLope ? "LOPE" : "GUÍA",
           title: item.sistema || item.titulo || item.nombre || "Recurso formativo",
           subtitle: item.resumen || item.descripcion || item.descripcion_corta || item.normativa || sub.subseccion,
-          to: isLope ? "/escuela?tab=sistemas" : "/escuela?tab=cursos",
+          to: isLope ? `/sistema/${item.id}` : "/escuela?tab=cursos",
           externalUrl: item.url,
         },
         `${item.sistema || ""} ${item.titulo || ""} ${item.nombre || ""} ${sub.subseccion}`,

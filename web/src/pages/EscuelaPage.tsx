@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
-import { AlertTriangle, ExternalLink, RotateCcw } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { AlertTriangle, ArrowRight, ExternalLink, RotateCcw } from "lucide-react";
 import type { ApocunaBundle, CursoItem } from "../types/apocuna";
 import { normalizeText } from "../lib/searchEngine";
 import { formatHumanDate, isUnverifiedStatus } from "../lib/formatters";
@@ -300,19 +300,23 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
                       <strong>Normativa rectora:</strong> {sis.normativa}
                     </div>
                   )}
-                  {sis.url && (
-                    <div className="card-actions">
+                  <div className="card-actions">
+                    <Link to={`/sistema/${sis.id}`} className="btn-primary">
+                      <span>Ficha técnica y guía interactiva</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                    {sis.url && (
                       <a
                         href={sis.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-quiet"
                       >
-                        Normativa / Curso
+                        Portal oficial
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </article>
               );
             })}

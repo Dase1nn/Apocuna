@@ -1,0 +1,312 @@
+{
+  "id": "apunte_001",
+  "slug": "presupuesto-publico",
+  "sistema": "Presupuesto Público",
+  "titulo_oficial": "Sistema Nacional de Presupuesto Público (D.L. N° 1440)",
+  "normativa_base": "Decreto Legislativo N° 1440",
+  "ente_rector": "Dirección General de Presupuesto Público (DGPP) — MEF",
+  "ambito_afsp": "Integrante de la Administración Financiera del Sector Público (D.L. N° 1436)",
+  "curso_referencia": "Finanzas Públicas",
+  "url_oficial": "https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=100751&lang=es-ES&view=category&id=655",
+  "url_oficial_label": "Portal Oficial del Sistema Nacional de Presupuesto Público — DGPP (MEF)",
+  "url_auditoria_nota": "Reemplaza la portada genérica https://www.mef.gob.pe/ por la categoría oficial específica de Presupuesto Público de la DGPP (id=655), que centraliza el marco normativo del D.L. N° 1440, las leyes anuales de presupuesto, directivas de programación y ejecución, clasificadores presupuestarios y guías de Presupuesto por Resultados.",
+  "soportes_informaticos": [
+    "SIAF-RP (Sistema Integrado de Administración Financiera de los Recursos Públicos)",
+    "Consulta Amigable (Portal de Transparencia Económica MEF)",
+    "Módulo de Programación Multianual y Formulación Presupuestaria",
+    "AIRHSP (Aplicativo Informático para el Registro Centralizado de Planillas)"
+  ],
+  "principios_clave": [
+    "Equilibrio presupuestario y equilibrio fiscal",
+    "Especialidad cuantitativa y especialidad cualitativa",
+    "Orientación a la población y calidad del presupuesto",
+    "Programación multianual (horizonte de 3 años)",
+    "Universalidad, unidad y no afectación predeterminada",
+    "Anualidad presupuestaria, transparencia y exclusividad presupuestal",
+    "Presupuestación basada en evidencia"
+  ],
+  "resumen_corto": "Conduce el proceso presupuestario de todas las entidades del Estado bajo la lógica del Presupuesto por Resultados (PpR), vinculando los créditos presupuestarios a productos y resultados medibles en consistencia con la sostenibilidad fiscal.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Categoría Oficial de Presupuesto Público (DGPP — MEF)",
+      "tipo": "Portal oficial",
+      "url": "https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=100751&lang=es-ES&view=category&id=655",
+      "descripcion": "Centro documental del ente rector con directivas de programación, formulación, ejecución y evaluación presupuestaria, además de clasificadores y normativa del D.L. N° 1440."
+    },
+    {
+      "titulo": "Presupuesto por Resultados (PpR) — MEF",
+      "tipo": "Guía / Manual",
+      "url": "https://www.mef.gob.pe/es/presupuesto-publico-sp-9050/presupuesto-por-resultados",
+      "descripcion": "Sección especializada que detalla los instrumentos del PpR: Programas Presupuestales (PPoR y PPI), seguimiento de indicadores de desempeño, evaluaciones independientes e incentivos a la gestión."
+    },
+    {
+      "titulo": "Consulta Amigable — Seguimiento de la Ejecución Presupuestal (SIAF)",
+      "tipo": "Aplicativo",
+      "url": "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx",
+      "descripcion": "Herramienta interactiva de acceso abierto que permite rastrear en tiempo real el PIA, PIM, certificación, compromiso, devengado y girado por nivel de gobierno, pliego, función y programa presupuestal."
+    },
+    {
+      "titulo": "Portal de Datos Abiertos del MEF",
+      "tipo": "Datos abiertos",
+      "url": "https://datosabiertos.mef.gob.pe/",
+      "descripcion": "Repositorio de bases descargables (CSV) con microdatos históricos de ejecución presupuestal, proyectos de inversión, transferencias y programas presupuestales para análisis estadístico."
+    },
+    {
+      "titulo": "Marco Macroeconómico Multianual (MMM) — MEF",
+      "tipo": "Normativa",
+      "url": "https://www.mef.gob.pe/es/politica-economica-y-social-sp-2661/marco-macroeconomico-multianual",
+      "descripcion": "Documento oficial que fija las proyecciones macroeconómicas y las reglas fiscales que delimitan la Asignación Presupuestaria Multianual (APM) de cada ejercicio."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal y PP 0068",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Permite descargar y cruzar PIA, PIM y avance de devengado por unidad ejecutora, función y programa presupuestal."
+    },
+    {
+      "titulo": "Portal de Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+      "ruta_interna": "/ficha/f_043",
+      "nota": "Aporta archivos masivos de ejecución de gasto e ingresos públicos listos para análisis econométrico en R, Python o Stata."
+    },
+    {
+      "titulo": "Portal Integrado de Microdatos INEI (ENAHO, ENDES y ENAPRES)",
+      "ruta_interna": "/ficha/f_005",
+      "nota": "Cruza indicadores de resultado en hogares (pobreza, anemia, agua segura, seguridad) con el gasto devengado en Programas Presupuestales."
+    },
+    {
+      "titulo": "Contraloría General de la República — Control Gubernamental y Hitos de Control",
+      "ruta_interna": "/ficha/f_011",
+      "nota": "Complementa el análisis financiero con informes de control simultáneo y auditorías sobre eficiencia y calidad del gasto público."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Recorre las cinco fases del ciclo presupuestario, su articulación dentro de la AFSP y los cuellos de botella que explican la brecha entre aprobar gasto y generar valor público.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Programación Multianual Presupuestaria",
+        "periodo": "Primer semestre del año previo (horizonte de 3 años)",
+        "actor_responsable": "DGPP (MEF) y Oficinas de Presupuesto de los Pliegos",
+        "insumos": [
+          "Marco Macroeconómico Multianual (MMM) y reglas fiscales",
+          "Programación Multianual de Inversiones (PMI) y Cuadro Multianual de Necesidades",
+          "Plan Estratégico Institucional (PEI) y proyecciones de planilla AIRHSP"
+        ],
+        "productos": [
+          "Asignación Presupuestaria Multianual (APM): vinculante para el Año 1 e indicativa para los Años 2 y 3",
+          "Distribución preliminar de créditos por pliego y fuente de financiamiento"
+        ],
+        "soporte_ti": "Módulo de Programación Multianual SIAF-RP",
+        "explicacion": "Fija el techo máximo de crédito presupuestario para cada pliego durante tres años en consistencia con la sostenibilidad fiscal. Ninguna entidad puede programar gastos por encima de su APM, lo que introduce previsibilidad intertemporal en las políticas públicas."
+      },
+      {
+        "orden": 2,
+        "nombre": "Formulación Presupuestaria",
+        "periodo": "Junio – Agosto del año previo",
+        "actor_responsable": "Oficinas de Presupuesto de los Pliegos bajo revisión de la DGPP",
+        "insumos": [
+          "APM aprobada para el Año 1",
+          "Plan Operativo Institucional (POI) Multianual",
+          "Estructuras funcionales programáticas de PPoR y PPI"
+        ],
+        "productos": [
+          "Desagregación del Año 1 en clasificadores institucional, funcional, programático, económico y geográfico",
+          "Anteproyecto de Ley de Presupuesto y Ley de Equilibrio Financiero"
+        ],
+        "soporte_ti": "Módulo de Formulación Presupuestaria SIAF-RP",
+        "explicacion": "Traduce el techo financiero del primer año en metas físicas concretas, cadenas de gasto y fuentes de financiamiento. En esta fase las entidades priorizan los productos de sus Programas Presupuestales y sustentan sus requerimientos ante el MEF."
+      },
+      {
+        "orden": 3,
+        "nombre": "Aprobación Presupuestaria",
+        "periodo": "Hasta el 30 de agosto (envío del Ejecutivo) y 30 de noviembre (aprobación del Congreso)",
+        "actor_responsable": "Consejo de Ministros, MEF y Congreso de la República",
+        "insumos": [
+          "Proyecto de Ley de Presupuesto del Sector Público (exposición de motivos, ingresos, gastos y anexo de subvenciones)",
+          "Proyectos de Ley de Equilibrio Financiero y de Endeudamiento"
+        ],
+        "productos": [
+          "Ley Anual de Presupuesto del Sector Público",
+          "Presupuesto Institucional de Apertura (PIA) de cada pliego"
+        ],
+        "soporte_ti": "SIAF-RP y Diario Oficial El Peruano",
+        "explicacion": "El Ejecutivo remite el proyecto al Congreso tras aprobación del Consejo de Ministros; el Parlamento debate y sanciona la ley anual bajo el principio constitucional de que los congresistas carecen de iniciativa para crear ni aumentar gastos públicos. Con la ley promulgada, cada titular aprueba su PIA."
+      },
+      {
+        "orden": 4,
+        "nombre": "Ejecución Presupuestaria",
+        "periodo": "1 de enero al 31 de diciembre (Año Fiscal)",
+        "actor_responsable": "Unidades Ejecutoras (Oficinas de Presupuesto, Abastecimiento y Tesorería)",
+        "insumos": [
+          "Presupuesto Institucional de Apertura (PIA) y modificaciones (PIM)",
+          "Programación de Compromisos Anual (PCA) autorizada por la DGPP"
+        ],
+        "productos": [
+          "Certificación de crédito presupuestario, compromiso, devengado y pago",
+          "Entrega efectiva de bienes, servicios y obras públicas a la ciudadanía"
+        ],
+        "soporte_ti": "SIAF-RP y Consulta Amigable",
+        "explicacion": "Materializa la percepción de ingresos y la ejecución del gasto público dentro de los límites del crédito presupuestario (PIA y sus modificaciones en el PIM). Exige estricta sujeción a la especialidad cuantitativa y cualitativa para evitar compromisos sin respaldo financiero."
+      },
+      {
+        "orden": 5,
+        "nombre": "Evaluación Presupuestaria",
+        "periodo": "Continua (seguimiento) y anual / independiente (evaluación)",
+        "actor_responsable": "DGPP (MEF), pliegos presupuestarios y evaluadores independientes",
+        "insumos": [
+          "Ejecución financiera SIAF-RP y metas físicas reportadas",
+          "Encuestas nacionales (ENAHO, ENDES, ENAPRES) y registros administrativos"
+        ],
+        "productos": [
+          "Informe Global de la Gestión Presupuestaria (IGGP)",
+          "Evaluaciones de Diseño y Ejecución Presupuestal (EDEP) y matrices de compromisos de mejora"
+        ],
+        "soporte_ti": "SIAF-RP y módulos de seguimiento PpR",
+        "explicacion": "Analiza sistemáticamente la relación entre recursos, insumos, productos y resultados finales (cadena de valor público) para retroalimentar el siguiente ciclo presupuestario. Distingue el seguimiento rutinario de indicadores de la evaluación de efectividad de las intervenciones."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_003",
+        "sistema_nombre": "Planeamiento Estratégico (SINAPLAN / CEPLAN)",
+        "direccion": "entrada",
+        "mecanismo": "Articulación PEI–POI Multianual con la Programación Multianual Presupuestaria",
+        "explicacion": "Define las prioridades estratégicas (PEDN al 2050, Política General de Gobierno, PESEM, PDC, PEI y POI) que orientan la asignación de créditos presupuestarios para que el gasto responda a metas de cierre de brechas."
+      },
+      {
+        "sistema_id": "apunte_008",
+        "sistema_nombre": "Tesorería (D.L. N° 1441)",
+        "direccion": "bidireccional",
+        "mecanismo": "Planeación Financiera y Programación de Compromisos Anual (PCA)",
+        "explicacion": "Presupuesto autoriza el crédito presupuestario y el devengado, mientras Tesorería estructura el financiamiento real en la Cuenta Única del Tesoro (CUT) y garantiza la liquidez para honrar los pagos sin descalces de caja."
+      },
+      {
+        "sistema_id": "apunte_004",
+        "sistema_nombre": "Inversión Pública (Invierte.pe)",
+        "direccion": "entrada",
+        "mecanismo": "Consistencia entre la Programación Multianual de Inversiones (PMI) y el presupuesto de capital",
+        "explicacion": "La cartera priorizada de inversiones en el PMI alimenta la asignación de proyectos en la fase de programación y formulación, evitando financiar obras sin viabilidad o desconectadas de brechas prioritarias."
+      },
+      {
+        "sistema_id": "apunte_007",
+        "sistema_nombre": "Abastecimiento (D.L. N° 1439)",
+        "direccion": "salida",
+        "mecanismo": "Cuadro Multianual de Necesidades y Certificación de Crédito Presupuestario",
+        "explicacion": "Ningún procedimiento de selección o contrato de bienes, servicios u obras puede convocarse sin certificación presupuestal previa emitida en el SIAF-RP; a su vez, los centros de costos alimentan el costeo del PpR."
+      },
+      {
+        "sistema_id": "apunte_009",
+        "sistema_nombre": "Contabilidad (D.L. N° 1438)",
+        "direccion": "salida",
+        "mecanismo": "Registro único integrado SIAF-RP y Cuenta General de la República",
+        "explicacion": "Cada etapa de la ejecución presupuestaria (ingreso recaudado, compromiso y devengado) genera automáticamente asientos contables que consolidan el balance fiscal y la rendición de cuentas anual del Estado."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Economía Política y Relaciones Ejecutivo–Legislativo",
+        "sectores_estado": [
+          "Ministerio de Economía y Finanzas",
+          "Congreso de la República",
+          "Gobiernos Regionales y Locales"
+        ],
+        "conceptos": [
+          "Problema de los bienes comunes fiscales (common-pool problem)",
+          "Iniciativa de gasto y veto presupuestal",
+          "Reglas fiscales y credibilidad intertemporal"
+        ],
+        "explicacion": "El presupuesto es la arena más concreta de disputa distributiva en democracia: refleja qué actores logran capturar rentas permanentes (planillas, exoneraciones, transferencias) frente a la restricción macrofiscal que resguarda el MEF."
+      },
+      {
+        "area_cp": "Políticas Públicas e Implementación Multinivel",
+        "sectores_estado": [
+          "Salud (MINSA / DIRESAs)",
+          "Educación (MINEDU / UGEL)",
+          "Desarrollo e Inclusión Social (MIDIS)",
+          "Vivienda y Saneamiento"
+        ],
+        "conceptos": [
+          "Cadena de valor público",
+          "Presupuesto por Resultados (PpR)",
+          "Descentralización fiscal asimétrica"
+        ],
+        "explicacion": "Estudia si la arquitectura de Programas Presupuestales Orientados a Resultados (PPoR) logra articular a ministerios, regiones y municipalidades para reducir brechas como la anemia infantil o el déficit de agua clorada."
+      },
+      {
+        "area_cp": "Capacidad Estatal y Burocracia",
+        "sectores_estado": [
+          "Unidades Ejecutoras subnacionales",
+          "Oficinas de Planeamiento y Presupuesto"
+        ],
+        "conceptos": [
+          "Capacidad extractiva y asignativa",
+          "Isomorfismo institucional",
+          "Inercia presupuestaria (incrementalismo)"
+        ],
+        "explicacion": "Permite evaluar por qué gobiernos subnacionales con altos ingresos por canon muestran baja ejecución o gasto de baja calidad: la debilidad del servicio civil convierte al PpR en un cumplimiento formal antes que en gestión por desempeño."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Erosión del equilibrio fiscal por leyes con iniciativa de gasto aprobadas por insistencia",
+        "fase_afectada": "Aprobación y Ejecución Presupuestaria",
+        "sintoma": "Aumento rígido del gasto corriente en remuneraciones, bonificaciones y pensiones, acompañado de exoneraciones tributarias que perforan las metas del MMM.",
+        "causa_institucional": "Fragmentación parlamentaria, debilitamiento de los filtros constitucionales contra la iniciativa de gasto legislativo y escasa capacidad de contención política del Ejecutivo.",
+        "evidencia_dato": "El Consejo Fiscal (2024–2025) estimó que las leyes con impacto fiscal adverso aprobadas por el Congreso acumulan un costo superior a S/ 35,000 millones anuales, contribuyendo a un déficit fiscal de 3.5%–3.6% del PBI en 2024.",
+        "palanca_mejora": "Fortalecer la vinculatoriedad de las opiniones previas del MEF y del Consejo Fiscal, junto con acciones de inconstitucionalidad expeditivas ante el Tribunal Constitucional."
+      },
+      {
+        "escenario": "Ejecución subnacional rezagada y concentración acelerada del gasto en el último trimestre",
+        "fase_afectada": "Ejecución Presupuestaria",
+        "sintoma": "Bajos niveles de devengado en proyectos de inversión pública durante los primeros ocho meses del año y carreras de gasto al cierre del ejercicio fiscal.",
+        "causa_institucional": "Alta rotación de gerentes y jefes de presupuesto en regiones y municipalidades, expedientes técnicos deficientes y desconexión entre POI, abastecimiento y certificación presupuestal.",
+        "evidencia_dato": "A noviembre de 2025, la ejecución de inversión pública alcanzaba 78.4% en Gobiernos Regionales pero solo 60.2% en Gobiernos Locales, mientras la CGR alertó en el último tercio de 2025 que varios gobiernos regionales registraban avances menores al 50% de su PIM.",
+        "palanca_mejora": "Profesionalizar las oficinas de presupuesto y proyectos subnacionales, condicionar transferencias a hitos de calidad de expedientes y desplegar asistencia técnica temprana del MEF."
+      },
+      {
+        "escenario": "Desacople entre velocidad de gasto financiero y resultados reales sobre la población",
+        "fase_afectada": "Evaluación Presupuestaria y Formulación",
+        "sintoma": "Entidades que alcanzan altos porcentajes de ejecución financiera (devengado) sin lograr mejoras proporcionales en indicadores de cobertura o calidad de servicios públicos.",
+        "causa_institucional": "Incentivos políticos y mediáticos centrados en el porcentaje de ejecución del PIM antes que en la efectividad de productos del PpR, sumado a evaluaciones que rara vez reasignan presupuesto.",
+        "evidencia_dato": "Diagnósticos de la OCDE y del BID (2023–2025) sobre gobernanza presupuestaria en el Perú advierten que la articulación multianual y el uso de evidencia de desempeño siguen siendo débiles en niveles subnacionales.",
+        "palanca_mejora": "Vincular la Asignación Presupuestaria Multianual (APM) a los hallazgos de las Evaluaciones de Diseño y Ejecución Presupuestal (EDEP) y publicar tableros integrados de ejecución financiera frente a metas físicas."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Erosión de la regla fiscal por rigideces de gasto y brecha entre ejecución financiera y resultados en el territorio",
+    "resumen_evidencia": "Entre 2023 y 2026, el Sistema Nacional de Presupuesto Público ha enfrentado una doble tensión estructural: a nivel macrofiscal, la aprobación reiterada de leyes con impacto fiscal adverso y el crecimiento rígido del gasto corriente llevaron al incumplimiento consecutivo de las reglas fiscales (con un déficit de 3.5%–3.6% del PBI en 2024); a nivel operativo y territorial, la ejecución del presupuesto de inversión en gobiernos subnacionales continúa rezagada y débilmente articulada con metas reales de cierre de brechas.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Déficit fiscal SPNF 2024",
+        "valor": "3.5% – 3.6% del PBI",
+        "fuente_anio": "Consejo Fiscal / CGR / MEF (2025)"
+      },
+      {
+        "etiqueta": "Costo anual estimado de leyes adversas",
+        "valor": "> S/ 35,000 millones",
+        "fuente_anio": "Consejo Fiscal — DEM (2024–2025)"
+      },
+      {
+        "etiqueta": "Ejecución inversión Gobiernos Locales",
+        "valor": "60.2% (acum. nov. 2025)",
+        "fuente_anio": "MEF / Cámara de Comercio de Lima (2025)"
+      },
+      {
+        "etiqueta": "Ejecución inversión Gobiernos Regionales",
+        "valor": "78.4% (acum. nov. 2025)",
+        "fuente_anio": "MEF / Cámara de Comercio de Lima (2025)"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEn la arquitectura del Estado peruano definida por la Ley Orgánica del Poder Ejecutivo (LOPE, Ley N° 29158), los sistemas administrativos regulan la utilización de los recursos públicos para promover su eficiencia y eficacia a nivel nacional, generando valor público (eficiencia más resultados). Dentro de este entramado, el **Sistema Nacional de Presupuesto Público**, regulado por el **Decreto Legislativo N° 1440**, es el eje articulador de la **Administración Financiera del Sector Público (AFSP, D.L. N° 1436)**, junto a Tesorería, Endeudamiento, Contabilidad, Abastecimiento, Inversión Pública y Gestión Fiscal de los Recursos Humanos.\n\nSu ente rector es la **Dirección General de Presupuesto Público (DGPP)** del MEF, órgano de línea que aplica la **centralización normativa y descentralización operativa**: dicta directivas, clasificadores y techos macrofiscales para todo el Sector Público No Financiero, mientras las oficinas de presupuesto de cada pliego y unidad ejecutora operan la gestión en el territorio. Para asegurar coherencia intersistémica, la DGPP integra el Comité de Coordinación de la AFSP junto a los demás directores generales del sistema financiero estatal.\n\nEl D.L. N° 1440 concibe el presupuesto como un instrumento de gestión orientado a resultados a favor de la población, regido por principios estrictos: **equilibrio presupuestario y fiscal** (prohibición de autorizar gastos sin financiamiento y sujeción al Marco Macroeconómico Multianual), **especialidad cuantitativa y cualitativa** (respeto estricto al crédito presupuestario autorizado y su finalidad), **programación multianual** (horizonte de tres años), **universalidad y unidad**, **no afectación predeterminada**, **anualidad**, **transparencia**, **exclusividad presupuestal** y **presupuestación basada en evidencia**.\n\nSobre el soporte del **SIAF-RP**, el ciclo presupuestario comprende cinco fases: (1) **Programación Multianual**, que fija la **Asignación Presupuestaria Multianual (APM)**, vinculante para el Año 1 e indicativa para los Años 2 y 3; (2) **Formulación**, que desagrega el primer año en clasificadores institucional, funcional, programático, económico y geográfico, definiendo metas y cadenas de gasto; (3) **Aprobación**, que culmina con la sanción parlamentaria de la Ley de Presupuesto (junto a Equilibrio Financiero y Endeudamiento) y la aprobación del Presupuesto Institucional de Apertura (PIA); (4) **Ejecución**, etapa anual de certificación, compromiso y devengado dentro del PIA y sus modificaciones (PIM); y (5) **Evaluación**, que contrasta insumos y productos frente a resultados esperados. Su columna metodológica es el **Presupuesto por Resultados (PpR)**, operacionalizado mediante Programas Presupuestales —**PPoR** (multisectoriales e intergubernamentales) y **PPI** (sectoriales)— y centros de costos que miden el costo real de proveer servicios públicos.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nPara la ciencia política, el presupuesto público es la expresión cuantificada del pacto fiscal y de las correlaciones de poder en democracia. Desde la **economía política institucional**, el D.L. N° 1440 intenta contener el *problema de los bienes comunes fiscales* (*common-pool problem*), donde actores con intereses concentrados —bancadas, gremios y autoridades subnacionales— buscan rentas focalizadas financiadas con recursos comunes. Por ello, la iniciativa presupuestaria del Ejecutivo y la prohibición constitucional de iniciativa de gasto congresal funcionan como instituciones de veto fiscal.\n\nEn el campo de las **políticas públicas y la capacidad estatal**, el PpR enlaza la asignación financiera con la provisión de servicios en **salud, educación, saneamiento, protección social e infraestructura**. Mediante PPoR basados en evidencia causal, el Estado articula a ministerios rectores (MINSA, MINEDU, MIDIS, MVCS) con regiones y municipalidades para enfrentar problemas complejos como la anemia infantil, la inseguridad o el riesgo de desastres (PP 0068). Sin embargo, la literatura sobre **descentralización asimétrica y burocracia** muestra que, donde predominan oficinas débiles, alta rotación política y servicio civil precario, el PpR deriva en *isomorfismo institucional*: se cumplen formalmente los formatos del MEF mientras la asignación real permanece capturada por el incrementalismo inercial.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nLa evidencia empírica de 2023–2026 revela una **doble fractura estructural** en el sistema: la erosión política de la disciplina fiscal en el nivel nacional y la persistente brecha entre ejecución financiera y resultados en el nivel subnacional.\n\nEn primer lugar, los informes del **Consejo Fiscal (2024–2025)** documentan un deterioro inédito de los candados macrofiscales. En 2024, el Perú incumplió consecutivamente la regla de déficit fiscal y la regla de crecimiento del gasto no financiero, cerrando con un déficit del Sector Público No Financiero de **3.5% a 3.6% del PBI**, por encima incluso del límite flexibilizado. Un factor decisivo ha sido la aprobación reiterada de leyes con impacto fiscal adverso en el Congreso —muchas por insistencia frente a observaciones del Ejecutivo— que crean gastos permanentes en planillas, bonificaciones y pensiones o reducen recaudación vía exoneraciones. Estimaciones del Consejo Fiscal sitúan su costo fiscal acumulado por encima de los **S/ 35,000 millones anuales**, rigidizando el presupuesto, desplazando inversión prioritaria y forzando recalibraciones sucesivas del Marco Macroeconómico Multianual.\n\nEn segundo lugar, la descentralización operativa exhibe marcadas brechas de desempeño. Al cierre de noviembre de 2025, los **Gobiernos Regionales** registraban un avance de inversión pública cercano al **78.4%**, mientras los **Gobiernos Locales** permanecían rezagados en **60.2%**. Convergentemente, la **Contraloría General de la República (2025)** alertó en el último tercio del año que diversos gobiernos regionales —como Huánuco, Lambayeque, Áncash, Callao y Tumbes— ejecutaban menos del 50% de su PIM de inversiones. A su vez, diagnósticos de la **OCDE** y del **BID (2023–2025)** advierten que, incluso cuando el devengado se acelera en diciembre, persiste una débil conexión entre planeamiento estratégico (CEPLAN), programación multianual y metas físicas, perpetuando incentivos orientados a «gastar rápido» antes que a generar impacto verificable.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nEl ecosistema de datos abiertos fiscales del Perú facilita investigación empírica de alto nivel. **Consulta Amigable del MEF** (`/ficha/f_044` en Apocuna Hub) permite desagregar en tiempo real PIA, PIM, certificación, compromiso, devengado y girado por nivel de gobierno, departamento, pliego, función y programa presupuestal. Para análisis econométricos de gran escala, el **Portal de Datos Abiertos del MEF** (`/ficha/f_043`) ofrece series históricas tabulares ideales para paneles distritales o regionales.\n\nEl potencial analítico crece al triangular gasto con resultados y control: cruzar el devengado per cápita de un Programa Presupuestal con indicadores de hogares de **ENAHO, ENDES y ENAPRES** (`/ficha/f_005`), evaluar ciclos políticos subnacionales con **Infogob del JNE** (`/ficha/f_046`), o contrastar ejecución financiera con alertas de control simultáneo de la **Contraloría General de la República** (`/ficha/f_011`). Ello permite pasar de medir «cuánto se gastó» a evaluar eficiencia técnica, equidad territorial y economía política del presupuesto.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nPara analizar rigurosamente cualquier política pública desde el presupuesto conviene aplicar cinco reglas: (1) distinguir siempre **PIA** (prioridad inicial) de **PIM** (modificaciones del año), pues brechas amplias revelan debilidad en la programación; (2) descomponer el gasto por **clasificador económico** (planillas rígidas frente a inversión) y **fuente de financiamiento** (Recursos Ordinarios frente a Canon); (3) verificar si la intervención opera bajo un **PPoR o PPI** con metas físicas o si permanece en APNOP; (4) vigilar la **estacionalidad mensual del devengado**, ya que picos abruptos en noviembre y diciembre anticipan baja calidad; y (5) contrastar toda promesa normativa con la **APM** y los informes del Consejo Fiscal, recordando que una política sin financiamiento sostenible es solo declarativa.",
+  "referencias_apa": [
+    "Consejo Fiscal del Perú. (2024). Informe N° 001-2024-CF y pronunciamientos sobre el impacto fiscal de las iniciativas legislativas y el cumplimiento de las reglas macrofiscales. Consejo Fiscal. https://cf.gob.pe/",
+    "Consejo Fiscal del Perú. (2025). Evaluación del cumplimiento de las reglas fiscales 2024 y opinión sobre el Marco Macroeconómico Multianual. Consejo Fiscal. https://cf.gob.pe/",
+    "Contraloría General de la República. (2025). Reportes de seguimiento y alertas sobre la ejecución de la inversión pública en gobiernos regionales y locales. Plataforma Digital Única del Estado Peruano. https://www.gob.pe/contraloria",
+    "Decreto Legislativo N° 1440. (2018, 16 de septiembre). Decreto Legislativo del Sistema Nacional de Presupuesto Público. Diario Oficial El Peruano. https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=100751&lang=es-ES&view=category&id=655",
+    "Ministerio de Economía y Finanzas. (2025). Informe Global de la Gestión Presupuestaria (IGGP) 2024 y Marco Macroeconómico Multianual. Dirección General de Presupuesto Público — MEF. https://www.mef.gob.pe/es/politica-economica-y-social-sp-2661/marco-macroeconomico-multianual",
+    "Organización para la Cooperación y el Desarrollo Económicos. (2023). OECD Public Governance Reviews: Peru — Public Financial Management and Performance Budgeting. OECD Publishing. https://www.oecd.org/"
+  ]
+}

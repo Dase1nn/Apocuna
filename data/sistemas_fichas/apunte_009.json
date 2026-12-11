@@ -1,0 +1,306 @@
+{
+  "id": "apunte_009",
+  "slug": "contabilidad-publica",
+  "sistema": "Contabilidad",
+  "titulo_oficial": "Sistema Nacional de Contabilidad (D.L. N° 1438)",
+  "normativa_base": "Decreto Legislativo N° 1438 (TUO aprobado por D.S. N° 057-2022-EF)",
+  "ente_rector": "Dirección General de Contabilidad Pública (DGCP) — MEF",
+  "ambito_afsp": "Integrante de la Administración Financiera del Sector Público (D.L. N° 1436)",
+  "curso_referencia": "Administración Financiera",
+  "url_oficial": "https://www.mef.gob.pe/es/contabilidad-publica-sp-15226",
+  "url_oficial_label": "Portal de Contabilidad Pública (DGCP — MEF)",
+  "url_auditoria_nota": "Enlace específico auditado (HTTP 200) de la Dirección General de Contabilidad Pública del MEF, evitando portadas genéricas; centraliza el marco del D.L. N° 1438, el Plan Contable Gubernamental, el proceso de transición al Marco NICSP y el acceso a la Cuenta General de la República.",
+  "soportes_informaticos": [
+    "SIAF-RP (Módulo Contable)",
+    "SICO (Sistema de Integración Contable de la Nación)",
+    "Plan Contable Gubernamental"
+  ],
+  "principios_clave": [
+    "Integridad y Fiabilidad",
+    "Oportunidad",
+    "Devengado Contable",
+    "Uniformidad",
+    "Transparencia",
+    "Responsabilidad y Centralización Normativa"
+  ],
+  "resumen_corto": "Regula el registro contable integrado de los hechos económicos, financieros y patrimoniales del sector público bajo estándares NICSP para consolidar la Cuenta General de la República y las estadísticas de finanzas públicas.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Cuenta General de la República (DGCP — MEF)",
+      "tipo": "Portal oficial",
+      "url": "https://www.mef.gob.pe/es/cuenta-general-de-la-republica",
+      "descripcion": "Publicación anual de los estados financieros y presupuestarios consolidados del Estado peruano, cobertura de entidades y reportes de entidades omisas."
+    },
+    {
+      "titulo": "Resoluciones Directorales y Directivas Contables (DGCP)",
+      "tipo": "Normativa",
+      "url": "https://www.mef.gob.pe/es/normatividad-sp-9059/por-instrumento/resoluciones-directorales/direcciones-generales/contabilidad-publica",
+      "descripcion": "Repositorio oficial de directivas de cierre contable, adopción del Marco NICSP (R.D. N° 013-2023-EF/51.01 y R.D. N° 0011-2026-EF/51.01) e instructivos técnicos."
+    },
+    {
+      "titulo": "Aplicativos Informáticos Contables y SIAF-RP",
+      "tipo": "Aplicativo",
+      "url": "https://www.mef.gob.pe/es/aplicativos-informaticos-sp-23310",
+      "descripcion": "Acceso a módulos de transmisión contable, conciliación del marco legal del presupuesto y herramientas operativas para las oficinas de contabilidad."
+    },
+    {
+      "titulo": "Portal de Datos Abiertos del MEF",
+      "tipo": "Datos abiertos",
+      "url": "https://datosabiertos.mef.gob.pe/",
+      "descripcion": "Conjuntos de datos descargables de finanzas públicas, ejecución presupuestaria y variables complementarias para contraste empírico."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Portal de Datos Abiertos del MEF (Presupuesto, Invierte.pe y AIRHSP)",
+      "ruta_interna": "/ficha/f_043",
+      "nota": "Permite cruzar la ejecución presupuestaria devengada con los cierres contables y la cartera de activos en ejecución."
+    },
+    {
+      "titulo": "Consulta Amigable MEF (SIAF) — Seguimiento de Ejecución Presupuestal",
+      "ruta_interna": "/ficha/f_044",
+      "nota": "Aporta series de PIA, PIM y devengado por unidad ejecutora para contrastar la conciliación presupuestaria-contable."
+    },
+    {
+      "titulo": "Contraloría General de la República — Control Gubernamental e Informes",
+      "ruta_interna": "/ficha/f_011",
+      "nota": "Fuente directa para revisar los informes de auditoría financiera a la Cuenta General de la República y el estado de implementación de recomendaciones."
+    },
+    {
+      "titulo": "BCRPData — Series Estadísticas Fiscales y Macroeconómicas",
+      "ruta_interna": "/ficha/f_045",
+      "nota": "Permite comparar las estadísticas de finanzas públicas (déficit fiscal, resultado económico y deuda) con los agregados contables consolidados."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Explora el ciclo anual de registro, consolidación, auditoría y aprobación de la Cuenta General de la República, sus enlaces con la AFSP y sus principales nudos estructurales.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Registro Contable y Conciliación",
+        "periodo": "Permanente (enero–diciembre) y cierre anual",
+        "actor_responsable": "Oficinas de Contabilidad de cada entidad pública",
+        "insumos": [
+          "Hechos económicos, financieros y patrimoniales sustentados",
+          "Plan Contable Gubernamental y Marco NICSP",
+          "Marco presupuestal (PIA y PIM) registrado en SIAF-RP"
+        ],
+        "productos": [
+          "Asientos contables bajo principio de devengado",
+          "Conciliación del marco legal y ejecución presupuestaria",
+          "Estados financieros y presupuestarios institucionales"
+        ],
+        "soporte_ti": "SIAF-RP (Módulo Contable)",
+        "explicacion": "Las unidades ejecutoras reconocen, miden y registran sistemáticamente cada transacción en el momento en que ocurre y no cuando se paga o cobra. La norma prohíbe omitir registros alegando vacíos reglamentarios y exige conciliar el PIA/PIM con la DGCP."
+      },
+      {
+        "orden": 2,
+        "nombre": "Rendición de Cuentas Institucional",
+        "periodo": "Hasta el 31 de marzo del año siguiente",
+        "actor_responsable": "Titular de cada entidad del Sector Público",
+        "insumos": [
+          "Estados financieros auditables y notas explicativas",
+          "Información presupuestaria, patrimonial y de metas físicas",
+          "Reportes de contabilidad de costos y activos fijos"
+        ],
+        "productos": [
+          "Rendición de cuentas anual transmitida a la DGCP",
+          "Relación oficial de entidades cumplidoras y omisas"
+        ],
+        "soporte_ti": "SIAF-RP / SICO",
+        "explicacion": "El titular de cada pliego o empresa pública presenta formalmente sus resultados financieros, económicos y patrimoniales ante la DGCP. El incumplimiento de este plazo convierte a la institución en entidad omisa y genera responsabilidad administrativa."
+      },
+      {
+        "orden": 3,
+        "nombre": "Integración y Elaboración de la Cuenta General",
+        "periodo": "Abril – hasta el 20 de junio",
+        "actor_responsable": "Dirección General de Contabilidad Pública (DGCP — MEF)",
+        "insumos": [
+          "Rendiciones de cuentas de más de 2,500 entidades públicas",
+          "Reglas de consolidación por niveles de gobierno, empresas públicas y seguridad social"
+        ],
+        "productos": [
+          "Cuenta General de la República consolidada",
+          "Informe de entidades omisas y estadísticas de finanzas públicas"
+        ],
+        "soporte_ti": "SICO (Sistema de Integración Contable)",
+        "explicacion": "La DGCP valida, depura, integra y consolida la información de todo el Sector Público no financiero y financiero, eliminando operaciones recíprocas internas para reflejar la situación patrimonial neta del Estado."
+      },
+      {
+        "orden": 4,
+        "nombre": "Auditoría Financiera de la Contraloría",
+        "periodo": "Junio – hasta el 15 de agosto",
+        "actor_responsable": "Contraloría General de la República (CGR)",
+        "insumos": [
+          "Cuenta General de la República remitida por la DGCP",
+          "Evidencia de auditorías financieras institucionales y bases de SUNAT/MEF"
+        ],
+        "productos": [
+          "Informe de Auditoría a la Cuenta General de la República",
+          "Dictamen técnico (opinión limpia, con salvedades, adversa o abstención)"
+        ],
+        "soporte_ti": "SIAF-RP / Sistemas de Control Gubernamental",
+        "explicacion": "La Contraloría evalúa la razonabilidad de los estados financieros, presupuestarios, de tesorería y de deuda pública, y verifica la implementación de recomendaciones previas. El Presidente remite la Cuenta y el informe de auditoría al Congreso hasta el 15 de agosto."
+      },
+      {
+        "orden": 5,
+        "nombre": "Examen Parlamentario, Aprobación y Difusión",
+        "periodo": "Agosto – 30 de octubre (y publicación)",
+        "actor_responsable": "Comisión Revisora / Presupuesto y Pleno del Congreso de la República",
+        "insumos": [
+          "Proyecto de Ley de la Cuenta General de la República",
+          "Informe de Auditoría de la Contraloría General"
+        ],
+        "productos": [
+          "Dictamen parlamentario (hasta el 15 de octubre)",
+          "Ley de aprobación o rechazo (hasta el 30 de octubre; si no se pronuncia, el Ejecutivo promulga por D.L. en 15 días)",
+          "Difusión pública oficial en el portal del MEF"
+        ],
+        "soporte_ti": "Portal de Transparencia MEF / El Peruano",
+        "explicacion": "El Congreso ejerce control político sobre la gestión fiscal del ejercicio cerrado. Aunque la desaprobación parlamentaria no invalida los actos ya ejecutados, funciona como señal institucional sobre la calidad de la rendición de cuentas y la probidad patrimonial del Estado."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público",
+        "direccion": "entrada",
+        "mecanismo": "Conciliación del Marco Legal y Ejecución Presupuestaria (PIA/PIM/Devengado)",
+        "explicacion": "Cada etapa de la ejecución presupuestaria registrada en el SIAF-RP genera asientos contables automáticos; la DGCP concilia los créditos presupuestarios aprobados con la ejecución financiera reportada."
+      },
+      {
+        "sistema_id": "apunte_008",
+        "sistema_nombre": "Tesorería",
+        "direccion": "entrada",
+        "mecanismo": "Flujos de la Cuenta Única del Tesoro (CUT) y Estado de Tesorería",
+        "explicacion": "Los ingresos recaudados, pagos girados y saldos de caja administrados por la DGTP alimentan el Estado de Tesorería y los flujos de efectivo consolidados en la Cuenta General."
+      },
+      {
+        "sistema_id": "apunte_007",
+        "sistema_nombre": "Abastecimiento",
+        "direccion": "entrada",
+        "mecanismo": "Registro de almacenes, altas, bajas y valorización de bienes muebles e inmuebles",
+        "explicacion": "Las adquisiciones, inventarios físicos y saneamiento patrimonial gestionados vía SIGA deben reflejarse fielmente en las cuentas de activos fijos y existencias del balance estatal."
+      },
+      {
+        "sistema_id": "apunte_004",
+        "sistema_nombre": "Inversión Pública (Invierte.pe)",
+        "direccion": "entrada",
+        "mecanismo": "Liquidación financiera y transferencia de construcciones en curso a activos fijos",
+        "explicacion": "Las obras ejecutadas bajo Invierte.pe permanecen en la cuenta de construcciones en curso hasta su cierre y liquidación; cuando no se liquidan, distorsionan el patrimonio contable nacional."
+      },
+      {
+        "sistema_id": "apunte_005",
+        "sistema_nombre": "Control Gubernamental",
+        "direccion": "salida",
+        "mecanismo": "Auditoría anual a la Cuenta General de la República",
+        "explicacion": "La Cuenta General elaborada por la DGCP es el insumo central que audita la Contraloría para emitir dictámenes de razonabilidad y activar control posterior sobre saldos sin sustento."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Accountability Horizontal y Control Parlamentario",
+        "sectores_estado": [
+          "Congreso de la República",
+          "Contraloría General de la República",
+          "Ministerio de Economía y Finanzas"
+        ],
+        "conceptos": [
+          "Rendición de cuentas vertical y horizontal",
+          "Asimetría de información Ejecutivo-Legislativo",
+          "Legibilidad estatal (legibility)"
+        ],
+        "explicacion": "Siguiendo la teoría de accountability horizontal de O'Donnell, la Cuenta General es el instrumento que permite al Congreso y a la Contraloría verificar ex post qué hizo realmente el Ejecutivo con el patrimonio público. Cuando los estados consolidados reciben abstención de opinión, el control democrático opera parcialmente a ciegas."
+      },
+      {
+        "area_cp": "Capacidad Estatal y Gobernanza Multinivel",
+        "sectores_estado": [
+          "Gobiernos Regionales",
+          "Municipalidades Provinciales y Distritales",
+          "Empresas Públicas (FONAFE y municipales)"
+        ],
+        "conceptos": [
+          "Capacidad burocrática territorial",
+          "Isomorfismo normativo",
+          "Brechas subnacionales de gestión"
+        ],
+        "explicacion": "La adopción del Marco NICSP y la presentación oportuna de balances exigen contadores públicos especializados y saneamiento físico-legal. En municipalidades rurales y empresas subnacionales, la alta rotación de personal reproduce brechas de capacidad estatal que derivan en entidades omisas y registros incompletos."
+      },
+      {
+        "area_cp": "Economía Política Fiscal y Gobernanza Global",
+        "sectores_estado": [
+          "Hacienda Pública y Política Fiscal",
+          "Inversión en Infraestructura",
+          "Seguridad Social y Empresas Estatales"
+        ],
+        "conceptos": [
+          "Transparencia fiscal",
+          "Estándares OCDE / FMI",
+          "Pasivos contingentes y sostenibilidad intergeneracional"
+        ],
+        "explicacion": "La contabilidad basada en devengo (NICSP) visibiliza pasivos contingentes, depreciación de infraestructura y obligaciones previsionales que el presupuesto de caja oculta, siendo requisito central en el proceso de adhesión del Perú a la OCDE y para el costo del financiamiento soberano."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Acumulación masiva de obras sin liquidación en la cuenta de Construcciones en Curso",
+        "fase_afectada": "Registro Contable y Conciliación",
+        "sintoma": "Obras terminadas hace años o paralizadas siguen figurando como construcciones en proceso sin transferirse a propiedad, planta y equipo ni depreciarse.",
+        "causa_institucional": "Desarticulación entre las unidades ejecutoras de inversiones (Invierte.pe), las áreas de patrimonio (Abastecimiento) y las oficinas de contabilidad, agravada por ausencia de expedientes de liquidación técnica y financiera.",
+        "evidencia_dato": "En la auditoría a la Cuenta General de la República 2024, la Contraloría advirtió S/ 301 mil millones en el rubro de construcciones en curso con deficiencias de identificación, saneamiento legal o verificación física (Congreso de la República, 2025).",
+        "palanca_mejora": "Reglas obligatorias de depuración y sinceramiento contable articuladas con el Inventario Nacional de Obras Públicas Paralizadas y el cierre automatizado en SIAF-RP / Banco de Inversiones."
+      },
+      {
+        "escenario": "Limitaciones de alcance y reserva tributaria que impiden auditar los ingresos consolidados",
+        "fase_afectada": "Auditoría Financiera de la Contraloría",
+        "sintoma": "La Contraloría emite reiteradamente abstenciones de opinión o salvedades sobre los estados financieros consolidados de la Cuenta General.",
+        "causa_institucional": "Restricciones normativas asociadas a la reserva tributaria sobre la recaudación administrada por SUNAT, sumadas a debilidades de control interno en entidades sectoriales y plazos acotados de auditoría.",
+        "evidencia_dato": "En el Informe de Auditoría N° 10763-2026-CG/ECOFI-AF sobre la Cuenta General 2025, la Contraloría emitió abstención de opinión sobre los estados financieros consolidados y opinión con salvedades en los presupuestarios, tras 12 años consecutivos de desaprobación legislativa entre 2013 y 2024 (Contraloría General de la República, 2026).",
+        "palanca_mejora": "Implementación de protocolos técnicos de acceso a información tributaria anonimizada entre SUNAT y Contraloría, incorporados en la ley aprobatoria de la CGR 2025 bajo estándares OCDE."
+      },
+      {
+        "escenario": "Rezago técnico en la transición obligatoria hacia el Marco NICSP",
+        "fase_afectada": "Integración y Elaboración de la Cuenta General",
+        "sintoma": "Decenas de entidades públicas no logran valorizar sus activos y pasivos bajo devengo pleno ni cerrar brechas contables en los plazos previstos.",
+        "causa_institucional": "Heterogeneidad extrema de capacidades técnicas entre ministerios, municipalidades distritales y empresas públicas, además de carencias en inventarios valorizados y saneamiento predial.",
+        "evidencia_dato": "Aunque la R.D. N° 013-2023-EF/51.01 dispuso la vigencia de las NICSP desde enero de 2024, la complejidad operativa obligó a la DGCP a emitir la R.D. N° 0011-2026-EF/51.01 ampliando el periodo de transición hasta el 31 de diciembre de 2027; además, 111 entidades resultaron omisas en la CGR 2024 (MEF, 2026; Congreso de la República, 2025).",
+        "palanca_mejora": "Asistencia técnica diferenciada por complejidad de entidad, funcionamiento efectivo de los Comités Especiales de Transición (CET) y marcos simplificados para gobiernos locales pequeños."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Opacidad patrimonial, rezago en la adopción NICSP y reiteradas salvedades/abstenciones en la Cuenta General de la República",
+    "resumen_evidencia": "Durante más de una década (2013–2024), el Congreso desaprobó consecutivamente la Cuenta General de la República debido a observaciones estructurales de la Contraloría: estados financieros consolidados con abstención de opinión o salvedades, S/ 301 mil millones en construcciones en curso sin adecuado saneamiento (CGR 2024) y más de un centenar de entidades omisas. Aunque la CGR 2025 logró aprobación legislativa en octubre de 2026 incorporando protocolos con SUNAT y un plan de cumplimiento, la abstención en estados financieros consolidados persistió y la transición al Marco NICSP debió extenderse hasta fines de 2027.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Construcciones en curso observadas (CGR 2024)",
+        "valor": "S/ 301 mil millones",
+        "fuente_anio": "Contraloría / Congreso (2025)"
+      },
+      {
+        "etiqueta": "Entidades omisas en rendición (CGR 2024)",
+        "valor": "111 entidades",
+        "fuente_anio": "Contraloría / MEF (2025)"
+      },
+      {
+        "etiqueta": "Cobertura alcanzada en CGR 2025",
+        "valor": "99.6% (2,536 de 2,547)",
+        "fuente_anio": "Contraloría General (2026)"
+      },
+      {
+        "etiqueta": "Nuevo plazo de transición al Marco NICSP",
+        "valor": "31 dic. 2027",
+        "fuente_anio": "MEF — R.D. N° 0011-2026-EF/51.01"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEl Sistema Nacional de Contabilidad (SNC), regulado por el Decreto Legislativo N° 1438 (TUO aprobado por D.S. N° 057-2022-EF), constituye uno de los pilares medulares de la Administración Financiera del Sector Público (AFSP, D.L. N° 1436). En el esquema de la Ley Orgánica del Poder Ejecutivo (LOPE), opera bajo centralización normativa y descentralización operativa: la Dirección General de Contabilidad Pública (DGCP) —órgano de línea del Ministerio de Economía y Finanzas (MEF)— actúa como máxima autoridad técnico-normativa nacional, mientras las oficinas de contabilidad de todas las entidades públicas, sin excepción, ejecutan el registro diario en el Sector Público no financiero y financiero, junto con los lineamientos del Consejo Normativo de Contabilidad.\n\nSu mandato central consiste en regular el registro sistemático de todos los hechos económicos, financieros y patrimoniales del Estado en armonía con estándares internacionales, para elaborar los estados financieros institucionales, integrarlos y consolidarlos anualmente en la Cuenta General de la República (por niveles de gobierno, empresas públicas y seguridad social) y producir las estadísticas de finanzas públicas. Cinco principios operativos estructuran su lógica: fiabilidad (información completa, neutral y libre de error significativo), oportunidad (reconocimiento debido), devengado contable (registro cuando ocurre el hecho económico y no cuando se paga o cobra), uniformidad (comparabilidad) y transparencia. Una regla decisiva del D.L. N° 1438 prohíbe omitir el reconocimiento o registro de transacciones alegando vacíos normativos.\n\nOperativamente, el SNC se soporta en el módulo contable del SIAF-RP, el Plan Contable Gubernamental y el Sistema de Integración Contable (SICO), complementados por la contabilidad de costos —que vincula flujos financieros con productos y resultados— y la conciliación presupuestaria entre PIA y PIM. El ciclo anual de la Cuenta General sigue plazos estrictos: rendición de cuentas institucional hasta el 31 de marzo; análisis, validación e integración por la DGCP hasta el 20 de junio; auditoría de la Contraloría y remisión al Congreso hasta el 15 de agosto; examen y dictamen de la comisión revisora hasta el 15 de octubre; y pronunciamiento del Pleno hasta el 30 de octubre (si no se pronuncia, el Ejecutivo la promulga por decreto legislativo en quince días), seguido de su difusión oficial.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nAunque suele percibirse como una disciplina puramente técnica, la contabilidad pública ocupa un lugar estratégico en la ciencia política. En primer término, materializa la *accountability horizontal* (Guillermo O'Donnell): la capacidad de agencias autónomas —Contraloría y Congreso— para supervisar y auditar la gestión financiera del Ejecutivo. Sin estados financieros confiables ni inventarios depurados, el control parlamentario se reduce a un ritual formal sin evidencia sobre el patrimonio estatal. En segundo lugar, define el grado de *legibilidad estatal* (James C. Scott): un Estado que desconoce el valor real de sus hospitales, carreteras, escuelas o pasivos contingentes carece de información básica para gobernar con racionalidad fiscal.\n\nEsta dimensión politológica atraviesa los sectores del Estado y la gobernanza multinivel. En sectores intensivos en infraestructura —Transportes, Salud, Educación y Saneamiento—, el registro del devengado y la liquidación de obras determinan si las inversiones financiadas con impuestos ingresan al patrimonio operativo o permanecen en un limbo contable. Asimismo, en capacidad estatal territorial, el SNC expone la asimetría entre ministerios y gobiernos subnacionales: municipalidades rurales y empresas locales sufren alta rotación burocrática y precariedad administrativa, reproduciendo el *isomorfismo normativo* —reglas internacionales rigurosas que conviven con registros fragmentados—. Finalmente, en economía política fiscal, converger hacia las Normas Internacionales de Contabilidad del Sector Público (NICSP) resulta clave para la adhesión del Perú a la OCDE y el costo del financiamiento soberano, al transparentar obligaciones previsionales y litigios arbitrales.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nEl problema estructural más crítico del SNC es la persistente **falta de fiabilidad patrimonial y consolidada de la Cuenta General de la República**, expresada en dictámenes reiterados de salvedades o abstención de opinión de la Contraloría y en un rezago operativo en la adopción del Marco NICSP. La evidencia 2023–2026 demuestra su magnitud. Durante doce ejercicios consecutivos (2013–2024), el Congreso desaprobó la Cuenta General. En el examen del ejercicio fiscal 2024 —rechazado por el Pleno en octubre de 2025—, la auditoría evidenció severas fallas de trazabilidad patrimonial: el rubro *construcciones en curso* acumuló **S/ 301 mil millones** con observaciones sobre falta de identificación real, liquidación o saneamiento físico-legal, en un año de incumplimiento de la regla del déficit fiscal (3.5 % del PBI) y con **111 entidades públicas** (de 2,531) declaradas omisas por no rendir cuentas a tiempo (Congreso de la República, 2025; Contraloría General de la República, 2025).\n\nEl balance más reciente de la Cuenta General 2025 —Informe de Auditoría N° 10763-2026-CG/ECOFI-AF— confirma avances parciales junto a la persistencia del nudo estructural. Aunque la cobertura subió al **99.6 %** (2,536 de 2,547 entidades) y la Contraloría emitió opinión limpia sobre Tesorería y Deuda Pública, mantuvo **opinión con salvedades** en los estados presupuestarios y **abstención de opinión** en los estados financieros consolidados, por limitaciones ligadas a la reserva tributaria sobre la recaudación de SUNAT y brechas de transición contable (Contraloría General de la República, 2026). Si bien el Congreso aprobó la CGR 2025 en octubre de 2026 incorporando protocolos de acceso a información tributaria anonimizada y el Inventario Nacional de Obras Públicas Paralizadas, el reto técnico persiste: pese a que la R.D. N° 013-2023-EF/51.01 oficializó las NICSP desde enero de 2024, la complejidad operativa obligó a la DGCP a emitir la **Resolución Directoral N° 0011-2026-EF/51.01** (octubre de 2026), ampliando la transición al Marco NICSP hasta el **31 de diciembre de 2027** (MEF, 2026).\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nEl SNC ofrece un terreno fértil pero subexplotado para la investigación empírica en ciencia política y economía pública. La ruta primaria consiste en descargar los tomos anuales de la **Cuenta General de la República** en el portal de la DGCP-MEF para analizar tres series: la evolución de entidades omisas por departamento y nivel de gobierno, la trayectoria de *construcciones en curso* frente a activos liquidados, y la matriz de recomendaciones de auditoría. Estos datos deben contrastarse con los **Informes de Auditoría** de la Contraloría (`/ficha/f_011`), que desagregan el dictamen por componente.\n\nUna segunda estrategia triangula la contabilidad con la ejecución presupuestaria de **Consulta Amigable SIAF** (`/ficha/f_044`), el **Portal de Datos Abiertos del MEF** (`/ficha/f_043`) y las series fiscales de **BCRPData** (`/ficha/f_045`). Ello permite evaluar si municipalidades con mayor rotación administrativa o menor recaudación presentan mayor probabilidad de omitir su rendición o acumular obras sin liquidación, y contrastar el devengado presupuestal con la variación patrimonial efectiva en salud o educación.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nAnalizar políticas públicas desde el SNC exige cuatro claves prácticas. Primero, **no confundir ejecución presupuestaria con creación de patrimonio**: un alto devengado en SIAF puede esconder obras inconclusas que inflan *construcciones en curso*. Segundo, **leer siempre el dictamen de la Contraloría junto con la Cuenta General**: salvedades y abstenciones revelan fallas sistémicas de control interno ocultas en los agregados. Tercero, **vigilar la interoperabilidad intersistémica**: la fiabilidad contable depende del saneamiento de inventarios en Abastecimiento (SIGA) y del cierre de inversiones en Invierte.pe. Cuarto, **monitorear la transición NICSP (2024–2027) como termómetro de reforma**: adoptar devengo pleno, pasivos contingentes y contabilidad de costos definirá si el Estado supera una rendición formal hacia una gobernanza fiscal transparente y orientada a resultados.",
+  "referencias_apa": [
+    "Congreso de la República del Perú. (2025). Dictamen y debate del Proyecto de Ley de la Cuenta General de la República correspondiente al ejercicio fiscal 2024. Comisión de Presupuesto y Cuenta General de la República. https://www.congreso.gob.pe/",
+    "Contraloría General de la República. (2025). Informe de Auditoría a la Cuenta General de la República correspondiente al ejercicio fiscal 2024. Contraloría General de la República del Perú. https://www.gob.pe/contraloria",
+    "Contraloría General de la República. (2026). Informe de Auditoría N° 10763-2026-CG/ECOFI-AF: Auditoría a la Cuenta General de la República del ejercicio fiscal 2025. Contraloría General de la República del Perú. https://www.gob.pe/contraloria",
+    "Ministerio de Economía y Finanzas. (2022). Decreto Supremo N° 057-2022-EF: Texto Único Ordenado del Decreto Legislativo N° 1438, Decreto Legislativo del Sistema Nacional de Contabilidad. Diario Oficial El Peruano. https://www.mef.gob.pe/es/contabilidad-publica-sp-15226",
+    "Ministerio de Economía y Finanzas — Dirección General de Contabilidad Pública. (2023). Resolución Directoral N° 013-2023-EF/51.01: Aprobación de la aplicación en el Perú de las Normas Internacionales de Contabilidad del Sector Público (NICSP) de acumulación (o devengo). https://www.mef.gob.pe/es/normatividad-sp-9059/por-instrumento/resoluciones-directorales/direcciones-generales/contabilidad-publica",
+    "Ministerio de Economía y Finanzas — Dirección General de Contabilidad Pública. (2026). Resolución Directoral N° 0011-2026-EF/51.01: Disposiciones que amplían el periodo de transición al Marco de las Normas Internacionales de Contabilidad del Sector Público hasta el 31 de diciembre de 2027. https://www.mef.gob.pe/es/normatividad-sp-9059/por-instrumento/resoluciones-directorales/direcciones-generales/contabilidad-publica"
+  ]
+}

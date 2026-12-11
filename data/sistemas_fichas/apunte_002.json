@@ -1,0 +1,294 @@
+{
+  "id": "apunte_002",
+  "slug": "modernizacion-gestion-publica",
+  "sistema": "Modernización del Estado",
+  "titulo_oficial": "Sistema Administrativo de Modernización de la Gestión Pública (Ley N° 27658 y PNMGP al 2030 — D.S. N° 103-2022-PCM)",
+  "normativa_base": "Ley N° 27658, D.S. N° 123-2018-PCM y D.S. N° 103-2022-PCM (PNMGP al 2030)",
+  "ente_rector": "Secretaría de Gestión Pública (SGP) — Órgano de línea de la Presidencia del Consejo de Ministros (PCM)",
+  "ambito_afsp": "Sistema Administrativo no financiero del Poder Ejecutivo (Art. 46 de la LOPE, Ley N° 29158) — aplicación obligatoria en las entidades públicas salvo empresas bajo el ámbito de FONAFE",
+  "curso_referencia": "Gestión Pública I",
+  "url_oficial": "https://www.gob.pe/institucion/pcm/campañas/13926-politica-nacional-de-modernizacion-de-la-gestion-publica",
+  "url_oficial_label": "Portal Oficial de la Política Nacional de Modernización de la Gestión Pública al 2030 (SGP — PCM)",
+  "url_auditoria_nota": "Se reemplazó el enlace aislado al decreto supremo (3361746-103-2022-pcm) por la campaña y hub oficial de la PNMGP al 2030 de la PCM (campañas/13926-politica-nacional-de-modernizacion-de-la-gestion-publica), que articula los objetivos prioritarios, guías de modernización, reportes de seguimiento y herramientas de la Secretaría de Gestión Pública.",
+  "soportes_informaticos": [
+    "Plataforma Digital Única del Estado Peruano (Gob.pe)",
+    "Observatorio Peruano de Mejora Regulatoria (OPMR — AIR Ex Ante y ACR)",
+    "Sistema Único de Trámites (SUT)",
+    "Plataforma Nacional de Datos Abiertos (PNDA) y MAC (Mejor Atención al Ciudadano)"
+  ],
+  "principios_clave": [
+    "Derechos humanos y enfoque centrado en las personas",
+    "Orientación a resultados y creación de valor público",
+    "Territorialidad y descentralización efectiva",
+    "Resiliencia, flexibilidad y agilidad institucional",
+    "Productividad y continuidad de las intervenciones",
+    "Sostenibilidad ambiental y Estado Abierto"
+  ],
+  "resumen_corto": "Sistema administrativo rector de la calidad de la gestión interna, la mejora regulatoria, la gestión por resultados y el Estado Abierto, orientado desde la PNMGP al 2030 a generar valor público centrado en las personas.",
+  "recursos_oficiales": [
+    {
+      "titulo": "Hub Oficial de la Política Nacional de Modernización de la Gestión Pública al 2030 (SGP — PCM)",
+      "tipo": "Portal oficial",
+      "url": "https://www.gob.pe/institucion/pcm/campañas/13926-politica-nacional-de-modernizacion-de-la-gestion-publica",
+      "descripcion": "Reúne el marco conceptual de la PNMGP al 2030, sus cuatro objetivos prioritarios, reportes de seguimiento y lineamientos del ente rector."
+    },
+    {
+      "titulo": "Decreto Supremo N° 103-2022-PCM — Aprueba la PNMGP al 2030",
+      "tipo": "Normativa",
+      "url": "https://www.gob.pe/institucion/pcm/normas-legales/3361746-103-2022-pcm",
+      "descripcion": "Norma vigente que define el problema público, los principios, los objetivos prioritarios, los indicadores y las responsabilidades sectoriales de modernización."
+    },
+    {
+      "titulo": "Observatorio Peruano de Mejora Regulatoria (OPMR — PCM)",
+      "tipo": "Aplicativo",
+      "url": "https://www.gob.pe/institucion/pcm/collection-items/65301",
+      "descripcion": "Concentra las herramientas de Análisis de Impacto Regulatorio (AIR Ex Ante), Análisis de Calidad Regulatoria (ACR) y simplificación administrativa."
+    }
+  ],
+  "datos_apocuna": [
+    {
+      "titulo": "Portal Temático de Gestión Pública (PCM / gob.pe)",
+      "ruta_interna": "/ficha/card_pol_1_2",
+      "nota": "Centraliza normativa, directivas y guías técnicas de la Secretaría de Gestión Pública sobre organización del Estado, simplificación y Estado Abierto."
+    },
+    {
+      "titulo": "Plataforma Nacional de Datos Abiertos del Perú (PNDA — PCM / SGTD)",
+      "ruta_interna": "/ficha/f_001",
+      "nota": "Permite auditar el cumplimiento de los pilares de transparencia y gobierno abierto mediante conjuntos de datos reutilizables de entidades públicas."
+    },
+    {
+      "titulo": "Encuestas de Opinión y Repositorio Institucional IEP",
+      "ruta_interna": "/ficha/f_014",
+      "nota": "Aporta series de confianza ciudadana, percepción de servicios públicos y legitimidad estatal para contrastar el impacto de la modernización."
+    },
+    {
+      "titulo": "Portal Integrado de Microdatos INEI (ENAHO, ENDES y ENAPRES)",
+      "ruta_interna": "/ficha/f_005",
+      "nota": "Incluye el módulo de gobernabilidad, democracia y transparencia (ENAHO 85) y percepción de servicios públicos y trámites ciudadanos (ENAPRES)."
+    }
+  ],
+  "guia_interactiva": {
+    "subtitulo": "Explora los 5 componentes de la cadena de valor público de la PNMGP al 2030, sus vínculos con la Gestión por Resultados y las brechas de calidad regulatoria y servicios.",
+    "fases": [
+      {
+        "orden": 1,
+        "nombre": "Políticas públicas y regulación basada en evidencia",
+        "periodo": "Permanente / Diseño normativo y sectorial",
+        "actor_responsable": "Ministerios, organismos reguladores y Secretaría de Gestión Pública (PCM)",
+        "insumos": [
+          "Diagnósticos de necesidades ciudadanas con enfoque territorial y cultural",
+          "Evidencia empírica y consultas públicas tempranas",
+          "Expedientes de Análisis de Impacto Regulatorio (AIR Ex Ante) y ACR"
+        ],
+        "productos": [
+          "Políticas públicas con objetivos, metas, actividades y mapeo de actores",
+          "Regulaciones proporcionales libres de barreras burocráticas ilegales"
+        ],
+        "soporte_ti": "Observatorio Peruano de Mejora Regulatoria (OPMR) / SUT",
+        "explicacion": "Corresponde al OP1 de la PNMGP al 2030 y al pilar de calidad regulatoria. Exige abandonar la producción normativa discrecional para sustentar cada intervención o regulación en evidencia, reduciendo costos de cumplimiento para ciudadanos y empresas."
+      },
+      {
+        "orden": 2,
+        "nombre": "Estrategia de intervención y articulación multinivel",
+        "periodo": "Multianual y anual",
+        "actor_responsable": "Entidades rectoras sectoriales, GORE y municipalidades",
+        "insumos": [
+          "Objetivos prioritarios de políticas nacionales",
+          "Mapas de competencias y responsabilidades intergubernamentales",
+          "Mecanismos de coordinación horizontal y vertical"
+        ],
+        "productos": [
+          "Estrategias articuladas de provisión de bienes y servicios",
+          "Convenios y espacios de gestión intergubernamental"
+        ],
+        "soporte_ti": "Gob.pe / Aplicativos sectoriales interoperables",
+        "explicacion": "Define cómo se desplegará una política pública en el territorio, asignando roles claros entre niveles de gobierno y articulando actores públicos y privados para evitar superposiciones y vacíos de atención."
+      },
+      {
+        "orden": 3,
+        "nombre": "Gestión interna y simplificación administrativa",
+        "periodo": "Continuo",
+        "actor_responsable": "Oficinas de Modernización, Planeamiento, OTI y RRHH de cada entidad",
+        "insumos": [
+          "Reglamentos de Organización y Funciones (ROF) y mapas de procesos",
+          "Textos Únicos de Procedimientos Administrativos (TUPA)",
+          "Sistemas administrativos (presupuesto, abastecimiento, RRHH)"
+        ],
+        "productos": [
+          "Entidades organizadas por procesos y no por silos burocráticos",
+          "Trámites simplificados, interoperables y digitalizados (TUPA estandarizados)"
+        ],
+        "soporte_ti": "Sistema Único de Trámites (SUT) / Plataforma de Interoperabilidad (PIDE)",
+        "explicacion": "Responde al OP2 de la PNMGP al 2030. Alinea la estructura orgánica, la gestión por procesos, la simplificación administrativa y la gestión del conocimiento para eliminar formalidades innecesarias y acortar tiempos de espera."
+      },
+      {
+        "orden": 4,
+        "nombre": "Provisión de bienes, servicios y Estado Abierto",
+        "periodo": "Continuo (atención directa al ciudadano)",
+        "actor_responsable": "Entidades prestadoras de servicios públicos, Centros MAC y oficinas de integridad",
+        "insumos": [
+          "Estándares de calidad de servicios y cartas de atención",
+          "Canales de transparencia, rendición de cuentas, participación ciudadana e integridad pública"
+        ],
+        "productos": [
+          "Bienes y servicios oportunos con enfoque de demanda",
+          "Mecanismos efectivos de co-creación, transparencia activa y control social"
+        ],
+        "soporte_ti": "Gob.pe / Centros MAC / Plataforma Nacional de Datos Abiertos",
+        "explicacion": "Concreta el tránsito desde un enfoque de oferta estatal hacia uno centrado en las personas (OP4). Integra los cuatro pilares del Estado Abierto —transparencia, rendición de cuentas, participación ciudadana e integridad— para reducir la discrecionalidad y reconstruir la confianza."
+      },
+      {
+        "orden": 5,
+        "nombre": "Seguimiento, evaluación, innovación y resultados (Valor Público)",
+        "periodo": "Periódico y continuo",
+        "actor_responsable": "SGP-PCM, órganos de seguimiento institucional y equipos de innovación pública",
+        "insumos": [
+          "Indicadores de desempeño y satisfacción ciudadana",
+          "Evaluaciones de impacto y gestión de riesgos",
+          "Retroalimentación de usuarios y laboratorios de innovación"
+        ],
+        "productos": [
+          "Reportes de seguimiento de la PNMGP al 2030",
+          "Mejoras continuas en procesos y generación comprobable de valor público"
+        ],
+        "soporte_ti": "Tableros de seguimiento SGP-PCM / Sistemas de evaluación GpR",
+        "explicacion": "Cierra el ciclo de la Gestión por Resultados (OP3). Verifica si las intervenciones produjeron cambios reales en las variables sociales (valor público entendido como eficacia, eficiencia, resultados y confianza ciudadana) y retroalimenta la mejora continua."
+      }
+    ],
+    "conexiones_intersistemicas": [
+      {
+        "sistema_id": "apunte_003",
+        "sistema_nombre": "Planeamiento Estratégico (CEPLAN)",
+        "direccion": "bidireccional",
+        "mecanismo": "Alineamiento de Políticas Nacionales, planes estratégicos y cadena de valor público",
+        "explicacion": "La PNMGP al 2030 se diseña bajo las reglas metodológicas del SINAPLAN y depende del planeamiento orientado a resultados como primera etapa del ciclo de Gestión por Resultados (GpR)."
+      },
+      {
+        "sistema_id": "apunte_001",
+        "sistema_nombre": "Presupuesto Público (DGPP — MEF)",
+        "direccion": "bidireccional",
+        "mecanismo": "Presupuesto por Resultados (PpR) y financiamiento de la mejora de servicios",
+        "explicacion": "La Gestión por Resultados exige que la modernización de procesos y la entrega de bienes y servicios de calidad se articulen con asignaciones presupuestarias condicionadas a resultados medibles."
+      },
+      {
+        "sistema_id": "apunte_006",
+        "sistema_nombre": "Servicio Civil (SERVIR)",
+        "direccion": "entrada",
+        "mecanismo": "Profesionalización y gestión del rendimiento para la capacidad interna",
+        "explicacion": "Uno de los objetivos fundacionales de la Ley N° 27658 y de la PNMGP es contar con servidores calificados y evaluados por desempeño; sin capacidad de RRHH no es viable sostener la gestión por procesos ni la innovación."
+      },
+      {
+        "sistema_id": "apunte_005",
+        "sistema_nombre": "Control Gubernamental (CGR)",
+        "direccion": "bidireccional",
+        "mecanismo": "Control interno, gestión de riesgos e integridad pública",
+        "explicacion": "El Sistema de Control Interno y los mecanismos de Estado Abierto convergen en reducir espacios de alta discrecionalidad administrativa, prevenir corrupción y asegurar la legalidad de la simplificación."
+      }
+    ],
+    "vinculos_ciencia_politica": [
+      {
+        "area_cp": "Teoría del Estado, Gobernanza y Valor Público",
+        "sectores_estado": [
+          "Presidencia del Consejo de Ministros (PCM)",
+          "Gobiernos Regionales y Locales",
+          "Organismos Reguladores"
+        ],
+        "conceptos": [
+          "Nueva Gestión Pública vs. Gobernanza Pública",
+          "Creación de valor público (Mark Moore)",
+          "Estado Abierto y legitimidad por desempeño"
+        ],
+        "explicacion": "La evolución desde la PNMGP 2013 (de corte gerencialista) hacia la PNMGP al 2030 (basada en las personas y la gobernanza) refleja el debate contemporáneo en ciencia política sobre cómo reconstruir la legitimidad democrática mediante resultados tangibles y apertura institucional."
+      },
+      {
+        "area_cp": "Economía Política de la Regulación y Burocracia",
+        "sectores_estado": [
+          "INDECOPI",
+          "Municipalidades (licencias y edificaciones)",
+          "Ministerios productivos (PRODUCE, MTC, MVCS)"
+        ],
+        "conceptos": [
+          "Captura regulatoria y barreras burocráticas",
+          "Costos de transacción estatales",
+          "Discrecionalidad burocrática"
+        ],
+        "explicacion": "La persistencia de barreras burocráticas ilegales en municipalidades y ministerios no es solo un error técnico: expresa incentivos fiscales locales, captura por grupos de interés y espacios de discrecionalidad que la mejora regulatoria busca acotar."
+      },
+      {
+        "area_cp": "Ciudadanía, Confianza Institucional y Calidad Democrática",
+        "sectores_estado": [
+          "Salud (MINSA / EsSalud)",
+          "Educación (MINEDU)",
+          "Sistema de Justicia (Poder Judicial)"
+        ],
+        "conceptos": [
+          "Confianza política e institucional",
+          "Desafección democrática",
+          "Experiencia ciudadana frente al Estado"
+        ],
+        "explicacion": "En la interacción cotidiana con ventanillas, hospitales, escuelas y juzgados se forja la percepción ciudadana de la democracia. Cuando los servicios públicos fallan sistemáticamente, se erosiona el apoyo difuso al régimen democrático."
+      }
+    ],
+    "cuellos_botella": [
+      {
+        "escenario": "Baja satisfacción ciudadana con servicios públicos básicos y desplome de la confianza en el gobierno",
+        "fase_afectada": "Fase 4 y Fase 5 (Provisión de servicios y Valor Público)",
+        "sintoma": "La ciudadanía percibe servicios lentos, fragmentados y de baja calidad en salud, educación y justicia, lo que alimenta una profunda desconfianza hacia las instituciones nacionales.",
+        "causa_institucional": "Diseño de intervenciones centrado en la oferta burocrática y no en la demanda territorial, combinado con alta rotación directiva e insuficiente seguimiento de resultados.",
+        "evidencia_dato": "Según el informe OCDE–BID Government at a Glance: Latin America and the Caribbean 2024, solo el 13.5% de peruanos confía en el gobierno nacional; la satisfacción llega apenas al 34% en salud, 50% en educación y 19% en justicia, muy por debajo del promedio de ALC y la OCDE (OCDE, 2024).",
+        "palanca_mejora": "Implementación efectiva de los estándares de atención ciudadana, digitalización interoperable y evaluación vinculante de resultados bajo la PNMGP al 2030."
+      },
+      {
+        "escenario": "Proliferación recurrente de barreras burocráticas ilegales en gobiernos locales y normas sectoriales",
+        "fase_afectada": "Fase 1 y Fase 3 (Calidad regulatoria y Simplificación administrativa)",
+        "sintoma": "Municipalidades y ministerios exigen cobros no autorizados, requisitos duplicados o plazos arbitrarios en licencias de funcionamiento, edificaciones y permisos sectoriales.",
+        "causa_institucional": "Desconocimiento o incumplimiento del Análisis de Impacto Regulatorio (AIR Ex Ante), débil articulación entre SGP-PCM y gobiernos locales, e incentivos recaudatorios informales.",
+        "evidencia_dato": "Entre 2020 y 2024, el INDECOPI eliminó e inaplicó 26,387 barreras burocráticas ilegales o carentes de razonabilidad (generando un ahorro acumulado de S/ 873.6 millones; S/ 57.1 millones solo en 2024), concentrándose la gran mayoría en municipalidades (INDECOPI, 2025).",
+        "palanca_mejora": "Despliegue obligatorio del AIR Ex Ante y del Sistema Único de Trámites (SUT) en los tres niveles de gobierno, articulado con el control posterior de INDECOPI."
+      },
+      {
+        "escenario": "Asimetría en la adopción de gestión por procesos y transformación digital fuera de Lima",
+        "fase_afectada": "Fase 3 (Gestión interna)",
+        "sintoma": "Mientras algunos organismos nacionales avanzan en interoperabilidad y trámites digitales, cientos de gobiernos regionales y municipalidades operan aún con procedimientos manuales, papel y silos funcionales.",
+        "causa_institucional": "Brecha de infraestructura tecnológica, carencia de cuadros especializados en modernización y falta de incentivos financieros directos ligados a metas de la PNMGP al 2030.",
+        "evidencia_dato": "Los Estudios Económicos de la OCDE: Perú (2023, 2025) destacan que la debilidad de las capacidades administrativas subnacionales y la fragmentación intergubernamental limitan severamente la calidad homogénea de los servicios públicos en el territorio.",
+        "palanca_mejora": "Asistencia técnica focalizada de la SGP-PCM, expansión de Centros MAC desconcentrados y plataformas digitales compartidas para gobiernos locales."
+      }
+    ]
+  },
+  "problema_critico": {
+    "titulo": "Persistencia de barreras burocráticas y baja calidad percibida de los servicios públicos pese al marco de modernización",
+    "resumen_evidencia": "La evidencia comparada y nacional de 2023–2025 muestra una brecha severa entre la ambición normativa de la PNMGP al 2030 y la experiencia cotidiana del ciudadano frente al Estado: en el informe OCDE–BID 2024, Perú registra solo 13.5% de confianza en el gobierno nacional y niveles de satisfacción rezagados en salud (34%), educación (50%) y justicia (19%); paralelamente, el INDECOPI documentó la eliminación de 26,387 barreras burocráticas entre 2020 y 2024 (ahorro de S/ 873.6 millones), revelando que la producción normativa sin evidencia y las trabas municipales siguen erosionando el valor público.",
+    "indicadores_clave": [
+      {
+        "etiqueta": "Confianza en el gobierno nacional",
+        "valor": "13.5%",
+        "fuente_anio": "OCDE — Government at a Glance LAC (2024)"
+      },
+      {
+        "etiqueta": "Satisfacción con salud / justicia",
+        "valor": "34% / 19%",
+        "fuente_anio": "OCDE–BID (2024)"
+      },
+      {
+        "etiqueta": "Barreras burocráticas eliminadas (2020–2024)",
+        "valor": "26,387",
+        "fuente_anio": "INDECOPI (2025)"
+      },
+      {
+        "etiqueta": "Ahorro acumulado por desregulación (2020–2024)",
+        "valor": "S/ 873.6 millones",
+        "fuente_anio": "INDECOPI (2025)"
+      }
+    ]
+  },
+  "ensayo_md": "## 1. Arquitectura institucional y lógica operativa\n\nEl Sistema Administrativo de Modernización de la Gestión Pública, fundamentado en la Ley Marco de Modernización de la Gestión del Estado (Ley N° 27658), la Ley Orgánica del Poder Ejecutivo (LOPE, Ley N° 29158) y su Reglamento (D.S. N° 123-2018-PCM), busca elevar la eficiencia del aparato estatal para brindar una mejor atención ciudadana y optimizar el uso de los recursos públicos. Su ente rector técnico-normativo nacional es la Secretaría de Gestión Pública (SGP), órgano de línea de la Presidencia del Consejo de Ministros (PCM). Conviene distinguir dos conceptos clave: la *reforma del Estado* alude a modificaciones estructurales sobre lo existente para transformar el aparato público ante nuevas realidades, mientras la *modernización* comprende procesos y acciones permanentes para asegurar su adaptación constante a las exigencias sociales.\n\nEl instrumento rector vigente es la Política Nacional de Modernización de la Gestión Pública al 2030 (PNMGP al 2030), aprobada mediante el Decreto Supremo N° 103-2022-PCM, de cumplimiento obligatorio para todas las entidades públicas salvo las empresas del ámbito de FONAFE. Frente a la política de 2013 —basada en un modelo gerencial centrado en la oferta interna—, la PNMGP al 2030 adopta un enfoque de gobernanza pública centrado en las personas y en la demanda ciudadana. Su objetivo último es la creación de valor público: el cambio verificable en las variables sociales derivado de bienes, servicios y regulaciones de calidad, sintetizado en la articulación de eficiencia, resultados y confianza ciudadana (VP = E + R + C).\n\nSu lógica operativa se sustenta en ocho principios (derechos humanos, orientación a resultados, resiliencia, productividad, continuidad, territorialidad, flexibilidad y sostenibilidad ambiental) y cinco componentes: políticas públicas y regulación, estrategias de intervención, bienes y servicios, gestión interna y resultados. Dos ejes articulan su despliegue cotidiano. Primero, la Gestión por Resultados (GpR), que integra planificación orientada a resultados, presupuesto por resultados, gestión financiera pública, gestión de programas y proyectos, y seguimiento y evaluación. Segundo, la tríada compuesta por simplificación administrativa (eliminación de requisitos innecesarios y reducción de tiempos de espera), calidad regulatoria (Análisis de Calidad Regulatoria —ACR— y Análisis de Impacto Regulatorio —AIR Ex Ante—) y Estado Abierto, sustentado en cuatro pilares: transparencia y acceso a la información, rendición de cuentas, participación ciudadana e integridad pública.\n\n## 2. Vínculo con la Ciencia Política y los Sectores del Estado\n\nPara la ciencia política, el Sistema de Modernización condensa debates centrales sobre legitimidad democrática, paradigmas administrativos y economía política de la regulación. El paso de la PNMGP 2013 a la PNMGP al 2030 refleja el tránsito internacional desde la Nueva Gestión Pública hacia la Gobernanza Pública y la teoría del valor público. Desde la teoría democrática contemporánea, la estabilidad del régimen no depende solo de la legitimidad de origen (elecciones), sino también de la legitimidad de desempeño: la capacidad estatal de entregar servicios y regulaciones oportunas y equitativas. Cuando la ciudadanía enfrenta trámites laberínticos y servicios deficientes, la frustración burocrática alimenta la desafección democrática.\n\nEn segundo lugar, la modernización ataca los espacios de alta discrecionalidad burocrática donde proliferan el rentismo, el clientelismo y la pequeña corrupción. En sectores críticos del Estado —salud (MINSA y EsSalud), educación (MINEDU), justicia (Poder Judicial) y trámites municipales de licencias y edificaciones—, las barreras burocráticas operan como un impuesto regresivo que castiga a hogares de menores ingresos y microempresas, empujándolos hacia la informalidad.\n\nEn tercer lugar, el diagnóstico de la PNMGP al 2030 enlaza con la literatura sobre capacidad estatal y coordinación intersectorial. Sus cinco causas del problema público —inadecuado diseño de políticas, estrategias de intervención deficientes, limitada capacidad de gestión interna, débiles procesos de seguimiento y evaluación, e insuficiente apertura del Estado— demuestran que modernizar no equivale a digitalizar formularios, sino a articular ministerios, gobiernos regionales y municipalidades en torno a las realidades territoriales y culturales de la población.\n\n## 3. El problema estructural más crítico (evidencia 2023–2026)\n\nLa evidencia empírica reciente (2023–2026) muestra que el problema estructural más crítico del sistema es la brecha profunda entre sus estándares normativos de gobernanza y la persistencia de servicios públicos con baja satisfacción ciudadana y barreras burocráticas extendidas, especialmente a nivel subnacional. Aunque la PNMGP al 2030 incorporó las recomendaciones de gobernanza de la OCDE, la experiencia diaria del ciudadano frente al Estado mantiene déficits severos.\n\nEl informe *Government at a Glance: Latin America and the Caribbean 2024* (OCDE y BID) documenta con claridad esta brecha. En dicha medición, solo el 13.5% de peruanos reportó confiar en el gobierno nacional. Esta caída de confianza coincide con bajos niveles de satisfacción en servicios esenciales: apenas el 50% se mostró satisfecho con la educación (por debajo del promedio regional de 66% y del promedio OCDE de 67%), solo el 34% con el sistema de salud (19 puntos menos que el promedio de América Latina y el Caribe y 34 puntos por debajo de la OCDE) y únicamente el 19% con el sistema judicial (19 puntos por debajo del promedio regional). Estas cifras confirman que la modernización normativa aún no revierte el deterioro percibido en la entrega efectiva de servicios básicos.\n\nParalelamente, la producción normativa sin evidencia y las trabas administrativas siguen imponiendo sobrecostos elevados. Según balances oficiales del INDECOPI difundidos en 2024–2025, durante el quinquenio 2020–2024 se eliminaron e inaplicaron 26,387 barreras burocráticas ilegales o carentes de razonabilidad, generando un ahorro acumulado de S/ 873.6 millones para ciudadanos y empresas (S/ 57.1 millones solo en 2024). Las municipalidades concentran la gran mayoría de las barreras detectadas —en licencias de funcionamiento, edificaciones y trámites comerciales— y explican más del 90% de las eliminaciones voluntarias tras intervenciones de oficio; en contraste, los ministerios acumulan menos barreras en número, pero de alto impacto económico en sectores como transportes, telecomunicaciones, vivienda y saneamiento. Asimismo, los *Estudios Económicos de la OCDE: Perú* (2023 y 2025) advierten que la aplicación desigual del AIR Ex Ante y la fragmentación intergubernamental continúan limitando la calidad homogénea de los servicios públicos.\n\n## 4. Rutas de investigación y datos abiertos en el Perú\n\nInvestigar empíricamente la modernización estatal permite cruzar fuentes regulatorias con encuestas ciudadanas. Una primera ruta combina el Observatorio Peruano de Mejora Regulatoria (OPMR) de la PCM y el *Índice de Barreras Burocráticas de Acceso al Mercado Impuestas a Nivel Local* del INDECOPI con el Portal Temático de Gestión Pública (`/ficha/card_pol_1_2`) y la Plataforma Nacional de Datos Abiertos (`/ficha/f_001`). Este cruce permite identificar qué municipalidades y ministerios imponen trabas recurrentes, auditar la estandarización de TUPA en el Sistema Único de Trámites (SUT) y medir el cumplimiento de transparencia activa.\n\nUna segunda ruta analiza la modernización desde la demanda ciudadana. Utilizando el módulo de gobernabilidad, democracia y transparencia de la ENAHO (módulo 85) y la ENAPRES en el Portal Integrado de Microdatos del INEI (`/ficha/f_005`), junto con las encuestas de opinión del IEP (`/ficha/f_014`), es posible modelar los determinantes territoriales de la satisfacción con trámites y servicios públicos y evaluar si la digitalización estatal (Gob.pe, Centros MAC) cierra o amplía brechas en zonas rurales.\n\n## 5. Claves prácticas para el análisis de políticas públicas\n\nEvaluar o diseñar intervenciones bajo el Sistema de Modernización exige cinco claves prácticas. Primero, partir siempre de las necesidades y experiencia del usuario (enfoque de demanda) y no de la comodidad del organigrama (enfoque de oferta). Segundo, aplicar proporcionalidad regulatoria mediante AIR Ex Ante antes de crear requisitos, verificando que sus beneficios superen los costos de cumplimiento. Tercero, mapear procesos reales de punta a punta para eliminar cuellos de botella y márgenes de discrecionalidad donde se incuba la corrupción. Cuarto, estructurar toda política pública con objetivos medibles, metas, actividades y mapeo explícito de actores en los tres niveles de gobierno. Quinto, institucionalizar mecanismos efectivos de Estado Abierto y evaluación continua, recordando que una gestión pública moderna solo crea valor público cuando mejora de manera comprobable los derechos y el bienestar cotidiano de las personas.",
+  "referencias_apa": [
+    "Presidencia del Consejo de Ministros [PCM]. (2022). Decreto Supremo N° 103-2022-PCM, que aprueba la Política Nacional de Modernización de la Gestión Pública al 2030. Diario Oficial El Peruano. https://www.gob.pe/institucion/pcm/normas-legales/3361746-103-2022-pcm",
+    "Secretaría de Gestión Pública [SGP-PCM]. (2024). Política Nacional de Modernización de la Gestión Pública al 2030: Marco orientador y herramientas de mejora regulatoria. Presidencia del Consejo de Ministros. https://www.gob.pe/institucion/pcm/campañas/13926-politica-nacional-de-modernizacion-de-la-gestion-publica",
+    "Organización para la Cooperación y el Desarrollo Económicos [OCDE] & Banco Interamericano de Desarrollo [BID]. (2024). Government at a Glance: Latin America and the Caribbean 2024. OECD Publishing. https://doi.org/10.1787/4abdba16-en",
+    "Instituto Nacional de Defensa de la Competencia y de la Protección de la Propiedad Intelectual [INDECOPI]. (2025). Balance de eliminación de barreras burocráticas 2020–2024 e Índice de Barreras Burocráticas de Acceso al Mercado Impuestas a Nivel Local. https://www.gob.pe/indecopi",
+    "Organización para la Cooperación y el Desarrollo Económicos [OCDE]. (2025). Estudios Económicos de la OCDE: Perú 2025. OECD Publishing. https://www.oecd.org/es/publications/estudios-economicos-de-la-ocde-peru-2025.html",
+    "Congreso de la República del Perú. (2002). Ley N° 27658, Ley Marco de Modernización de la Gestión del Estado. Diario Oficial El Peruano."
+  ]
+}
