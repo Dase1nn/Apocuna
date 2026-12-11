@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "apocuna-assistant",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-11",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  // Configura el secret obligatorio antes de desplegar:
+  // npx wrangler secret put GEMINI_API_KEY
+  "vars": {
+    "FIREBASE_PROJECT_ID": "apocuna-hub",
+    "DAILY_LIMIT": "15",
+    "ALLOWED_ORIGINS": "https://apocuna.web.app,https://apocuna-hub.web.app,http://localhost:5173"
+  }
+}

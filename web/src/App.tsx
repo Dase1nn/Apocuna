@@ -42,6 +42,9 @@ const SobrePage = lazy(() =>
 const CuentaPage = lazy(() =>
   import("./pages/CuentaPage").then((m) => ({ default: m.CuentaPage }))
 );
+const AsistentePage = lazy(() =>
+  import("./pages/AsistentePage").then((m) => ({ default: m.AsistentePage }))
+);
 
 const THEME_STORAGE_KEY = "apocuna_theme_mode";
 
@@ -183,6 +186,7 @@ export const App: React.FC = () => {
                   <Route path="/sistema/:id" element={<SistemaDetailPage bundle={bundle} />} />
                   <Route path="/sobre" element={<SobrePage />} />
                   <Route path="/cuenta" element={<CuentaPage />} />
+                  <Route path="/asistente" element={<AsistentePage bundle={bundle} />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Suspense>

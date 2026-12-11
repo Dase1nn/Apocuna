@@ -11,6 +11,7 @@ import {
   Info,
   Landmark,
   Menu,
+  MessageSquareText,
   Monitor,
   Moon,
   Scale,
@@ -156,6 +157,15 @@ const NAV_CONOCIMIENTO: NavSectionItem[] = [
       { to: "/escuela?tab=becas", label: "Becas y Colegio", matchTab: "becas" },
     ],
   },
+  {
+    id: "asistente",
+    to: "/asistente",
+    label: "Asistente IA",
+    icon: MessageSquareText,
+    prefixes: ["/asistente"],
+    badge: "Google",
+    subItems: [],
+  },
 ];
 
 const NAV_SOBRE: NavSectionItem = {
@@ -235,6 +245,15 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
       { to: "/sistema/apunte_005", label: "Control Gubernamental", matchPath: "/sistema/apunte_005" },
       { to: "/escuela?tab=cursos", label: "Cursos R / Python", matchTab: "cursos" },
     ],
+  },
+  {
+    id: "asistente",
+    to: "/asistente",
+    label: "Asistente IA",
+    icon: MessageSquareText,
+    prefixes: ["/asistente"],
+    badge: "Google",
+    subItems: [],
   },
 ];
 
@@ -385,27 +404,29 @@ export const Layout: React.FC<LayoutProps> = ({
             <span>{item.label}</span>
             {item.badge && <span className="nav-priority-badge">{item.badge}</span>}
           </Link>
-          <button
-            type="button"
-            className="nav-expand-btn"
-            aria-expanded={expanded}
-            aria-controls={submenuId}
-            aria-label={
-              expanded
-                ? `Ocultar subgrupos de ${item.label}`
-                : `Mostrar subgrupos de ${item.label}`
-            }
-            onClick={() => toggleSectionExpand(item.id)}
-          >
-            {expanded ? (
-              <ChevronDown size={15} aria-hidden="true" />
-            ) : (
-              <ChevronRight size={15} aria-hidden="true" />
-            )}
-          </button>
+          {item.subItems.length > 0 && (
+            <button
+              type="button"
+              className="nav-expand-btn"
+              aria-expanded={expanded}
+              aria-controls={submenuId}
+              aria-label={
+                expanded
+                  ? `Ocultar subgrupos de ${item.label}`
+                  : `Mostrar subgrupos de ${item.label}`
+              }
+              onClick={() => toggleSectionExpand(item.id)}
+            >
+              {expanded ? (
+                <ChevronDown size={15} aria-hidden="true" />
+              ) : (
+                <ChevronRight size={15} aria-hidden="true" />
+              )}
+            </button>
+          )}
         </div>
 
-        {expanded && (
+        {item.subItems.length > 0 && expanded && (
           <ul id={submenuId} className="nav-sublist" aria-label={`Subgrupos de ${item.label}`}>
             {item.subItems.map((sub) => {
               const subActive = isSubItemActive(

@@ -92,6 +92,7 @@ export interface AuthContextValue {
   updateIntereses: (intereses: UserIntereses) => Promise<void>;
   setViewMode: (mode: ViewMode) => void;
   toggleViewMode: () => void;
+  getIdToken: () => Promise<string | null>;
   signOutUser: () => Promise<void>;
   deleteAccountData: () => Promise<void>;
 }
@@ -709,6 +710,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     [profile, user]
   );
 
+  const getIdToken = useCallback(async (): Promise<string | null> => {
+    if (!user || user.isDemo || !isFirebaseConfigured) return null;
+    const auth = getFirebaseAuth();
+    if (!auth?.currentUser) return null;
+    try {
+      return await auth.currentUser.getIdToken();
+    } catch {
+      return null;
+    }
+  }, [user]);
+
   const signOutUser = useCallback(async () => {
     setAuthError(null);
     if (user?.isDemo) {
@@ -780,6 +792,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       updateIntereses,
       setViewMode,
       toggleViewMode,
+      getIdToken,
       signOutUser,
       deleteAccountData,
     }),
@@ -800,6 +813,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       updateIntereses,
       setViewMode,
       toggleViewMode,
+      getIdToken,
       signOutUser,
       deleteAccountData,
     ]
