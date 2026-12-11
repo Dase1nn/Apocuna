@@ -95,7 +95,25 @@ def sync_all() -> None:
             individual_docs.append(("normas_oficiales", str(n["id"]), n))
 
     n_ind = _commit_in_batches(db, individual_docs)
-    print(f"Firestore sincronizado: {n_bundles} bundles + {n_ind} documentos individuales.")
+
+    valid_norma_ids = {str(n["id"]) for n in normas_oficiales if n.get("id")}
+    stale_refs = [
+        ref
+        for ref in db.collection("normas_oficiales").list_documents()
+        if ref.id not in valid_norma_ids
+    ]
+    deleted = 0
+    for i in range(0, len(stale_refs), 350):
+        batch = db.batch()
+        for ref in stale_refs[i : i + 350]:
+            batch.delete(ref)
+            deleted += 1
+        batch.commit()
+
+    print(
+        f"Firestore sincronizado: {n_bundles} bundles + {n_ind} documentos individuales "
+        f"({deleted} obsoletos eliminados de normas_oficiales)."
+    )
 
 
 if __name__ == "__main__":

@@ -342,22 +342,34 @@
       "motivo": "Excluida: autorización o modificación de viaje de funcionarios o servidores públicos",
       "patrones_regex": [
         "\\bautorizan\\s+(?:el\\s+|la\\s+)?viaje\\b",
-        "\\bmodifican\\b.{0,120}\\bautoriza(?:n)?\\s+viaje\\b",
-        "\\ben\\s+comisi[oó]n\\s+de\\s+servicios\\b",
+        "\\bmodifican\\b.{0,120}\\bviaje\\b",
+        "\\bprorrogan\\b.{0,120}\\bviaje\\b",
+        "\\bdejan\\s+sin\\s+efecto\\b.{0,120}\\b(?:autorizaci[oó]n\\s+de\\s+)?viaje\\b",
+        "\\bdan\\s+por\\s+(?:concluido|terminado)\\b.{0,120}\\bviaje\\b",
+        "\\bviaje\\s+al\\s+exterior\\b",
+        "\\b(?:reprogramaci[oó]n|ampliaci[oó]n)\\b.{0,80}\\b(?:fecha\\s+de\\s+)?viaje\\b",
+        "\\ben\\s+comisi[oó]n\\s+de\\s+servicios?\\b",
         "\\ben\\s+misi[oó]n\\s+de\\s+estudios\\b",
         "\\bviaje\\s+de\\s+pr[aá]cticas\\b"
       ]
     },
     {
       "id": "designaciones_nombramientos",
-      "motivo": "Excluida: designación o nombramiento de personal o autoridades en cargos específicos",
+      "motivo": "Excluida: designación, cese o nombramiento de personal o autoridades en cargos específicos",
       "patrones_regex": [
         "^\\s*designan\\b",
-        "\\bdesignan\\s+(?:a\\s+|al\\s+|como\\s+|director|jefe|gerente|asesor|miembro|fiscales|representante)",
+        "\\bdesignan\\s+(?:a\\s+|al\\s+|como\\s+|director|jefe|gerente|asesor|miembro|fiscales|representante|en\\s+el\\s+cargo)",
+        "\\bdesignan\\b.{0,120}\\ben\\s+el\\s+cargo\\b",
+        "\\bdesignaci[oó]n\\s+en\\s+el\\s+cargo\\b",
         "^\\s*nombran\\b",
         "\\bnombran\\s+(?:fiscal|a\\s+)",
-        "\\bdan\\s+por\\s+concluida\\s+la\\s+designaci[oó]n\\b",
-        "\\bdan\\s+por\\s+concluido\\s+el\\s+nombramiento\\b"
+        "\\bdan\\s+por\\s+terminad[ao]s?\\b.{0,60}\\b(?:designaci[oó]n(?:es)?|nombramiento(?:s)?|funciones)\\b",
+        "\\bdan\\s+por\\s+concluid[ao]s?\\b.{0,60}\\b(?:designaci[oó]n(?:es)?|nombramiento(?:s)?|funciones)\\b",
+        "\\bconclusi[oó]n\\s+de\\s+designaci[oó]n\\b",
+        "\\bdejan\\s+sin\\s+efecto\\b.{0,60}\\b(?:designaci[oó]n(?:es)?|nombramiento(?:s)?)\\b",
+        "\\baceptan\\b.{0,60}\\bcese\\b",
+        "\\bdisponen\\s+(?:el\\s+)?cese\\b",
+        "^\\s*cesan\\b|\\bcesan\\s+(?:en\\s+el\\s+cargo|por\\s+l[ií]mite\\s+de\\s+edad)\\b"
       ]
     },
     {
@@ -366,7 +378,8 @@
       "patrones_regex": [
         "^\\s*encargan\\b",
         "\\bencargan\\s+(?:el\\s+despacho|la\\s+oficina|las\\s+funciones|el\\s+puesto)\\b",
-        "\\bencargo\\s+de\\s+(?:puesto|funciones|despacho)\\b"
+        "\\bencargo\\s+de\\s+(?:puesto|funciones|despacho)\\b",
+        "\\bdan\\s+por\\s+(?:concluid[ao]|terminad[ao])\\s+(?:la\\s+)?encargatura\\b"
       ]
     },
     {
