@@ -79,10 +79,10 @@ jobs:
           if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
             exit 0
           fi
-          echo "$FIREBASE_SERVICE_ACCOUNT" > /tmp/firebase-sa.json
+          trap 'rm -f /tmp/firebase-sa.json' EXIT
+          (umask 077 && printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > /tmp/firebase-sa.json)
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json
           npx -y firebase-tools@latest deploy --only hosting --non-interactive || {
             echo "::warning::Deploy automático a Hosting omitido: asigna los roles 'Firebase Hosting Admin' y 'Service Usage Consumer' a firebase-adminsdk en Google Cloud IAM si deseas deploy de Hosting desde CI."
             exit 1
           }
-          rm -f /tmp/firebase-sa.json

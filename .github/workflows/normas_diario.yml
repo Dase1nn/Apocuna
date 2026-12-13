@@ -53,15 +53,21 @@ jobs:
         id: ejecutar_normas
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_FECHA: ${{ github.event.inputs.fecha }}
+          INPUT_FORZAR: ${{ github.event.inputs.forzar }}
         run: |
-          ARGS=""
-          if [ -n "${{ github.event.inputs.fecha }}" ]; then
-            ARGS="$ARGS --fecha ${{ github.event.inputs.fecha }}"
+          ARGS=()
+          if [ -n "${INPUT_FECHA:-}" ]; then
+            if [[ ! "$INPUT_FECHA" =~ ^([0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2})$ ]]; then
+              echo "::error::Formato de fecha inválido. Usa AAAAMMDD o AAAA-MM-DD."
+              exit 1
+            fi
+            ARGS+=(--fecha "$INPUT_FECHA")
           fi
-          if [ "${{ github.event.inputs.forzar }}" = "true" ]; then
-            ARGS="$ARGS --forzar"
+          if [ "${INPUT_FORZAR:-}" = "true" ]; then
+            ARGS+=(--forzar)
           fi
-          python scripts/actualizar_normas_diario.py $ARGS
+          python scripts/actualizar_normas_diario.py "${ARGS[@]}"
 
       - name: Publicar índices y estado en la rama data
         if: success()

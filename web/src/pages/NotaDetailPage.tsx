@@ -19,6 +19,9 @@ function resolveAssetSrc(rawPath: string): string {
   if (/^https?:\/\//i.test(trimmed)) {
     return trimmed;
   }
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) || trimmed.startsWith("//")) {
+    return "";
+  }
   return `/${trimmed.replace(/^\/+/, "")}`;
 }
 
@@ -180,7 +183,12 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
               src={maquetaSrc}
               title={nota.titulo}
               loading="lazy"
-              sandbox="allow-scripts allow-same-origin allow-popups"
+              referrerPolicy="no-referrer"
+              sandbox={
+                isExternalMaqueta
+                  ? "allow-scripts allow-same-origin"
+                  : "allow-scripts allow-same-origin allow-popups"
+              }
               allowFullScreen
               onLoad={() => {
                 setIframeLoaded(true);

@@ -15,3 +15,15 @@ web/.env.local
 web/dist/
 web/node_modules/
 web/*.tsbuildinfo
+
+# Reglas preventivas contra filtración de secretos y llaves
+.env.*
+!web/.env.example
+!web/.env.production
+.dev.vars
+.wrangler/
+*firebase-adminsdk*.json
+*service-account*.json
+*credentials*.json
+*.pem
+*.key

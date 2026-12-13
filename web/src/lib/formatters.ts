@@ -260,29 +260,56 @@ export function isImplausibleFutureDate(raw?: string | null): boolean {
 }
 
 /**
- * Lightweight client-side HTML sanitizer for Markdown output from `marked.parse()`.
- * Strips executable tags, inline event handlers, and javascript:/data: URLs.
+ * Validates that a dynamic URL uses a safe http/https scheme.
+ */
+export function safeExternalUrl(raw?: string | null): string {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+}
+
+function isSafeHtmlUrlAttribute(rawVal: string, attrName: string): boolean {
+  // Strip control characters and whitespace tricks used to obfuscate javascript:/data: schemes
+  const normalized = rawVal.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+  if (!normalized) return true;
+  if (
+    normalized.startsWith("https://") ||
+    normalized.startsWith("http://") ||
+    normalized.startsWith("/") ||
+    normalized.startsWith("#") ||
+    normalized.startsWith("./")
+  ) {
+    return !normalized.startsWith("//");
+  }
+  if (attrName === "href" && normalized.startsWith("mailto:")) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Hardened client-side HTML sanitizer for Markdown output from `marked.parse()`.
+ * Strips executable/active tags, inline event handlers, srcdoc, and unsafe URL schemes.
  */
 export function sanitizeMarkdownHtml(html: string): string {
   if (!html) return "";
   if (typeof window === "undefined" || typeof DOMParser === "undefined") {
-    return html.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
+    return html.replace(/<[^>]+>/g, "");
   }
   const doc = new DOMParser().parseFromString(html, "text/html");
-  const blocked = doc.querySelectorAll("script, style, object, embed, form, meta, link");
+  const blocked = doc.querySelectorAll(
+    "script, style, iframe, frame, frameset, object, embed, applet, form, input, button, textarea, select, meta, link, base, svg, math, template"
+  );
   blocked.forEach((el) => el.remove());
 
+  const urlAttrs = new Set(["href", "src", "xlink:href", "action", "formaction", "poster"]);
   const all = doc.body.querySelectorAll("*");
   all.forEach((el) => {
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
-      const val = attr.value.trim().toLowerCase();
-      if (name.startsWith("on")) {
+      if (name.startsWith("on") || name === "srcdoc" || name === "style") {
         el.removeAttribute(attr.name);
-      } else if (
-        (name === "href" || name === "src" || name === "action") &&
-        (val.startsWith("javascript:") || val.startsWith("data:text/html"))
-      ) {
+      } else if (urlAttrs.has(name) && !isSafeHtmlUrlAttribute(attr.value, name)) {
         el.removeAttribute(attr.name);
       }
     }

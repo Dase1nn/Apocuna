@@ -27,6 +27,7 @@ interface FirebaseJwtPayload {
   iat?: number;
   auth_time?: number;
   email?: string;
+  email_verified?: boolean;
   firebase?: {
     sign_in_provider?: string;
   };
@@ -126,8 +127,16 @@ export async function verifyFirebaseIdToken(
   if (typeof payload.iat !== "number" || payload.iat > nowSeconds + 300) {
     throw new Error("Marca de emisión JWT inválida.");
   }
-  if (!payload.sub || typeof payload.sub !== "string" || payload.sub.length > 128) {
+  if (
+    !payload.sub ||
+    typeof payload.sub !== "string" ||
+    !payload.sub.trim() ||
+    payload.sub.length > 128
+  ) {
     throw new Error("Identificador de usuario (sub) inválido.");
+  }
+  if (payload.email_verified === false) {
+    throw new Error("Tu cuenta de correo debe estar verificada para usar el asistente.");
   }
 
   const provider = payload.firebase?.sign_in_provider || "";
