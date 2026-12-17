@@ -2,9 +2,11 @@ name: Radar Diario de Normas Legales
 
 on:
   schedule:
-    # 11:15 UTC = 06:15 PET (primera pasada matinal); 23:15 UTC = 18:15 PET (cierre vespertino)
-    - cron: '15 11 * * *'
-    - cron: '15 23 * * *'
+    # Horarios en minutos no-punta para evitar saturación/omisiones de cola en GitHub Actions:
+    # 11:37 UTC = 06:37 PET (matinal), 15:23 UTC = 10:23 PET (respaldo idempotente), 23:41 UTC = 18:41 PET (cierre)
+    - cron: '37 11 * * *'
+    - cron: '23 15 * * *'
+    - cron: '41 23 * * *'
   workflow_dispatch:
     inputs:
       fecha:
