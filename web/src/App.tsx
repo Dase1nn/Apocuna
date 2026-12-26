@@ -25,6 +25,12 @@ const FichaDetailPage = lazy(() =>
 const FenPage = lazy(() =>
   import("./pages/FenPage").then((m) => ({ default: m.FenPage }))
 );
+const ObservatoriosHubPage = lazy(() =>
+  import("./pages/ObservatoriosHubPage").then((m) => ({ default: m.ObservatoriosHubPage }))
+);
+const ObservatorioPage = lazy(() =>
+  import("./pages/ObservatorioPage").then((m) => ({ default: m.ObservatorioPage }))
+);
 const BibliotecaPage = lazy(() =>
   import("./pages/BibliotecaPage").then((m) => ({ default: m.BibliotecaPage }))
 );
@@ -185,6 +191,8 @@ export const App: React.FC = () => {
                     <Route path="/datos" element={<DatosPage bundle={bundle} />} />
                     <Route path="/ficha/:id" element={<FichaDetailPage bundle={bundle} />} />
                     <Route path="/fen" element={<FenPage bundle={bundle} />} />
+                    <Route path="/observatorios" element={<ObservatoriosHubPage bundle={bundle} />} />
+                    <Route path="/observatorio/:slug" element={<ObservatorioPage bundle={bundle} />} />
                     <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
                     <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
                     <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />

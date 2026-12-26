@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 GEN_DIR = DATA_DIR / "generated"
 NOTAS_DIR = DATA_DIR / "notas"
+OBSERVATORIOS_DIR = DATA_DIR / "observatorios"
+OBSERVATORIOS_ORDER = ("seguridad", "salud", "conflictividad")
 ASSETS_DIR = ROOT / "assets"
 WEB_PUBLIC = ROOT / "web" / "public"
 OUT_DATA_DIR = WEB_PUBLIC / "data"
@@ -132,6 +134,23 @@ def _load_notas() -> list[dict[str, Any]]:
     return notas
 
 
+def _load_observatorios() -> list[dict[str, Any]]:
+    """Carga catálogos desde data/observatorios/*.json en orden canónico."""
+    if not OBSERVATORIOS_DIR.is_dir():
+        return []
+    items: list[dict[str, Any]] = []
+    for f in sorted(OBSERVATORIOS_DIR.glob("*.json")):
+        payload = _read_json(f, None)
+        if not isinstance(payload, dict):
+            continue
+        if not payload.get("slug"):
+            payload["slug"] = f.stem
+        items.append(payload)
+    order_idx = {slug: i for i, slug in enumerate(OBSERVATORIOS_ORDER)}
+    items.sort(key=lambda x: (order_idx.get(str(x.get("slug", "")), len(order_idx)), str(x.get("slug", ""))))
+    return items
+
+
 def build_bundle() -> dict[str, Any]:
     fuentes = _read_json(DATA_DIR / "fuentes.json", [])
     fichas_tecnicas = _read_json(DATA_DIR / "fichas_tecnicas.json", [])
@@ -139,6 +158,7 @@ def build_bundle() -> dict[str, Any]:
     politicas_nacionales = _read_json(DATA_DIR / "politicas_nacionales.json", [])
     informes_sectoriales = _read_json(DATA_DIR / "informes_sectoriales.json", [])
     fen_catalogo = _read_json(DATA_DIR / "fen_catalogo.json", {"impact_cards": [], "master_tools": []})
+    observatorios = _load_observatorios()
     revistas_gestion = _read_json(DATA_DIR / "revistas_gestion.json", {"revistas": [], "memorias_congresos": [], "papers_ensayos": []})
     estudiantes = _read_json(DATA_DIR / "estudiantes.json", [])
     cursos = _read_json(DATA_DIR / "cursos.json", [])
@@ -150,9 +170,18 @@ def build_bundle() -> dict[str, Any]:
     polity_alertas = _load_generated_with_git_fallback("polity_alertas.json", [])
     academico = _load_generated_with_git_fallback("academico.json", [])
     eventos_alertas = _load_generated_with_git_fallback("eventos_alertas.json", [])
+    observatorios_top_papers = _load_generated_with_git_fallback(
+        "observatorios_top_papers.json",
+        {"observatorios": {}},
+    )
     estado = _load_generated_with_git_fallback("estado.json", {})
     normas_oficiales = _load_normas_oficiales()
     notas = _load_notas()
+    top_papers_count = sum(
+        len(v)
+        for v in (observatorios_top_papers.get("observatorios") or {}).values()
+        if isinstance(v, list)
+    ) if isinstance(observatorios_top_papers, dict) else 0
 
     return {
         "meta": {
@@ -164,6 +193,8 @@ def build_bundle() -> dict[str, Any]:
                 "fichas_tecnicas": len(fichas_tecnicas),
                 "evaluaciones": len(evaluaciones),
                 "politicas_nacionales": len(politicas_nacionales),
+                "observatorios": len(observatorios),
+                "observatorios_top_papers": top_papers_count,
                 "normas_oficiales": len(normas_oficiales),
                 "normas_prensa": len(normas_prensa),
                 "noticias": len(noticias),
@@ -180,6 +211,7 @@ def build_bundle() -> dict[str, Any]:
             "politicas_nacionales": politicas_nacionales,
             "informes_sectoriales": informes_sectoriales,
             "fen_catalogo": fen_catalogo,
+            "observatorios": observatorios,
             "revistas_gestion": revistas_gestion,
             "estudiantes": estudiantes,
             "cursos": cursos,
@@ -193,6 +225,7 @@ def build_bundle() -> dict[str, Any]:
             "polity_alertas": polity_alertas,
             "academico": academico,
             "eventos_alertas": eventos_alertas,
+            "observatorios_top_papers": observatorios_top_papers,
         },
         "notas": notas,
     }

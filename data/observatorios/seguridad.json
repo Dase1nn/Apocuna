@@ -1,0 +1,1079 @@
+{
+  "slug": "seguridad",
+  "nombre": "Observatorio de Seguridad Ciudadana y Criminalidad",
+  "nombre_corto": "Seguridad Ciudadana",
+  "subtitulo": "Delitos registrados (SIDPOL), homicidios (SINADEF), victimización, sistema penitenciario, economías ilícitas y respuestas de política criminal en el Perú y América Latina.",
+  "enfoque_experto": "En el Perú ninguna fuente única mide la criminalidad real: el SIDPOL subregistra delitos no denunciados (cifra negra), mientras que el SINADEF capta muertes violentas con rezago forense y clasificación preliminar. Un diagnóstico riguroso triangula siempre cuatro capas: (1) victimización encuestada (ENAPRES), (2) denuncias y georreferencia policial (DATA-CRIM / ONSC / GEOMININTER), (3) letalidad y justicia penal (SINADEF / MPFN / INPE), y (4) mercados ilícitos y violencia armada transnacional (DEVIDA, UNODC, GI-TOC, InSight Crime, MAAP).",
+  "pilar_analitico": {
+    "titulo": "Cómo rastrear un fenómeno criminal de punta a punta",
+    "resumen": "Ruta metodológica para investigar extorsión, sicariato, homicidios o economías ilícitas combinando evidencia territorial, capacidad estatal y gasto público del PP 0030.",
+    "pasos_rastreo": [
+      "Paso 1 · Dimensión territorial: contrasta tasa de victimización (ENAPRES) con denuncias por 100 mil hab. en DATA-CRIM y mapas de calor en GEOMININTER para aislar subregistro.",
+      "Paso 2 · Letalidad y patrones modales: cruza homicidios por arma de fuego (SINADEF) con boletines fiscales (MPFN) y registros periodísticos/ciudadanos (p. ej., ataques al transporte en Lima).",
+      "Paso 3 · Cuello de botella penal: evalúa carga penitenciaria, prisión preventiva y hacinamiento en SIEP (INPE) y World Prison Brief.",
+      "Paso 4 · Economías ilícitas y contexto regional: vincula violencia local con coca/drogas (DEVIDA SISCOD), oro ilegal (MAAP / OjoPúblico) y gobernanza criminal (GI-TOC / UNODC / InSight Crime).",
+      "Paso 5 · Capacidad fiscal y control: audita el devengado del PP 0030 en Consulta Amigable (MEF) y alertas de control concurrente en Contraloría."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Cifra negra, sicariato y extorsión al transporte: guía para leer estadísticas criminales en el Perú",
+      "resumen": "Nota técnica en preparación sobre las brechas entre SIDPOL, SINADEF, ENAPRES y registros ciudadanos de ataques extorsivos en Lima y Callao."
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "datacrim_inei",
+      "entidad": "INEI",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "DATA-CRIM — Sistema Integrado de Estadísticas de la Criminalidad y Seguridad Ciudadana",
+      "descripcion": "Plataforma georreferenciada oficial del INEI que integra registros de denuncias policiales (PNP/SIDPOL), comisarías, municipalidades, Ministerio Público, INPE y encuestas de victimización en mapas temáticos y cuadros interactivos por UBIGEO.",
+      "previewBase": "/assets/observatorios_previews/seguridad/datacrim_inei",
+      "metricas": [
+        "Tasa de denuncias",
+        "Delitos por distrito",
+        "Comisarías y serenazgo",
+        "Homicidios"
+      ],
+      "url": "https://datacrim.inei.gob.pe/",
+      "btn": "Abrir DATA-CRIM INEI ↗",
+      "guia_leyenda": {
+        "que_es": "Visor estadístico y cartográfico interinstitucional administrado por el INEI que consolida datos oficiales del Estado peruano sobre criminalidad, victimización, violencia y capacidad policial a nivel nacional, departamental, provincial y distrital.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Módulo de mapas interactivos",
+            "descripcion": "Coropletas y capas de puntos por UBIGEO para visualizar denuncias delictivas, comisarías, establecimientos penales y dependencias fiscales."
+          },
+          {
+            "elemento": "Panel de indicadores",
+            "descripcion": "Series históricas de delitos contra el patrimonio, la vida, el cuerpo y la salud, libertad y seguridad pública."
+          },
+          {
+            "elemento": "Módulo de consultas y tablas",
+            "descripcion": "Desagregación territorial con opción de exportación de datos para análisis comparativos."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el módulo temático (Seguridad Ciudadana, Criminalidad, Violencia o Infraestructura de Justicia).",
+          "Filtra por año, departamento, provincia o distrito usando el selector de UBIGEO.",
+          "Contrasta la capa de denuncias absolutas con tasas poblacionales antes de comparar distritos grandes y pequeños."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (24 departamentos + Callao, provincias y distritos). Actualización periódica según entrega de registros administrativos de PNP, MPFN, PJ e INPE.",
+        "llaves_cruce": "UBIGEO (6 dígitos), año/mes, tipo de delito genérico y específico, código de comisaría.",
+        "precauciones": [
+          "Los registros policiales reflejan denuncias recibidas, no el total de delitos ocurridos (cifra negra).",
+          "No confundir variación en denuncias con cambio real en victimización: contrasta siempre con ENAPRES.",
+          "Algunos indicadores de cierre anual se consolidan con rezago de varios meses."
+        ]
+      }
+    },
+    {
+      "id": "onsc_mininter",
+      "entidad": "MININTER — ONSC",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "Observatorio Nacional de Seguridad Ciudadana — Panel de Indicadores",
+      "descripcion": "Portal técnico del Ministerio del Interior con indicadores estratégicos de la Política Nacional Multisectorial de Seguridad Ciudadana (PNMSC al 2030), series de victimización, percepción de inseguridad, confianza en la PNP y delitos críticos.",
+      "previewBase": "/assets/observatorios_previews/seguridad/onsc_mininter",
+      "metricas": [
+        "Indicadores PNMSC 2030",
+        "Victimización",
+        "Percepción",
+        "Confianza PNP"
+      ],
+      "url": "https://observatorio.mininter.gob.pe/content/indicadores",
+      "btn": "Abrir Indicadores ONSC ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Portada ONSC",
+          "url": "https://observatorio.mininter.gob.pe/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Sección de indicadores del Observatorio Nacional de Seguridad Ciudadana (ONSC) del MININTER, diseñada para monitorear tendencias delictivas, victimización y el avance de los objetivos prioritarios del SINASEC.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Tarjetas de indicadores clave",
+            "descripcion": "Métricas consolidadas de victimización urbana, percepción de inseguridad y delitos registrados a nivel nacional y regional."
+          },
+          {
+            "elemento": "Series temporales y gráficos",
+            "descripcion": "Comparativos anuales e interanuales para identificar quiebres de tendencia en robos, hurtos, extorsión y homicidios."
+          },
+          {
+            "elemento": "Menú de publicaciones e informes",
+            "descripcion": "Acceso a boletines técnicos, fichas metodológicas y reportes de seguimiento de la PNMSC al 2030."
+          }
+        ],
+        "como_usar": [
+          "Elige la categoría temática (victimización, percepción, homicidios, violencia o desempeño institucional).",
+          "Identifica la fuente base citada al pie de cada indicador (ENAPRES, SIDPOL o Comité Estadístico Interinstitucional).",
+          "Descarga las fichas o tablas para alinear tus metas locales con los objetivos de la PNMSC al 2030."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y regional (ciudades de 20 000 a más habitantes en indicadores ENAPRES). Actualización semestral/anual según disponibilidad de fuentes.",
+        "llaves_cruce": "Departamento, año/semestre, código de indicador PNMSC 2030.",
+        "precauciones": [
+          "Verifica siempre el periodo de referencia: victimización suele reportarse como semestre móvil de 12 meses.",
+          "Los indicadores de percepción responden tanto a delitos sufridos como a exposición mediática."
+        ]
+      }
+    },
+    {
+      "id": "geomininter_mapa_delito",
+      "entidad": "MININTER — GEOMININTER",
+      "estado": "OFICIAL · SIG",
+      "ambito": "peru",
+      "titulo": "GEOMININTER — Geoportal y Mapa del Delito Georreferenciado",
+      "descripcion": "Infraestructura de Datos Espaciales del Ministerio del Interior basada en ArcGIS. Aloja visores territoriales de comisarías, jurisdicciones policiales, zonas de riesgo y mapas de calor de denuncias delictivas para despliegue operativo.",
+      "previewBase": "/assets/observatorios_previews/seguridad/geomininter_mapa_delito",
+      "metricas": [
+        "Capas ArcGIS",
+        "Mapa del delito",
+        "Comisarías",
+        "Hotspots urbanos"
+      ],
+      "url": "https://geomininter.mininter.gob.pe/portal/home/index.html",
+      "btn": "Abrir GEOMININTER ↗",
+      "guia_leyenda": {
+        "que_es": "Geoportal institucional (ArcGIS Portal) del MININTER que centraliza mapas web, capas vectoriales y aplicaciones geoespaciales sobre seguridad ciudadana y equipamiento policial en el territorio peruano.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Galería de aplicaciones / mapas",
+            "descripcion": "Accesos a visores temáticos publicados (mapa del delito, ubicación de comisarías, jurisdicciones y patrullaje)."
+          },
+          {
+            "elemento": "Capas espaciales",
+            "descripcion": "Polígonos administrativos, sectores policiales y puntos/mapas de calor de hechos denunciados."
+          },
+          {
+            "elemento": "Barra de búsqueda SIG",
+            "descripcion": "Permite localizar mapas públicos, capas temáticas y metadatos geográficos por palabra clave."
+          }
+        ],
+        "como_usar": [
+          "Ingresa a la sección Galería o Mapas para abrir los visores públicos disponibles sin iniciar sesión.",
+          "Activa o desactiva capas de comisarías y denuncias según el distrito de estudio.",
+          "Utiliza el visor para ubicar zonas críticas (hotspots) y cruzarlas con rutas de transporte o espacios públicos."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional con mayor granularidad urbana en Lima Metropolitana, Callao y capitales regionales. Frecuencia variable según capa.",
+        "llaves_cruce": "Coordenadas WGS84 (lat/lon), UBIGEO, jurisdicción de comisaría.",
+        "precauciones": [
+          "Algunas capas internas requieren credenciales institucionales PNP/MININTER; trabaja con las colecciones públicas.",
+          "El Mapa del Delito solo geocodifica hechos con dirección suficientemente precisa registrada en la denuncia."
+        ]
+      }
+    },
+    {
+      "id": "siep_inpe",
+      "entidad": "INPE",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "SIEP — Sistema de Información Estadístico Penitenciario",
+      "descripcion": "Plataforma oficial del Instituto Nacional Penitenciario con reportes estadísticos, publicaciones y series sobre población penal intramuros y extramuros, ingresos, egresos, situación jurídica (procesados vs. sentenciados), capacidad de albergue y hacinamiento.",
+      "previewBase": "/assets/observatorios_previews/seguridad/siep_inpe",
+      "metricas": [
+        "Población penal",
+        "Hacinamiento (%)",
+        "Procesados vs. sentenciados",
+        "68 penales"
+      ],
+      "url": "https://siep.inpe.gob.pe/",
+      "btn": "Abrir SIEP INPE ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Servicio en gob.pe",
+          "url": "https://www.gob.pe/9625-acceder-a-datos-estadisticos-del-inpe"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Sistema estadístico oficial del INPE que publica reportes periódicos, formatos estadísticos y documentos técnicos sobre la situación de los establecimientos penitenciarios y del medio libre en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Reportes Estadísticos",
+            "descripcion": "Tablas y compendios mensuales sobre población penal total, variación neta, capacidad de albergue y porcentaje de sobrepoblación."
+          },
+          {
+            "elemento": "Informes y Publicaciones",
+            "descripcion": "Informes estadísticos penitenciarios históricos con perfil sociodemográfico, delitos más frecuentes y reincidencia."
+          },
+          {
+            "elemento": "Formatos Estadísticos",
+            "descripcion": "Anexos y plantillas estandarizadas usadas para el registro de ingresos, egresos y tratamientos."
+          }
+        ],
+        "como_usar": [
+          "Abre 'Reportes Estadísticos' o 'Informes y Publicaciones' para ubicar el corte mensual más reciente.",
+          "Distingue entre población intramuros (recluida) y extramuros (medio libre / penas limitativas).",
+          "Compara capacidad de albergue vs. población total por oficina regional para calcular el índice de hacinamiento."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (todas las oficinas regionales y establecimientos penitenciarios del INPE). Publicación mensual/trimestral.",
+        "llaves_cruce": "Establecimiento penitenciario, oficina regional INPE, departamento, delito genérico/específico, situación jurídica.",
+        "precauciones": [
+          "El aumento de población penal por delitos como extorsión refleja tanto criminalidad como uso intensivo de prisión preventiva.",
+          "Al comparar años, verifica cambios normativos en penas mínimas y beneficios penitenciarios."
+        ]
+      }
+    },
+    {
+      "id": "unodc_dataportal",
+      "entidad": "UNODC (ONU)",
+      "estado": "GLOBAL · OFICIAL",
+      "ambito": "global",
+      "titulo": "UNODC Data Portal — Crimen, Drogas y Homicidios Globales",
+      "descripcion": "Portal estadístico oficial de la Oficina de las Naciones Unidas contra la Droga y el Delito. Permite explorar y descargar series comparables internacionalmente sobre homicidio intencional, extorsión, robo, tráfico de drogas, trata de personas y justicia penal.",
+      "previewBase": "/assets/observatorios_previews/seguridad/unodc_dataportal",
+      "metricas": [
+        "Homicidios (100k)",
+        "Tráfico de drogas",
+        "Justicia penal",
+        "Descarga CSV"
+      ],
+      "url": "https://data.unodc.org/",
+      "btn": "Abrir UNODC Data Portal ↗",
+      "guia_leyenda": {
+        "que_es": "Repositorio global de referencia para estadísticas estandarizadas bajo la Clasificación Internacional de Delitos con Fines Estadísticos (ICCS), alimentado por reportes oficiales de los Estados miembros (UN-CTS).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Categorías temáticas",
+            "descripcion": "Accesos a Violent & Organised Crime, Corruption & Economic Crime, Access to Justice, Prisons, Drug Market y Trafficking in Persons."
+          },
+          {
+            "elemento": "Perfiles por país y región",
+            "descripcion": "Visualizaciones rápidas comparando tasas por cada 100 000 habitantes frente a promedios regionales y globales."
+          },
+          {
+            "elemento": "Descargador de tablas",
+            "descripcion": "Exportación en Excel/CSV con metadatos sobre fuente primaria (policial o salud pública) y notas de comparabilidad."
+          }
+        ],
+        "como_usar": [
+          "Ingresa al módulo 'Violent and Organised Crime' o busca 'Peru' en el selector de país.",
+          "Selecciona tasas por 100 000 habitantes para comparar al Perú con vecinos andinos y América Latina.",
+          "Revisa la columna 'Source' antes de publicar para saber si la serie proviene de justicia penal o de salud pública."
+        ],
+        "cobertura_frecuencia": "Más de 190 países. Actualización anual con series históricas desde el año 2000 según disponibilidad nacional.",
+        "llaves_cruce": "Código ISO3 (PER), año, categoría ICCS, sexo de víctima/perpetrador.",
+        "precauciones": [
+          "Puede existir rezago de 1 a 2 años en la validación internacional de las cifras nacionales.",
+          "Los quiebres de serie suelen responder a cambios de fuente (p. ej., pasar de conteo policial a consenso interinstitucional)."
+        ]
+      }
+    },
+    {
+      "id": "ocindex_peru",
+      "entidad": "GI-TOC",
+      "estado": "GLOBAL · PERFIL PERÚ",
+      "ambito": "global",
+      "titulo": "Global Organized Crime Index — Perfil Perú",
+      "descripcion": "Evaluación comparada de la Global Initiative Against Transnational Organized Crime sobre la intensidad de los mercados criminales (cocaína, minería ilegal, trata, extorsión, tala), tipos de actores armados y resiliencia estatal en el Perú.",
+      "previewBase": "/assets/observatorios_previews/seguridad/ocindex_peru",
+      "metricas": [
+        "Puntaje criminalidad",
+        "15 mercados ilícitos",
+        "Actores criminales",
+        "Resiliencia estatal"
+      ],
+      "url": "https://ocindex.net/country/peru",
+      "btn": "Abrir Índice GI-TOC Perú ↗",
+      "guia_leyenda": {
+        "que_es": "Índice compuesto que puntúa (escala de 1 a 10) la criminalidad organizada y la resiliencia institucional en 193 Estados miembros de la ONU, combinando evaluación de expertos y revisión por pares.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Puntajes globales (Criminality vs. Resilience)",
+            "descripcion": "Dos indicadores macro: nivel de penetración criminal (10 = máximo) y capacidad de respuesta estatal/social (10 = máxima)."
+          },
+          {
+            "elemento": "Desglose por mercados criminales",
+            "descripcion": "Puntajes individuales en tráfico de personas, comercio de cocaína, delitos contra fauna/flora, recursos no renovables (oro), extorsión y ciberdelitos."
+          },
+          {
+            "elemento": "Actores criminales y narrativa",
+            "descripcion": "Clasificación de grupos mafiosos, redes criminales, actores incrustados en el Estado y grupos armados extranjeros con resumen analítico del país."
+          }
+        ],
+        "como_usar": [
+          "Revisa el perfil narrativo de Perú para identificar tendencias cualitativas en extorsión, oro ilegal y bandas transnacionales.",
+          "Usa la herramienta de comparación para contrastar a Perú frente a Colombia, Ecuador, Bolivia y Brasil.",
+          "Distingue entre 'marco legal formal' (leyes existentes) y 'capacidad efectiva de cumplimiento' en la dimensión de resiliencia."
+        ],
+        "cobertura_frecuencia": "Cobertura global (193 países). Edición bienal con comparabilidad de puntajes entre rondas.",
+        "llaves_cruce": "Código de país (Peru / PER), edición del índice, subcomponente de mercado o resiliencia.",
+        "precauciones": [
+          "Es una medición experta cualitativo-cuantitativa, no un conteo de denuncias policiales.",
+          "No permite seguimiento mensual; úsalo para diagnóstico estructural y contexto comparativo."
+        ]
+      }
+    },
+    {
+      "id": "igarape_homicide",
+      "entidad": "Instituto Igarapé",
+      "estado": "REGIONAL · INTERACTIVO",
+      "ambito": "regional",
+      "titulo": "Homicide Monitor — Mortalidad Violenta en América Latina y el Mundo",
+      "descripcion": "Visualizador interactivo del Instituto Igarapé que mapea homicidios intencionales por país, sexo, edad, mecanismo (arma de fuego, arma blanca) y series históricas de más de una década con foco analítico en América Latina y el Caribe.",
+      "previewBase": "/assets/observatorios_previews/seguridad/igarape_homicide",
+      "metricas": [
+        "Mapa global",
+        "Armas de fuego (%)",
+        "Tendencias 2000+",
+        "Perfil víctima"
+      ],
+      "url": "https://homicide.igarape.org.br/",
+      "btn": "Abrir Homicide Monitor ↗",
+      "guia_leyenda": {
+        "que_es": "Plataforma de visualización de datos abiertos sobre violencia homicida global desarrollada por el think tank brasileño Instituto Igarapé, que consolida registros de organismos oficiales, UNODC y salud pública.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa coroplético mundial",
+            "descripcion": "Muestra tasas de homicidio por cada 100 000 habitantes o recuento absoluto con escala cromática interactiva."
+          },
+          {
+            "elemento": "Panel de país",
+            "descripcion": "Al seleccionar Perú u otro país, despliega evolución temporal, participación de armas de fuego y desagregación por sexo/edad cuando existe."
+          },
+          {
+            "elemento": "Controles de filtro",
+            "descripcion": "Permite alternar métricas (tasa vs. total), año y comparación regional en América Latina."
+          }
+        ],
+        "como_usar": [
+          "Haz clic en América del Sur en el mapa para situar al Perú dentro del corredor andino y amazónico.",
+          "Cambia el indicador entre tasa por 100k y porcentaje de homicidios con arma de fuego para detectar dinámicas de sicariato.",
+          "Verifica el año exacto de corte mostrado en la ficha de cada país antes de armar gráficos comparativos."
+        ],
+        "cobertura_frecuencia": "Cobertura global con especial detalle en América Latina y el Caribe. Actualización periódica conforme se consolidan reportes oficiales.",
+        "llaves_cruce": "País (ISO3), año, mecanismo letal, sexo y grupo etario.",
+        "precauciones": [
+          "La información desagregada subnacional no está disponible por igual en todos los países.",
+          "Puede diferir de los últimos conteos SINADEF de los últimos meses debido a procesos de armonización internacional."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "latina_mapa_muerte_transporte",
+      "autor_colectivo": "Unidad de Investigación Latina Noticias · José Luis Huacles",
+      "organizacion": "Latina Noticias / Punto Final",
+      "entidad": "Periodismo de datos Perú",
+      "tipo": "Mapa interactivo · Periodismo de datos",
+      "estado": "ACTIVO · 2026",
+      "titulo": "El Mapa de la Muerte — Ataques a balazos contra el transporte público en Lima y Callao",
+      "descripcion": "Investigación geoespacial y visual de la Unidad de Investigación de Latina Noticias que sistematiza más de 220 atentados armados contra buses, combis y vehículos de transporte público en un año (107 fallecidos y 141 heridos), revelando epicentros en Comas, Callao, San Martín de Porres y corredores como Panamericana Norte, Túpac Amaru y Av. Argentina.",
+      "previewBase": "/assets/observatorios_previews/seguridad/latina_mapa_muerte_transporte",
+      "metricas": [
+        "222 atentados",
+        "107 fallecidos",
+        "141 heridos",
+        "Lima y Callao"
+      ],
+      "url": "https://latinanoticias.pe/lima/el-mapa-de-la-muerte-mas-de-220-ataques-a-balazos-contra-el-transporte-publico-en-lima-y-callao-en-el-ultimo-ano_20261018/",
+      "btn": "Abrir investigación y mapa ↗",
+      "guia_leyenda": {
+        "que_es": "Especial de periodismo de datos que geolocaliza atentados extorsivos con arma de fuego dirigidos contra choferes, cobradores y pasajeros del transporte público en Lima Metropolitana y el Callao.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Puntos rojos en el mapa",
+            "descripcion": "Atentados armados contra unidades de transporte público que registraron al menos una víctima mortal."
+          },
+          {
+            "elemento": "Puntos negros en el mapa",
+            "descripcion": "Ataques a balazos que dejaron personas heridas sin fallecimientos reportados."
+          },
+          {
+            "elemento": "Ranking de distritos y vías críticas",
+            "descripcion": "Concentración espacial en Comas, Callao, San Martín de Porres y ejes viales como Panamericana Norte, Túpac Amaru y Av. Argentina."
+          }
+        ],
+        "como_usar": [
+          "Lee la metodología y ventana temporal del reportaje (12 meses analizados) antes de comparar cifras con otros periodos.",
+          "Contrasta los corredores viales críticos del mapa con el Boletín Estadístico del Ministerio Público (MPFN) en Documentos de Gestión.",
+          "Úsalo como línea base territorial para cruzar rutas de transporte, paraderos informales y cobertura de patrullaje municipal."
+        ],
+        "cobertura_frecuencia": "Lima Metropolitana y Callao; corte anual documentado (publicado en octubre de 2026).",
+        "llaves_cruce": "Distrito, avenida/corredor vial, fecha del atentado, tipo de vehículo y desenlace (fallecido/herido).",
+        "precauciones": [
+          "Registro construido a partir de fuentes públicas y monitoreo periodístico; puede subestimar amenazas sin disparos o ataques no reportados.",
+          "Contrastarlo siempre con la serie fiscal del MPFN para distinguir criterios de inclusión (p. ej., mototaxis, explosivos, periodo)."
+        ]
+      }
+    },
+    {
+      "id": "sinadef_homicidios_app",
+      "autor_colectivo": "Judith Cristina · Ref. Hernández-Vásquez et al. (RPMESP)",
+      "organizacion": "Academia / Comunidad Datos Abiertos Perú",
+      "entidad": "Proyecto abierto Perú",
+      "tipo": "Dashboard interactivo (Streamlit)",
+      "estado": "ABIERTO · EN VIVO",
+      "titulo": "Dashboard Interactivo de Homicidios SINADEF — Perú",
+      "descripcion": "Aplicación web interactiva de acceso libre que procesa los microdatos del Sistema Informático Nacional de Defunciones (SINADEF) del MINSA para filtrar homicidios con necropsia por sexo, causa de muerte (arma de fuego, arma blanca, asfixia), etapa de vida, serie temporal y distribución por departamento, provincia y distrito.",
+      "previewBase": "/assets/observatorios_previews/seguridad/sinadef_homicidios_app",
+      "metricas": [
+        "Microdatos SINADEF",
+        "Arma de fuego vs. otros",
+        "Distrital",
+        "Series mensuales"
+      ],
+      "url": "https://homicidios-sinadef.streamlit.app/",
+      "btn": "Abrir Dashboard SINADEF ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Pipeline automatizado en GitHub",
+          "url": "https://github.com/JudithCristina/sinadef-automatizado"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Tablero ciudadano/académico en Streamlit basado en registros públicos de mortalidad violenta del SINADEF, útil para seguir la evolución de homicidios más allá de las denuncias policiales.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Filtros laterales",
+            "descripcion": "Selectores por rango de fechas, sexo, etapa de vida, mecanismo/causa externa y ubicación geográfica (departamento/provincia/distrito)."
+          },
+          {
+            "elemento": "Tarjetas KPI y serie mensual",
+            "descripcion": "Conteo acumulado de homicidios registrados y curva temporal para detectar picos recientes."
+          },
+          {
+            "elemento": "Mapa coroplético y desglose por mecanismo",
+            "descripcion": "Concentración territorial y proporción de muertes por proyectil de arma de fuego."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero la fecha de última actualización de la base cargada en la aplicación.",
+          "Filtra por 'arma de fuego' para aproximar patrones de sicariato y enfrentamientos armados.",
+          "Inspecciona los últimos 60–90 días con cautela: los certificados de necropsia ingresan con rezago."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional basada en datos abiertos SINADEF; actualización automatizada vía repositorio GitHub vinculado.",
+        "llaves_cruce": "Fecha de defunción, UBIGEO de defunción/residencia, sexo, edad, causa externa (CIE-10 / tipo de muerte violenta).",
+        "precauciones": [
+          "En el SINADEF existen registros provisionales clasificados como 'ignorados' o 'en investigación' que luego pueden reclasificarse como homicidio.",
+          "Herramienta mantenida en Streamlit Community Cloud; puede tardar algunos segundos en despertar si estuvo inactiva."
+        ]
+      }
+    },
+    {
+      "id": "sidpol_analytics_pbi",
+      "autor_colectivo": "Martin Zapana Berrospi",
+      "organizacion": "Comunidad Analytics Perú (GitHub + Power BI)",
+      "entidad": "Proyecto abierto Perú",
+      "tipo": "Tablero Power BI + Repositorio abierto",
+      "estado": "ACTIVO · 2018–2026",
+      "titulo": "SIDPOL Denuncias Analytics (2018–2026) — Tablero Público",
+      "descripcion": "Iniciativa comunitaria de código abierto que procesa datos abiertos de denuncias policiales del MININTER/SIDPOL (2018–2026) y los transforma en un tablero Power BI público con tasas por 100 000 habitantes, rankings territoriales y evolución por modalidad delictiva.",
+      "previewBase": "/assets/observatorios_previews/seguridad/sidpol_analytics_pbi",
+      "metricas": [
+        "Serie 2018–2026",
+        "Tasas por 100k hab.",
+        "Por modalidad",
+        "Código en GitHub"
+      ],
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiODYyYzdjYTItOTc2My00Zjg5LTlhYTUtYzM3OGViZjQ0Mzk1IiwidCI6IjFlYmE0NDNmLTIzZTUtNDUzNC05MGQxLTA5NzZhYWJlODZhYyIsImMiOjR9&pageName=p1_resumen",
+      "btn": "Abrir Power BI público ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/MartinZapanaBerrospi/sidpol-denuncias-analytics"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Tablero interactivo público construido en Power BI a partir del dataset oficial de denuncias policiales SIDPOL (MININTER), con scripts documentados en GitHub para reproducir métricas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Página Resumen (p1_resumen)",
+            "descripcion": "Totales de denuncias, tasas por 100 000 habitantes y variación interanual."
+          },
+          {
+            "elemento": "Navegación de páginas inferiores",
+            "descripcion": "Pestañas adicionales para explorar evolución temporal, departamentos y tipos de delito."
+          },
+          {
+            "elemento": "Segmentadores interactivos",
+            "descripcion": "Filtros cruzados que actualizan gráficos y rankings al hacer clic sobre un año o región."
+          }
+        ],
+        "como_usar": [
+          "Usa las flechas de página en la barra inferior del visor Power BI para recorrer las vistas analíticas.",
+          "Consulta el repositorio GitHub para verificar la metodología de cálculo poblacional y limpieza de nombres.",
+          "Prioriza tasas por 100 000 habitantes al comparar regiones demográficamente distintas."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (2018–2026 según último corte publicado por MININTER en Datos Abiertos).",
+        "llaves_cruce": "Año, mes, departamento, provincia, distrito, modalidad delictiva.",
+        "precauciones": [
+          "Es un proyecto comunitario independiente; verifica las cifras finales con la base oficial del MININTER antes de uso normativo o judicial.",
+          "Al ser un embed público de Power BI, la carga inicial de gráficos puede demorar varios segundos."
+        ]
+      }
+    },
+    {
+      "id": "extorsion_campanas_2026",
+      "autor_colectivo": "noamlv (Investigación cívica abierta)",
+      "organizacion": "GitHub Pages · Fuentes públicas JNE / PREVENCOPE",
+      "entidad": "Proyecto cívico Perú",
+      "tipo": "Monitor documental abierto",
+      "estado": "ACTIVO · 2026",
+      "titulo": "Amenazas y Extorsión contra Candidatos — Elecciones Perú 2026",
+      "descripcion": "Portal abierto que sistematiza alertas, reportes de PREVENCOPE, documentos del Jurado Nacional de Elecciones (JNE) y fuentes periodísticas sobre violencia, amenazas y extorsión criminal vinculadas a procesos electorales y campañas políticas en el Perú.",
+      "previewBase": "/assets/observatorios_previews/seguridad/extorsion_campanas_2026",
+      "metricas": [
+        "Violencia electoral",
+        "Extorsión",
+        "Fuentes JNE",
+        "Trazabilidad abierta"
+      ],
+      "url": "https://noamlv.github.io/jne-erm-2026-fuentes/",
+      "btn": "Abrir monitor abierto ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Repositorio y datos en GitHub",
+          "url": "https://github.com/noamlv/jne-erm-2026-fuentes"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Compilación digital abierta sobre la intersección entre criminalidad organizada (extorsión y amenazas) y competencia electoral en el Perú 2026.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Índice de informes y fuentes",
+            "descripcion": "Listado estructurado de reportes institucionales (PREVENCOPE, JNE) y hallazgos sobre riesgo electoral."
+          },
+          {
+            "elemento": "Fichas de casos y alertas",
+            "descripcion": "Referencias documentales con fecha, territorio y enlace a la fuente primaria."
+          },
+          {
+            "elemento": "Repositorio GitHub",
+            "descripcion": "Código y documentación que garantizan trazabilidad y verificación comunitaria."
+          }
+        ],
+        "como_usar": [
+          "Navega por la sección de informes para revisar cómo escalaron las amenazas y extorsiones en el ciclo electoral.",
+          "Contrasta la distribución territorial con las zonas de mayor criminalidad organizada en DATA-CRIM y el índice GI-TOC.",
+          "Verifica cada cita accediendo directamente a las fuentes oficiales enlazadas."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional enfocada en el ciclo electoral 2026; actualización continua en GitHub (último cambio verificado en diciembre de 2026).",
+        "llaves_cruce": "Fecha, región/provincia, organización política, tipo de amenaza o incidente.",
+        "precauciones": [
+          "Al tratarse de violencia electoral en curso, algunas denuncias se encuentran en etapa de investigación fiscal.",
+          "No extrapolar cifras de amenazas a candidatos como indicador general de victimización ciudadana."
+        ]
+      }
+    },
+    {
+      "id": "lima_movimiento_seguridad",
+      "autor_colectivo": "Carlos Mauro Cárdenas Fernández (unimauro)",
+      "organizacion": "Código abierto Perú (GitHub Pages)",
+      "entidad": "Tecnología cívica Perú",
+      "tipo": "Gemelo digital · Transporte y seguridad",
+      "estado": "ACTIVO · ABIERTO",
+      "titulo": "Lima en Movimiento — Gemelo Digital de Transporte y Seguridad Urbana",
+      "descripcion": "Sitio estático interactivo de código abierto sobre la red de transporte masivo y semimasivo de Lima Metropolitana y Callao. Combina mapa animado en vivo, tablero de indicadores de movilidad y una sección dedicada a estadísticas de seguridad en el transporte con fuentes públicas.",
+      "previewBase": "/assets/observatorios_previews/seguridad/lima_movimiento_seguridad",
+      "metricas": [
+        "Mapa en vivo",
+        "Rutas Lima y Callao",
+        "Seguridad transporte",
+        "Código abierto"
+      ],
+      "url": "https://unimauro.github.io/lima-en-movimiento/",
+      "btn": "Abrir Lima en Movimiento ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Código fuente en GitHub",
+          "url": "https://github.com/unimauro/lima-en-movimiento"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Proyecto cívico de visualización urbana que integra la oferta de transporte de Lima y Callao con métricas de congestión, demanda y seguridad vial/ciudadana en el transporte.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa en vivo",
+            "descripcion": "Simulación visual de corredores, líneas del Metro, Metropolitano y ejes arteriales principales de Lima y Callao."
+          },
+          {
+            "elemento": "Tablero de indicadores",
+            "descripcion": "Gráficos comparativos sobre reparto modal, tiempos de viaje y contexto del parque automotor."
+          },
+          {
+            "elemento": "Bloque de seguridad en transporte",
+            "descripcion": "Contexto estadístico que permite relacionar las rutas críticas de movilidad masiva con la vulnerabilidad frente a la extorsión."
+          }
+        ],
+        "como_usar": [
+          "Explora las arterias principales en el mapa en vivo para contextualizar corredores afectados por atentados.",
+          "Abre la pestaña de Indicadores para revisar fuentes primarias y supuestos de la visualización.",
+          "Contrasta la red de corredores con los distritos críticos reportados en 'El Mapa de la Muerte' de Latina Noticias."
+        ],
+        "cobertura_frecuencia": "Lima Metropolitana y Callao. Proyecto abierto mantenible por comunidad.",
+        "llaves_cruce": "Corredor vial, distrito, modo de transporte (Metro, Metropolitano, corredor, bus).",
+        "precauciones": [
+          "La animación de flota en el mapa es una simulación didáctica basada en datos agregados, no telemetría GPS en tiempo real.",
+          "Úsalo para análisis contextual y urbanístico, complementando con reportes oficiales de ATU, PNP y MPFN."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "devida_siscod",
+      "nombre": "SISCOD — Sistema de Información de Lucha contra las Drogas (Observatorio Peruano de Drogas)",
+      "institucion": "DEVIDA",
+      "ambito": "peru",
+      "categoria": "Drogas y economías ilícitas",
+      "frecuencia": "Periódica / Anual",
+      "utilidad": "Geoportal y sistema estadístico oficial sobre superficie cultivada de hoja de coca, oferta/demanda de drogas, intervenciones de interdicción y desarrollo alternativo vinculados a la Política Nacional Contra las Drogas.",
+      "url": "https://sistemas.devida.gob.pe/siscod/inicio",
+      "previewBase": "/assets/observatorios_previews/seguridad/devida_siscod",
+      "guia_leyenda": {
+        "que_es": "Plataforma oficial del Observatorio Peruano de Drogas (DEVIDA) que centraliza indicadores geográficos y estadísticos sobre la problemática de drogas en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Geoportal SISCOD",
+            "descripcion": "Visor de mapas temáticos para explorar zonas de cultivos ilícitos, cuencas cocaleras e intervenciones estatales."
+          },
+          {
+            "elemento": "Módulos de oferta y demanda",
+            "descripcion": "Indicadores diferenciados de producción/tráfico (interdicción, erradicación) y consumo/prevención."
+          },
+          {
+            "elemento": "Seguimiento de políticas",
+            "descripcion": "Avance de objetivos estratégicos en regiones priorizadas como VRAEM, Huallaga, Ucayali y Loreto."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el eje (Geoportal, Indicadores o Publicaciones) desde el menú de inicio.",
+          "Filtra por cuenca cocalera o región amazónica para estudiar traslapes con violencia homicida o minería ilegal.",
+          "Descarga los reportes anuales de monitoreo de hoja de coca para citas académicas."
+        ],
+        "cobertura_frecuencia": "Nacional con foco en cuencas cocaleras y ciudades monitoreadas. Actualización periódica anual/semestral.",
+        "llaves_cruce": "Departamento, provincia, distrito, cuenca cocalera, año.",
+        "precauciones": [
+          "Las hectáreas de hoja de coca incluyen superficie monitoreada satelitalmente; revisa la metodología de estimación de producción de cocaína.",
+          "No todo distrito con alta violencia homicida tiene presencia de cultivos de coca (caso enclaves urbanos de extorsión)."
+        ]
+      }
+    },
+    {
+      "id": "warminan_estadistico",
+      "nombre": "Portal Estadístico — Programa Nacional Warmi Ñan (ex-Aurora / CEM)",
+      "institucion": "MIMP",
+      "ambito": "peru",
+      "categoria": "Violencia basada en género",
+      "frecuencia": "Mensual",
+      "utilidad": "Fuente oficial de registros administrativos sobre casos de violencia atendidos en Centros Emergencia Mujer (CEM), feminicidios, tentativas de feminicidio, Línea 100, Chat 100 y Servicio de Atención Urgente (SAU) a nivel distrital.",
+      "url": "https://portalestadistico.warminan.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/seguridad/warminan_estadistico",
+      "guia_leyenda": {
+        "que_es": "Sistema estadístico oficial del MIMP (tras la transición de Aurora a Warmi Ñan) que sistematiza atenciones estatales frente a la violencia contra mujeres e integrantes del grupo familiar.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Estadísticas de CEM",
+            "descripcion": "Casos atendidos desagregados por tipo de violencia (psicológica, física, sexual, económica), sexo y edad."
+          },
+          {
+            "elemento": "Indicadores de feminicidio y tentativa",
+            "descripcion": "Conteos y características del vínculo agresor-víctima y ámbito territorial."
+          },
+          {
+            "elemento": "Servicios complementarios",
+            "descripcion": "Reportes de Línea 100, Chat 100, SAU y Servicios de Atención Rural (SAR)."
+          }
+        ],
+        "como_usar": [
+          "Accede al menú de tableros o boletines mensuales para ubicar el último corte disponible.",
+          "Diferencia entre número de atenciones realizadas y número de casos nuevos únicos.",
+          "Cruza con las denuncias policiales por violencia familiar del SIDPOL para medir brecha de acceso a servicios."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (todos los CEM activos en el país). Publicación mensual y compendios anuales.",
+        "llaves_cruce": "UBIGEO, mes/año, tipo de violencia, grupo etario, vínculo con el agresor.",
+        "precauciones": [
+          "Los registros CEM capturan demanda atendida, no prevalencia total (para prevalencia usa ENDES).",
+          "La apertura de nuevos CEM o campañas de denuncia puede elevar temporalmente el número de casos registrados sin implicar mayor violencia real."
+        ]
+      }
+    },
+    {
+      "id": "datosabiertos_onsc",
+      "nombre": "Catálogo de Datos Abiertos — Seguridad Ciudadana (ONSC / SIDPOL)",
+      "institucion": "PCM / MININTER",
+      "ambito": "peru",
+      "categoria": "Microdatos y APIs",
+      "frecuencia": "Continua / Por corte",
+      "utilidad": "Colección filtrada de datasets descargables en CSV/XLSX bajo licencia abierta (ODC-BY) publicados por el Observatorio Nacional de Seguridad Ciudadana y el MININTER para análisis reproducible en R, Python o Power BI.",
+      "url": "https://catalogo.datosabiertos.gob.pe/dataset/?_tags_limit=0&groups=gobernabilidad&license_id=odc-by&tags=Observatorio+Nacional+de+Seguridad+Ciudadana",
+      "previewBase": "/assets/observatorios_previews/seguridad/datosabiertos_onsc",
+      "ficha_ref_id": "pcm_datos_abiertos",
+      "guia_leyenda": {
+        "que_es": "Vista filtrada del catálogo DKAN de la Plataforma Nacional de Datos Abiertos enfocada en conjuntos de datos etiquetados bajo Observatorio Nacional de Seguridad Ciudadana.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Tarjetas de datasets",
+            "descripcion": "Listados de archivos abiertos (denuncias SIDPOL, violencia familiar, ocurrencias, comisarías) con etiquetas de formato (CSV, XLSX, ZIP)."
+          },
+          {
+            "elemento": "Filtros laterales",
+            "descripcion": "Refinamiento por organización, formato de archivo, licencia y etiqueta temática."
+          },
+          {
+            "elemento": "Diccionario de datos y metadatos",
+            "descripcion": "Cada ficha incluye responsable, fecha de actualización y estructura de columnas."
+          }
+        ],
+        "como_usar": [
+          "Abre el dataset específico que necesites y descarga tanto el archivo CSV como su diccionario de variables.",
+          "Verifica la fecha de modificación antes de empalmar tablas de distintos años (p. ej., cambios en tipificación de delitos).",
+          "Si el catálogo retorna muchos registros, combina con la búsqueda por 'SIDPOL' o 'extorsión'."
+        ],
+        "cobertura_frecuencia": "Nacional; actualizaciones por cortes mensuales, trimestrales o anuales según entidad productora.",
+        "llaves_cruce": "UBIGEO, año/mes, modalidad delictiva, sexo/edad según dataset.",
+        "precauciones": [
+          "Revisa codificación de caracteres (UTF-8 vs. Latin-1) y separadores (; vs. ,) al cargar CSVs peruanos en Python/R.",
+          "No mezcles unidades de análisis: algunos datasets registran denuncias (hechos) y otros víctimas o personas detenidas."
+        ]
+      }
+    },
+    {
+      "id": "ojopublico_extorsiones",
+      "nombre": "OjoPúblico — Desborde de extorsiones, homicidios y policía precarizada",
+      "institucion": "OjoPúblico",
+      "ambito": "comunidad",
+      "categoria": "Economías ilícitas y extorsión",
+      "frecuencia": "Investigación especial",
+      "utilidad": "Reportaje de investigación con evidencia oficial que analiza la escalada de extorsiones y homicidios en el Perú, las brechas de capacidad policial y la expansión del crimen organizado urbano y regional.",
+      "url": "https://ojo-publico.com/5320/desborde-extorsiones-y-homicidios-una-policia-precarizada",
+      "previewBase": "/assets/observatorios_previews/seguridad/ojopublico_extorsiones",
+      "guia_leyenda": {
+        "que_es": "Investigación periodística de profundidad de OjoPúblico basada en registros oficiales, entrevistas técnicas y análisis de datos sobre el avance de la extorsión y el sicariato frente a la fragilidad operativa de la PNP.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Series de extorsiones y homicidios",
+            "descripcion": "Evolución interanual de denuncias e indicadores de violencia letal reportados por instituciones peruanas."
+          },
+          {
+            "elemento": "Diagnóstico de capacidad policial",
+            "descripcion": "Brechas de equipamiento, presupuesto, logística y dotación operativa en las regiones más golpeadas."
+          },
+          {
+            "elemento": "Contexto normativo y criminal",
+            "descripcion": "Revisión de reformas legales, respuesta estatal y patrones territoriales de bandas extorsivas."
+          }
+        ],
+        "como_usar": [
+          "Lee los hallazgos cuantitativos y contrasta cada serie con DATA-CRIM, ONSC y el tablero SIDPOL.",
+          "Identifica las regiones críticas señaladas para profundizar en el devengado municipal y policial del PP 0030.",
+          "Complementa con 'El Mapa de la Muerte' de Latina Noticias para el foco territorial en transporte público."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (Perú); publicación especial de referencia.",
+        "llaves_cruce": "Departamento/región, año, delito (extorsión/homicidio), indicador institucional PNP.",
+        "precauciones": [
+          "Verifica la fecha de publicación y actualiza las series con los cortes más recientes de SIDPOL y SINADEF.",
+          "Distingue entre denuncias de extorsión (alto subregistro) y atentados registrados por prensa o fiscalía."
+        ]
+      }
+    },
+    {
+      "id": "insight_crime_peru",
+      "nombre": "InSight Crime — Perfil Perú y Análisis de Crimen Organizado",
+      "institucion": "InSight Crime",
+      "ambito": "regional",
+      "categoria": "Crimen organizado",
+      "frecuencia": "Semanal / Continua",
+      "utilidad": "Centro de investigación especializado en crimen organizado en América Latina. Su archivo Perú ofrece perfiles de organizaciones criminales, análisis de narcotráfico, minería ilegal, tráfico de armas, extorsión urbana y mutación de redes transnacionales.",
+      "url": "https://insightcrime.org/peru-organized-crime-news/",
+      "previewBase": "/assets/observatorios_previews/seguridad/insight_crime_peru",
+      "guia_leyenda": {
+        "que_es": "Plataforma regional de periodismo investigativo y análisis criminológico enfocada en dinámicas del crimen organizado, economías ilícitas y respuestas estatales en las Américas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Flujo de investigaciones y noticias Perú",
+            "descripcion": "Análisis en profundidad sobre cocaína, VRAEM, minería ilegal, Pataz, Tren de Aragua y reformas penales."
+          },
+          {
+            "elemento": "Perfiles de grupos y actores",
+            "descripcion": "Fichas de antecedentes, alianzas, rutas y fuentes de financiamiento de estructuras criminales."
+          },
+          {
+            "elemento": "Balances anuales de homicidios LatAm",
+            "descripcion": "Reportes comparativos regionales publicados cada año para contextualizar la violencia en Perú."
+          }
+        ],
+        "como_usar": [
+          "Usa la sección Perú para contextualizar hipótesis sobre desplazamiento de bandas y evolución de economías ilícitas.",
+          "Revisa los balances anuales de homicidios para contrastar definiciones entre países vecinos.",
+          "Alterna idioma (inglés/español) según la publicación."
+        ],
+        "cobertura_frecuencia": "América Latina y el Caribe; cobertura semanal y estudios anuales.",
+        "llaves_cruce": "Fecha, región/país, tipo de economía ilícita, organización criminal.",
+        "precauciones": [
+          "Fuente analítica y periodística de segundo piso; verifica datos cuantitativos puntuales contra sus fuentes oficiales citadas.",
+          "Evita atribuir dinámicas transnacionales sin contrastar con evidencia fiscal local."
+        ]
+      }
+    },
+    {
+      "id": "world_prison_brief_peru",
+      "nombre": "World Prison Brief — Ficha Perú (Población y Hacinamiento)",
+      "institucion": "ICPR / Birkbeck, Univ. of London",
+      "ambito": "global",
+      "categoria": "Sistema penitenciario",
+      "frecuencia": "Periódica",
+      "utilidad": "Base comparativa global del sistema penitenciario. La ficha Perú resume población recluida, tasa por 100 000 hab., porcentaje de prisión preventiva, mujeres/extranjeros privados de libertad y tasa de ocupación respecto de la capacidad oficial.",
+      "url": "https://www.prisonstudies.org/country/peru",
+      "previewBase": "/assets/observatorios_previews/seguridad/world_prison_brief_peru",
+      "guia_leyenda": {
+        "que_es": "Observatorio académico internacional que estandariza datos penitenciarios de más de 220 jurisdicciones para comparar tasas de encarcelamiento y hacinamiento a escala mundial.",
+        "leyenda_secciones": [
+          {
+            "elemento": "World Prison Brief Data",
+            "descripcion": "Tabla resumen con población total, tasa por 100k hab., prisión preventiva (%), mujeres (%), extranjeros (%) y ocupación (%)."
+          },
+          {
+            "elemento": "Series históricas de encarcelamiento",
+            "descripcion": "Evolución desde el año 2000 hasta el último corte oficial incorporado."
+          },
+          {
+            "elemento": "Metadata y fuente",
+            "descripcion": "Identifica la autoridad nacional reportante (INPE) y fecha exacta del corte."
+          }
+        ],
+        "como_usar": [
+          "Usa la ficha Perú para benchmarking internacional rápido de hacinamiento y uso de prisión preventiva.",
+          "Haz clic en los rankings globales para comparar al Perú frente a Sudamérica o el promedio OCDE.",
+          "Para detalle por penal o delito específico, vuelve siempre al SIEP (INPE)."
+        ],
+        "cobertura_frecuencia": "223 países/territorios. Actualización periódica conforme el INPE publica nuevos cortes.",
+        "llaves_cruce": "País (Peru), año, tasa de encarcelamiento, % ocupación oficial.",
+        "precauciones": [
+          "La fecha del último corte suele tener varios meses de rezago respecto al boletín mensual del INPE.",
+          "Las definiciones de 'capacidad oficial de albergue' varían entre países al comparar hacinamiento."
+        ]
+      }
+    },
+    {
+      "id": "wjp_rule_of_law_peru",
+      "nombre": "WJP Rule of Law Index 2025 — Perfil Perú",
+      "institucion": "World Justice Project",
+      "ambito": "global",
+      "categoria": "Estado de derecho",
+      "frecuencia": "Anual",
+      "utilidad": "Desglose interactivo de los 8 factores del Estado de derecho para Perú —incluyendo Orden y Seguridad (Factor 5), Justicia Penal (Factor 8) y Ausencia de Corrupción (Factor 2)— basado en encuestas a hogares y expertos.",
+      "url": "https://worldjusticeproject.org/rule-of-law-index/country/2025/Peru",
+      "previewBase": "/assets/observatorios_previews/seguridad/wjp_rule_of_law_peru",
+      "guia_leyenda": {
+        "que_es": "Índice internacional de referencia que mide la vigencia efectiva del Estado de derecho en más de 140 países y jurisdicciones en una escala de 0 (más débil) a 1 (más fuerte).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Puntaje y ranking global/regional",
+            "descripcion": "Posición general de Perú frente al mundo, América Latina y países de ingreso similar."
+          },
+          {
+            "elemento": "Radar de 8 factores",
+            "descripcion": "Desempeño específico en Orden y Seguridad, Justicia Penal, Ausencia de Corrupción, Límites al Poder y Derechos Fundamentales."
+          },
+          {
+            "elemento": "Subfactores de Justicia Penal",
+            "descripcion": "Evalúa eficacia de investigación policial, celeridad penal, sistema penitenciario, imparcialidad y ausencia de corrupción en justicia."
+          }
+        ],
+        "como_usar": [
+          "Despliega el Factor 5 (Order and Security) y el Factor 8 (Criminal Justice) para analizar la cadena policial-fiscal-judicial.",
+          "Contrasta la evolución interanual del perfil para identificar deterioros estructurales.",
+          "Descarga el informe global si requieres la tabla de subfactores de toda América Latina."
+        ],
+        "cobertura_frecuencia": "Cobertura global (140+ países); actualización anual.",
+        "llaves_cruce": "País (Peru), año, factor (1–8), subfactor.",
+        "precauciones": [
+          "Combina encuestas poblacionales urbanas con cuestionarios a especialistas legales; no mide frecuencia absoluta de delitos.",
+          "Los puntajes son comparativos y requieren leer las notas técnicas de diseño muestral."
+        ]
+      }
+    },
+    {
+      "id": "owid_homicides",
+      "nombre": "Our World in Data — Homicides & Violence Explorer",
+      "institucion": "Our World in Data (fuentes UNODC / OMS)",
+      "ambito": "global",
+      "categoria": "Homicidios comparados",
+      "frecuencia": "Anual",
+      "utilidad": "Gráficos interactivos y descarga abierta de series de largo plazo sobre homicidios intencionales, diferencias metodológicas entre registros policiales y certificados de salud, y factores demográficos de la violencia letal.",
+      "url": "https://ourworldindata.org/homicides",
+      "previewBase": "/assets/observatorios_previews/seguridad/owid_homicides",
+      "guia_leyenda": {
+        "que_es": "Página de síntesis empírica y visualización abierta que explica cómo se miden los homicidios en el mundo e incluye gráficos reproducibles descargables en CSV y SVG/PNG.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Gráficos interactivos incrustados",
+            "descripcion": "Mapas, series lineales y comparativos entre tasas de homicidio por 100 000 habitantes."
+          },
+          {
+            "elemento": "Botón Download / Data",
+            "descripcion": "Exportación directa del subconjunto exacto de datos en CSV con trazabilidad de fuente original."
+          },
+          {
+            "elemento": "Notas metodológicas",
+            "descripcion": "Comparación explícita entre fuentes de justicia penal (UNODC) y registros vitales (OMS / IHME)."
+          }
+        ],
+        "como_usar": [
+          "Usa 'Add country' en cualquier gráfico para superponer Perú con Colombia, Ecuador, Chile y México.",
+          "Lee la sección sobre diferencias entre fuentes policiales y de salud para fundamentar tu análisis SINADEF vs. SIDPOL.",
+          "Descarga el archivo CSV para reproducir visualizaciones propias en clase o informes."
+        ],
+        "cobertura_frecuencia": "Global, series históricas de largo plazo; sincronización anual con UNODC/OMS.",
+        "llaves_cruce": "Código ISO3 (PER), año, fuente (UNODC / OMS).",
+        "precauciones": [
+          "Casi siempre presenta un rezago de 1 a 2 años respecto a datos preliminares nacionales.",
+          "Revisa siempre qué definición de homicidio utiliza cada gráfico antes de citar una cifra puntual."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_pnmsc_2030",
+      "titulo": "Política Nacional Multisectorial de Seguridad Ciudadana al 2030 (PNMSC 2030)",
+      "institucion": "MININTER",
+      "tipo": "Política Nacional",
+      "anio": 2022,
+      "norma_o_codigo": "D.S. N° 006-2022-IN",
+      "descripcion": "Documento rector del SINASEC que fija el diagnóstico nacional, 5 Objetivos Prioritarios, lineamientos y metas de reducción de la victimización delictiva al año 2030.",
+      "url": "https://www.gob.pe/institucion/mininter/informes-publicaciones/3150919-politica-nacional-multisectorial-de-seguridad-ciudadana-al-2030"
+    },
+    {
+      "id": "doc_eval_pnmsc_2030",
+      "titulo": "Informe de Evaluación de la Política Nacional Multisectorial de Seguridad Ciudadana al 2030",
+      "institucion": "MININTER",
+      "tipo": "Evaluación de política",
+      "anio": 2025,
+      "norma_o_codigo": "Evaluación PNMSC",
+      "descripcion": "Evaluación oficial del avance de indicadores, servicios intersectoriales y brechas de implementación de la PNMSC al 2030 en los tres niveles de gobierno.",
+      "url": "https://www.gob.pe/institucion/mininter/informes-publicaciones/6870638-informe-de-evaluacion-de-la-politica-nacional-multisectorial-de-seguridad-ciudadana-al-2030"
+    },
+    {
+      "id": "doc_inei_anuario_2025",
+      "titulo": "Perú: Anuario Estadístico de la Criminalidad y Seguridad Ciudadana 2025",
+      "institucion": "INEI",
+      "tipo": "Anuario estadístico",
+      "anio": 2026,
+      "norma_o_codigo": "Anuario INEI 2025",
+      "descripcion": "Compendio oficial interinstitucional con cifras consolidadas de victimización, denuncias policiales, homicidios, violencia familiar, carga judicial y población penitenciaria.",
+      "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8960234-peru-anuario-estadistico-de-la-criminalidad-y-seguridad-ciudadana-2025"
+    },
+    {
+      "id": "doc_mpfn_transporte_2026",
+      "titulo": "Boletín Estadístico: Atentados en el Transporte Público (Agosto 2024 – Mayo 2026)",
+      "institucion": "Ministerio Público — Observatorio de Criminalidad",
+      "tipo": "Boletín criminológico",
+      "anio": 2026,
+      "norma_o_codigo": "MPFN-OC",
+      "descripcion": "Estudio oficial que cuantifica los atentados vinculados a extorsión contra el transporte público en Lima Metropolitana y Callao, caracterizando víctimas (conductores, cobradores, pasajeros), distritos y modus operandi.",
+      "url": "https://www.gob.pe/institucion/mpfn/informes-publicaciones/8295667-boletin-estadistico-atentados-en-el-transporte-publico-agosto-2024-mayo-2026"
+    },
+    {
+      "id": "doc_mininter_sidpol_base",
+      "titulo": "Base de Datos del SIDPOL (Corte Oficial MININTER)",
+      "institucion": "MININTER — ONSC",
+      "tipo": "Base de datos oficial",
+      "anio": 2025,
+      "norma_o_codigo": "SIDPOL-ONSC",
+      "descripcion": "Publicación oficial de la base agregada de denuncias registradas en el Sistema de Denuncias Policiales (SIDPOL) a nivel nacional, base primaria para análisis de delitos patrimoniales, extorsión y homicidios.",
+      "url": "https://www.gob.pe/institucion/mininter/informes-publicaciones/7304416-base-de-datos-del-sidpol-a-setiembre-del-2025"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "seg_impact_pp0030",
+      "institucion": "MINISTERIO DE ECONOMÍA Y FINANZAS (MEF)",
+      "eje": "PRESUPUESTO • PP 0030",
+      "titulo": "MEF — Consulta Amigable y Programa Presupuestal 0030 (Reducción de Delitos y Faltas)",
+      "descripcion": "Monitorea el PIA, PIM, Certificado y Devengado del PP 0030 en gobiernos nacional (MININTER/PNP), regionales y municipalidades: patrullaje integrado, serenazgo, mantenimiento de comisarías, videovigilancia e incentivos IP-PNP.",
+      "indicadores": [
+        "PP 0030 Seguridad",
+        "Patrullaje por sector",
+        "Devengado municipal (%)",
+        "Inversión en comisarías"
+      ],
+      "url": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable",
+      "btn_label": "Abrir Consulta Amigable MEF ↗",
+      "ficha_ref_id": "mef_consulta_amigable"
+    },
+    {
+      "id": "seg_impact_enapres",
+      "institucion": "INEI — PORTAL DE MICRODATOS",
+      "eje": "VICTIMIZACIÓN • ENAPRES",
+      "titulo": "INEI — Microdatos ENAPRES (Victimización, Percepción e Institucionalidad)",
+      "descripcion": "Descarga los módulos anuales y semestrales de Seguridad Ciudadana (ENAPRES) para estimar victimización real, tasa de denuncia (cifra negra), percepción de inseguridad y confianza en PNP, serenazgo y justicia penal.",
+      "indicadores": [
+        "Tasa de victimización",
+        "Cifra negra (%)",
+        "Percepción de inseguridad",
+        "Confianza PNP"
+      ],
+      "url": "https://proyectos.inei.gob.pe/microdatos/",
+      "btn_label": "Abrir Microdatos INEI ↗",
+      "ficha_ref_id": "inei_microdatos_enaho_endes"
+    },
+    {
+      "id": "seg_impact_control",
+      "institucion": "CONTRALORÍA GENERAL DE LA REPÚBLICA",
+      "eje": "CONTROL GUBERNAMENTAL • CONTRATACIONES",
+      "titulo": "Contraloría General — Fiscalización de Compras Policiales, Patrulleros y Videovigilancia",
+      "descripcion": "Revisa informes de control concurrente, específico y posterior sobre adquisición de patrulleros, cámaras de seguridad municipal, obras de comisarías y penales, y contrataciones directas en declaratorias de emergencia.",
+      "indicadores": [
+        "Control concurrente",
+        "Compras en emergencia",
+        "Cámaras y patrulleros",
+        "Alertas de riesgo"
+      ],
+      "url": "https://www.gob.pe/contraloria",
+      "btn_label": "Abrir Portal Contraloría ↗",
+      "ficha_ref_id": "contraloria_control"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "pn_seguridad_ciudadana_2030"
+    ],
+    "lope_ids": [
+      "apunte_001",
+      "apunte_005",
+      "apunte_011"
+    ],
+    "ficha_ids": [
+      "inei_microdatos_enaho_endes",
+      "mef_consulta_amigable"
+    ],
+    "norma_entidades": [
+      "INTERIOR",
+      "INSTITUTO NACIONAL PENITENCIARIO",
+      "DEFENSA",
+      "SUPERINTENDENCIA NACIONAL DE MIGRACIONES"
+    ],
+    "radar_keywords": [
+      "seguridad ciudadana",
+      "criminalidad",
+      "crimen organizado",
+      "extorsión",
+      "extorsion",
+      "sicariato",
+      "homicidio",
+      "estado de emergencia",
+      "policía nacional",
+      "policia nacional",
+      "pnp",
+      "inpe",
+      "penitenciario",
+      "hacinamiento",
+      "devida",
+      "drogas",
+      "sucamec",
+      "armas",
+      "trata de personas",
+      "lavado de activos",
+      "migraciones",
+      "minería ilegal",
+      "mineria ilegal",
+      "pp 0030",
+      "0030",
+      "sinasec"
+    ]
+  }
+}

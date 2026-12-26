@@ -1,3 +1,26 @@
+import type {
+  ObservatorioCatalogo,
+  ObservatoriosTopPapersPayload,
+} from "./observatorio";
+
+export type {
+  ObservatorioCatalogo,
+  ObservatorioDocumentoGestion,
+  ObservatorioEnsayoDestacado,
+  ObservatorioGuiaLeyenda,
+  ObservatorioHerramienta,
+  ObservatorioImpactCard,
+  ObservatorioLeyendaSeccion,
+  ObservatorioPilarAnalitico,
+  ObservatorioProyectoComunidad,
+  ObservatorioReferenciasApocuna,
+  ObservatorioSlug,
+  ObservatorioToolModalItem,
+  ObservatorioTopPaper,
+  ObservatorioVisor,
+  ObservatoriosTopPapersPayload,
+} from "./observatorio";
+
 export interface PoliticaRelacionada {
   id: string;
   tipo_alineacion?: string;
@@ -274,6 +297,7 @@ export interface ApocunaBundle {
       impact_cards: FenImpactCard[];
       master_tools: FenTool[];
     };
+    observatorios?: ObservatorioCatalogo[];
     revistas_gestion: {
       revistas: RevistaItem[];
       memorias_congresos: MemoriaCongreso[];
@@ -291,6 +315,7 @@ export interface ApocunaBundle {
     polity_alertas: FeedItem[];
     academico: FeedItem[];
     eventos_alertas: FeedItem[];
+    observatorios_top_papers?: ObservatoriosTopPapersPayload;
   };
   notas: NotaEnsayo[];
   _source?: "firestore" | "snapshot";

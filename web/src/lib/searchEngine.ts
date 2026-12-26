@@ -5,9 +5,9 @@ export type SearchModuleFilter =
   | "todos"
   | "normas"
   | "datos"
+  | "observatorios"
   | "biblioteca"
-  | "escuela"
-  | "fen";
+  | "escuela";
 
 export function getSearchModuleGroup(moduleName: string): SearchModuleFilter | "otros" {
   const m = normalizeText(moduleName);
@@ -15,14 +15,14 @@ export function getSearchModuleGroup(moduleName: string): SearchModuleFilter | "
   if (m.includes("datos") || m.includes("ficha") || m.includes("ceplan") || m.includes("politica")) {
     return "datos";
   }
+  if (m.includes("observatorio") || m.includes("nino") || m.includes("fen")) {
+    return "observatorios";
+  }
   if (m.includes("biblioteca") || m.includes("revista") || m.includes("congreso")) {
     return "biblioteca";
   }
   if (m.includes("escuela") || m.includes("lope") || m.includes("beca")) {
     return "escuela";
-  }
-  if (m.includes("nino") || m.includes("fen")) {
-    return "fen";
   }
   return "otros";
 }
@@ -248,6 +248,177 @@ export const PERU_ACRONYMS: AcronymEntry[] = [
       "Polity refiere a la arquitectura e instituciones del Estado; Policy a las políticas públicas sectoriales e intervenciones.",
     ruta: "/normas",
     keywords: ["normas", "el peruano", "gestion publica", "politicas publicas", "ley", "decreto"],
+  },
+  // Siglas oficiales — Seguridad Ciudadana
+  {
+    sigla: "ENAPRES",
+    nombre: "Encuesta Nacional de Programas Presupuestales (INEI)",
+    definicion:
+      "Mide victimización, percepción de inseguridad, denuncias y desempeño de programas presupuestales como PP 0030.",
+    ruta: "/observatorio/seguridad",
+    keywords: ["seguridad", "victimizacion", "delitos", "pp 0030", "inei", "inseguridad"],
+  },
+  {
+    sigla: "DATA-CRIM",
+    nombre: "Sistema Integrado de Estadísticas de la Criminalidad y Seguridad Ciudadana (INEI)",
+    definicion:
+      "Plataforma georreferenciada oficial del INEI que consolida denuncias policiales, homicidios y victimización.",
+    ruta: "/observatorio/seguridad",
+    keywords: ["datacrim", "criminalidad", "homicidios", "denuncias", "seguridad", "inei"],
+  },
+  {
+    sigla: "SIDPOL",
+    nombre: "Sistema de Denuncias Policiales (PNP / MININTER)",
+    definicion:
+      "Registro administrativo de denuncias por delitos y faltas en comisarías a nivel nacional.",
+    ruta: "/observatorio/seguridad",
+    keywords: ["mininter", "policia", "pnp", "denuncias", "extorsion", "delitos", "seguridad"],
+  },
+  {
+    sigla: "INPE",
+    nombre: "Instituto Nacional Penitenciario",
+    definicion:
+      "Estadísticas de población penitenciaria, hacinamiento, delitos de ingreso y establecimientos penales del Perú.",
+    ruta: "/observatorio/seguridad",
+    keywords: ["penales", "carceles", "poblacion penitenciaria", "seguridad", "orden interno"],
+  },
+  {
+    sigla: "MININTER",
+    nombre: "Ministerio del Interior — Observatorio Nacional de Seguridad Ciudadana",
+    definicion:
+      "Ente rector de orden interno, Policía Nacional y Política Nacional Multisectorial de Seguridad Ciudadana al 2030.",
+    ruta: "/observatorio/seguridad",
+    keywords: ["seguridad ciudadana", "orden interno", "pnp", "sidpol", "pnmsc", "pp 0030"],
+  },
+  {
+    sigla: "DEVIDA",
+    nombre: "Comisión Nacional para el Desarrollo y Vida sin Drogas (OPD)",
+    definicion:
+      "Observatorio Peruano de Drogas: monitoreo de cultivos ilícitos, narcotráfico y políticas de desarrollo alternativo.",
+    ruta: "/observatorio/seguridad",
+    keywords: ["drogas", "narcotrafico", "cultivos", "seguridad", "crimen organizado"],
+  },
+  // Siglas oficiales — Salud Pública y Sanidad
+  {
+    sigla: "SUSALUD",
+    nombre: "Superintendencia Nacional de Salud (RENIPRESS)",
+    definicion:
+      "Registro Nacional de IPRESS, disponibilidad de camas, reclamos de usuarios y supervisión de aseguradoras de salud.",
+    ruta: "/observatorio/salud",
+    keywords: ["renipress", "ipress", "hospitales", "clinicas", "salud", "aseguramiento"],
+  },
+  {
+    sigla: "DIGEMID",
+    nombre: "Dirección General de Medicamentos, Insumos y Drogas (MINSA)",
+    definicion:
+      "Observatorio Peruano de Productos Farmacéuticos para comparar precios, disponibilidad y stock de medicamentos.",
+    ruta: "/observatorio/salud",
+    keywords: ["medicamentos", "farmacias", "precios", "stock", "minsa", "salud"],
+  },
+  {
+    sigla: "INS",
+    nombre: "Instituto Nacional de Salud",
+    definicion:
+      "Investigación en salud pública, vigilancia laboratorial, evaluación de tecnologías sanitarias y nutrición (CENAN).",
+    ruta: "/observatorio/salud",
+    keywords: ["laboratorio", "vigilancia", "cenan", "salud publica", "minsa"],
+  },
+  {
+    sigla: "SENASA",
+    nombre: "Servicio Nacional de Sanidad Agraria",
+    definicion:
+      "Autoridad nacional en sanidad vegetal, sanidad animal e inocuidad agroalimentaria del Perú.",
+    ruta: "/observatorio/salud",
+    keywords: ["sanidad", "inocuidad", "agropecuario", "alimentos", "plagas", "midagri"],
+  },
+  {
+    sigla: "SANIPES",
+    nombre: "Autoridad Nacional de Sanidad e Inocuidad en Pesca y Acuicultura",
+    definicion:
+      "Supervisión sanitaria e inocuidad de recursos hidrobiológicos, pesca y acuicultura en el Perú.",
+    ruta: "/observatorio/salud",
+    keywords: ["sanidad", "pesca", "acuicultura", "inocuidad", "alimentos", "produce"],
+  },
+  {
+    sigla: "OPS",
+    nombre: "Organización Panamericana de la Salud (PAHO / PLISA)",
+    definicion:
+      "Plataforma de Información en Salud para las Américas con indicadores comparados de mortalidad, vacunación y sistemas sanitarios.",
+    ruta: "/observatorio/salud",
+    keywords: ["paho", "plisa", "salud publica", "america latina", "epidemiologia"],
+  },
+  {
+    sigla: "OMS",
+    nombre: "Organización Mundial de la Salud (WHO Data / GHO)",
+    definicion:
+      "Global Health Observatory: estadísticas sanitarias globales, carga de enfermedad y metas ODS de salud.",
+    ruta: "/observatorio/salud",
+    keywords: ["who", "gho", "salud global", "epidemiologia", "vacunacion"],
+  },
+  // Siglas oficiales — Conflictividad, Infraestructura y Macro
+  {
+    sigla: "OEFA",
+    nombre: "Organismo de Evaluación y Fiscalización Ambiental",
+    definicion:
+      "Portal Interactivo de Fiscalización Ambiental (PIFA), emergencias ambientales, sanciones y seguimiento de pasivos.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["fiscalizacion ambiental", "mineria", "emergencias ambientales", "conflictos", "minam"],
+  },
+  {
+    sigla: "SENACE",
+    nombre: "Servicio Nacional de Certificación Ambiental para las Inversiones Sostenibles",
+    definicion:
+      "Evaluación de Estudios de Impacto Ambiental detallados (EIA-d) y participación ciudadana en grandes proyectos.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["eia", "certificacion ambiental", "proyectos", "infraestructura", "conflictividad"],
+  },
+  {
+    sigla: "GEOCATMIN",
+    nombre: "Sistema Geológico y Catastral Minero (INGEMMET)",
+    definicion:
+      "Geoportal oficial de concesiones mineras, derechos mineros, superposición territorial y geología del Perú.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["ingemmet", "catastro minero", "concesiones", "mineria", "territorio", "conflictividad"],
+  },
+  {
+    sigla: "PNISC",
+    nombre: "Plan Nacional de Infraestructura Sostenible para la Competitividad (MEF)",
+    definicion:
+      "Cartera priorizada de grandes proyectos de transporte, energía, agua y conectividad para anticipar zonas calientes territoriales.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["infraestructura", "mef", "proyectos", "corredores", "zonas calientes", "conflictividad"],
+  },
+  {
+    sigla: "MMM",
+    nombre: "Marco Macroeconómico Multianual (MEF)",
+    definicion:
+      "Proyecciones oficiales de PBI, precios de commodities, reglas fiscales y transferencias de canon/regalías por 4 años.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["macroeconomia", "mef", "commodities", "canon", "regalias", "zonas calientes"],
+  },
+  {
+    sigla: "PROINVERSION",
+    nombre: "Agencia de Promoción de la Inversión Privada",
+    definicion:
+      "Cartera de Asociaciones Público-Privadas (APP), Proyectos en Activos y Obras por Impuestos (OxI) en el Perú.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["app", "oxi", "infraestructura", "inversion privada", "concesiones", "conflictividad"],
+  },
+  {
+    sigla: "EJATLAS",
+    nombre: "Global Atlas of Environmental Justice",
+    definicion:
+      "Mapa global colaborativo que documenta conflictos socioambientales, extractivos e infraestructura en Perú y el mundo.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["conflictos socioambientales", "justicia ambiental", "mineria", "extractivismo"],
+  },
+  {
+    sigla: "EITI",
+    nombre: "Extractive Industries Transparency Initiative (EITI Perú)",
+    definicion:
+      "Estándar internacional de transparencia de pagos, canon, regalías y rentas mineras e hidrocarburíferas.",
+    ruta: "/observatorio/conflictividad",
+    keywords: ["extractivas", "transparencia", "canon", "regalias", "mineria", "hidrocarburos"],
   },
 ];
 
@@ -875,6 +1046,169 @@ export const SEMANTIC_CLUSTERS: SemanticCluster[] = [
       "iep",
       "grade",
       "pnud",
+    ],
+  },
+  {
+    id: "seguridad_ciudadana",
+    label: "Seguridad ciudadana, criminalidad y orden interno",
+    triggers: [
+      "seguridad",
+      "seguridad ciudadana",
+      "inseguridad",
+      "criminalidad",
+      "crimen organizado",
+      "delito",
+      "delitos",
+      "extorsion",
+      "sicariato",
+      "homicidio",
+      "homicidios",
+      "choferes",
+      "transporte publico",
+      "enapres",
+      "data-crim",
+      "datacrim",
+      "sidpol",
+      "inpe",
+      "penales",
+      "carceles",
+      "mininter",
+      "devida",
+      "narcotrafico",
+      "pp 0030",
+      "policia",
+      "pnp",
+      "unodc",
+    ],
+    terms: [
+      "seguridad",
+      "seguridad ciudadana",
+      "enapres",
+      "data-crim",
+      "datacrim",
+      "sidpol",
+      "inpe",
+      "mininter",
+      "devida",
+      "pp 0030",
+      "victimizacion",
+      "extorsion",
+      "sicariato",
+      "homicidios",
+      "criminalidad",
+      "crimen organizado",
+      "unodc",
+      "insight crime",
+      "igarape",
+      "orden interno",
+      "policia",
+    ],
+  },
+  {
+    id: "salud_sanidad_observatorio",
+    label: "Sistemas de salud, medicamentos y sanidad (SUSALUD, DIGEMID, SENASA)",
+    triggers: [
+      "susalud",
+      "renipress",
+      "ipress",
+      "digemid",
+      "medicamento",
+      "medicamentos",
+      "farmacia",
+      "ins",
+      "ietsi",
+      "essalud",
+      "senasa",
+      "sanipes",
+      "sanidad",
+      "inocuidad",
+      "ops",
+      "paho",
+      "plisa",
+      "oms",
+      "who",
+      "gho",
+      "ihme",
+      "salud publica",
+    ],
+    terms: [
+      "susalud",
+      "renipress",
+      "digemid",
+      "medicamentos",
+      "ins",
+      "essalud",
+      "senasa",
+      "sanipes",
+      "sanidad",
+      "inocuidad",
+      "ops",
+      "paho",
+      "oms",
+      "who",
+      "ihme",
+      "salud publica",
+      "minsa",
+      "reunis",
+      "cdc",
+      "epidemiologia",
+      "dengue",
+    ],
+  },
+  {
+    id: "conflictividad_infraestructura_macro",
+    label: "Conflictividad socioambiental, infraestructura y marco macroeconómico",
+    triggers: [
+      "oefa",
+      "senace",
+      "eia",
+      "geocatmin",
+      "ingemmet",
+      "pnisc",
+      "mmm",
+      "marco macroeconomico",
+      "proinversion",
+      "app",
+      "oxi",
+      "ejatlas",
+      "eiti",
+      "zonas calientes",
+      "conflictividad",
+      "conflictos socioambientales",
+      "mineria",
+      "minero",
+      "extractivas",
+      "corredor minero",
+      "commodities",
+      "regalias",
+      "consulta previa",
+      "deforestacion",
+      "maap",
+      "ocm",
+    ],
+    terms: [
+      "oefa",
+      "senace",
+      "geocatmin",
+      "ingemmet",
+      "pnisc",
+      "mmm",
+      "proinversion",
+      "ejatlas",
+      "eiti",
+      "conflictividad",
+      "conflictos",
+      "infraestructura",
+      "marco macroeconomico",
+      "zonas calientes",
+      "mineria",
+      "canon",
+      "regalias",
+      "defensoria",
+      "global forest watch",
+      "acled",
+      "maap",
+      "cooperaccion",
     ],
   },
 ];
@@ -1534,8 +1868,8 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
     pushHit(
       {
         id: `fen_${tool.id}`,
-        module: "Monitoreo El Niño",
-        badge: tool.categoria.toUpperCase(),
+        module: "Observatorios",
+        badge: `FEN · ${tool.categoria.toUpperCase()}`,
         title: tool.nombre,
         subtitle: `${tool.institucion} · ${tool.utilidad.slice(0, 100)}`,
         to: ficha ? `/ficha/${ficha.id}` : "/fen?tab=catalogo",
@@ -1552,7 +1886,7 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
     pushHit(
       {
         id: `fen_card_${card.id}`,
-        module: "Monitoreo El Niño",
+        module: "Observatorios",
         badge: `FEN · ${card.eje.toUpperCase()}`,
         title: card.titulo,
         subtitle: `${card.institucion} · ${card.descripcion.slice(0, 100)}`,
@@ -1562,6 +1896,114 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
       `${card.titulo} ${card.institucion} ${card.eje}`,
       `${card.descripcion} ${(card.indicadores || []).join(" ")}`
     );
+  }
+
+  // 8B. Observatorios Temáticos (Seguridad, Salud, Conflictividad y futuros) + Top 5 Papers
+  for (const obs of bundle.catalog.observatorios || []) {
+    const obsPath = obs.slug === "fen" ? "/fen" : `/observatorio/${obs.slug}`;
+    pushHit(
+      {
+        id: `obs_hub_${obs.slug}`,
+        module: "Observatorios",
+        badge: obs.nombre_corto.toUpperCase(),
+        title: obs.nombre,
+        subtitle: obs.subtitulo,
+        to: obsPath,
+      },
+      `${obs.nombre} ${obs.nombre_corto} ${obs.pilar_analitico?.titulo || ""}`,
+      `${obs.subtitulo} ${obs.enfoque_experto || ""} ${obs.pilar_analitico?.resumen || ""} ${(obs.referencias_apocuna?.radar_keywords || []).join(" ")}`,
+      4
+    );
+
+    for (const visor of obs.visores_principales || []) {
+      pushHit(
+        {
+          id: `obs_vis_${obs.slug}_${visor.id}`,
+          module: "Observatorios",
+          badge: `${obs.nombre_corto.toUpperCase()} · VISOR`,
+          title: visor.titulo,
+          subtitle: `${visor.entidad} · ${visor.descripcion.slice(0, 105)}`,
+          to: `${obsPath}?tab=visores`,
+          externalUrl: visor.url,
+        },
+        `${visor.titulo} ${visor.entidad} ${obs.nombre_corto}`,
+        `${visor.descripcion} ${(visor.metricas || []).join(" ")} ${visor.guia_leyenda?.que_es || ""}`,
+        2
+      );
+    }
+
+    for (const proj of obs.proyectos_comunidad || []) {
+      const autor = proj.autor_colectivo || proj.organizacion || proj.entidad || "Comunidad Perú";
+      pushHit(
+        {
+          id: `obs_com_${obs.slug}_${proj.id}`,
+          module: "Observatorios",
+          badge: "COMUNIDAD PERÚ",
+          title: proj.titulo,
+          subtitle: `${autor} · ${proj.descripcion.slice(0, 105)}`,
+          to: `${obsPath}?tab=visores`,
+          externalUrl: proj.url,
+        },
+        `${proj.titulo} ${autor} ${obs.nombre_corto} comunidad peru`,
+        `${proj.descripcion} ${(proj.metricas || []).join(" ")} ${proj.guia_leyenda?.que_es || ""}`,
+        2
+      );
+    }
+
+    for (const tool of obs.caja_herramientas || []) {
+      pushHit(
+        {
+          id: `obs_tool_${obs.slug}_${tool.id}`,
+          module: "Observatorios",
+          badge: tool.categoria.toUpperCase(),
+          title: tool.nombre,
+          subtitle: `${tool.institucion} · ${tool.utilidad.slice(0, 100)}`,
+          to: `${obsPath}?tab=herramientas`,
+          externalUrl: tool.url,
+        },
+        `${tool.nombre} ${tool.institucion} ${tool.categoria} ${obs.nombre_corto}`,
+        `${tool.utilidad} ${tool.guia_leyenda?.que_es || ""} ${tool.guia_leyenda?.llaves_cruce || ""}`,
+        1
+      );
+    }
+
+    for (const doc of obs.documentos_gestion || []) {
+      pushHit(
+        {
+          id: `obs_doc_${obs.slug}_${doc.id}`,
+          module: "Observatorios",
+          badge: (doc.tipo || "GESTIÓN").toUpperCase(),
+          title: doc.titulo,
+          subtitle: `${doc.institucion}${doc.anio ? ` (${doc.anio})` : ""} · ${(doc.descripcion || doc.resumen || "").slice(0, 95)}`,
+          to: `${obsPath}?tab=herramientas`,
+          externalUrl: doc.url,
+        },
+        `${doc.titulo} ${doc.institucion} ${doc.norma_o_codigo || ""} ${obs.nombre_corto}`,
+        `${doc.descripcion || doc.resumen || ""} ${doc.tipo || ""}`,
+        1
+      );
+    }
+  }
+
+  const topPapersByObs = bundle.live_feeds.observatorios_top_papers?.observatorios || {};
+  for (const [obsSlug, papers] of Object.entries(topPapersByObs)) {
+    const targetPath = obsSlug === "fen" ? "/fen?tab=radar" : `/observatorio/${obsSlug}?tab=radar`;
+    for (const paper of papers || []) {
+      pushHit(
+        {
+          id: `obs_paper_${obsSlug}_${paper.id}`,
+          module: "Observatorios",
+          badge: `TOP PAPER · ${obsSlug.toUpperCase()}`,
+          title: paper.titulo,
+          subtitle: `${paper.revista || "Revista científica"} (${paper.anio || ""})${typeof paper.cited_by_count === "number" ? ` · ${paper.cited_by_count} citas` : ""}`,
+          to: targetPath,
+          externalUrl: paper.url,
+        },
+        `${paper.titulo} ${paper.revista || ""} ${paper.tema_disciplina || ""} ${obsSlug}`,
+        `${paper.resumen || ""} ${paper.autores || ""}`,
+        1
+      );
+    }
   }
 
   // 9. Notas, Revistas, Papers, Memorias y Congresos

@@ -1,0 +1,73 @@
+name: Actualizar Top 5 Papers Observatorios
+
+on:
+  schedule:
+    # Día 1 de cada mes a las 11:19 UTC (06:19 PET), minuto no-punta
+    - cron: '19 11 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apocuna_rama_data
+  cancel-in-progress: false
+
+jobs:
+  update-observatorios-papers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements-actions.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-actions.txt
+
+      - name: Restaurar datos previos desde la rama data
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data:refs/remotes/origin/data --depth=1
+            git archive origin/data data/generated | tar -x || echo "La rama data existe pero no tiene data/generated."
+            echo "Datos previos restaurados desde la rama data."
+          else
+            echo "La rama data aún no existe; se parte de los datos de main."
+          fi
+
+      - name: Actualizar Top 5 artículos científicos por observatorio (OpenAlex)
+        env:
+          OPENALEX_EMAIL: ${{ secrets.OPENALEX_EMAIL }}
+        run: python scripts/actualizar_top_papers_observatorios.py
+
+      - name: Publicar en la rama data (sin borrar otros archivos)
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -f data/generated/observatorios_top_papers.json || { echo "Falta observatorios_top_papers.json"; exit 1; }
+          rm -rf /tmp/publicar && mkdir -p /tmp/publicar/data
+          cp -r data/generated /tmp/publicar/data/
+          cd /tmp/publicar
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Top papers observatorios: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data:data
+
+      - name: Sincronizar feeds con Cloud Firestore (si está configurado)
+        if: success()
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            echo "FIREBASE_SERVICE_ACCOUNT no configurado; omitiendo sync Firestore."
+            exit 0
+          fi
+          pip install --quiet firebase-admin
+          python scripts/sync_firestore.py

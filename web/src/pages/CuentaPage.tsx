@@ -306,7 +306,13 @@ export const CuentaPage: React.FC = () => {
             </div>
 
             <div style={{ marginTop: "0.85rem" }}>
-              <span className="onb-label">Áreas temáticas activas</span>
+              <span className="onb-label">
+                Áreas temáticas activas ({areasDraft.length} de {THEMATIC_AREAS_CATALOG.length})
+              </span>
+              <p className="card-footnote" style={{ margin: "0.2rem 0 0.45rem 0" }}>
+                Las áreas con observatorio dedicado (GRD/El Niño, Seguridad, Salud y Conflictividad)
+                se promueven directamente en tu barra lateral y en tu Inicio personalizado.
+              </p>
               <div className="onb-chips-wrap" style={{ marginTop: "0.4rem" }}>
                 {THEMATIC_AREAS_CATALOG.map((area) => {
                   const active = areasDraft.includes(area.id);
@@ -316,6 +322,7 @@ export const CuentaPage: React.FC = () => {
                       type="button"
                       className={`chip-btn ${active ? "active" : ""}`}
                       aria-pressed={active}
+                      title={area.shortDesc}
                       onClick={() => toggleArea(area.id)}
                     >
                       {active && <Check size={12} aria-hidden="true" style={{ marginRight: "0.25rem" }} />}

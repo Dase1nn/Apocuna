@@ -5,9 +5,9 @@ como desde GitHub Actions (usando el secreto FIREBASE_SERVICE_ACCOUNT).
 
 Estructura en Firestore (optimizada para Plan Spark gratuito: ~6 lecturas por visita):
   - apocuna_bundles/meta          -> conteos y timestamps de sincronización
-  - apocuna_bundles/catalog       -> fuentes, evaluaciones, CEPLAN, FEN, revistas, escuela
+  - apocuna_bundles/catalog       -> fuentes, evaluaciones, CEPLAN, FEN, observatorios, revistas, escuela
   - apocuna_bundles/fichas_bundle -> 41 fichas técnicas completas
-  - apocuna_bundles/live_feeds    -> noticias, normas prensa, alertas polity, OpenAlex, eventos
+  - apocuna_bundles/live_feeds    -> noticias, normas prensa, alertas polity, OpenAlex, eventos, observatorios_top_papers
   - apocuna_bundles/normas_bundle -> últimas 150 fichas oficiales de El Peruano
   - apocuna_bundles/notas         -> ensayos metodológicos propios con maquetas
   - normas_oficiales/{id}         -> fichas individuales verificadas de El Peruano (últimas 150)
@@ -62,6 +62,26 @@ def _commit_in_batches(db, items: list[tuple[str, str, dict]], batch_size: int =
     return written
 
 
+MAX_FIRESTORE_DOC_BYTES = 900 * 1024  # margen seguro bajo el límite estricto de 1 MiB de Firestore
+
+
+def _json_size_bytes(data: dict) -> int:
+    return len(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def _validate_doc_sizes(docs: list[tuple[str, str, dict]]) -> None:
+    for col, doc_id, data in docs:
+        size_b = _json_size_bytes(data)
+        size_kb = size_b / 1024.0
+        print(f"  [Firestore] {col}/{doc_id}: {size_kb:.1f} KB")
+        if size_b > MAX_FIRESTORE_DOC_BYTES:
+            raise RuntimeError(
+                f"Documento {col}/{doc_id} excede el margen seguro de Firestore "
+                f"({size_kb:.1f} KB > {MAX_FIRESTORE_DOC_BYTES / 1024:.0f} KB). "
+                "Segmenta la colección antes de sincronizar."
+            )
+
+
 def sync_all() -> None:
     bundle = build_bundle()
     db = _init_firestore()
@@ -81,6 +101,7 @@ def sync_all() -> None:
         ("apocuna_bundles", "normas_bundle", {"items": normas_oficiales}),
         ("apocuna_bundles", "notas", {"items": bundle["notas"]}),
     ]
+    _validate_doc_sizes(bundle_docs)
     n_bundles = _commit_in_batches(db, bundle_docs)
 
     individual_docs: list[tuple[str, str, dict]] = []

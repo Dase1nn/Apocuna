@@ -7,6 +7,7 @@ import { normalizeText } from "../lib/searchEngine";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
 import { BookmarkButton } from "../components/BookmarkButton";
+import { ObservatorioTopPapersSection } from "./ObservatorioPage";
 
 type FenImpactExtended = FenImpactCard & {
   url_secundaria?: string;
@@ -128,6 +129,8 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
   const impactCards = (bundle.catalog?.fen_catalogo?.impact_cards || []) as FenImpactExtended[];
   const masterTools = bundle.catalog?.fen_catalogo?.master_tools || [];
   const fichas = bundle.catalog?.fichas_tecnicas || [];
+  const topPapersPayload = bundle.live_feeds?.observatorios_top_papers;
+  const fenTopPapers = topPapersPayload?.observatorios?.fen || [];
 
   const updateParam = (key: string, val: string) => {
     const next = new URLSearchParams(searchParams);
@@ -202,9 +205,9 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
             className={`tab-btn ${tab === "radar" ? "active" : ""}`}
             onClick={() => updateParam("tab", "radar")}
           >
-            <span>Radar Legal y Prensa</span>
+            <span>Radar Legal y Papers</span>
             <span className="tab-count">
-              {radarItems.oficiales.length + radarItems.prensa.length}
+              {radarItems.oficiales.length + radarItems.prensa.length + fenTopPapers.length}
             </span>
           </button>
           <button
@@ -346,7 +349,23 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
       )}
 
       {tab === "radar" && (
-        <div className="grid-2">
+        <div className="obs-tab-stack">
+          <ObservatorioTopPapersSection
+            papers={fenTopPapers}
+            observatorioNombre="El Niño y Gestión del Riesgo de Desastres"
+            observatorioSlug="fen"
+            actualizadoUtc={
+              topPapersPayload?.generated_at_utc || topPapersPayload?.actualizado_utc
+            }
+            criterio={
+              topPapersPayload?.criterio ||
+              (topPapersPayload?.ventana_desde && topPapersPayload?.ventana_hasta
+                ? `Top 5 artículos más citados en gobernanza del riesgo de desastres y clima (${topPapersPayload.ventana_desde} a ${topPapersPayload.ventana_hasta} · ${topPapersPayload.fuente || "OpenAlex / Crossref"}).`
+                : undefined)
+            }
+          />
+
+          <div className="grid-2">
           <section>
             <h2 className="section-heading">Normas y Canales Oficiales</h2>
             <div className="panel panel-body accent-blue" style={{ marginBottom: "0.9rem" }}>
@@ -472,6 +491,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
               </div>
             )}
           </section>
+          </div>
         </div>
       )}
 

@@ -133,7 +133,16 @@ function classifyHitTipo(hit: SearchHit): RagItemTipo | null {
   if (to.includes("tab=ceplan") || mod.includes("ceplan") || mod.includes("evaluacion")) {
     return "politica_ceplan";
   }
-  if (to.startsWith("/fen") || mod.includes("nino") || mod.includes("fen")) return "fen";
+  if (
+    to.startsWith("/observatorio/") ||
+    to.startsWith("/observatorios") ||
+    to.startsWith("/fen") ||
+    mod.includes("observatorio") ||
+    mod.includes("nino") ||
+    mod.includes("fen")
+  ) {
+    return "fen";
+  }
   if (to.startsWith("/ficha/") || mod.includes("datos")) return "ficha";
   if (to.startsWith("/nota/") || mod.includes("biblioteca")) return "biblioteca";
   return null;
@@ -253,6 +262,37 @@ export async function buildAssistantRagContext(
     });
   }
 
+  // Inyectar observatorios temáticos directos si coinciden con las palabras clave de la consulta
+  for (const obs of bundle.catalog.observatorios || []) {
+    const obsBlob = [
+      obs.nombre,
+      obs.nombre_corto,
+      obs.subtitulo,
+      obs.enfoque_experto || "",
+      obs.pilar_analitico?.titulo || "",
+      obs.pilar_analitico?.resumen || "",
+      ...(obs.referencias_apocuna?.radar_keywords || []),
+      ...(obs.visores_principales || []).map((v) => `${v.titulo} ${v.entidad}`),
+      ...(obs.caja_herramientas || []).map((h) => `${h.nombre} ${h.institucion} ${h.categoria}`),
+    ].join(" ");
+    const obsScore = scoreTokensInText(keywords, obsBlob);
+    if (obsScore > 0) {
+      const obsRoute = obs.slug === "fen" ? "/fen" : `/observatorio/${obs.slug}`;
+      const dedupKey = `fen:${obsRoute}:${obs.nombre}`;
+      if (!seenRoutes.has(dedupKey)) {
+        seenRoutes.add(dedupKey);
+        buckets.fen.unshift({
+          id: `obs_${obs.slug}`,
+          tipo: "fen",
+          titulo: obs.nombre,
+          resumen: `${obs.subtitulo}${obs.pilar_analitico?.titulo ? ` · Pilar: ${obs.pilar_analitico.titulo}` : ""}`,
+          ruta_interna: obsRoute,
+          fuente: "Observatorios",
+        });
+      }
+    }
+  }
+
   // Fallbacks garantizados para que siempre exista base real de Apocuna en el RAG
   if (buckets.norma.length === 0) {
     for (const norma of (bundle.live_feeds.normas_oficiales || []).slice(0, 3)) {
@@ -287,8 +327,8 @@ export async function buildAssistantRagContext(
     ...buckets.norma.slice(0, 4),
     ...buckets.ficha.slice(0, 4),
     ...buckets.sistema_lope.slice(0, 3),
-    ...buckets.politica_ceplan.slice(0, 3),
-    ...buckets.fen.slice(0, 2),
+    ...buckets.politica_ceplan.slice(0, 2),
+    ...buckets.fen.slice(0, 3),
   ];
 
   if (selected.length < 16 && buckets.biblioteca.length > 0) {

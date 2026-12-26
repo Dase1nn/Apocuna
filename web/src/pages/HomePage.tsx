@@ -8,20 +8,31 @@ import {
   Compass,
   Database,
   ExternalLink,
+  Flame,
   GraduationCap,
+  HeartPulse,
   Layers,
+  Radar,
   Scale,
   Settings2,
   ShieldAlert,
   Sparkles,
   Waves,
+  Wrench,
 } from "lucide-react";
-import type { ApocunaBundle, FeedItem, FichaTecnica, NormaOficial } from "../types/apocuna";
+import type {
+  ApocunaBundle,
+  FeedItem,
+  FichaTecnica,
+  NormaOficial,
+  ObservatorioCatalogo,
+} from "../types/apocuna";
 import { useAuth } from "../context/AuthContext";
 import { useBookmarks } from "../context/BookmarksContext";
 import {
   ALL_LOPE_OPTIONS,
   getAreaSummaryLabel,
+  getObservatorioSlugsForIntereses,
   getPersonalizationKeywords,
   getRoleLabel,
 } from "../types/user";
@@ -133,10 +144,34 @@ const GRD_LOPE_ROUTE = [
   },
 ] as const;
 
-function matchesGrdKeywords(text: string): boolean {
-  const normalized = normalizeText(text);
-  return GRD_KEYWORDS.some((kw) => normalized.includes(kw));
-}
+const OBS_HOME_META: Record<
+  "seguridad" | "salud" | "conflictividad",
+  {
+    titulo: string;
+    subtitulo: string;
+    badge: string;
+    accentClass: string;
+  }
+> = {
+  seguridad: {
+    titulo: "Observatorio de Seguridad Ciudadana y Orden Interno",
+    subtitulo: "DATA-CRIM, SIDPOL, INPE, proyectos comunitarios peruanos y PP 0030.",
+    badge: "Seguridad · Orden Interno",
+    accentClass: "accent-blue",
+  },
+  salud: {
+    titulo: "Observatorio de Salud Pública, Vigilancia y Sanidad",
+    subtitulo: "SUSALUD, DIGEMID, INS, vigilancia epidemiológica, SENASA/SANIPES y OMS/OPS.",
+    badge: "Salud Pública · Sanidad",
+    accentClass: "accent-green",
+  },
+  conflictividad: {
+    titulo: "Observatorio de Conflictividad, Infraestructura y Macro",
+    subtitulo: "Zonas calientes: Planes de Infraestructura + Marco Macroeconómico, OEFA y SENACE.",
+    badge: "Conflictividad · Zonas Calientes",
+    accentClass: "accent-gold",
+  },
+};
 
 export const HomePage: React.FC<Props> = ({ bundle }) => {
   const { profile, isPersonalizedActive, setViewMode } = useAuth();
@@ -171,6 +206,35 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
     }
     return GRD_LOPE_ROUTE;
   }, [profile?.intereses?.sistemas_lope]);
+
+  const personalizedObsSlugs = useMemo(
+    () => getObservatorioSlugsForIntereses(profile?.intereses),
+    [profile?.intereses]
+  );
+
+  const promotedNonFenObservatorios = useMemo(() => {
+    const slugs = personalizedObsSlugs.filter(
+      (s): s is "seguridad" | "salud" | "conflictividad" => s !== "fen"
+    );
+    const catalogObs = bundle.catalog?.observatorios || [];
+    const papersMap = bundle.live_feeds?.observatorios_top_papers?.observatorios || {};
+    return slugs.map((slug) => {
+      const obs: ObservatorioCatalogo | undefined = catalogObs.find((o) => o.slug === slug);
+      const fb = OBS_HOME_META[slug];
+      return {
+        slug,
+        obs,
+        titulo: obs?.nombre || fb.titulo,
+        subtitulo: obs?.subtitulo || fb.subtitulo,
+        badge: fb.badge,
+        accentClass: fb.accentClass,
+        topVisores: (obs?.visores_principales || []).slice(0, 3),
+        comunidadCount: (obs?.proyectos_comunidad || []).length,
+        toolsCount: (obs?.caja_herramientas || []).length,
+        papersCount: (papersMap[slug] || []).length,
+      };
+    });
+  }, [personalizedObsSlugs, bundle.catalog?.observatorios, bundle.live_feeds?.observatorios_top_papers]);
 
   const noticias = bundle.live_feeds?.noticias || [];
   const oficiales = bundle.live_feeds?.normas_oficiales || [];
@@ -332,10 +396,20 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
           </p>
 
           <div className="metric-strip" aria-label="Resumen de tu ruta personalizada">
+            {promotedNonFenObservatorios.length > 0 && (
+              <a href="#obs-personalizados" className="metric-inline-link">
+                <strong>{promotedNonFenObservatorios.length}</strong>
+                <span>
+                  {promotedNonFenObservatorios.length === 1
+                    ? "observatorio promovido"
+                    : "observatorios promovidos"}
+                </span>
+              </a>
+            )}
             {showFenBlock && (
               <a href="#grd-radar" className="metric-inline-link">
                 <strong>4</strong>
-                <span>visores críticos en vivo</span>
+                <span>visores FEN en vivo</span>
               </a>
             )}
             <a href="#grd-normas" className="metric-inline-link">
@@ -352,6 +426,129 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
             </Link>
           </div>
         </header>
+
+        {/* BLOQUE PROMOVIDO: Observatorios temáticos elegidos (Seguridad / Salud / Conflictividad) */}
+        {promotedNonFenObservatorios.length > 0 && (
+          <section
+            id="obs-personalizados"
+            className="grd-section"
+            aria-labelledby="obs-personalizados-heading"
+          >
+            <div className="section-head-bar">
+              <div>
+                <div className="grd-section-eyebrow">Observatorios Prioritarios</div>
+                <h2 id="obs-personalizados-heading" className="section-heading">
+                  Tus Observatorios Curados
+                </h2>
+                <p className="section-sub" style={{ marginBottom: 0 }}>
+                  Acceso directo a visores, comunidad peruana, caja de herramientas, radar legal y
+                  Top 5 artículos científicos según tus áreas seleccionadas.
+                </p>
+              </div>
+              <Link to="/observatorios" className="btn-secondary">
+                <Radar size={14} aria-hidden="true" />
+                Todos los observatorios
+              </Link>
+            </div>
+
+            <div className="obs-home-promoted-grid">
+              {promotedNonFenObservatorios.map((item) => {
+                const IconComp =
+                  item.slug === "seguridad"
+                    ? ShieldAlert
+                    : item.slug === "salud"
+                      ? HeartPulse
+                      : Flame;
+                return (
+                  <article
+                    key={item.slug}
+                    className={`panel panel-framed obs-home-promoted-card ${item.accentClass}`}
+                  >
+                    <div className="panel-body obs-home-promoted-body">
+                      <div className="obs-hub-card-top">
+                        <div className="badge-group">
+                          <span className="badge badge-blue">{item.badge}</span>
+                          {item.papersCount > 0 && (
+                            <span className="badge badge-gold">
+                              Top {item.papersCount} Papers
+                            </span>
+                          )}
+                          {item.comunidadCount > 0 && (
+                            <span className="badge badge-green">
+                              {item.comunidadCount} comunidad Perú
+                            </span>
+                          )}
+                        </div>
+                        <span className="obs-hub-icon" aria-hidden="true">
+                          <IconComp size={19} />
+                        </span>
+                      </div>
+
+                      <h3 className="card-title card-title-editorial">{item.titulo}</h3>
+                      <p className="card-desc">{item.subtitulo}</p>
+
+                      {item.obs?.pilar_analitico && (
+                        <div className="obs-home-pilar-pill">
+                          <strong>Pilar:</strong> {item.obs.pilar_analitico.titulo}
+                        </div>
+                      )}
+
+                      {item.topVisores.length > 0 && (
+                        <div className="obs-home-visors-mini">
+                          {item.topVisores.map((v) => (
+                            <a
+                              key={v.id}
+                              href={v.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="obs-home-visor-link"
+                            >
+                              <span>
+                                <strong>{v.entidad}:</strong> {v.titulo}
+                              </span>
+                              <ExternalLink size={13} aria-hidden="true" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="obs-hub-shortcuts">
+                        <Link
+                          to={`/observatorio/${item.slug}?tab=visores`}
+                          className="obs-shortcut-chip"
+                        >
+                          <Radar size={13} aria-hidden="true" />
+                          <span>Visores ({item.obs?.visores_principales?.length || 0})</span>
+                        </Link>
+                        <Link
+                          to={`/observatorio/${item.slug}?tab=herramientas`}
+                          className="obs-shortcut-chip"
+                        >
+                          <Wrench size={13} aria-hidden="true" />
+                          <span>Herramientas ({item.toolsCount})</span>
+                        </Link>
+                        <Link
+                          to={`/observatorio/${item.slug}?tab=radar`}
+                          className="obs-shortcut-chip"
+                        >
+                          <BookOpen size={13} aria-hidden="true" />
+                          <span>Radar y Top 5 Papers</span>
+                        </Link>
+                      </div>
+
+                      <div className="action-row" style={{ marginTop: "auto" }}>
+                        <Link to={`/observatorio/${item.slug}`} className="btn-primary">
+                          Abrir observatorio
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* BLOQUE 1 (condicional cuando alertas_fen está activo): Radar FEN & GRD en vivo */}
         {showFenBlock && <section id="grd-radar" className="grd-section" aria-labelledby="grd-radar-heading">
@@ -792,13 +989,13 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
 
-            <Link to="/fen" className="task-link-row">
+            <Link to="/observatorios" className="task-link-row">
               <span className="task-link-left">
-                <Waves size={18} className="task-link-icon" aria-hidden="true" />
+                <Radar size={18} className="task-link-icon" aria-hidden="true" />
                 <span>
-                  <span className="task-link-title">Monitorear Fenómeno El Niño</span>
+                  <span className="task-link-title">Explorar Observatorios Temáticos</span>
                   <span className="task-link-sub">
-                    GOES-19, ENFEN, SIGRID, CAMI Yaku y presupuesto PP 0068
+                    El Niño/GRD, Seguridad Ciudadana, Salud Pública y Conflictividad
                   </span>
                 </span>
               </span>

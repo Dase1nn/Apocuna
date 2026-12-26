@@ -1,0 +1,1242 @@
+{
+  "slug": "salud",
+  "nombre": "Observatorio de Salud Pública y Sanidad",
+  "nombre_corto": "Salud y Sanidad",
+  "subtitulo": "Vigilancia epidemiológica, capacidad instalada, mercado farmacéutico, sanidad agropecuaria/pesquera (One Health) y proyectos abiertos en Perú y el mundo.",
+  "enfoque_experto": "El análisis de vanguardia en salud pública exige superar la mirada fragmentada de hospitales o brotes aislados. Este observatorio separa con rigor la Salud Humana (capacidad de establecimientos, precios y acceso a medicamentos, carga de enfermedad y epidemiología) de la Sanidad Agropecuaria y Pesquera (inocuidad alimentaria y zoonosis bajo el enfoque One Health), cruzando siempre la brecha sanitaria con presupuesto por resultados (PP 0001, 0002, 0017 y 0018), determinantes de agua y saneamiento y control gubernamental.",
+  "pilar_analitico": {
+    "titulo": "Ruta analítica: de la alerta sanitaria a la capacidad de respuesta y el gasto",
+    "resumen": "Para evaluar una emergencia sanitaria o una brecha crónica (dengue, anemia, desabastecimiento de fármacos o riesgo zoonótico), conviene articular cuatro capas: vigilancia de incidencia, capacidad resolutiva territorial, acceso a insumos críticos y ejecución presupuestal descentralizada.",
+    "pasos_rastreo": [
+      "1. Detección y tendencia epidemiológica: contrasta alertas nacionales (CDC Perú / datos abiertos de dengue) con plataformas globales (WHO Data Hub, HealthMap, GBD Compare) y tableros ciudadanos (Radar Dengue Perú).",
+      "2. Capacidad instalada y medicamentos: verifica en SUSALUD (RENIPRESS) qué establecimientos están habilitados por categoría/IPRESS en el distrito afectado y consulta precios y oferta en DIGEMID (OPPF) y abastecimiento en CENARES.",
+      "3. Enfoque One Health (separado de salud humana): distingue brotes de sanidad animal, vegetal o hidrobiológica mediante SENASA, SANIPES, WOAH-WAHIS y FAO EMPRES-i+ antes de inferir riesgos para la salud humana o la seguridad alimentaria.",
+      "4. Evaluación de políticas y presupuesto: vincula los indicadores de resultado (ENDES/REUNIS y ASIS Perú) con la ejecución devengada de los Programas Presupuestales PP 0001, PP 0002, PP 0017 y PP 0018 en Consulta Amigable del MEF."
+    ]
+  },
+  "visores_principales": [
+    {
+      "id": "susalud_renipress",
+      "entidad": "SUSALUD — Superintendencia Nacional de Salud",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "RENIPRESS — Registro Nacional de Instituciones Prestadoras de Servicios de Salud",
+      "descripcion": "Buscador oficial de hospitales, clínicas, centros y puestos de salud públicos, privados y mixtos autorizados en el Perú. Permite auditar formalidad, categoría, estado de habilitación y código único IPRESS por departamento, provincia y distrito.",
+      "previewBase": "/assets/observatorios_previews/salud/susalud_renipress",
+      "metricas": [
+        "Código único IPRESS",
+        "Categoría del establecimiento",
+        "Estado (activo / baja)",
+        "Ubicación por ubigeo"
+      ],
+      "url": "https://app20.susalud.gob.pe:8086/registro-renipress-webapp/listadoEstablecimientosRegistrados.htm?action=mostrarBuscar",
+      "btn": "Abrir RENIPRESS ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Portal SUSALUD (gob.pe)",
+          "url": "https://www.gob.pe/susalud"
+        },
+        {
+          "label": "Datos Abiertos SUSALUD",
+          "url": "http://datos.susalud.gob.pe/dataset"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Registro administrativo oficial que acredita la autorización, categorización y vigencia de las Instituciones Prestadoras de Servicios de Salud (IPRESS) públicas, privadas y mixtas supervisadas por SUSALUD.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Código Único IPRESS",
+            "descripcion": "Identificador numérico de 8 dígitos asignado a cada establecimiento; es la llave primaria para cruzar infraestructura con datos de REUNIS, SIS y presupuestos."
+          },
+          {
+            "elemento": "Categoría (I-1 a III-2)",
+            "descripcion": "Define la complejidad resolutiva del establecimiento: primer nivel (puestos/centros I-1 a I-4), hospitales generales (II-1 a II-2) e institutos/hospitales especializados (III-1 a III-2)."
+          },
+          {
+            "elemento": "Condición / Estado",
+            "descripcion": "Indica si la IPRESS se encuentra activa, en cierre temporal, en proceso de recategorización o dada de baja."
+          },
+          {
+            "elemento": "Institución / Subsector",
+            "descripcion": "Distingue entre MINSA, Gobiernos Regionales, EsSalud, Sanidad FF.AA./PNP, sector privado y otros prestadores."
+          }
+        ],
+        "como_usar": [
+          "Filtra por departamento, provincia y distrito para mapear la oferta formal de establecimientos frente a brechas de población o brotes.",
+          "Verifica la categoría (I-1 a III-2) y el subsector para no comparar puestos de primer nivel con hospitales de referencia.",
+          "Descarga o copia el código IPRESS antes de cruzarlo con los datasets de SUSALUD Datos Abiertos o REUNIS."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (pública, privada y mixta). Actualización continua según actos resolutivos de categorización y registro.",
+        "llaves_cruce": "Código Único IPRESS (8 dígitos), Ubigeo INEI (6 dígitos), RUC de la entidad administradora.",
+        "precauciones": [
+          "El estado 'activo' acredita registro y autorización, no necesariamente disponibilidad inmediata de camas UCI, especialistas o stock de medicamentos.",
+          "Para consultas masivas o series temporales, conviene usar la plataforma de Datos Abiertos de SUSALUD en lugar del buscador individual."
+        ]
+      }
+    },
+    {
+      "id": "digemid_oppf",
+      "entidad": "DIGEMID — Ministerio de Salud",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "OPPF — Observatorio Peruano de Productos Farmacéuticos",
+      "descripcion": "Plataforma oficial de comparación de precios y oferta reportada de medicamentos genéricos (DCI) y de marca en farmacias, boticas privadas y establecimientos públicos autorizados a nivel distrital.",
+      "previewBase": "/assets/observatorios_previews/salud/digemid_oppf",
+      "metricas": [
+        "Precios reportados (S/)",
+        "Búsqueda por DCI / genérico",
+        "Farmacias públicas y privadas",
+        "Detalle de establecimiento"
+      ],
+      "url": "https://opm-digemid.minsa.gob.pe/",
+      "btn": "Abrir Observatorio DIGEMID ↗",
+      "guia_leyenda": {
+        "que_es": "Herramienta pública de transparencia del mercado farmacéutico peruano administrada por DIGEMID que consolida los precios unitarios y de empaque reportados obligatoriamente por farmacias y boticas autorizadas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Búsqueda por DCI / Marca",
+            "descripcion": "Permite localizar un medicamento por su Denominación Común Internacional (principio activo) o nombre comercial, comparando concentración y forma farmacéutica."
+          },
+          {
+            "elemento": "Filtro Geográfico",
+            "descripcion": "Acota los puntos de venta por departamento, provincia y distrito para estudiar brechas territoriales de precios y concentración de cadenas."
+          },
+          {
+            "elemento": "Rango de Precios (Mín. – Máx.)",
+            "descripcion": "Ordena los reportes de menor a mayor precio, diferenciando establecimientos públicos (farmacias institucionales) de boticas privadas."
+          },
+          {
+            "elemento": "Ficha de Establecimiento",
+            "descripcion": "Muestra dirección, teléfono, condición de venta (con o sin receta), fabricante y fecha de actualización del reporte."
+          }
+        ],
+        "como_usar": [
+          "Busca siempre por principio activo (DCI) y misma concentración/presentación para evitar sesgos al comparar genéricos frente a innovadores.",
+          "Revisa la fecha del último reporte de precio y diferencia farmacias públicas (tarifario subsidiado) de boticas privadas.",
+          "Contrasta la dispersión distrital de precios en brotes (por ejemplo, paracetamol o sueros durante epidemias de dengue) para identificar zonas críticas."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional sobre establecimientos farmacéuticos registrados. Reportes periódicos según obligación normativa de cada botica o farmacia.",
+        "llaves_cruce": "Nombre DCI / concentración, código de producto farmacéutico DIGEMID, Ubigeo distrital (6 dígitos).",
+        "precauciones": [
+          "El precio publicado corresponde al reporte declarado en el sistema y no garantiza stock físico en tiempo real sin confirmar con el establecimiento.",
+          "Al analizar gasto de bolsillo, distingue el precio por unidad (tableta/ampolla) frente al precio por caja o blíster."
+        ]
+      }
+    },
+    {
+      "id": "ins_repositorio",
+      "entidad": "INS — Instituto Nacional de Salud",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "Repositorio Institucional del INS (Investigación y Salud Pública)",
+      "descripcion": "Archivo digital abierto de la producción científica y técnica del Instituto Nacional de Salud: boletines, informes de vigilancia laboratorial, estudios de nutrición, ensayos, guías y la Revista Peruana de Medicina Experimental y Salud Pública.",
+      "previewBase": "/assets/observatorios_previews/salud/ins_repositorio",
+      "metricas": [
+        "Informes técnicos y guías",
+        "Boletines de vigilancia",
+        "Producción científica abierta",
+        "Filtro por colección / año"
+      ],
+      "url": "https://repositorio.ins.gob.pe/",
+      "btn": "Explorar Repositorio INS ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Portal INS (gob.pe)",
+          "url": "https://www.gob.pe/ins"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Repositorio digital institucional de acceso abierto (DSpace) del Instituto Nacional de Salud del Perú que preserva informes técnicos, investigaciones operativas, guías de laboratorio y publicaciones científicas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Comunidades y Colecciones",
+            "descripcion": "Agrupa los documentos por órgano técnico (Centro Nacional de Salud Pública, Alimentación y Nutrición, Control de Calidad, Salud Intercultural, etc.)."
+          },
+          {
+            "elemento": "Metadatos Dublin Core",
+            "descripcion": "Incluye autores, fecha de publicación, palabras clave, tipo documental, DOI/URI persistente y licencias de acceso abierto."
+          },
+          {
+            "elemento": "Boletines y Reportes Técnicos",
+            "descripcion": "Contiene evidencia oficial sobre resistencia antimicrobiana, vigilancia laboratorial de arbovirosis, evaluación de tecnologías y situación nutricional."
+          }
+        ],
+        "como_usar": [
+          "Utiliza el buscador facetado por año, colección y palabra clave (ej. 'dengue', 'anemia', 'genómica', 'metales pesados').",
+          "Prioriza los informes técnicos y revisiones recientes para sustentar diagnósticos de política pública con evidencia local peruana.",
+          "Cita el identificador persistente (Handle) del documento en tus investigaciones y notas técnicas."
+        ],
+        "cobertura_frecuencia": "Cobertura histórica y actual de investigación del INS. Actualización continua conforme se publican nuevos estudios e informes.",
+        "llaves_cruce": "Handle / DOI, año de publicación, descriptores temáticos (DeCS/MeSH) y región estudiada.",
+        "precauciones": [
+          "No es un visor estadístico de series diarias; funciona como biblioteca de evidencia técnica, revisiones e informes científicos.",
+          "Revisa siempre el periodo de recolección de datos y el diseño del estudio antes de extrapolar resultados a nivel nacional."
+        ]
+      }
+    },
+    {
+      "id": "ietsi_essalud",
+      "entidad": "IETSI — EsSalud",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "IETSI — Evaluación de Tecnologías en Salud e Investigación (EsSalud)",
+      "descripcion": "Espacio oficial en gob.pe del Instituto de Evaluación de Tecnologías en Salud e Investigación de EsSalud, que concentra dictámenes de evaluación de medicamentos/equipos, guías de práctica clínica basadas en evidencia y normativa de investigación.",
+      "previewBase": "/assets/observatorios_previews/salud/ietsi_essalud",
+      "metricas": [
+        "Dictámenes de evaluación (ETS)",
+        "Guías de práctica clínica",
+        "Farmacovigilancia EsSalud",
+        "Normativa de investigación"
+      ],
+      "url": "https://www.gob.pe/64849",
+      "btn": "Abrir IETSI en gob.pe ↗",
+      "guia_leyenda": {
+        "que_es": "Página institucional oficial de acceso a los productos técnicos del IETSI (EsSalud), órgano responsable de evaluar medicamentos, dispositivos médicos, guías clínicas y prioridades de investigación del seguro social contributivo.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Evaluaciones de Tecnologías Sanitarias",
+            "descripcion": "Dictámenes que sustentan con evidencia científica si un fármaco o tecnología de alto costo se incorpora o no al petitorio de EsSalud."
+          },
+          {
+            "elemento": "Guías de Práctica Clínica (GPC)",
+            "descripcion": "Protocolos estandarizados de diagnóstico y tratamiento basados en revisiones sistemáticas y metodología GRADE."
+          },
+          {
+            "elemento": "Farmacovigilancia y Tecnovigilancia",
+            "descripcion": "Reportes y alertas de seguridad sobre reacciones adversas a medicamentos y desempeño de equipos biomédicos."
+          }
+        ],
+        "como_usar": [
+          "Consulta este portal cuando analices acceso a tratamientos de alto costo, decisiones de cobertura o priorización en EsSalud.",
+          "Contrasta las GPC y dictámenes ETS con los precios de DIGEMID y las compras de CENARES para evaluar costo-efectividad.",
+          "Úsalo para distinguir criterios técnicos del seguro social contributivo frente a los del SIS/MINSA."
+        ],
+        "cobertura_frecuencia": "Aplica al subsistema EsSalud (seguro social contributivo). Actualización periódica conforme se emiten resoluciones y dictámenes.",
+        "llaves_cruce": "Código DCI del medicamento, CIE-10 de la patología evaluada, número de dictamen ETS o resolución IETSI.",
+        "precauciones": [
+          "Los dictámenes y petitorios de IETSI rigen para EsSalud y no equivalen automáticamente al Petitorio Nacional Único de Medicamentos Esenciales (PNUME) del MINSA.",
+          "Algunos subportales internos de EsSalud pueden experimentar intermitencias; esta ficha enlaza al canal estable en gob.pe."
+        ]
+      }
+    },
+    {
+      "id": "who_data_hub",
+      "entidad": "OMS — World Health Organization",
+      "estado": "Activo",
+      "ambito": "global",
+      "titulo": "WHO Data (data.who.int) — World Health Data Hub",
+      "descripcion": "Plataforma central de datos globales de la Organización Mundial de la Salud. Integra indicadores de esperanza de vida, mortalidad por causas, cobertura sanitaria universal, metas ODS 3 y perfiles comparativos por país y región.",
+      "previewBase": "/assets/observatorios_previews/salud/who_data_hub",
+      "metricas": [
+        "Perfiles por país (Perú / mundo)",
+        "Metas ODS 3 (Salud y Bienestar)",
+        "Series de mortalidad y esperanza",
+        "Descargas CSV y API"
+      ],
+      "url": "https://data.who.int/",
+      "btn": "Abrir WHO Data Hub ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "GHO en español (OMS)",
+          "url": "https://www.who.int/es/data/gho"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Hub moderno de estadísticas sanitarias de la OMS que unifica las estimaciones del Global Health Observatory (GHO), indicadores ODS y reportes globales de salud pública.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Countries / Perfiles de País",
+            "descripcion": "Tableros resumidos con esperanza de vida, principales causas de muerte, inmunización y financiamiento sanitario para cada Estado miembro."
+          },
+          {
+            "elemento": "Indicators / Explorador",
+            "descripcion": "Catálogo interactivo con gráficos temporales, mapas coropléticos, metadatos metodológicos y descarga en CSV."
+          },
+          {
+            "elemento": "Collections / Triple Billion",
+            "descripcion": "Agrupaciones temáticas para medir cobertura universal, protección frente a emergencias sanitarias y bienestar poblacional."
+          }
+        ],
+        "como_usar": [
+          "Selecciona Perú en el directorio de países para obtener una línea base internacional comparable con otros países de la OCDE o América Latina.",
+          "Abre la pestaña de metodología del indicador antes de comparar tasas brutas con estimaciones ajustadas por edad.",
+          "Descarga las tablas en CSV cuando necesites series multianuales armonizadas para gráficos comparativos."
+        ],
+        "cobertura_frecuencia": "Cobertura global (194 Estados miembros). Actualizaciones anuales o por ronda de estimación interinstitucional.",
+        "llaves_cruce": "Código de país ISO-3 (PER), código de indicador OMS/ODS, año y desagregación por sexo/edad.",
+        "precauciones": [
+          "Algunas cifras nacionales de la OMS son estimaciones modeladas (con intervalos de incertidumbre) que pueden diferir de los registros administrativos locales de MINSA o INEI.",
+          "Ten en cuenta el rezago de publicación (frecuentemente 1 a 3 años en estadísticas vitales armonizadas)."
+        ]
+      }
+    },
+    {
+      "id": "paho_plisa",
+      "entidad": "OPS / PAHO — Organización Panamericana de la Salud",
+      "estado": "Activo",
+      "ambito": "regional",
+      "titulo": "PLISA — Core Indicators de Salud en las Américas",
+      "descripcion": "Plataforma de Información en Salud de las Américas (OPS/OMS) con más de 140 indicadores armonizados desde 1995: demografía, mortalidad, morbilidad, factores de riesgo, cobertura de servicios, recursos humanos y financiamiento en salud.",
+      "previewBase": "/assets/observatorios_previews/salud/paho_plisa",
+      "metricas": [
+        "140+ indicadores armonizados",
+        "Series históricas desde 1995",
+        "Comparativa LAC y subregiones",
+        "Especificaciones técnicas ODS"
+      ],
+      "url": "https://opendata.paho.org/en/core-indicators",
+      "btn": "Abrir OPS PLISA ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Portal Open Data OPS",
+          "url": "https://opendata.paho.org/en"
+        },
+        {
+          "label": "OPS en español",
+          "url": "https://www.paho.org/es"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Módulo insignia de datos abiertos de la Organización Panamericana de la Salud (PLISA) orientado a comparar la situación sanitaria de los países y subregiones de América (incluyendo la subregión Andina).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Dimensiones de Indicadores",
+            "descripcion": "Organiza las métricas en sociodemografía, mortalidad, morbilidad, factores de riesgo, cobertura de servicios y sistemas de salud."
+          },
+          {
+            "elemento": "Perfiles de País y Subregión",
+            "descripcion": "Permite comparar Perú frente al promedio de las Américas y países andinos vecinos (Colombia, Ecuador, Bolivia, Chile)."
+          },
+          {
+            "elemento": "Fichas Técnicas (Metadata)",
+            "descripcion": "Documenta la definición exacta, numerador, denominador, fuente nacional y método de ajuste de cada indicador."
+          },
+          {
+            "elemento": "Descarga Masiva",
+            "descripcion": "Exporta bases estructuradas para análisis comparativo en R, Python, Excel o herramientas de BI."
+          }
+        ],
+        "como_usar": [
+          "Filtra la subregión Andina o selecciona Perú junto con países pares para contextualizar gasto de bolsillo, médicos por habitante o mortalidad materna.",
+          "Revisa las especificaciones técnicas para confirmar si la tasa está expresada por 1,000, 10,000 o 100,000 habitantes.",
+          "Usa la serie desde 1995 para distinguir tendencias estructurales de choques recientes (como la pandemia de COVID-19)."
+        ],
+        "cobertura_frecuencia": "Cobertura hemisférica (América Latina, Caribe y Norteamérica), series desde 1995. Actualización anual con revisiones periódicas.",
+        "llaves_cruce": "Código ISO-3 (PER), nombre/código de indicador OPS, subregión, año, sexo y área urbano/rural.",
+        "precauciones": [
+          "La interfaz de Core Indicators está predominantemente en inglés y algunos tableros embebidos tardan unos segundos en cargar.",
+          "Diferencias en calidad de registro civil entre países pueden afectar comparaciones directas de causas específicas de muerte."
+        ]
+      }
+    },
+    {
+      "id": "ihme_gbd_compare",
+      "entidad": "IHME — Universidad de Washington",
+      "estado": "Activo",
+      "ambito": "global",
+      "titulo": "GBD Compare — Global Burden of Disease (Carga Global de Enfermedad)",
+      "descripcion": "Visor interactivo de referencia mundial para comparar qué enfermedades, lesiones y factores de riesgo generan más muertes prematuras y años de vida ajustados por discapacidad (DALYs / AVISA) en Perú y más de 200 países.",
+      "previewBase": "/assets/observatorios_previews/salud/ihme_gbd_compare",
+      "metricas": [
+        "DALYs / AVISA, YLL y YLD",
+        "Muertes y prevalencia por causa",
+        "Factores de riesgo atribuibles",
+        "Desagregación por edad y sexo"
+      ],
+      "url": "https://vizhub.healthdata.org/gbd-compare/",
+      "btn": "Abrir GBD Compare ↗",
+      "guia_leyenda": {
+        "que_es": "Herramienta visual del estudio Global Burden of Disease (IHME) que sintetiza en gráficos de treemap, mapas y rankings la carga de morbilidad, mortalidad y factores de riesgo desde 1990.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Treemap (Colores)",
+            "descripcion": "Rojo/naranja suele representar enfermedades transmisibles, maternas, neonatales y nutricionales; azul, enfermedades no transmisibles (crónicas); verde, lesiones y causas externas."
+          },
+          {
+            "elemento": "Métricas (DALYs, YLL, YLD, Deaths)",
+            "descripcion": "Permite alternar entre muertes, años perdidos por muerte prematura (YLL), años vividos con discapacidad (YLD) y la carga total combinada (DALYs / AVISA)."
+          },
+          {
+            "elemento": "Atribución de Riesgos",
+            "descripcion": "Estima qué proporción de la carga se explica por factores ambientales (agua insegura, contaminación), metabólicos o conductuales."
+          },
+          {
+            "elemento": "Ranking / Arrow Diagram",
+            "descripcion": "Muestra cómo cambiaron las principales causas de carga en Perú entre dos años seleccionados."
+          }
+        ],
+        "como_usar": [
+          "En el selector de ubicación elige 'Peru', fija la métrica en 'DALYs' (o 'Deaths') y observa el peso relativo de crónicas frente a infecciosas.",
+          "Alterna entre 'Causes' y 'Risks' para sustentar políticas preventivas sobre agua/saneamiento, malnutrición o hipertensión.",
+          "Activa la opción de ver intervalos de incertidumbre (UI 95%) al redactar reportes técnicos."
+        ],
+        "cobertura_frecuencia": "204 países y territorios (1990 a la ronda GBD más reciente). Actualización por ciclo de publicación del estudio GBD.",
+        "llaves_cruce": "Nombre/jerarquía de causa GBD (mapeable a grupos CIE-10), código ISO-3 (PER), grupo etario y año.",
+        "precauciones": [
+          "Son estimaciones modeladas de síntesis epidemiológica, no conteos directos del SINADEF o del CDC Perú; siempre reporta la fuente y el intervalo de incertidumbre.",
+          "Al ser una aplicación visual pesada en navegador, puede requerir varios segundos de carga inicial."
+        ]
+      }
+    },
+    {
+      "id": "owid_global_health",
+      "entidad": "Our World in Data — Universidad de Oxford",
+      "estado": "Activo",
+      "ambito": "global",
+      "titulo": "Our World in Data — Salud Global y Esperanza de Vida",
+      "descripcion": "Colección editorial y visual de datos abiertos que sintetiza evidencia de largo plazo sobre mortalidad infantil, vacunación, gasto sanitario, causas de muerte y acceso a agua segura, con descarga libre de gráficos y CSV.",
+      "previewBase": "/assets/observatorios_previews/salud/owid_global_health",
+      "metricas": [
+        "Series históricas de largo plazo",
+        "Gráficos interactivos embebibles",
+        "Descarga directa CSV / PNG / SVG",
+        "Citas y fuentes primarias"
+      ],
+      "url": "https://ourworldindata.org/global-health",
+      "btn": "Explorar OWID Health ↗",
+      "guia_leyenda": {
+        "que_es": "Síntesis analítica y visual de acceso abierto mantenida por investigadores de la Universidad de Oxford y Global Change Data Lab, con énfasis en comparaciones internacionales claras y reproducibles.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Gráficos Interactivos (Chart / Map)",
+            "descripcion": "Cada indicador ofrece vista de línea temporal, mapa mundial, tabla comparativa y selector de países."
+          },
+          {
+            "elemento": "Bloque 'Sources'",
+            "descripcion": "Identifica la fuente primaria exacta (OMS, IHME, Banco Mundial, UNICEF) y las transformaciones aplicadas."
+          },
+          {
+            "elemento": "Pestaña 'Download'",
+            "descripcion": "Permite bajar el dataset exacto en CSV, los metadatos JSON y la imagen en PNG o SVG."
+          }
+        ],
+        "como_usar": [
+          "Abre cualquier gráfico temático y usa 'Add country' para comparar Perú con vecinos latinoamericanos y promedios mundiales.",
+          "Revisa la pestaña de fuentes para citar siempre el organismo primario (OMS, UN IGME, IHME) además de Our World in Data.",
+          "Aprovecha la descarga CSV para replicar análisis o construir visualizaciones locales con estilo Apocuna."
+        ],
+        "cobertura_frecuencia": "Cobertura global con series históricas seculares en múltiples indicadores. Actualización continua según cada fuente primaria.",
+        "llaves_cruce": "Código ISO-3 (PER), año y definición del indicador documentada en el JSON de metadatos.",
+        "precauciones": [
+          "Our World in Data es un agregador y divulgador de excelencia, no una autoridad estadística primaria: verifica siempre la definición y el año base del organismo fuente.",
+          "No contiene desagregación subnacional (regiones o distritos) del Perú."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "radar_dengue_peru",
+      "autor_colectivo": "Jose Amaya (Proyecto cívico de código abierto)",
+      "organizacion": "Comunidad Open Source Perú",
+      "tipo": "Tablero interactivo y ETL abierto",
+      "estado": "Activo",
+      "titulo": "Radar Dengue Perú — Estado del dengue por región",
+      "descripcion": "Aplicación web interactiva desarrollada en Next.js, TypeScript, MapLibre GL JS y ECharts que transforma los datos del CDC Perú (MINSA) e INEI en un mapa coroplético departamental, tendencias semanales, perfiles por edad/sexo y descargas limpias.",
+      "previewBase": "/assets/observatorios_previews/salud/radar_dengue_peru",
+      "metricas": [
+        "Mapa coroplético por región",
+        "Tendencia por semana epidemiológica",
+        "Perfil por edad, sexo y forma clínica",
+        "Pipeline abierto en GitHub"
+      ],
+      "url": "https://radar-dengue-peru.vercel.app/",
+      "btn": "Abrir Radar Dengue Perú ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/joseamaya/radar-dengue-peru"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Tablero comunitario de código abierto que automatiza la extracción, limpieza y visualización regional de los reportes de dengue del CDC Perú / MINSA y las proyecciones poblacionales del INEI.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa Coroplético Departamental",
+            "descripcion": "Colorea las regiones del Perú según casos o tasas de incidencia, permitiendo identificar rápidamente focos activos."
+          },
+          {
+            "elemento": "Indicadores Nacionales y Regionales",
+            "descripcion": "Resume casos acumulados, incidencia, defunciones y variaciones semanales."
+          },
+          {
+            "elemento": "Curvas y Formas Clínicas",
+            "descripcion": "Separa evolución por semana epidemiológica, grupos etarios, sexo y clasificación clínica (sin signos, con signos de alarma, grave)."
+          },
+          {
+            "elemento": "Código Fuente y ETL",
+            "descripcion": "El repositorio en GitHub documenta los scripts Python/Playwright de recolección y automatización."
+          }
+        ],
+        "como_usar": [
+          "Compara tasas por 100,000 habitantes además de conteos absolutos para no subestimar brotes en regiones menos pobladas.",
+          "Selecciona una región en el mapa para inspeccionar su curva semanal y comparar con años anteriores.",
+          "Revisa el repositorio de GitHub para auditar la fecha de última actualización y la metodología de limpieza."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional a nivel departamental. Frecuencia dependiente de la ejecución automatizada sobre datos públicos del CDC Perú.",
+        "llaves_cruce": "Departamento / Ubigeo regional, año y semana epidemiológica (SE), clasificación clínica CIE-10.",
+        "precauciones": [
+          "Al ser un proyecto independiente voluntario, no sustituye el reporte oficial del MINSA ni el juicio epidemiológico de la DIRESA/GERESA.",
+          "Verifica siempre la fecha del último corte de datos mostrada en el tablero antes de citar cifras recientes."
+        ]
+      }
+    },
+    {
+      "id": "salud_con_lupa",
+      "autor_colectivo": "Redacción Salud con Lupa",
+      "organizacion": "Salud con Lupa (Perú / LATAM)",
+      "tipo": "Periodismo de investigación y datos",
+      "estado": "Activo",
+      "titulo": "Salud con Lupa — Investigaciones, Una Sola Salud y Climatopedia",
+      "descripcion": "Medio digital independiente fundado en Perú especializado en periodismo de investigación, datos y verificación científica en salud pública bajo el enfoque One Health: medicamentos, epidemias (dengue), plaguicidas, agua y cambio climático.",
+      "previewBase": "/assets/observatorios_previews/salud/salud_con_lupa",
+      "metricas": [
+        "Reportajes de investigación",
+        "Verificación científica (Comprueba)",
+        "Climatopedia (clima y salud)",
+        "Guías de acceso a datos"
+      ],
+      "url": "https://saludconlupa.com/",
+      "btn": "Abrir Salud con Lupa ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Climatopedia",
+          "url": "https://saludconlupa.com/climatopedia/"
+        },
+        {
+          "label": "Data Pública",
+          "url": "https://saludconlupa.com/datapublica/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Plataforma peruana de periodismo de investigación y datos centrada en fiscalizar políticas sanitarias, industria farmacéutica, inocuidad de alimentos y determinantes ambientales de la salud.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Series y Especiales",
+            "descripcion": "Investigaciones de largo aliento sobre desabastecimiento, calidad de medicamentos, compras públicas, dengue y contaminación."
+          },
+          {
+            "elemento": "Climatopedia",
+            "descripcion": "Sección dedicada al vínculo entre eventos climáticos extremos, agua, vectores e impacto sanitario."
+          },
+          {
+            "elemento": "Comprueba",
+            "descripcion": "Verificación de hechos (fact-checking) sobre afirmaciones públicas, tratamientos sin evidencia y mitos sanitarios."
+          },
+          {
+            "elemento": "Data Pública",
+            "descripcion": "Recursos pedagógicos sobre cómo solicitar información pública al MINSA, DIGEMID, hospitales y gobiernos regionales."
+          }
+        ],
+        "como_usar": [
+          "Úsalo como capa cualitativa y de fiscalización para detectar fallas regulatorias, conflictos de interés o vacíos detrás de las cifras oficiales.",
+          "Consulta Climatopedia y las series de dengue para vincular estacionalidad climática con respuesta estatal.",
+          "Aprovecha los enlaces a pedidos de acceso a la información pública (Ley 27806) como referencia metodológica."
+        ],
+        "cobertura_frecuencia": "Foco principal en Perú y América Latina. Publicación editorial continua.",
+        "llaves_cruce": "No usa una llave tabular única; los reportajes suelen citar números de resolución MINSA/DIGEMID, lotes, RUC de proveedores y ubicaciones regionales.",
+        "precauciones": [
+          "Es periodismo de investigación, no un registro estadístico oficial: triangula siempre los hallazgos con resoluciones, informes de Contraloría y bases de datos primarias.",
+          "Revisa la fecha de publicación de cada investigación porque las alertas regulatorias pueden haber sido actualizadas posteriormente."
+        ]
+      }
+    },
+    {
+      "id": "ojo_publico_salud",
+      "autor_colectivo": "Unidad de Investigación y Ciencia de OjoPúblico",
+      "organizacion": "OjoPúblico (Perú)",
+      "tipo": "Periodismo de datos y ciencia",
+      "estado": "Activo",
+      "titulo": "OjoPúblico — Salud, Medicamentos y Ciencia",
+      "descripcion": "Sección especializada del medio peruano de investigación OjoPúblico con reportajes basados en datos sobre desabastecimiento y pérdidas de medicamentos públicos, epidemias de dengue, anemia infantil y políticas sanitarias.",
+      "previewBase": "/assets/observatorios_previews/salud/ojo_publico_salud",
+      "metricas": [
+        "Auditoría de compras y stock",
+        "Reportajes de datos en salud",
+        "Cobertura de anemia y dengue",
+        "Verificaciones de políticas"
+      ],
+      "url": "https://ojo-publico.com/salud",
+      "btn": "Abrir OjoPúblico Salud ↗",
+      "guia_leyenda": {
+        "que_es": "Archivo vivo de investigaciones de datos, crónicas y análisis de política sanitaria del equipo de Salud y Ciencia de OjoPúblico en Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Investigaciones de Mercado Farmacéutico",
+            "descripcion": "Análisis de precios, licitaciones, vencimientos en almacenes (CENARES/EsSalud) y barreras a genéricos."
+          },
+          {
+            "elemento": "Cobertura de Epidemias y Nutrición",
+            "descripcion": "Seguimiento crítico a olas de dengue, salud materna, vacunación y metas de reducción de anemia."
+          },
+          {
+            "elemento": "Explicadores y Verificaciones",
+            "descripcion": "Contextualiza evidencia científica y contrasta declaraciones de autoridades con bases de datos públicas."
+          }
+        ],
+        "como_usar": [
+          "Filtra y lee investigaciones sobre el mismo sector que estás midiendo en MEF, CENARES o DIGEMID para detectar cuellos de botella de gestión.",
+          "Identifica qué bases de datos obtuvieron mediante Ley de Transparencia para replicar o actualizar solicitudes similares.",
+          "Combina estas notas con los documentos normativos de gestión para evaluar brechas entre el diseño y la implementación."
+        ],
+        "cobertura_frecuencia": "Enfoque Perú y cobertura ocasional regional. Publicación editorial continua.",
+        "llaves_cruce": "Referencia entidades públicas (MINSA, CENARES, EsSalud), años fiscales, pliegos y normativas citadas en el cuerpo de cada reportaje.",
+        "precauciones": [
+          "Algunos reportajes reflejan cortes específicos obtenidos por acceso a la información; verifica si el estado de stock o la norma cambió tras la publicación.",
+          "Úsalo como fuente complementaria de auditoría e hipótesis, respaldando los datos cuantitativos con la fuente oficial primaria."
+        ]
+      }
+    },
+    {
+      "id": "dengue_visor_github",
+      "autor_colectivo": "Kiara1616 (Proyecto abierto de ingeniería de datos)",
+      "organizacion": "Comunidad Data Engineering Perú",
+      "tipo": "Pipeline analítico open source",
+      "estado": "Activo",
+      "titulo": "DengueVisor — Pipeline abierto dbt, DuckDB y Streamlit (MINSA)",
+      "descripcion": "Repositorio abierto orientado a la vigilancia epidemiológica del dengue en el Perú que documenta un flujo reproducible de ingesta de archivos CSV públicos del MINSA, modelamiento con dbt y DuckDB, y visualización analítica en Streamlit.",
+      "previewBase": "/assets/observatorios_previews/salud/dengue_visor_github",
+      "metricas": [
+        "Arquitectura reproducible (dbt)",
+        "Procesamiento local con DuckDB",
+        "Dashboard en Streamlit",
+        "Consumo de CSV abiertos MINSA"
+      ],
+      "url": "https://github.com/Kiara1616/DengueVisor",
+      "btn": "Ver repositorio DengueVisor ↗",
+      "guia_leyenda": {
+        "que_es": "Proyecto comunitario de código abierto en GitHub que implementa un pipeline moderno de datos (ELT) sobre los microdatos abiertos de vigilancia epidemiológica de dengue del Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Ingesta (CSV públicos)",
+            "descripcion": "Scripts para descargar y validar los conjuntos de datos abiertos de dengue publicados en la PNDA."
+          },
+          {
+            "elemento": "Modelamiento dbt + DuckDB",
+            "descripcion": "Capas de transformación SQL (staging, marts) que estandarizan ubigeos, fechas y categorías clínicas sin requerir servidores costosos."
+          },
+          {
+            "elemento": "Capa de Visualización",
+            "descripcion": "Interfaz en Streamlit para explorar series, indicadores y cortes territoriales."
+          }
+        ],
+        "como_usar": [
+          "Revisa el README y los modelos SQL para aprender buenas prácticas de limpieza de microdatos epidemiológicos peruanos.",
+          "Adapta los scripts de DuckDB/dbt a tus propias descargas recientes de la Plataforma Nacional de Datos Abiertos (PNDA).",
+          "Inspecciona las pruebas de calidad de datos (si existen) para detectar valores atípicos o registros incompletos del CSV fuente."
+        ],
+        "cobertura_frecuencia": "Depende de los CSV públicos del CDC/MINSA descargados al ejecutar el pipeline.",
+        "llaves_cruce": "Ubigeo INEI, semana epidemiológica, año, sexo, grupo etario y tipo de diagnóstico.",
+        "precauciones": [
+          "Es un repositorio comunitario de referencia técnica/educativa y requiere verificación propia de dependencias y frescura de los datos antes de usarlo en decisiones operativas.",
+          "Siempre contrasta los totales agregados resultantes con la Sala Situacional oficial del CDC Perú."
+        ]
+      }
+    },
+    {
+      "id": "opencovid_peru",
+      "autor_colectivo": "Colectivo OpenCovid Perú",
+      "organizacion": "Ciencia ciudadana independiente (archivo)",
+      "tipo": "Archivo histórico de ciencia ciudadana",
+      "estado": "Histórico (archivo)",
+      "titulo": "OpenCovid Perú — Memoria de veeduría y ciencia de datos ciudadana",
+      "descripcion": "Sitio conmemorativo e histórico del colectivo voluntario de científicos e investigadores peruanos que auditó exceso de mortalidad, positividad y datos abiertos durante la pandemia de COVID-19, marcando un estándar para la ciencia ciudadana en salud.",
+      "previewBase": "/assets/observatorios_previews/salud/opencovid_peru",
+      "metricas": [
+        "Referente histórico Perú",
+        "Auditoría de exceso de mortalidad",
+        "Memoria metodológica abierta",
+        "Legado de datos abiertos"
+      ],
+      "url": "https://www.opencovid.pe/",
+      "btn": "Visitar archivo OpenCovid ↗",
+      "guia_leyenda": {
+        "que_es": "Página de archivo y memoria institucional de OpenCovid Perú, iniciativa ciudadana ad honorem que impulsó la apertura y revisión metodológica de los datos oficiales de mortalidad y vigilancia durante 2020–2022.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Contexto Histórico",
+            "descripcion": "Resume la misión, integrantes y contribuciones técnicas del colectivo durante la emergencia sanitaria."
+          },
+          {
+            "elemento": "Legado Metodológico",
+            "descripcion": "Evidencia el valor de comparar registros de defunciones (SINADEF), pruebas y hospitalizaciones de forma transparente e independiente."
+          }
+        ],
+        "como_usar": [
+          "Consulta este referente cuando estudies historia de la gobernanza de datos en salud pública en el Perú o metodologías de veeduría ciudadana.",
+          "Complementa su lectura con proyectos herederos activos como Radar Dengue Perú y DengueVisor."
+        ],
+        "cobertura_frecuencia": "Archivo histórico (no actualiza datos epidemiológicos vigentes).",
+        "llaves_cruce": "Referencia conceptual y metodológica sobre series temporales de salud pública y registros SINADEF/MINSA.",
+        "precauciones": [
+          "Es un sitio conmemorativo en archivo ('in memoriam'): no debe utilizarse para monitorear indicadores sanitarios actuales.",
+          "Para vigilancia epidemiológica vigente utiliza CDC Perú, WHO Data Hub o tableros comunitarios activos."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "senasa_sanidad_agraria",
+      "nombre": "SENASA — Sanidad Agraria e Inocuidad Agroalimentaria",
+      "institucion": "SENASA — MIDAGRI",
+      "ambito": "peru",
+      "categoria": "Sanidad Agropecuaria y Pesquera",
+      "frecuencia": "Continua",
+      "utilidad": "Autoridad oficial de sanidad animal, vegetal e inocuidad de alimentos agropecuarios primarios. Clave para separar alertas fitosanitarias/zoosanitarias y plaguicidas de la vigilancia médica humana bajo el enfoque One Health.",
+      "url": "https://www.gob.pe/senasa",
+      "previewBase": "/assets/observatorios_previews/salud/senasa_sanidad_agraria",
+      "guia_leyenda": {
+        "que_es": "Portal institucional del Servicio Nacional de Sanidad Agraria (SENASA) que centraliza trámites, normativas, campañas de sanidad animal/vegetal e inocuidad agroalimentaria en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Sanidad Animal (Zoonosis)",
+            "descripcion": "Control y prevención de enfermedades en animales de producción (influenza aviar, fiebre aftosa, brucelosis, rabia silvestre) con impacto potencial en salud humana."
+          },
+          {
+            "elemento": "Sanidad Vegetal y Plaguicidas",
+            "descripcion": "Regulación de plagas agrícolas, cuarentena y registro/vigilancia de insumos químicos."
+          },
+          {
+            "elemento": "Inocuidad Agroalimentaria",
+            "descripcion": "Monitoreo de residuos contaminantes y buenas prácticas en alimentos agropecuarios de producción y procesamiento primario."
+          },
+          {
+            "elemento": "Consulta de Requisitos (SIGIA)",
+            "descripcion": "Módulo en línea para verificar requisitos sanitarios y fitosanitarios de comercio e insumos."
+          }
+        ],
+        "como_usar": [
+          "Úsalo para investigar brotes animales (zoonosis), alertas sobre residuos de plaguicidas o restricciones fitosanitarias sin mezclarlos con estadísticas clínicas de MINSA.",
+          "Consulta comunicados y normativas recientes para evaluar riesgos a la seguridad alimentaria regional.",
+          "Contrasta brotes animales declarados en Perú con WOAH-WAHIS y FAO EMPRES-i+."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en producción agraria y ganadera. Actualización continua de alertas, normas y requisitos.",
+        "llaves_cruce": "Código de plaga/enfermedad animal, registro sanitario de insumo, departamento/provincia y código arancelario cuando aplica comercio.",
+        "precauciones": [
+          "Corresponde a sanidad agropecuaria e inocuidad primaria: no cubre alimentos procesados industrialmente (DIGESA) ni recursos hidrobiológicos (SANIPES).",
+          "Un evento de sanidad animal no implica necesariamente transmisión sostenida en humanos."
+        ]
+      }
+    },
+    {
+      "id": "sanipes_inocuidad_pesca",
+      "nombre": "SANIPES — Sanidad e Inocuidad en Pesca y Acuicultura",
+      "institucion": "SANIPES — PRODUCE",
+      "ambito": "peru",
+      "categoria": "Sanidad Agropecuaria y Pesquera",
+      "frecuencia": "Continua",
+      "utilidad": "Autoridad Nacional de Sanidad e Inocuidad en Pesca y Acuicultura. Centraliza normativa, comunicados sanitarios, vigilancia de recursos hidrobiológicos y publicaciones técnicas separadas de la salud humana.",
+      "url": "https://www.gob.pe/sanipes",
+      "previewBase": "/assets/observatorios_previews/salud/sanipes_inocuidad_pesca",
+      "guia_leyenda": {
+        "que_es": "Sede digital oficial de SANIPES en gob.pe, organismo técnico encargado de normar, supervisar y certificar la sanidad e inocuidad en toda la cadena de pesca y acuicultura en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Comunicados y Alertas Sanitarias",
+            "descripcion": "Avisos preventivos sobre cierres de áreas de producción (por ejemplo, biotoxinas marinas), retiro de lotes o medidas de inocuidad."
+          },
+          {
+            "elemento": "Normativa e Informes",
+            "descripcion": "Resoluciones, manuales y reportes técnicos sobre sanidad acuícola, embarcaciones y plantas procesadoras."
+          },
+          {
+            "elemento": "Registros y Habilitaciones",
+            "descripcion": "Acceso a trámites y consultas de productos hidrobiológicos y centros de cultivo autorizados."
+          }
+        ],
+        "como_usar": [
+          "Revisa alertas y comunicados ante anomalías oceánicas (El Niño / mareas rojas) que pueden afectar moluscos bivalvos y salud alimentaria costera.",
+          "Distingue claramente la competencia de SANIPES (cadena pesquera/acuícola) frente a SENASA (agropecuaria) y MINSA (salud humana).",
+          "Usa la sección de informes y publicaciones para analizar desempeño sanitario exportador e interno."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional costera y acuícola continental. Actualización continua de comunicados y normativa.",
+        "llaves_cruce": "Código de área de producción / habilitación sanitaria, especie hidrobiológica y resolución directoral.",
+        "precauciones": [
+          "En 2024–2026 la entidad opera bajo la denominación oficial 'Autoridad Nacional de Sanidad e Inocuidad en Pesca y Acuicultura' (SANIPES); verifica el nombre actualizado al buscar normas en El Peruano.",
+          "No incluye vigilancia de enfermedades humanas transmitidas por alimentos (ese registro recae en CDC Perú / DIGESA)."
+        ]
+      }
+    },
+    {
+      "id": "woah_wahis",
+      "nombre": "WOAH WAHIS — Sistema Mundial de Sanidad Animal",
+      "institucion": "WOAH (Org. Mundial de Sanidad Animal)",
+      "ambito": "global",
+      "categoria": "Sanidad Agropecuaria y Pesquera",
+      "frecuencia": "Tiempo real / semestral",
+      "utilidad": "Base oficial mundial de notificación de enfermedades animales terrestres y acuáticas de declaración obligatoria. Permite rastrear alertas inmediatas de gripe aviar, fiebre aftosa y zoonosis emergentes en América Latina.",
+      "url": "https://wahis.woah.org/#/home",
+      "previewBase": "/assets/observatorios_previews/salud/woah_wahis",
+      "guia_leyenda": {
+        "que_es": "World Animal Health Information System (WAHIS), plataforma oficial de la Organización Mundial de Sanidad Animal alimentada por los servicios veterinarios nacionales (en Perú, SENASA).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Immediate Notifications / Alerts",
+            "descripcion": "Notificaciones urgentes de nuevos brotes o reemergencias de enfermedades de la lista WOAH con localización geográfica."
+          },
+          {
+            "elemento": "Animal Health Data",
+            "descripcion": "Explorador de situación sanitaria por país, especie (terrestre o acuática), enfermedad y periodo."
+          },
+          {
+            "elemento": "Dashboards Interactivos",
+            "descripcion": "Resúmenes visuales y mapas de evolución de enfermedades prioritarias como influenza aviar de alta patogenicidad."
+          }
+        ],
+        "como_usar": [
+          "Filtra por región 'Americas' y país 'Peru' para revisar notificaciones oficiales recientes de enfermedades animales.",
+          "Separa las alertas en animales silvestres, de producción doméstica y especies acuáticas para evaluar impacto económico y zoonótico.",
+          "Usa este estándar global al redactar análisis One Health que crucen biodiversidad, agroexportación y salud pública."
+        ],
+        "cobertura_frecuencia": "183 miembros a escala global. Alertas inmediatas continuas e informes semestrales/anuales consolidados.",
+        "llaves_cruce": "Código ISO-3 (PER), especie/taxón, enfermedad WOAH, fecha de notificación y coordenadas del evento.",
+        "precauciones": [
+          "Las notificaciones reflejan exclusivamente reportes oficiales de autoridades veterinarias nacionales; puede existir subreporte en zonas remotas.",
+          "No es una base de casos humanos: usa WHO Data Hub o CDC Perú para infecciones confirmadas en personas."
+        ]
+      }
+    },
+    {
+      "id": "fao_empres_i",
+      "nombre": "FAO EMPRES-i+ — Inteligencia Global de Enfermedades Animales",
+      "institucion": "FAO (Naciones Unidas)",
+      "ambito": "global",
+      "categoria": "Sanidad Agropecuaria y Pesquera",
+      "frecuencia": "Diaria / continua",
+      "utilidad": "Plataforma geoespacial de alerta temprana de la FAO sobre brotes de enfermedades animales transfronterizas (incluyendo zoonosis de alto riesgo) integrando reportes oficiales y verificación de campo.",
+      "url": "https://empres-i.apps.fao.org/",
+      "previewBase": "/assets/observatorios_previews/salud/fao_empres_i",
+      "guia_leyenda": {
+        "que_es": "Sistema de Información Mundial sobre Enfermedades Animales (EMPRES-i+) del programa de prevención de emergencias sanitarias de la FAO.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa Global de Eventos",
+            "descripcion": "Georreferencia eventos confirmados y bajo observación con filtros por enfermedad, especie (doméstica/silvestre) y ventana temporal."
+          },
+          {
+            "elemento": "Estatus de Verificación",
+            "descripcion": "Distingue eventos confirmados oficialmente (WOAH/autoridad nacional) de reportes no oficiales en validación."
+          },
+          {
+            "elemento": "Series y Descarga CSV",
+            "descripcion": "Permite filtrar brotes históricos y exportar registros para análisis espacial y estacional."
+          }
+        ],
+        "como_usar": [
+          "Configura la ventana temporal (últimos 30–180 días) y enfoca el mapa en Sudamérica y el corredor andino-pacífico.",
+          "Filtra específicamente por enfermedades de interfaz animal-humana (ej. influenza aviar, rabia, ántrax) para análisis One Health.",
+          "Cruza ubicaciones de brotes silvestres costeros o humedales con alertas nacionales de SENASA y SERNANP."
+        ],
+        "cobertura_frecuencia": "Cobertura global con actualización continua de eventos detectados y validados.",
+        "llaves_cruce": "Latitud/longitud, país ISO-3, enfermedad, fecha de observación y fecha de reporte.",
+        "precauciones": [
+          "La plataforma integra fuentes oficiales y señales tempranas: verifica siempre la etiqueta 'Observed/Confirmed' y la fuente del evento.",
+          "Los mapas muestran focos detectados por sistemas de vigilancia, no necesariamente la distribución real total en fauna silvestre."
+        ]
+      }
+    },
+    {
+      "id": "susalud_datos_abiertos",
+      "nombre": "SUSALUD — Portal de Datos Abiertos",
+      "institucion": "SUSALUD",
+      "ambito": "peru",
+      "categoria": "Regulación, Capacidad y Datos Abiertos",
+      "frecuencia": "Periódica",
+      "utilidad": "Catálogo CKAN con datasets descargables en CSV/XLSX sobre prestaciones de salud, consultas, hospitalizaciones, egresos, recursos humanos e infraestructura reportada por las IPRESS públicas y privadas.",
+      "url": "http://datos.susalud.gob.pe/dataset",
+      "previewBase": "/assets/observatorios_previews/salud/susalud_datos_abiertos",
+      "guia_leyenda": {
+        "que_es": "Repositorio institucional de datos abiertos de la Superintendencia Nacional de Salud (formato CKAN) con bases agregadas sobre producción asistencial, aseguramiento y capacidad instalada del sistema peruano.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Datasets y Recursos (CSV/XLSX)",
+            "descripcion": "Conjuntos tabulares organizados por temática (camas, consultas externas, partos, emergencias, personal, equipamiento)."
+          },
+          {
+            "elemento": "Diccionario de Datos",
+            "descripcion": "Define variables, formatos y códigos IPRESS/CIE-10 incluidos en cada descarga."
+          },
+          {
+            "elemento": "Filtros por Grupo / Etiqueta",
+            "descripcion": "Permite ubicar rápidamente series anuales de subsectores público, privado y EsSalud."
+          }
+        ],
+        "como_usar": [
+          "Descarga el diccionario de datos junto con el CSV antes de procesar tablas en Python, R o Excel.",
+          "Usa el código único IPRESS para unir producción asistencial (consultas/egresos) con el padrón de RENIPRESS.",
+          "Compara tasas de hospitalización o disponibilidad de profesionales por departamento dividiendo entre proyecciones poblacionales del INEI."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (pública y privada supervisada). Actualización periódica por año o trimestre según dataset.",
+        "llaves_cruce": "Código IPRESS (8 dígitos), Ubigeo (6 dígitos), año/mes, capítulo CIE-10 y tipo de IAFAS/subsector.",
+        "precauciones": [
+          "Algunos enlaces usan protocolo HTTP (no HTTPS); verifica descargas desde tu navegador o script.",
+          "Comprueba la tasa de completitud de reporte de las IPRESS privadas y públicas en el año analizado antes de calcular variaciones porcentuales."
+        ]
+      }
+    },
+    {
+      "id": "pnda_dengue_dataset",
+      "nombre": "PNDA — Dataset de Vigilancia Epidemiológica de Dengue",
+      "institucion": "PCM / MINSA (CDC Perú)",
+      "ambito": "peru",
+      "categoria": "Regulación, Capacidad y Datos Abiertos",
+      "frecuencia": "Periódica / brotes",
+      "utilidad": "Dataset oficial descargable con registros anonimizados de casos de dengue (ubigeo, semana epidemiológica, edad, sexo, forma clínica y confirmación) ideal para análisis reproducible en R, Python o DuckDB.",
+      "url": "https://www.datosabiertos.gob.pe/dataset/vigilancia-epidemiol%C3%B3gica-de-dengue",
+      "previewBase": "/assets/observatorios_previews/salud/pnda_dengue_dataset",
+      "ficha_ref_id": "pcm_datos_abiertos",
+      "guia_leyenda": {
+        "que_es": "Conjunto de datos abiertos publicado en la Plataforma Nacional de Datos Abiertos (PNDA) a partir de la notificación del sistema de vigilancia epidemiológica del CDC Perú (MINSA).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Microdatos CSV",
+            "descripcion": "Cada fila suele representar un caso notificado anonimizado con variables temporales, geográficas y clínicas."
+          },
+          {
+            "elemento": "Diccionario y Metadatos",
+            "descripcion": "Explica la codificación de diagnóstico (confirmado/probable), forma clínica, tipo de prueba y ubicación por ubigeo."
+          },
+          {
+            "elemento": "Fecha de Última Actualización",
+            "descripcion": "Marca el corte oficial más reciente cargado por la entidad publicadora."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero el diccionario de datos y el separador de campos (`,` o `;`) al importar el CSV.",
+          "Agrupa por ubigeo y semana epidemiológica (SE) para construir canales endémicos y mapas distritales.",
+          "Distingue entre casos probables y confirmados por laboratorio según tu objetivo analítico."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional a nivel distrital. Actualización periódica conforme al flujo de publicación del CDC/MINSA.",
+        "llaves_cruce": "Ubigeo INEI (6 dígitos), año, semana epidemiológica (SE), edad, sexo y código de enfermedad.",
+        "precauciones": [
+          "Los datos de las últimas 2–3 semanas epidemiológicas suelen presentar rezago de notificación y confirmación laboratorial.",
+          "Es un dataset específico de dengue; para explorar el catálogo general de datos abiertos estatales visita la ficha `pcm_datos_abiertos`."
+        ]
+      }
+    },
+    {
+      "id": "cenares_abastecimiento",
+      "nombre": "CENARES — Abastecimiento de Recursos Estratégicos en Salud",
+      "institucion": "CENARES — MINSA",
+      "ambito": "peru",
+      "categoria": "Regulación, Capacidad y Datos Abiertos",
+      "frecuencia": "Continua",
+      "utilidad": "Centro Nacional de Abastecimiento de Recursos Estratégicos en Salud: rector de compras centralizadas, distribución nacional de medicamentos, vacunas e insumos críticos, e informes de stock.",
+      "url": "https://www.gob.pe/cenares",
+      "previewBase": "/assets/observatorios_previews/salud/cenares_abastecimiento",
+      "guia_leyenda": {
+        "que_es": "Portal institucional del CENARES (gob.pe) encargado de gestionar la compra corporativa, almacenamiento y distribución nacional de medicamentos, vacunas y dispositivos médicos del Ministerio de Salud.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Informes y Publicaciones",
+            "descripcion": "Reportes de distribución, abastecimiento estratégico, programación de compras y memoria institucional."
+          },
+          {
+            "elemento": "Normas y Resoluciones",
+            "descripcion": "Aprobaciones de compras directas, contrataciones corporativas, modificatorias presupuestales y cuadros de necesidades."
+          },
+          {
+            "elemento": "Comunicados de Abastecimiento",
+            "descripcion": "Actualizaciones sobre distribución de vacunas, tratamientos oncológicos, VIH, tuberculosis y kits de emergencia."
+          }
+        ],
+        "como_usar": [
+          "Cruza los comunicados y resoluciones de compra de CENARES con el MEF (Consulta Amigable) para seguir la cadena presupuesto → compra → distribución.",
+          "Usa este portal cuando investigues alertas de desabastecimiento reportadas por medios de investigación o Contraloría.",
+          "Compara el enfoque de compras centralizadas públicas frente a los precios minoristas en el OPPF de DIGEMID."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en redes de salud pública (MINSA/GORE). Actualización continua de normas y reportes.",
+        "llaves_cruce": "Código SIGA/PNUME del insumo, número de procedimiento SEACE/OECE, unidad ejecutora / DIRIS / DIRESA.",
+        "precauciones": [
+          "La entrega desde almacenes centrales de CENARES a una DIRESA/GERESA no garantiza inmediatamente la dispensación al paciente en el último establecimiento (brecha de última milla).",
+          "Para precios minoristas al ciudadano consulta DIGEMID OPPF."
+        ]
+      }
+    },
+    {
+      "id": "healthmap_alertas",
+      "nombre": "HealthMap — Mapa Global de Alertas Epidemiológicas",
+      "institucion": "Boston Children's Hospital / Harvard",
+      "ambito": "global",
+      "categoria": "Alerta Temprana y Estadísticas Comparadas",
+      "frecuencia": "Tiempo real",
+      "utilidad": "Agregador automatizado en tiempo real de noticias, boletines oficiales y reportes de vigilancia de brotes infecciosos (dengue, influenza, sarampión, fiebre amarilla y enfermedades emergentes) a escala mundial.",
+      "url": "https://www.healthmap.org/en/",
+      "previewBase": "/assets/observatorios_previews/salud/healthmap_alertas",
+      "guia_leyenda": {
+        "que_es": "Sistema global de inteligencia epidemiológica basada en eventos (event-based surveillance) que extrae, clasifica y geolocaliza alertas sanitarias desde fuentes oficiales y medios de comunicación en múltiples idiomas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Marcadores en el Mapa",
+            "descripcion": "Los puntos y tamaños reflejan alertas geolocalizadas recientes por enfermedad, diferenciando reportes oficiales de prensa."
+          },
+          {
+            "elemento": "Panel de Filtros",
+            "descripcion": "Permite filtrar por patógeno (dengue, malaria, sarampión, etc.), especie afectada, país, idioma y tipo de fuente."
+          },
+          {
+            "elemento": "Línea de Tiempo",
+            "descripcion": "Visualiza la acumulación de alertas recientes y permite abrir la nota o fuente original de cada reporte."
+          }
+        ],
+        "como_usar": [
+          "Acercate a América Latina y las fronteras del Perú (Ecuador, Colombia, Brasil, Bolivia) para detectar brotes transfronterizos tempranos.",
+          "Filtra por enfermedad específica y abre siempre la fuente primaria enlazada en cada alerta para validar su veracidad.",
+          "Úsalo como radar complementario rápido antes de consultar boletines oficiales de la OPS o CDC Perú."
+        ],
+        "cobertura_frecuencia": "Cobertura global con actualización continua (diaria/tiempo real) de fuentes automatizadas.",
+        "llaves_cruce": "Nombre de patógeno, ubicación geográfica (país/ciudad), fecha y fuente original citada.",
+        "precauciones": [
+          "Al mezclar prensa local y boletines oficiales mediante minería de texto, puede incluir duplicados, falsos positivos o imprecisiones en el conteo de casos.",
+          "Nunca cites el volumen de pines de HealthMap como tasa de incidencia; úsalo como sistema de alerta temprana exploratorio."
+        ]
+      }
+    },
+    {
+      "id": "who_gho_observatorio",
+      "nombre": "OMS — Global Health Observatory (GHO en español)",
+      "institucion": "OMS — World Health Organization",
+      "ambito": "global",
+      "categoria": "Alerta Temprana y Estadísticas Comparadas",
+      "frecuencia": "Anual / periódica",
+      "utilidad": "Puerta de entrada en español al observatorio estadístico temático de la OMS con acceso a colecciones por enfermedad, sistemas de salud, fuerza laboral, ODS y API OData para automatización en scripts.",
+      "url": "https://www.who.int/es/data/gho",
+      "previewBase": "/assets/observatorios_previews/salud/who_gho_observatorio",
+      "guia_leyenda": {
+        "que_es": "Portal temático clásico del Global Health Observatory (OMS) que organiza los más de 1,000 indicadores sanitarios globales en temas, colecciones, reportes analíticos y acceso programático vía API.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Temas Sanitarios",
+            "descripcion": "Agrupaciones especializadas en inmunización, tuberculosis, malaria, enfermedades no transmisibles, agua/saneamiento, salud mental y recursos humanos."
+          },
+          {
+            "elemento": "Indicadores y Datos",
+            "descripcion": "Enlaza directamente a las tablas, diccionarios de indicadores y códigos técnicos (ej. `MDG_0000000001`)."
+          },
+          {
+            "elemento": "Acceso por API (OData)",
+            "descripcion": "Permite consultar series directamente desde Python o R sin descargas manuales repetitivas."
+          }
+        ],
+        "como_usar": [
+          "Localiza el código exacto del indicador cuando desees construir tableros reproducibles mediante la API pública de la OMS.",
+          "Navega por la sección de temas para encontrar definiciones estandarizadas y notas metodológicas en español.",
+          "Complementa con el nuevo WHO Data Hub (`data.who.int`) cuando priorices gráficos interactivos modernos."
+        ],
+        "cobertura_frecuencia": "Cobertura global (194 países). Actualización continua por tema técnico.",
+        "llaves_cruce": "Código de indicador GHO, código ISO-3 (PER), año y dimensión de desagregación.",
+        "precauciones": [
+          "Algunas páginas temáticas internas redirigen a contenido en inglés pese a ingresar por `/es/`.",
+          "Revisa siempre el metadato del año de referencia: distintas series pueden tener cortes dispares."
+        ]
+      }
+    },
+    {
+      "id": "salud_con_lupa_datapublica",
+      "nombre": "Salud con Lupa — Data Pública (Transparencia y Auditoría)",
+      "institucion": "Salud con Lupa (Perú)",
+      "ambito": "comunidad",
+      "categoria": "Periodismo de Datos y Auditoría Cívica",
+      "frecuencia": "Editorial / continua",
+      "utilidad": "Repositorio pedagógico y práctico para periodistas, investigadores y ciudadanía sobre cómo usar la Ley de Transparencia, solicitar bases de datos sanitarias al Estado peruano y auditar compras y políticas de salud.",
+      "url": "https://saludconlupa.com/datapublica/",
+      "previewBase": "/assets/observatorios_previews/salud/salud_con_lupa_datapublica",
+      "guia_leyenda": {
+        "que_es": "Sección de recursos abiertos de Salud con Lupa orientada a fortalecer la capacidad de investigación ciudadana y periodística sobre bases de datos públicas de salud en Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Guías de Transparencia",
+            "descripcion": "Explicaciones prácticas sobre pedidos de información pública, plazos legales, recursos de apelación y hábeas data aplicados a salud."
+          },
+          {
+            "elemento": "Explicadores de Bases Sanitarias",
+            "descripcion": "Casos y metodologías para entender datos de presupuestos, compras de medicamentos y estadísticas hospitalarias."
+          },
+          {
+            "elemento": "Historias con Datos",
+            "descripcion": "Ejemplos documentados de investigaciones construidas a partir de respuestas oficiales y datos abiertos."
+          }
+        ],
+        "como_usar": [
+          "Úsalo como guía metodológica antes de enviar solicitudes de acceso a la información (SAIP) a MINSA, DIGEMID, CENARES, SUSALUD o gobiernos regionales.",
+          "Formula pedidos pidiendo datos desagregados en formatos editables (CSV/XLSX), periodo exacto y diccionario de variables.",
+          "Complementa con el catálogo de `fichas_tecnicas` de Apocuna para revisar primero qué datos ya están publicados."
+        ],
+        "cobertura_frecuencia": "Enfoque en marco legal peruano de transparencia (TUO Ley N° 27806) y sector salud. Actualización editorial continua.",
+        "llaves_cruce": "Referencia normativa a Ley de Transparencia, resoluciones del Tribunal de Transparencia y bases de entidades de salud.",
+        "precauciones": [
+          "Las guías legales y ejemplos editoriales son orientativos; verifica plazos vigentes y lineamientos del Tribunal de Transparencia y Acceso a la Información Pública.",
+          "Nunca incluyas datos personales sensibles de pacientes en solicitudes o publicaciones abiertas (Ley N° 29733)."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_pnms_2030",
+      "titulo": "Política Nacional Multisectorial de Salud al 2030 “Perú, País Saludable”",
+      "institucion": "Ministerio de Salud (MINSA)",
+      "tipo": "Política Nacional",
+      "anio": 2020,
+      "norma_o_codigo": "Decreto Supremo N.° 026-2020-SA",
+      "descripcion": "Marco rector de largo plazo que aborda los determinantes sociales de la salud con enfoque territorial, curso de vida y Atención Primaria de Salud (APS). Define 3 objetivos prioritarios obligatorios para todos los sectores y niveles de gobierno.",
+      "url": "https://www.gob.pe/institucion/minsa/informes-publicaciones/1127209-politica-nacional-multisectorial-de-salud-al-2030"
+    },
+    {
+      "id": "doc_plan_anemia_2024_2030",
+      "titulo": "Plan Multisectorial para la Prevención y Reducción de la Anemia Materno Infantil en el Perú 2024–2030",
+      "institucion": "MINSA · MIDIS · MIDAGRI · MINEDU · PRODUCE · MVCS",
+      "tipo": "Plan Multisectorial",
+      "anio": 2024,
+      "norma_o_codigo": "Decreto Supremo N.° 002-2024-SA",
+      "descripcion": "Instrumento intersectorial vigente para reducir la anemia en niñas y niños (énfasis en menores de 36 meses) y gestantes al 37.2%, articulando suplementación, atención integral, alimentación rica en hierro, agua potable y saneamiento.",
+      "url": "https://www.gob.pe/institucion/minsa/normas-legales/5093832-002-2024-sa"
+    },
+    {
+      "id": "doc_plan_dengue_2025",
+      "titulo": "Plan de Prevención y Control del Dengue para el año 2025",
+      "institucion": "Ministerio de Salud (MINSA)",
+      "tipo": "Documento Técnico / Plan Anual",
+      "anio": 2025,
+      "norma_o_codigo": "Resolución Ministerial N.° 059-2025-MINSA",
+      "descripcion": "Documento técnico oficial que estructura acciones de control vectorial del Aedes aegypti, vigilancia epidemiológica, respuesta clínica, fortalecimiento de laboratorios y transferencias regionales frente a brotes de dengue.",
+      "url": "https://www.gob.pe/institucion/minsa/normas-legales/6423604-059-2025-minsa"
+    },
+    {
+      "id": "doc_asis_peru",
+      "titulo": "Análisis de Situación de Salud (ASIS Perú)",
+      "institucion": "CDC Perú — MINSA",
+      "tipo": "Diagnóstico Epidemiológico",
+      "anio": "Serie periódica",
+      "norma_o_codigo": "Portal ASIS Nacional y Regional",
+      "descripcion": "Compendio oficial de inteligencia sanitaria que caracteriza el perfil demográfico, determinantes sociales, morbilidad, mortalidad y brechas territoriales de salud para orientar la priorización y planificación pública.",
+      "url": "https://www.dge.gob.pe/portalnuevo/inteligencia-sanitaria/analisis-de-situacion-de-salud/"
+    },
+    {
+      "id": "doc_mef_pp_salud",
+      "titulo": "Programas Presupuestales de Salud (PP 0001, PP 0002, PP 0017 y PP 0018)",
+      "institucion": "Ministerio de Economía y Finanzas (MEF)",
+      "tipo": "Presupuesto por Resultados (PpR)",
+      "anio": "Vigente",
+      "norma_o_codigo": "PP 0001 · PP 0002 · PP 0017 · PP 0018",
+      "descripcion": "Marco oficial de Presupuesto por Resultados del MEF para rastrear diseños lógicos, metas físicas y asignación de recursos en Articulado Nutricional (0001), Salud Materno Neonatal (0002), Metaxénicas y Zoonosis (0017) y No Transmisibles (0018).",
+      "url": "https://www.mef.gob.pe/es/programas-presupuestales"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "salud_impact_presupuesto",
+      "institucion": "MINISTERIO DE ECONOMÍA Y FINANZAS (MEF)",
+      "eje": "PRESUPUESTO • PpR SALUD Y ANEMIA",
+      "titulo": "Ejecución presupuestal en Salud (PP 0001, PP 0002, PP 0017 y PP 0018) en Consulta Amigable",
+      "descripcion": "Sigue diariamente el PIA, PIM, Certificado y Devengado por gobierno nacional, regiones y municipalidades en anemia/nutrición (PP 0001), salud materno neonatal (PP 0002), dengue y metaxénicas (PP 0017) y enfermedades crónicas (PP 0018).",
+      "indicadores": [
+        "PP 0001 Articulado Nutricional",
+        "PP 0002 Materno Neonatal",
+        "PP 0017 Metaxénicas / Dengue",
+        "PP 0018 No Transmisibles"
+      ],
+      "url": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable",
+      "btn_label": "Abrir Consulta Amigable MEF ↗",
+      "ficha_ref_id": "mef_consulta_amigable"
+    },
+    {
+      "id": "salud_impact_vigilancia",
+      "institucion": "MINSA — CDC PERÚ",
+      "eje": "VIGILANCIA EPIDEMIOLÓGICA",
+      "titulo": "Salas situacionales y alertas sanitarias oficiales del CDC Perú",
+      "descripcion": "Accede a la ficha integrada de Apocuna sobre el Centro Nacional de Epidemiología, Prevención y Control de Enfermedades para seguir brotes de dengue, leptospirosis, infecciones respiratorias y boletines semanales oficiales.",
+      "indicadores": [
+        "Semanas epidemiológicas",
+        "Salas situacionales dengue",
+        "Alertas y brotes regionales",
+        "Boletín epidemiológico"
+      ],
+      "url": "https://www.dge.gob.pe/portalnuevo/",
+      "btn_label": "Abrir portal CDC Perú ↗",
+      "ficha_ref_id": "minsa_cdc_peru"
+    },
+    {
+      "id": "salud_impact_reunis",
+      "institucion": "MINSA — OGTI / INEI",
+      "eje": "COBERTURA Y MICRODATOS (REUNIS / ENDES)",
+      "titulo": "Indicadores de cobertura sanitaria, vacunación y anemia infantil (REUNIS y ENDES)",
+      "descripcion": "Articula los tableros de gestión administrativa de REUNIS (atenciones, inmunización, recursos humanos) con los microdatos poblacionales de ENDES (anemia, desnutrición crónica, acceso a agua segura y controles prenatales).",
+      "indicadores": [
+        "Cobertura de vacunación",
+        "Atenciones HIS / SIS",
+        "Prevalencia de anemia (ENDES)",
+        "Desagregación regional / distrital"
+      ],
+      "url": "https://www.minsa.gob.pe/reunis/",
+      "btn_label": "Abrir REUNIS (MINSA) ↗",
+      "ficha_ref_id": "minsa_reunis"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "pn_sst_2030",
+      "pn_agua_saneamiento"
+    ],
+    "lope_ids": [
+      "apunte_001",
+      "apunte_005",
+      "apunte_007"
+    ],
+    "ficha_ids": [
+      "minsa_reunis",
+      "minsa_cdc_peru",
+      "inei_microdatos_enaho_endes",
+      "mef_consulta_amigable"
+    ],
+    "norma_entidades": [
+      "SALUD",
+      "SEGURO INTEGRAL DE SALUD",
+      "SUPERINTENDENCIA NACIONAL DE SALUD",
+      "INSTITUTO NACIONAL DE SALUD",
+      "AUTORIDAD NACIONAL DE SANIDAD E INOCUIDAD EN PESCA Y ACUICULTURA"
+    ],
+    "radar_keywords": [
+      "salud",
+      "minsa",
+      "dengue",
+      "epidemiol",
+      "sanitari",
+      "hospital",
+      "medicamento",
+      "farmac",
+      "vacuna",
+      "anemia",
+      "desnutri",
+      "essalud",
+      "susalud",
+      "digemid",
+      "digesa",
+      "cenares",
+      "sis",
+      "seguro integral",
+      "ipress",
+      "renipress",
+      "ins ",
+      "senasa",
+      "sanipes",
+      "inocuidad",
+      "zoonos",
+      "fitosanitari",
+      "zoosanitari",
+      "acuicol",
+      "pesquer",
+      "metaxenic",
+      "aedes",
+      "mortalidad",
+      "materno",
+      "oncol",
+      "cancer",
+      "saneamiento",
+      "agua potable",
+      "brote",
+      "alerta sanitaria"
+    ]
+  }
+}

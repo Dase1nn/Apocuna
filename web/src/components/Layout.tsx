@@ -7,7 +7,9 @@ import {
   ChevronDown,
   ChevronRight,
   ExternalLink,
+  Flame,
   GraduationCap,
+  HeartPulse,
   Home,
   Info,
   Landmark,
@@ -15,8 +17,10 @@ import {
   MessageSquareText,
   Monitor,
   Moon,
+  Radar,
   Scale,
   Search,
+  ShieldAlert,
   Sparkles,
   Sun,
   User,
@@ -27,7 +31,11 @@ import {
 import type { ApocunaBundle, ThemeMode } from "../types/apocuna";
 import { useAuth } from "../context/AuthContext";
 import { useBookmarks } from "../context/BookmarksContext";
-import { getAreaSummaryLabel } from "../types/user";
+import {
+  getAreaSummaryLabel,
+  getObservatorioSlugsForIntereses,
+  type ObservatorioAreaSlug,
+} from "../types/user";
 import {
   PERU_ACRONYMS,
   getSearchModuleGroup,
@@ -49,19 +57,19 @@ interface LayoutProps {
 const QUICK_SEARCH_CHIPS = [
   "LOPE",
   "CEPLAN",
+  "DATA-CRIM",
+  "SUSALUD",
+  "OEFA",
   "Lluvias FEN",
-  "Brecha educativa",
-  "Gasto público",
-  "Pobreza",
 ];
 
 const SEARCH_MODULE_PILLS: { id: SearchModuleFilter; label: string }[] = [
   { id: "todos", label: "Todos" },
   { id: "normas", label: "Normas" },
   { id: "datos", label: "Datos" },
+  { id: "observatorios", label: "Observatorios" },
   { id: "biblioteca", label: "Biblioteca" },
   { id: "escuela", label: "Escuela" },
-  { id: "fen", label: "FEN" },
 ];
 
 const INITIAL_SEARCH_VISIBLE = 20;
@@ -122,15 +130,16 @@ const NAV_OBSERVATORIO: NavSectionItem[] = [
     ],
   },
   {
-    id: "fen",
-    to: "/fen",
-    label: "Monitoreo El Niño",
-    icon: Waves,
-    prefixes: ["/fen"],
+    id: "observatorios",
+    to: "/observatorios",
+    label: "Observatorios",
+    icon: Radar,
+    prefixes: ["/observatorios", "/observatorio/", "/fen"],
     subItems: [
-      { to: "/fen?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
-      { to: "/fen?tab=radar", label: "Radar Legal y Prensa", matchTab: "radar" },
-      { to: "/fen?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+      { to: "/fen", label: "El Niño y GRD", matchPath: "/fen" },
+      { to: "/observatorio/seguridad", label: "Seguridad Ciudadana", matchPath: "/observatorio/seguridad" },
+      { to: "/observatorio/salud", label: "Salud Pública y Sanidad", matchPath: "/observatorio/salud" },
+      { to: "/observatorio/conflictividad", label: "Conflictividad y Territorio", matchPath: "/observatorio/conflictividad" },
     ],
   },
 ];
@@ -276,7 +285,66 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
   },
 ];
 
-const NAV_GRD_OTHER: NavSectionItem[] = [NAV_CONOCIMIENTO[0], NAV_SOBRE];
+const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
+  fen: {
+    id: "obs-fen",
+    to: "/fen",
+    label: "El Niño y GRD",
+    icon: Waves,
+    prefixes: ["/fen"],
+    badge: "Clave",
+    subItems: [
+      { to: "/fen?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/fen?tab=catalogo", label: "Impacto PP 0068", matchTab: "catalogo" },
+      { to: "/fen?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+    ],
+  },
+  seguridad: {
+    id: "obs-seguridad",
+    to: "/observatorio/seguridad",
+    label: "Seguridad",
+    icon: ShieldAlert,
+    prefixes: ["/observatorio/seguridad"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/seguridad?tab=visores", label: "Visores y Comunidad", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/seguridad?tab=herramientas", label: "Herramientas y PP 0030", matchTab: "herramientas" },
+      { to: "/observatorio/seguridad?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+    ],
+  },
+  salud: {
+    id: "obs-salud",
+    to: "/observatorio/salud",
+    label: "Salud Pública",
+    icon: HeartPulse,
+    prefixes: ["/observatorio/salud"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/salud?tab=visores", label: "Visores y Comunidad", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/salud?tab=herramientas", label: "Herramientas y Sanidad", matchTab: "herramientas" },
+      { to: "/observatorio/salud?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+    ],
+  },
+  conflictividad: {
+    id: "obs-conflictividad",
+    to: "/observatorio/conflictividad",
+    label: "Conflictividad",
+    icon: Flame,
+    prefixes: ["/observatorio/conflictividad"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/conflictividad?tab=visores", label: "Zonas Calientes y Visores", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/conflictividad?tab=herramientas", label: "Infraestructura y Macro", matchTab: "herramientas" },
+      { to: "/observatorio/conflictividad?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+    ],
+  },
+};
+
+const NAV_GRD_OTHER: NavSectionItem[] = [
+  NAV_OBSERVATORIO[3],
+  NAV_CONOCIMIENTO[0],
+  NAV_SOBRE,
+];
 
 function isRouteActive(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
@@ -373,9 +441,62 @@ export const Layout: React.FC<LayoutProps> = ({
     setDrawerOpen(false);
   }, [location.pathname, location.search, location.hash]);
 
+  const personalizedObsSlugs = useMemo(
+    () => getObservatorioSlugsForIntereses(profile?.intereses),
+    [profile?.intereses]
+  );
+
+  const personalizedMainNav = useMemo<NavSectionItem[]>(() => {
+    const hasFen = personalizedObsSlugs.includes("fen");
+    const hasOtherObs = personalizedObsSlugs.some((s) => s !== "fen");
+    const homeSubItems: NavSubItem[] = [];
+    if (hasOtherObs) {
+      homeSubItems.push({
+        to: "/#obs-personalizados",
+        label: "Tus Observatorios clave",
+        matchHash: "#obs-personalizados",
+        isDefault: !hasFen,
+      });
+    }
+    if (hasFen) {
+      homeSubItems.push({
+        to: "/#grd-radar",
+        label: "Radar FEN & GRD en vivo",
+        matchHash: "#grd-radar",
+        isDefault: true,
+      });
+    }
+    homeSubItems.push(
+      {
+        to: "/#grd-normas",
+        label: "Normas y alertas afines",
+        matchHash: "#grd-normas",
+        isDefault: !hasFen && !hasOtherObs,
+      },
+      { to: "/#grd-sistemas", label: "Sistemas LOPE clave", matchHash: "#grd-sistemas" },
+      { to: "/#grd-datos", label: "Datos y Tesis", matchHash: "#grd-datos" }
+    );
+
+    const promotedObsItems = personalizedObsSlugs.map((s) => PERSONALIZED_OBS_NAV[s]);
+
+    return [
+      {
+        ...NAV_GRD_MAIN[0],
+        label: personalizedObsSlugs.length === 1 && hasFen ? "Inicio GRD" : "Inicio",
+        subItems: homeSubItems,
+      },
+      ...promotedObsItems,
+      { ...NAV_GRD_MAIN[3], label: hasFen && personalizedObsSlugs.length === 1 ? "Normas GRD" : "Normas" },
+      { ...NAV_GRD_MAIN[2], label: hasFen ? "Datos y Territorio" : "Políticas y Datos" },
+      { ...NAV_GRD_MAIN[4], label: "Sistemas LOPE" },
+      NAV_GRD_MAIN[5],
+      NAV_GRD_MAIN[6],
+    ];
+  }, [personalizedObsSlugs]);
+
   useEffect(() => {
     const all = isPersonalizedActive
-      ? [...NAV_GRD_MAIN, ...NAV_GRD_OTHER]
+      ? [...personalizedMainNav, ...NAV_GRD_OTHER]
       : [...NAV_OBSERVATORIO, ...NAV_CONOCIMIENTO, NAV_SOBRE];
     const activeSec = all.find((item) => isRouteActive(location.pathname, item.prefixes));
     if (activeSec) {
@@ -383,11 +504,12 @@ export const Layout: React.FC<LayoutProps> = ({
     }
     if (
       isPersonalizedActive &&
+      !personalizedMainNav.some((item) => isRouteActive(location.pathname, item.prefixes)) &&
       NAV_GRD_OTHER.some((item) => isRouteActive(location.pathname, item.prefixes))
     ) {
       setOtherSectionsOpen(true);
     }
-  }, [location.pathname, isPersonalizedActive]);
+  }, [location.pathname, isPersonalizedActive, personalizedMainNav]);
 
   useEffect(() => {
     if (location.hash) {
@@ -555,9 +677,9 @@ export const Layout: React.FC<LayoutProps> = ({
       todos: allHits.length,
       normas: 0,
       datos: 0,
+      observatorios: 0,
       biblioteca: 0,
       escuela: 0,
-      fen: 0,
     };
     for (const h of allHits) {
       const grp = getSearchModuleGroup(h.module);
@@ -854,25 +976,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <div className="nav-group-label nav-group-label--grd">
                   Tu Ruta: {getAreaSummaryLabel(profile?.intereses)}
                 </div>
-                {(profile?.intereses?.alertas_fen
-                  ? NAV_GRD_MAIN
-                  : [
-                      {
-                        ...NAV_GRD_MAIN[0],
-                        label: "Inicio",
-                        subItems: [
-                          { to: "/#grd-normas", label: "Normas y alertas afines", matchHash: "#grd-normas", isDefault: true },
-                          { to: "/#grd-sistemas", label: "Sistemas LOPE clave", matchHash: "#grd-sistemas" },
-                          { to: "/#grd-datos", label: "Datos y Tesis", matchHash: "#grd-datos" },
-                        ],
-                      },
-                      { ...NAV_GRD_MAIN[3], label: "Normas" },
-                      { ...NAV_GRD_MAIN[2], label: "Políticas y Datos" },
-                      { ...NAV_GRD_MAIN[4], label: "Sistemas LOPE" },
-                      NAV_GRD_MAIN[5],
-                      NAV_GRD_MAIN[6],
-                    ]
-                ).map((item) =>
+                {personalizedMainNav.map((item) =>
                   item.id === "guardados" && bookmarks.length > 0
                     ? renderNavSection({ ...item, badge: String(bookmarks.length) })
                     : renderNavSection(item)
@@ -1308,6 +1412,7 @@ export const Layout: React.FC<LayoutProps> = ({
             <div className="footer-links">
               <Link to="/normas">Rastrea la Norma</Link>
               <Link to="/datos">Políticas y Datos</Link>
+              <Link to="/observatorios">Observatorios</Link>
               <Link to="/biblioteca">Biblioteca</Link>
               <Link to="/sobre">Sobre Apocuna</Link>
             </div>

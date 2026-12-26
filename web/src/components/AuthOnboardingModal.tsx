@@ -8,11 +8,14 @@ import {
   Check,
   CheckCircle2,
   Compass,
+  Flame,
   Globe,
   GraduationCap,
+  HeartPulse,
   Landmark,
   Microscope,
   Newspaper,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   Users,
@@ -26,6 +29,7 @@ import {
   buildInteresesForAreas,
   detectAreasFromIntereses,
   getAreaSummaryLabel,
+  getObservatorioSlugsForIntereses,
   getRoleLabel,
   type FrecuenciaResumen,
   type PerfilRol,
@@ -44,6 +48,9 @@ const ROLE_ICONS: Record<PerfilRol, React.ReactNode> = {
 
 const AREA_ICONS: Record<ThematicAreaId, React.ReactNode> = {
   grd: <Globe size={18} aria-hidden="true" />,
+  seguridad: <ShieldAlert size={18} aria-hidden="true" />,
+  salud: <HeartPulse size={18} aria-hidden="true" />,
+  conflictividad: <Flame size={18} aria-hidden="true" />,
   economia: <BarChart3 size={18} aria-hidden="true" />,
   sociales: <Users size={18} aria-hidden="true" />,
   instituciones: <Landmark size={18} aria-hidden="true" />,
@@ -115,6 +122,11 @@ export const AuthOnboardingModal: React.FC = () => {
 
   const previewAreaLabel = useMemo(
     () => getAreaSummaryLabel(previewIntereses),
+    [previewIntereses]
+  );
+
+  const previewObsSlugs = useMemo(
+    () => getObservatorioSlugsForIntereses(previewIntereses),
     [previewIntereses]
   );
 
@@ -412,7 +424,12 @@ export const AuthOnboardingModal: React.FC = () => {
                       >
                         <div className="onb-option-top">
                           <span className="onb-option-icon">{AREA_ICONS[area.id]}</span>
-                          {selected && <span className="badge badge-blue">Incluida</span>}
+                          <div className="badge-group">
+                            {area.observatorioSlug && !selected && (
+                              <span className="badge badge-gold">Observatorio</span>
+                            )}
+                            {selected && <span className="badge badge-blue">Incluida</span>}
+                          </div>
                         </div>
                         <span className="onb-option-title">{area.label}</span>
                         <span className="onb-option-desc">{area.shortDesc}</span>
@@ -476,7 +493,18 @@ export const AuthOnboardingModal: React.FC = () => {
                       <span>Normas y noticias filtradas por tus áreas</span>
                       <span>Accesos rápidos a tus sistemas LOPE</span>
                       <span>Carpetas y Guardados en 1 clic</span>
-                      {previewIntereses.alertas_fen && <span>Radar FEN & GRD en vivo</span>}
+                      {previewObsSlugs.includes("fen") && (
+                        <span>Observatorio El Niño y GRD promovido</span>
+                      )}
+                      {previewObsSlugs.includes("seguridad") && (
+                        <span>Observatorio de Seguridad promovido</span>
+                      )}
+                      {previewObsSlugs.includes("salud") && (
+                        <span>Observatorio de Salud Pública promovido</span>
+                      )}
+                      {previewObsSlugs.includes("conflictividad") && (
+                        <span>Observatorio de Conflictividad promovido</span>
+                      )}
                     </div>
                   </div>
                 </div>

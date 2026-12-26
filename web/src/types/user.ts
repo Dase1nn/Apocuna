@@ -10,8 +10,13 @@ export type TemaPreferido = "auto" | "oscuro" | "claro";
 export type FrecuenciaResumen = "diario" | "semanal" | "ninguno";
 export type ViewMode = "personalized" | "base";
 
+export type ObservatorioAreaSlug = "fen" | "seguridad" | "salud" | "conflictividad";
+
 export type ThematicAreaId =
   | "grd"
+  | "seguridad"
+  | "salud"
+  | "conflictividad"
   | "economia"
   | "sociales"
   | "instituciones"
@@ -55,7 +60,11 @@ export interface ThematicAreaOption {
   label: string;
   shortLabel: string;
   shortDesc: string;
+  observatorioSlug?: ObservatorioAreaSlug;
+  /** Valores compactos y disjuntos (máx. 2 por área para respetar el límite de 20 ítems / 600 chars de firestore.rules) */
   sectorValues: string[];
+  /** Valores históricos aceptados al leer perfiles existentes en Firestore */
+  legacySectorValues?: string[];
   defaultEjes: ("policy" | "polity" | "politics")[];
   defaultCeplanIds: string[];
   defaultLopeIds: string[];
@@ -113,7 +122,7 @@ export const USER_ROLES_CATALOG: RoleOption[] = [
   {
     id: "ciudadano",
     label: "Ciudadano / Sociedad Civil",
-    shortDesc: "Seguimiento de servicios públicos, programas sociales y alertas FEN.",
+    shortDesc: "Seguimiento de servicios públicos, seguridad, salud y alertas FEN.",
     defaultArea: "sociales",
     defaultEjes: ["policy"],
   },
@@ -121,7 +130,7 @@ export const USER_ROLES_CATALOG: RoleOption[] = [
     id: "otro",
     label: "Consultoría / Otro",
     shortDesc: "Cooperación internacional, ONG y análisis regulatorio.",
-    defaultArea: "economia",
+    defaultArea: "conflictividad",
     defaultEjes: ["policy", "polity"],
   },
 ];
@@ -132,14 +141,16 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     label: "Riesgo de Desastres, Clima y Territorio",
     shortLabel: "GRD y Clima",
     shortDesc: "Monitoreo El Niño, declaratorias de emergencia, PP 0068 y CENEPRED.",
-    sectorValues: [
+    observatorioSlug: "fen",
+    sectorValues: ["GRD y Desastres", "Clima y El Niño"],
+    legacySectorValues: [
       "Gestión del Riesgo de Desastres (GRD)",
       "Clima y Fenómeno El Niño (FEN)",
       "Territorio y Descentralización",
       "Inversión y PP 0068",
     ],
     defaultEjes: ["policy", "polity"],
-    defaultCeplanIds: ["PNGRD_2050"],
+    defaultCeplanIds: ["pedn_2050"],
     defaultLopeIds: ["apunte_004", "apunte_001", "apunte_003", "apunte_005"],
     defaultFenAlerts: true,
     keywords: [
@@ -160,21 +171,117 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
       "territori",
       "pp 0068",
       "reconstrucc",
-      "infraestructura",
     ],
     featuredRoute: "/fen",
-    featuredLabel: "Monitoreo El Niño",
+    featuredLabel: "Observatorio El Niño y GRD",
+  },
+  {
+    id: "seguridad",
+    label: "Seguridad Ciudadana y Orden Interno",
+    shortLabel: "Seguridad",
+    shortDesc: "DATA-CRIM, SIDPOL, criminalidad organizada, INPE, DEVIDA y PP 0030.",
+    observatorioSlug: "seguridad",
+    sectorValues: ["Seguridad Ciudadana", "Orden Interno"],
+    defaultEjes: ["policy", "polity"],
+    defaultCeplanIds: ["pn_seguridad_ciudadana_2030"],
+    defaultLopeIds: ["apunte_001", "apunte_005", "apunte_011"],
+    defaultFenAlerts: false,
+    keywords: [
+      "seguridad",
+      "delito",
+      "criminal",
+      "extorsion",
+      "sicariato",
+      "homicidio",
+      "policia",
+      "mininter",
+      "inpe",
+      "penitenci",
+      "devida",
+      "sidpol",
+      "enapres",
+      "data-crim",
+      "orden interno",
+      "pp 0030",
+      "migraciones",
+    ],
+    featuredRoute: "/observatorio/seguridad",
+    featuredLabel: "Observatorio de Seguridad",
+  },
+  {
+    id: "salud",
+    label: "Salud Pública, Vigilancia y Sanidad",
+    shortLabel: "Salud Pública",
+    shortDesc: "SUSALUD, DIGEMID, INS, vigilancia epidemiológica, SENASA y SANIPES.",
+    observatorioSlug: "salud",
+    sectorValues: ["Salud Pública", "Sanidad y Vigilancia"],
+    defaultEjes: ["policy"],
+    defaultCeplanIds: ["pn_sst_2030"],
+    defaultLopeIds: ["apunte_001", "apunte_005", "apunte_007"],
+    defaultFenAlerts: false,
+    keywords: [
+      "salud",
+      "minsa",
+      "essalud",
+      "susalud",
+      "digemid",
+      "ins",
+      "sis",
+      "dengue",
+      "epidemi",
+      "anemia",
+      "medicament",
+      "hospital",
+      "vacun",
+      "senasa",
+      "sanipes",
+      "sanidad",
+      "inocuidad",
+    ],
+    featuredRoute: "/observatorio/salud",
+    featuredLabel: "Observatorio de Salud Pública",
+  },
+  {
+    id: "conflictividad",
+    label: "Conflictividad, Infraestructura y Macro",
+    shortLabel: "Conflictividad",
+    shortDesc: "Zonas calientes: Planes de Infraestructura + Marco Macroeconómico, OEFA, SENACE y canon.",
+    observatorioSlug: "conflictividad",
+    sectorValues: ["Conflictividad Social", "Infraestructura y Macro"],
+    defaultEjes: ["policy", "polity", "politics"],
+    defaultCeplanIds: ["pn_ambiente_2030", "pn_transporte_urbano"],
+    defaultLopeIds: ["apunte_003", "apunte_004", "apunte_005", "apunte_001"],
+    defaultFenAlerts: false,
+    keywords: [
+      "conflicto",
+      "conflictividad",
+      "mineri",
+      "hidrocarb",
+      "oefa",
+      "senace",
+      "geocatmin",
+      "proinversion",
+      "pnisc",
+      "infraestructura",
+      "canon",
+      "regalia",
+      "socioambient",
+      "defensoria",
+      "extractiv",
+      "corredor",
+      "eia",
+      "consulta previa",
+    ],
+    featuredRoute: "/observatorio/conflictividad",
+    featuredLabel: "Observatorio de Conflictividad",
   },
   {
     id: "economia",
     label: "Economía y Presupuesto Público",
     shortLabel: "Economía y PP",
     shortDesc: "Créditos suplementarios, Invierte.pe, contrataciones y SIAF.",
-    sectorValues: [
-      "Economía y Finanzas",
-      "Inversión Pública",
-      "Contrataciones y Abastecimiento",
-    ],
+    sectorValues: ["Economía y Finanzas", "Inversión Pública"],
+    legacySectorValues: ["Contrataciones y Abastecimiento"],
     defaultEjes: ["policy", "polity"],
     defaultCeplanIds: [],
     defaultLopeIds: ["apunte_001", "apunte_004", "apunte_007", "apunte_008"],
@@ -207,21 +314,19 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     id: "sociales",
     label: "Políticas Sociales y Brechas",
     shortLabel: "Políticas Sociales",
-    shortDesc: "Salud, educación, inclusión social, saneamiento y empleo.",
-    sectorValues: [
+    shortDesc: "Educación, inclusión social, saneamiento, programas MIDIS y empleo.",
+    sectorValues: ["Educación y Brechas", "Inclusión Social"],
+    legacySectorValues: [
       "Salud y Seguridad Social",
       "Educación",
       "Desarrollo e Inclusión Social",
       "Trabajo y Empleo",
     ],
     defaultEjes: ["policy"],
-    defaultCeplanIds: [],
+    defaultCeplanIds: ["pn_inclusion_social_2030"],
     defaultLopeIds: ["apunte_001", "apunte_003", "apunte_006", "apunte_002"],
     defaultFenAlerts: false,
     keywords: [
-      "salud",
-      "minsa",
-      "essalud",
       "educaci",
       "minedu",
       "midis",
@@ -248,14 +353,15 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     label: "Instituciones, Servicio Civil y Control",
     shortLabel: "Instituciones",
     shortDesc: "Reforma del Estado, SERVIR, Contraloría y defensa jurídica.",
-    sectorValues: [
+    sectorValues: ["Servicio Civil y LOPE", "Control e Integridad"],
+    legacySectorValues: [
       "Modernización y Servicio Civil",
       "Control y Transparencia",
       "Justicia y Defensa Jurídica",
       "Descentralización y GORE",
     ],
     defaultEjes: ["polity", "politics"],
-    defaultCeplanIds: [],
+    defaultCeplanIds: ["pn_modernizacion_2030"],
     defaultLopeIds: ["apunte_002", "apunte_005", "apunte_006", "apunte_011"],
     defaultFenAlerts: false,
     keywords: [
@@ -288,7 +394,8 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     label: "Metodología, Microdatos y Evaluación",
     shortLabel: "Datos y Métodos",
     shortDesc: "ENAHO, ENDES, OpenAlex, Crossref, guías R/Python y ensayos.",
-    sectorValues: [
+    sectorValues: ["Microdatos y Censos", "Evaluación Aplicada"],
+    legacySectorValues: [
       "Microdatos y Datos Territoriales",
       "Evaluación e Investigación Aplicada",
     ],
@@ -321,7 +428,7 @@ export const ALL_LOPE_OPTIONS: LopeSistemaOption[] = [
   {
     id: "apunte_001",
     nombre: "Presupuesto Público (D.L. 1440)",
-    relevanciaGrd: "Asignación PpR, créditos suplementarios y PP 0068",
+    relevanciaGrd: "Asignación PpR, créditos suplementarios y PP 0068 / PP 0030",
   },
   {
     id: "apunte_002",
@@ -331,12 +438,12 @@ export const ALL_LOPE_OPTIONS: LopeSistemaOption[] = [
   {
     id: "apunte_003",
     nombre: "Planeamiento Estratégico (CEPLAN)",
-    relevanciaGrd: "PEDN, políticas nacionales (incl. PNGRD 2050) y PEI/POI",
+    relevanciaGrd: "PEDN 2050, políticas nacionales y planes territoriales PEI/POI",
   },
   {
     id: "apunte_004",
     nombre: "Inversión Pública (Invierte.pe)",
-    relevanciaGrd: "PMI, expedientes, prevención y obras públicas",
+    relevanciaGrd: "PMI, expedientes, prevención y obras públicas estratégicas",
   },
   {
     id: "apunte_005",
@@ -384,13 +491,8 @@ export const GRD_DEMO_PRESET: {
   subEnfoqueLabel: "Riesgo de Desastres, Clima y Territorio",
   intereses: {
     ejes: ["policy", "polity"],
-    sectores: [
-      "Gestión del Riesgo de Desastres (GRD)",
-      "Clima y Fenómeno El Niño (FEN)",
-      "Territorio y Descentralización",
-      "Inversión y PP 0068",
-    ],
-    politicas_ceplan_ids: ["PNGRD_2050"],
+    sectores: ["GRD y Desastres", "Clima y El Niño"],
+    politicas_ceplan_ids: ["pedn_2050"],
     sistemas_lope: ["apunte_004", "apunte_001", "apunte_003", "apunte_005"],
     alertas_fen: true,
   },
@@ -400,7 +502,7 @@ export const GRD_SUBFOCOS_CATALOG: GrdSubfocoOption[] = [
   {
     id: "fen_alertas",
     label: "Monitoreo El Niño y alertas SENAMHI/ENFEN",
-    sectorValue: "Clima y Fenómeno El Niño (FEN)",
+    sectorValue: "Clima y El Niño",
     shortDesc: "Comunicados ENFEN, avisos meteorológicos, cuencas y alertas COEN/INDECI.",
     defaultSelected: true,
     activatesFenAlerts: true,
@@ -417,14 +519,14 @@ export const GRD_SUBFOCOS_CATALOG: GrdSubfocoOption[] = [
     id: "sinaplan_cenepred",
     label: "Planeamiento Territorial SINAPLAN/CENEPRED",
     sectorValue: "Territorio y Descentralización",
-    shortDesc: "PNGRD al 2050, planes territoriales y cartografía SIGRID de riesgos.",
+    shortDesc: "PEDN 2050, planes territoriales y cartografía SIGRID de riesgos.",
     defaultSelected: true,
     relatedLopeIds: ["apunte_003"],
   },
   {
     id: "normas_grd",
     label: "Normas de Emergencia y GRD",
-    sectorValue: "Gestión del Riesgo de Desastres (GRD)",
+    sectorValue: "GRD y Desastres",
     shortDesc: "Decretos de emergencia, declaratorias, transferencias y control en El Peruano.",
     defaultSelected: true,
     relatedLopeIds: ["apunte_005"],
@@ -432,7 +534,7 @@ export const GRD_SUBFOCOS_CATALOG: GrdSubfocoOption[] = [
   {
     id: "microdatos_territoriales",
     label: "Microdatos y Datos Territoriales",
-    sectorValue: "Microdatos y Datos Territoriales",
+    sectorValue: "Microdatos y Censos",
     shortDesc: "ENAHO, censos, series departamentales y fichas metodológicas para tesis y cursos.",
     defaultSelected: false,
   },
@@ -452,10 +554,7 @@ export function buildInteresesForAreas(
   customLopeIds?: string[]
 ): UserIntereses {
   const chosen = THEMATIC_AREAS_CATALOG.filter((a) => areaIds.includes(a.id));
-  const fallback =
-    chosen.length > 0
-      ? chosen
-      : [THEMATIC_AREAS_CATALOG[0]];
+  const fallback = chosen.length > 0 ? chosen : [THEMATIC_AREAS_CATALOG[0]];
 
   const ejesSet = new Set<"policy" | "polity" | "politics">();
   const sectoresSet = new Set<string>();
@@ -476,9 +575,20 @@ export function buildInteresesForAreas(
     if (area.defaultFenAlerts) alertasFen = true;
   }
 
+  // Enforce firestore.rules strict string-list limits (<= 20 items, joined <= 600 chars)
+  const boundedSectores: string[] = [];
+  let charBudget = 0;
+  for (const s of sectoresSet) {
+    if (boundedSectores.length >= 20) break;
+    const addedLen = (boundedSectores.length > 0 ? 1 : 0) + s.length;
+    if (charBudget + addedLen > 580) break;
+    boundedSectores.push(s);
+    charBudget += addedLen;
+  }
+
   return {
     ejes: Array.from(ejesSet).slice(0, 3),
-    sectores: Array.from(sectoresSet).slice(0, 20),
+    sectores: boundedSectores,
     politicas_ceplan_ids: Array.from(ceplanSet).slice(0, 25),
     sistemas_lope: Array.from(lopeSet).slice(0, 11),
     alertas_fen: alertasFen,
@@ -490,7 +600,8 @@ export function detectAreasFromIntereses(intereses?: UserIntereses): ThematicAre
   const sectors = new Set(intereses.sectores || []);
   const matched: ThematicAreaId[] = [];
   for (const area of THEMATIC_AREAS_CATALOG) {
-    if (area.sectorValues.some((sv) => sectors.has(sv))) {
+    const allKnown = [...area.sectorValues, ...(area.legacySectorValues || [])];
+    if (allKnown.some((sv) => sectors.has(sv))) {
       matched.push(area.id);
     }
   }
@@ -500,15 +611,34 @@ export function detectAreasFromIntereses(intereses?: UserIntereses): ThematicAre
   return matched.length > 0 ? matched : ["grd"];
 }
 
+export function getObservatorioSlugsForIntereses(
+  intereses?: UserIntereses
+): ObservatorioAreaSlug[] {
+  const areaIds = detectAreasFromIntereses(intereses);
+  const slugs: ObservatorioAreaSlug[] = [];
+  for (const id of areaIds) {
+    const area = THEMATIC_AREAS_CATALOG.find((a) => a.id === id);
+    if (area?.observatorioSlug && !slugs.includes(area.observatorioSlug)) {
+      slugs.push(area.observatorioSlug);
+    }
+  }
+  if (intereses?.alertas_fen && !slugs.includes("fen")) {
+    slugs.unshift("fen");
+  }
+  return slugs;
+}
+
 export function getAreaSummaryLabel(intereses?: UserIntereses): string {
   const areaIds = detectAreasFromIntereses(intereses);
   if (areaIds.length === 1) {
     return THEMATIC_AREAS_CATALOG.find((a) => a.id === areaIds[0])?.label || "Personalizado";
   }
-  return areaIds
-    .slice(0, 2)
-    .map((id) => THEMATIC_AREAS_CATALOG.find((a) => a.id === id)?.shortLabel || id)
-    .join(" · ") + (areaIds.length > 2 ? ` +${areaIds.length - 2}` : "");
+  return (
+    areaIds
+      .slice(0, 2)
+      .map((id) => THEMATIC_AREAS_CATALOG.find((a) => a.id === id)?.shortLabel || id)
+      .join(" · ") + (areaIds.length > 2 ? ` +${areaIds.length - 2}` : "")
+  );
 }
 
 export function getPersonalizationKeywords(intereses?: UserIntereses): string[] {
