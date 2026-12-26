@@ -10,13 +10,21 @@ export type TemaPreferido = "auto" | "oscuro" | "claro";
 export type FrecuenciaResumen = "diario" | "semanal" | "ninguno";
 export type ViewMode = "personalized" | "base";
 
-export type ObservatorioAreaSlug = "fen" | "seguridad" | "salud" | "conflictividad";
+export type ObservatorioAreaSlug =
+  | "fen"
+  | "seguridad"
+  | "salud"
+  | "conflictividad"
+  | "integridad"
+  | "infraestructura";
 
 export type ThematicAreaId =
   | "grd"
   | "seguridad"
   | "salud"
   | "conflictividad"
+  | "integridad"
+  | "infraestructura"
   | "economia"
   | "sociales"
   | "instituciones"
@@ -274,6 +282,73 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     ],
     featuredRoute: "/observatorio/conflictividad",
     featuredLabel: "Observatorio de Conflictividad",
+  },
+  {
+    id: "integridad",
+    label: "Integridad, Justicia y Contrataciones",
+    shortLabel: "Integridad",
+    shortDesc: "CONOSCE/OECE, SEACE, ICP-PCM, RNSSC, UIF-Perú, CPI y control anticorrupción.",
+    observatorioSlug: "integridad",
+    sectorValues: ["Integridad Pública", "Contrataciones"],
+    defaultEjes: ["polity", "policy"],
+    defaultCeplanIds: ["pn_modernizacion_2030", "pn_derechos_humanos_2040"],
+    defaultLopeIds: ["apunte_005", "apunte_007", "apunte_011", "apunte_002"],
+    defaultFenAlerts: false,
+    keywords: [
+      "integridad",
+      "corrupc",
+      "anticorrupc",
+      "contratac",
+      "conosce",
+      "oece",
+      "seace",
+      "rnssc",
+      "icp",
+      "uif",
+      "justicia",
+      "poder judicial",
+      "fiscalia",
+      "procuraduria",
+      "ley 32069",
+      "sancion",
+      "transparencia",
+    ],
+    featuredRoute: "/observatorio/integridad",
+    featuredLabel: "Observatorio de Integridad",
+  },
+  {
+    id: "infraestructura",
+    label: "Infraestructura, Transporte y Conectividad",
+    shortLabel: "Infraestructura",
+    shortDesc: "INFOBRAS, SSI Invierte.pe, OSITRAN, PUNKU-OSIPTEL, ONSV, APN y brechas.",
+    observatorioSlug: "infraestructura",
+    sectorValues: ["Infraestructura", "Transporte y Conectividad"],
+    defaultEjes: ["policy", "polity"],
+    defaultCeplanIds: ["pn_transporte_urbano", "pn_seguridad_vial_2030"],
+    defaultLopeIds: ["apunte_004", "apunte_001", "apunte_007", "apunte_005"],
+    defaultFenAlerts: false,
+    keywords: [
+      "infraestructura",
+      "infobras",
+      "obras paralizadas",
+      "ssi",
+      "invierte",
+      "ositran",
+      "punku",
+      "osiptel",
+      "conectividad",
+      "banda ancha",
+      "transporte",
+      "onsv",
+      "seguridad vial",
+      "apn",
+      "puerto",
+      "carretera",
+      "mtc",
+      "atu",
+    ],
+    featuredRoute: "/observatorio/infraestructura",
+    featuredLabel: "Observatorio de Infraestructura",
   },
   {
     id: "economia",

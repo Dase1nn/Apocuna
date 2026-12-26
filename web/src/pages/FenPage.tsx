@@ -1,13 +1,14 @@
 import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, FileText, LayoutGrid, List, RotateCcw } from "lucide-react";
-import type { ApocunaBundle, FenImpactCard } from "../types/apocuna";
+import type { ApocunaBundle, FenImpactCard, ObservatorioPilarAnalitico } from "../types/apocuna";
+import { resolveTopPapersBucket } from "../types/observatorio";
 import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
 import { cleanNewsSummary, formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
 import { BookmarkButton } from "../components/BookmarkButton";
-import { ObservatorioTopPapersSection } from "./ObservatorioPage";
+import { ObservatorioPilarCard, ObservatorioTopPapersSection } from "./ObservatorioPage";
 
 type FenImpactExtended = FenImpactCard & {
   url_secundaria?: string;
@@ -100,6 +101,29 @@ const SIGRID_VISOR = {
   ],
 };
 
+const FEN_ENFOQUE_EXPERTO =
+  "Monitorear El Niño en el Perú exige conectar señales oceánico-atmosféricas con exposición territorial, respuesta sanitaria y capacidad fiscal. Un análisis riguroso no se limita al mapa satelital de lluvias: cruza el estado oficial del Pacífico (ENFEN / NOAA), la alerta temprana hidrometeorológica (SENAMHI / Windy), la población e infraestructura expuesta (SIGRID v3 / SINPAD), el impacto en agua y brotes (SUNASS CAMI Yaku / ANA / CDC Perú) y la ejecución del PP 0068 PREVAED.";
+
+const FEN_PILAR_ANALITICO: ObservatorioPilarAnalitico = {
+  titulo: "Cómo leer una emergencia climática desde la señal oceánica hasta el gasto público",
+  resumen:
+    "Ruta operativa para investigadores, gestores públicos y periodistas que siguen El Niño Costero, lluvias intensas y gestión del riesgo de desastres en el Perú.",
+  pasos_rastreo: [
+    "Señal oceánica oficial: revisa comunicados ENFEN (índice ICEN en Niño 1+2) y NOAA (ONI en Niño 3.4) para confirmar nivel de alerta y ondas Kelvin.",
+    "Pronóstico y vigilancia diaria: contrasta topes nubosos GOES-19, avisos meteorológicos, activación de quebradas y umbrales de ríos en SENAMHI y modelos ECMWF/GFS en Windy.",
+    "Exposición territorial y daños: superpón escenarios de riesgo, viviendas y centros poblados en SIGRID v3 (CENEPRED) con reportes operativos SINPAD/COEN (INDECI).",
+    "Servicios críticos y salud: evalúa vulnerabilidad de cuencas y EPS en CAMI Yaku (SUNASS), reservorios en SNIRH (ANA) y brotes post-lluvias en CDC Perú (MINSA).",
+    "Capacidad fiscal y control: audita el devengado del PP 0068 PREVAED y FONDES en Consulta Amigable (MEF), cartera ANIN y control concurrente de Contraloría.",
+  ],
+  ensayo_destacado: {
+    estado: "en_preparacion",
+    titulo: "De la alerta ENFEN al gasto ejecutado: anatomía de la prevención ante El Niño en el Perú",
+    resumen:
+      "Nota técnica en preparación sobre las brechas entre las declaratorias de emergencia, el planeamiento territorial (SIGRID/SINAGERD) y la ejecución oportuna del PP 0068 en regiones críticas.",
+    nota_slug: "el_nino_gestion_riesgo_peru",
+  },
+};
+
 const FEN_KEYWORDS = [
   "nino",
   "niño",
@@ -132,7 +156,10 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
   const masterTools = bundle.catalog?.fen_catalogo?.master_tools || [];
   const fichas = bundle.catalog?.fichas_tecnicas || [];
   const topPapersPayload = bundle.live_feeds?.observatorios_top_papers;
-  const fenTopPapers = topPapersPayload?.observatorios?.fen || [];
+  const fenTopPapersBucket = useMemo(
+    () => resolveTopPapersBucket(topPapersPayload?.observatorios?.fen),
+    [topPapersPayload]
+  );
 
   const updateParam = (key: string, val: string) => {
     const next = new URLSearchParams(searchParams);
@@ -215,7 +242,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
           >
             <span>Radar Legal y Papers</span>
             <span className="tab-count">
-              {radarItems.oficiales.length + radarItems.prensa.length + fenTopPapers.length}
+              {radarItems.oficiales.length + radarItems.prensa.length + fenTopPapersBucket.total}
             </span>
           </button>
           <button
@@ -233,6 +260,14 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
 
       {tab === "visores" && (
         <div className="obs-tab-stack">
+          <ObservatorioPilarCard
+            nombreCorto="El Niño y GRD"
+            enfoqueExperto={FEN_ENFOQUE_EXPERTO}
+            pilar={FEN_PILAR_ANALITICO}
+            notas={bundle.notas || []}
+            headingId="fen-pilar-heading"
+          />
+
           <div className="grid-2">
             {HERO_VISORS.map((v, idx) => (
               <article key={v.titulo} className="apoc-card apoc-card--interactive accent-blue">
@@ -359,7 +394,8 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
       {tab === "radar" && (
         <div className="obs-tab-stack">
           <ObservatorioTopPapersSection
-            papers={fenTopPapers}
+            papersPeru={fenTopPapersBucket.peru}
+            papersGlobal={fenTopPapersBucket.global}
             observatorioNombre="El Niño y Gestión del Riesgo de Desastres"
             observatorioSlug="fen"
             actualizadoUtc={
@@ -368,7 +404,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
             criterio={
               topPapersPayload?.criterio ||
               (topPapersPayload?.ventana_desde && topPapersPayload?.ventana_hasta
-                ? `Top 5 artículos más citados en gobernanza del riesgo de desastres y clima (${topPapersPayload.ventana_desde} a ${topPapersPayload.ventana_hasta} · ${topPapersPayload.fuente || "OpenAlex / Crossref"}).`
+                ? `Top 5 Perú y Top 5 Global más citados en gobernanza del riesgo de desastres y clima (${topPapersPayload.ventana_desde} a ${topPapersPayload.ventana_hasta} · ${topPapersPayload.fuente || "OpenAlex / Crossref"}).`
                 : undefined)
             }
           />

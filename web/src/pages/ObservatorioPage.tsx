@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -8,10 +8,12 @@ import {
   Compass,
   ExternalLink,
   FileText,
+  Globe,
   Info,
   Landmark,
   LayoutGrid,
   List,
+  MapPin,
   RotateCcw,
   Sparkles,
   Users,
@@ -19,11 +21,13 @@ import {
 import type {
   ApocunaBundle,
   ObservatorioHerramienta,
+  ObservatorioPilarAnalitico,
   ObservatorioProyectoComunidad,
   ObservatorioToolModalItem,
   ObservatorioTopPaper,
   ObservatorioVisor,
 } from "../types/apocuna";
+import { resolveTopPapersBucket } from "../types/observatorio";
 import { ALL_LOPE_OPTIONS } from "../types/user";
 import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
@@ -120,20 +124,38 @@ function herramientaToModalItem(h: ObservatorioHerramienta): ObservatorioToolMod
 }
 
 export const ObservatorioTopPapersSection: React.FC<{
-  papers: ObservatorioTopPaper[];
+  papersPeru: ObservatorioTopPaper[];
+  papersGlobal: ObservatorioTopPaper[];
   observatorioNombre: string;
   observatorioSlug: string;
   actualizadoUtc?: string;
   criterio?: string;
-}> = ({ papers, observatorioNombre, observatorioSlug, actualizadoUtc, criterio }) => {
+}> = ({
+  papersPeru,
+  papersGlobal,
+  observatorioNombre,
+  observatorioSlug,
+  actualizadoUtc,
+  criterio,
+}) => {
+  const [activeScope, setActiveScope] = useState<"peru" | "global">("peru");
+
+  useEffect(() => {
+    setActiveScope("peru");
+  }, [observatorioSlug]);
+
+  const activePapers = activeScope === "peru" ? papersPeru : papersGlobal;
+  const totalPapers = papersPeru.length + papersGlobal.length;
+  const isPeru = activeScope === "peru";
+
   return (
     <section className="obs-papers-section" aria-labelledby={`top-papers-${observatorioSlug}`}>
-      <div className="section-head-bar">
-        <div>
+      <div className="obs-papers-head">
+        <div className="obs-papers-head-copy">
           <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
             <span className="badge badge-gold">
               <Award size={12} aria-hidden="true" />
-              Top 5 Artículos Científicos · Últimos 2 años
+              Top 5 Perú + Top 5 Global · Últimos 2 años
             </span>
             <span className="badge badge-green">Actualización mensual automática</span>
             {actualizadoUtc && (
@@ -147,79 +169,213 @@ export const ObservatorioTopPapersSection: React.FC<{
           </h2>
           <p className="section-sub" style={{ marginBottom: 0 }}>
             {criterio ||
-              `Selección automatizada (OpenAlex / Crossref) de los 5 artículos más citados en políticas públicas y gestión vinculados a ${observatorioNombre}.`}
+              `Selección automatizada (OpenAlex / Crossref) de los 5 artículos más citados sobre Perú y los 5 más citados a nivel global vinculados a ${observatorioNombre}.`}
           </p>
+        </div>
+
+        <div
+          className="obs-papers-toggle"
+          role="group"
+          aria-label={`Ámbito de artículos científicos de ${observatorioNombre}`}
+        >
+          <button
+            type="button"
+            className={`obs-papers-toggle-btn ${isPeru ? "is-active" : ""}`}
+            aria-pressed={isPeru}
+            onClick={() => setActiveScope("peru")}
+          >
+            <MapPin size={14} aria-hidden="true" />
+            <span>Top 5 Perú</span>
+            <span className="obs-papers-toggle-count">{papersPeru.length}</span>
+          </button>
+          <button
+            type="button"
+            className={`obs-papers-toggle-btn ${!isPeru ? "is-active" : ""}`}
+            aria-pressed={!isPeru}
+            onClick={() => setActiveScope("global")}
+          >
+            <Globe size={14} aria-hidden="true" />
+            <span>Top 5 Global</span>
+            <span className="obs-papers-toggle-count">{papersGlobal.length}</span>
+          </button>
         </div>
       </div>
 
-      {papers.length === 0 ? (
+      {activePapers.length === 0 ? (
         <div className="panel panel-body">
-          <p className="card-desc" style={{ marginBottom: 0 }}>
-            La curaduría mensual de Top 5 artículos científicos para este observatorio se está
-            sincronizando vía OpenAlex / Crossref. Mientras tanto, revisa la{" "}
-            <Link to="/biblioteca?tab=revistas">Biblioteca de Revistas y Papers</Link>.
+          <p className="card-desc" style={{ marginBottom: totalPapers > 0 ? "0.75rem" : 0 }}>
+            {isPeru && papersGlobal.length > 0
+              ? `El bloque Top 5 Perú para ${observatorioNombre} se está sincronizando vía OpenAlex / Crossref. Puedes revisar mientras tanto la literatura comparada internacional.`
+              : `La curaduría mensual de Top 5 artículos científicos (${isPeru ? "Perú" : "Global"}) para este observatorio se está sincronizando vía OpenAlex / Crossref. Mientras tanto, revisa la `}
+            {!(isPeru && papersGlobal.length > 0) && (
+              <Link to="/biblioteca?tab=revistas">Biblioteca de Revistas y Papers</Link>
+            )}
+            {!(isPeru && papersGlobal.length > 0) && "."}
           </p>
+          {isPeru && papersGlobal.length > 0 && (
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setActiveScope("global")}
+            >
+              <Globe size={14} aria-hidden="true" />
+              Ver Top 5 Global ({papersGlobal.length})
+            </button>
+          )}
         </div>
       ) : (
         <div className="obs-papers-list">
-          {papers.slice(0, 5).map((paper, idx) => (
-            <article
-              key={paper.id || `${observatorioSlug}-p-${idx}`}
-              className="apoc-card apoc-card--interactive obs-paper-card"
-            >
-              <div className="obs-paper-rank-col" aria-hidden="true">
-                <span className="obs-paper-rank">#{idx + 1}</span>
-                {typeof paper.cited_by_count === "number" && (
-                  <div className="obs-paper-cites">
-                    <strong>{paper.cited_by_count.toLocaleString("es-PE")}</strong>
-                    <span>citas</span>
-                  </div>
-                )}
-              </div>
-
-              <div className="obs-paper-body">
-                <div className="card-meta-row">
-                  {paper.anio && <span className="badge badge-mono">{paper.anio}</span>}
-                  {paper.revista && <span className="badge badge-blue">{paper.revista}</span>}
-                  {paper.tema_disciplina && <span className="badge">{paper.tema_disciplina}</span>}
-                  {paper.open_access && <span className="badge badge-green">Open Access</span>}
+          {activePapers.slice(0, 5).map((paper, idx) => {
+            const paperScope = paper.ambito === "peru" || (paper.ambito !== "global" && isPeru)
+              ? "peru"
+              : "global";
+            return (
+              <article
+                key={paper.id || `${observatorioSlug}-${paperScope}-p-${idx}`}
+                className="apoc-card apoc-card--interactive obs-paper-card"
+              >
+                <div className="obs-paper-rank-col" aria-hidden="true">
+                  <span className="obs-paper-rank">#{idx + 1}</span>
                   {typeof paper.cited_by_count === "number" && (
-                    <span className="badge badge-gold obs-paper-cites-mobile">
-                      {paper.cited_by_count.toLocaleString("es-PE")} citas
-                    </span>
+                    <div className="obs-paper-cites">
+                      <strong>{paper.cited_by_count.toLocaleString("es-PE")}</strong>
+                      <span>citas</span>
+                    </div>
                   )}
                 </div>
 
-                <h3 className="card-title">{paper.titulo}</h3>
-                {paper.autores && <div className="card-inst">{paper.autores}</div>}
-                {paper.resumen && <p className="card-desc">{paper.resumen}</p>}
+                <div className="obs-paper-body">
+                  <div className="card-meta-row">
+                    <span
+                      className={`badge ${paperScope === "peru" ? "badge-green" : "badge-blue"}`}
+                    >
+                      {paperScope === "peru" ? "Perú" : "Global"}
+                    </span>
+                    {paper.anio && <span className="badge badge-mono">{paper.anio}</span>}
+                    {paper.revista && <span className="badge badge-blue">{paper.revista}</span>}
+                    {paper.tema_disciplina && <span className="badge">{paper.tema_disciplina}</span>}
+                    {paper.open_access && <span className="badge badge-green">Open Access</span>}
+                    {typeof paper.cited_by_count === "number" && (
+                      <span className="badge badge-gold obs-paper-cites-mobile">
+                        {paper.cited_by_count.toLocaleString("es-PE")} citas
+                      </span>
+                    )}
+                  </div>
 
-                <div className="card-actions">
-                  <a
-                    href={paper.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                  >
-                    Leer artículo {paper.doi ? "(DOI)" : ""}
-                    <ExternalLink size={14} aria-hidden="true" />
-                  </a>
-                  <BookmarkButton
-                    compact
-                    item={{
-                      itemId: `paper_${observatorioSlug}_${paper.id || idx}`,
-                      itemType: "revista",
-                      title: paper.titulo,
-                      url: paper.url,
-                    }}
-                  />
+                  <h3 className="card-title">{paper.titulo}</h3>
+                  {paper.autores && <div className="card-inst">{paper.autores}</div>}
+                  {paper.resumen && <p className="card-desc">{paper.resumen}</p>}
+
+                  <div className="card-actions">
+                    <a
+                      href={paper.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary"
+                    >
+                      Leer artículo {paper.doi ? "(DOI)" : ""}
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                    <BookmarkButton
+                      compact
+                      item={{
+                        itemId: `paper_${observatorioSlug}_${paperScope}_${paper.id || idx}`,
+                        itemType: "revista",
+                        title: paper.titulo,
+                        url: paper.url,
+                      }}
+                    />
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
     </section>
+  );
+};
+
+export const ObservatorioPilarCard: React.FC<{
+  nombreCorto: string;
+  enfoqueExperto?: string;
+  pilar?: ObservatorioPilarAnalitico;
+  notas?: ApocunaBundle["notas"];
+  headingId?: string;
+}> = ({ nombreCorto, enfoqueExperto, pilar, notas = [], headingId = "obs-pilar-heading" }) => {
+  if (!enfoqueExperto && !pilar) return null;
+  const ensayo = pilar?.ensayo_destacado;
+  const linkedNota = ensayo?.nota_slug
+    ? notas.find((n) => n.id === ensayo.nota_slug)
+    : undefined;
+
+  return (
+    <article className="panel panel-framed accent-gold" aria-labelledby={headingId}>
+      <div className="panel-body obs-pilar-grid">
+        <div className="obs-pilar-main">
+          <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
+            <span className="badge badge-gold">
+              <Sparkles size={12} aria-hidden="true" />
+              Enfoque analítico
+            </span>
+            <span className="badge badge-blue">{nombreCorto}</span>
+          </div>
+          <h2 id={headingId} className="card-title card-title-editorial">
+            {pilar?.titulo || `Marco analítico: ${nombreCorto}`}
+          </h2>
+          {enfoqueExperto && <p className="obs-pilar-lead">{enfoqueExperto}</p>}
+          {pilar?.resumen && pilar.resumen !== enfoqueExperto && (
+            <p className="card-desc">{pilar.resumen}</p>
+          )}
+
+          {pilar?.pasos_rastreo && pilar.pasos_rastreo.length > 0 && (
+            <div className="obs-rastreo-box">
+              <h3 className="obs-rastreo-title">Hoja de ruta analítica</h3>
+              <ol className="obs-rastreo-steps">
+                {pilar.pasos_rastreo.map((paso, idx) => (
+                  <li key={idx}>
+                    <span className="obs-rastreo-num">0{idx + 1}</span>
+                    <span>
+                      {paso.replace(/^(?:paso\s*\d+\s*[·.:–-]\s*|\d+[.)]\s*)/i, "")}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
+
+        {ensayo && (
+          <aside className="obs-ensayo-card" aria-label="Ensayo destacado del observatorio">
+            <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
+              {linkedNota ? (
+                <span className="badge badge-green">Ensayo publicado</span>
+              ) : (
+                <span className="badge badge-gold">
+                  Ensayo en preparación · Listo para enlazar
+                </span>
+              )}
+            </div>
+            <h3 className="obs-ensayo-title">{ensayo.titulo}</h3>
+            <p className="obs-ensayo-desc">{ensayo.resumen}</p>
+            <div className="card-actions" style={{ marginTop: "auto" }}>
+              {linkedNota ? (
+                <Link to={`/nota/${linkedNota.id}`} className="btn-primary">
+                  <BookOpen size={14} aria-hidden="true" />
+                  Leer ensayo completo
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              ) : (
+                <Link to="/biblioteca?tab=notas" className="btn-secondary">
+                  <BookOpen size={14} aria-hidden="true" />
+                  Ver notas y ensayos
+                </Link>
+              )}
+            </div>
+          </aside>
+        )}
+      </div>
+    </article>
   );
 };
 
@@ -260,8 +416,8 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
   const notas = bundle.notas || [];
 
   const topPapersPayload = bundle.live_feeds?.observatorios_top_papers;
-  const topPapers = useMemo(
-    () => topPapersPayload?.observatorios?.[slug] || [],
+  const topPapersBucket = useMemo(
+    () => resolveTopPapersBucket(topPapersPayload?.observatorios?.[slug]),
     [topPapersPayload, slug]
   );
 
@@ -393,10 +549,6 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
   const documentosGestion = observatorio.documentos_gestion || [];
   const impactCards = observatorio.impact_cards || [];
   const pilar = observatorio.pilar_analitico;
-  const ensayo = pilar?.ensayo_destacado;
-  const linkedNota = ensayo?.nota_slug
-    ? notas.find((n) => n.id === ensayo.nota_slug)
-    : undefined;
 
   const toggleCat = (cat: string) => {
     const next = selectedCats.includes(cat)
@@ -441,7 +593,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
           >
             <span>Radar Legal y Papers</span>
             <span className="tab-count">
-              {radarData.oficiales.length + radarData.prensa.length + topPapers.length}
+              {radarData.oficiales.length + radarData.prensa.length + topPapersBucket.total}
             </span>
           </button>
           <button
@@ -458,13 +610,20 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
       </div>
 
       {/* ============================================================
-          TAB 1: VISORES EN VIVO (mismo ritmo visual que FEN)
-          1. Grid-2 de visores principales above-the-fold
-          2. Franja destacada (Pilar analítico + Ensayo, análogo a SIGRID)
+          TAB 1: VISORES EN VIVO (mismo orden en los 6 observatorios)
+          1. Enfoque analítico + Hoja de ruta + Ensayo destacado
+          2. Grid-2 de visores principales
           3. Proyectos de la Comunidad Peruana
          ============================================================ */}
       {tab === "visores" && (
         <div className="obs-tab-stack">
+          <ObservatorioPilarCard
+            nombreCorto={observatorio.nombre_corto}
+            enfoqueExperto={observatorio.enfoque_experto}
+            pilar={pilar}
+            notas={notas}
+          />
+
           <section aria-labelledby="obs-visores-heading">
             {hasBothVisorAmbitos && (
               <div className="section-head-bar">
@@ -565,75 +724,6 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
               ))}
             </div>
           </section>
-
-          {(observatorio.enfoque_experto || pilar) && (
-            <article className="panel panel-framed accent-gold" aria-labelledby="obs-pilar-heading">
-              <div className="panel-body obs-pilar-grid">
-                <div className="obs-pilar-main">
-                  <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
-                    <span className="badge badge-gold">
-                      <Sparkles size={12} aria-hidden="true" />
-                      Enfoque analítico
-                    </span>
-                    <span className="badge badge-blue">{observatorio.nombre_corto}</span>
-                  </div>
-                  <h2 id="obs-pilar-heading" className="card-title card-title-editorial">
-                    {pilar?.titulo || `Marco analítico: ${observatorio.nombre_corto}`}
-                  </h2>
-                  {observatorio.enfoque_experto && (
-                    <p className="obs-pilar-lead">{observatorio.enfoque_experto}</p>
-                  )}
-                  {pilar?.resumen && pilar.resumen !== observatorio.enfoque_experto && (
-                    <p className="card-desc">{pilar.resumen}</p>
-                  )}
-
-                  {pilar?.pasos_rastreo && pilar.pasos_rastreo.length > 0 && (
-                    <div className="obs-rastreo-box">
-                      <h3 className="obs-rastreo-title">Hoja de ruta analítica</h3>
-                      <ol className="obs-rastreo-steps">
-                        {pilar.pasos_rastreo.map((paso, idx) => (
-                          <li key={idx}>
-                            <span className="obs-rastreo-num">0{idx + 1}</span>
-                            <span>{paso.replace(/^\d+[.)]\s*/, "")}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  )}
-                </div>
-
-                {ensayo && (
-                  <aside className="obs-ensayo-card" aria-label="Ensayo destacado del observatorio">
-                    <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
-                      {linkedNota ? (
-                        <span className="badge badge-green">Ensayo publicado</span>
-                      ) : (
-                        <span className="badge badge-gold">
-                          Ensayo en preparación · Listo para enlazar
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="obs-ensayo-title">{ensayo.titulo}</h3>
-                    <p className="obs-ensayo-desc">{ensayo.resumen}</p>
-                    <div className="card-actions" style={{ marginTop: "auto" }}>
-                      {linkedNota ? (
-                        <Link to={`/nota/${linkedNota.id}`} className="btn-primary">
-                          <BookOpen size={14} aria-hidden="true" />
-                          Leer ensayo completo
-                          <ArrowRight size={14} aria-hidden="true" />
-                        </Link>
-                      ) : (
-                        <Link to="/biblioteca?tab=notas" className="btn-secondary">
-                          <BookOpen size={14} aria-hidden="true" />
-                          Ver notas y ensayos
-                        </Link>
-                      )}
-                    </div>
-                  </aside>
-                )}
-              </div>
-            </article>
-          )}
 
           {proyectosComunidad.length > 0 && (
             <section aria-labelledby="obs-comunidad-heading">
@@ -741,7 +831,8 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
       {tab === "radar" && (
         <div className="obs-tab-stack">
           <ObservatorioTopPapersSection
-            papers={topPapers}
+            papersPeru={topPapersBucket.peru}
+            papersGlobal={topPapersBucket.global}
             observatorioNombre={observatorio.nombre_corto}
             observatorioSlug={observatorio.slug}
             actualizadoUtc={
@@ -750,7 +841,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
             criterio={
               topPapersPayload?.criterio ||
               (topPapersPayload?.ventana_desde && topPapersPayload?.ventana_hasta
-                ? `Top 5 artículos más citados en Ciencia Política, Políticas Públicas y Gestión Pública (${topPapersPayload.ventana_desde} a ${topPapersPayload.ventana_hasta} · ${topPapersPayload.fuente || "OpenAlex / Crossref"}).`
+                ? `Top 5 Perú y Top 5 Global más citados en Ciencia Política, Políticas Públicas y Gestión Pública (${topPapersPayload.ventana_desde} a ${topPapersPayload.ventana_hasta} · ${topPapersPayload.fuente || "OpenAlex / Crossref"}).`
                 : undefined)
             }
           />

@@ -1,4 +1,11 @@
-export type ObservatorioSlug = "fen" | "seguridad" | "salud" | "conflictividad" | string;
+export type ObservatorioSlug =
+  | "fen"
+  | "seguridad"
+  | "salud"
+  | "conflictividad"
+  | "integridad"
+  | "infraestructura"
+  | string;
 
 export interface ObservatorioLeyendaSeccion {
   elemento: string;
@@ -140,6 +147,12 @@ export interface ObservatorioTopPaper {
   url: string;
   resumen?: string;
   tema_disciplina?: string;
+  ambito?: "global" | "peru";
+}
+
+export interface ObservatorioTopPapersBucket {
+  global: ObservatorioTopPaper[];
+  peru: ObservatorioTopPaper[];
 }
 
 export interface ObservatoriosTopPapersPayload {
@@ -152,7 +165,30 @@ export interface ObservatoriosTopPapersPayload {
   ventana_anios?: number;
   criterio?: string;
   disciplinas_openalex?: Record<string, string>;
-  observatorios: Record<string, ObservatorioTopPaper[]>;
+  observatorios: Record<string, ObservatorioTopPapersBucket | ObservatorioTopPaper[]>;
+}
+
+export function resolveTopPapersBucket(
+  entry?: ObservatorioTopPapersBucket | ObservatorioTopPaper[] | null
+): { global: ObservatorioTopPaper[]; peru: ObservatorioTopPaper[]; total: number } {
+  if (!entry) {
+    return { global: [], peru: [], total: 0 };
+  }
+  if (Array.isArray(entry)) {
+    const peru: ObservatorioTopPaper[] = [];
+    const global: ObservatorioTopPaper[] = [];
+    for (const paper of entry) {
+      if (paper?.ambito === "peru") {
+        peru.push(paper);
+      } else if (paper) {
+        global.push(paper);
+      }
+    }
+    return { global, peru, total: global.length + peru.length };
+  }
+  const global = Array.isArray(entry.global) ? entry.global : [];
+  const peru = Array.isArray(entry.peru) ? entry.peru : [];
+  return { global, peru, total: global.length + peru.length };
 }
 
 export interface ObservatorioToolModalItem {

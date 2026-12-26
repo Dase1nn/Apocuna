@@ -1,4 +1,5 @@
-import type { ApocunaBundle } from "../types/apocuna";
+import type { ApocunaBundle, ObservatorioTopPaper } from "../types/apocuna";
+import { resolveTopPapersBucket } from "../types/observatorio";
 import { resolveFichaForItem } from "./dataService";
 
 export type SearchModuleFilter =
@@ -419,6 +420,136 @@ export const PERU_ACRONYMS: AcronymEntry[] = [
       "Estándar internacional de transparencia de pagos, canon, regalías y rentas mineras e hidrocarburíferas.",
     ruta: "/observatorio/conflictividad",
     keywords: ["extractivas", "transparencia", "canon", "regalias", "mineria", "hidrocarburos"],
+  },
+  // Siglas oficiales — Integridad, Justicia y Contrataciones
+  {
+    sigla: "CONOSCE",
+    nombre: "Plataforma de Inteligencia de Negocios en Contrataciones Públicas (OECE)",
+    definicion:
+      "Tableros abiertos del OECE sobre adjudicaciones, proveedores, montos contratados, competencia y alertas en compras públicas.",
+    ruta: "/observatorio/integridad",
+    keywords: ["oece", "osce", "seace", "contrataciones", "proveedores", "compras publicas", "integridad"],
+  },
+  {
+    sigla: "OECE",
+    nombre: "Organismo Especializado para las Contrataciones Públicas Eficientes (ex-OSCE)",
+    definicion:
+      "Ente supervisor de la Ley General de Contrataciones Públicas N° 32069, registro de proveedores (RNP) y plataforma SEACE/CONOSCE.",
+    ruta: "/observatorio/integridad",
+    keywords: ["osce", "ley 32069", "contrataciones", "seace", "conosce", "abastecimiento", "integridad"],
+  },
+  {
+    sigla: "SEACE",
+    nombre: "Sistema Electrónico de Contrataciones del Estado (OECE)",
+    definicion:
+      "Buscador oficial de procesos de selección, órdenes de compra, contratos, adendas y expedientes de contratación pública.",
+    ruta: "/observatorio/integridad",
+    keywords: ["oece", "conosce", "licitaciones", "contratos", "proveedores", "compras publicas", "integridad"],
+  },
+  {
+    sigla: "RNSSC",
+    nombre: "Registro Nacional de Sanciones contra Servidores Civiles (SERVIR)",
+    definicion:
+      "Registro oficial de funcionarios y servidores civiles inhabilitados o destituidos por faltas administrativas o delitos.",
+    ruta: "/observatorio/integridad",
+    keywords: ["servir", "sanciones", "inhabilitacion", "servidores civiles", "integridad", "corrupcion"],
+  },
+  {
+    sigla: "ICP",
+    nombre: "Índice de Capacidad Preventiva frente a la Corrupción (SIP-PCM)",
+    definicion:
+      "Evaluación periódica de la Secretaría de Integridad Pública (PCM) sobre la implementación del Modelo de Integridad en entidades públicas.",
+    ruta: "/observatorio/integridad",
+    keywords: ["integridad publica", "pcm", "modelo de integridad", "anticorrupcion", "prevencion"],
+  },
+  {
+    sigla: "UIF",
+    nombre: "Unidad de Inteligencia Financiera del Perú (SBS)",
+    definicion:
+      "Estadísticas de reportes de operaciones sospechosas (ROS), lavado de activos y financiamiento ilícito en el Perú.",
+    ruta: "/observatorio/integridad",
+    keywords: ["sbs", "lavado de activos", "ros", "corrupcion", "delitos financieros", "integridad"],
+  },
+  {
+    sigla: "CPI",
+    nombre: "Corruption Perceptions Index (Transparency International)",
+    definicion:
+      "Índice global anual de percepción de la corrupción en el sector público que permite comparar al Perú en series históricas.",
+    ruta: "/observatorio/integridad",
+    keywords: ["transparencia internacional", "corrupcion", "ranking", "integridad", "gobernanza"],
+  },
+  {
+    sigla: "V-DEM",
+    nombre: "Varieties of Democracy (V-Dem Institute)",
+    definicion:
+      "Base comparada global sobre calidad democrática, independencia judicial, estado de derecho y corrupción política.",
+    ruta: "/observatorio/integridad",
+    keywords: ["vdem", "democracia", "estado de derecho", "justicia", "corrupcion", "instituciones"],
+  },
+  // Siglas oficiales — Infraestructura, Transporte y Conectividad
+  {
+    sigla: "INFOBRAS",
+    nombre: "Sistema de Información de Obras Públicas (Contraloría General)",
+    definicion:
+      "Plataforma nacional de seguimiento físico-financiero de obras públicas, obras paralizadas y georreferenciación por CUI.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["obras paralizadas", "contraloria", "obras publicas", "cui", "infraestructura", "inversion"],
+  },
+  {
+    sigla: "SSI",
+    nombre: "Sistema de Seguimiento de Inversiones (MEF — Invierte.pe)",
+    definicion:
+      "Consulta oficial del ciclo de inversión pública por Código Único de Inversiones (CUI): viabilidad, expediente técnico y devengado.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["invierte.pe", "cui", "mef", "inversion publica", "proyectos", "infraestructura"],
+  },
+  {
+    sigla: "OSITRAN",
+    nombre: "Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público",
+    definicion:
+      "Supervisión y estadísticas de concesiones de carreteras, puertos, aeropuertos, vías férreas y Metro de Lima.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["concesiones", "carreteras", "puertos", "aeropuertos", "metro", "transporte", "infraestructura"],
+  },
+  {
+    sigla: "PUNKU",
+    nombre: "Plataforma de Estadísticas de Telecomunicaciones (OSIPTEL)",
+    definicion:
+      "Portal interactivo de acceso a internet fijo y móvil, banda ancha, cobertura distrital y brecha de conectividad digital.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["osiptel", "telecomunicaciones", "internet", "banda ancha", "conectividad", "infraestructura"],
+  },
+  {
+    sigla: "OSIPTEL",
+    nombre: "Organismo Supervisor de Inversión Privada en Telecomunicaciones",
+    definicion:
+      "Regulador nacional de telecomunicaciones que publica indicadores de conectividad, calidad de red y cobertura a través de PUNKU.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["punku", "internet", "banda ancha", "telecomunicaciones", "conectividad", "brecha digital"],
+  },
+  {
+    sigla: "ONSV",
+    nombre: "Observatorio Nacional de Seguridad Vial (MTC)",
+    definicion:
+      "Estadísticas oficiales de siniestros de tránsito, fatalidades viales, corredores críticos y gestión del transporte terrestre.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["mtc", "seguridad vial", "siniestros", "transporte", "carreteras", "movilidad"],
+  },
+  {
+    sigla: "APN",
+    nombre: "Autoridad Portuaria Nacional",
+    definicion:
+      "Boletines estadísticos del sistema portuario peruano: movimiento de carga, contenedores, Callao, Chancay y terminales regionales.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["puertos", "callao", "chancay", "carga", "logistica", "comercio exterior", "infraestructura"],
+  },
+  {
+    sigla: "LPI",
+    nombre: "Logistics Performance Index (Banco Mundial)",
+    definicion:
+      "Indicador global comparado de desempeño logístico, infraestructura comercial, aduanas y conectividad de transporte.",
+    ruta: "/observatorio/infraestructura",
+    keywords: ["banco mundial", "logistica", "puertos", "transporte", "infraestructura", "competitividad"],
   },
 ];
 
@@ -1211,6 +1342,125 @@ export const SEMANTIC_CLUSTERS: SemanticCluster[] = [
       "cooperaccion",
     ],
   },
+  {
+    id: "integridad_contrataciones",
+    label: "Integridad pública, justicia y contrataciones del Estado",
+    triggers: [
+      "conosce",
+      "oece",
+      "osce",
+      "seace",
+      "rnssc",
+      "icp",
+      "uif",
+      "cpi",
+      "v-dem",
+      "vdem",
+      "contrataciones",
+      "contratacion publica",
+      "compras publicas",
+      "licitacion",
+      "licitaciones",
+      "proveedores",
+      "ley 32069",
+      "modelo de integridad",
+      "integridad publica",
+      "anticorrupcion",
+      "corrupcion",
+      "lavado de activos",
+      "proetica",
+      "poder judicial",
+      "fiscalia",
+      "sanciones",
+      "inhabilitacion",
+      "ocds",
+    ],
+    terms: [
+      "conosce",
+      "oece",
+      "seace",
+      "rnssc",
+      "icp",
+      "uif",
+      "cpi",
+      "v-dem",
+      "integridad",
+      "contrataciones",
+      "compras publicas",
+      "proveedores",
+      "ley 32069",
+      "corrupcion",
+      "anticorrupcion",
+      "justicia",
+      "poder judicial",
+      "contraloria",
+      "servir",
+      "proetica",
+      "transparencia",
+      "ocds",
+      "wgi",
+    ],
+  },
+  {
+    id: "infraestructura_conectividad",
+    label: "Infraestructura pública, transporte, obras paralizadas y conectividad",
+    triggers: [
+      "infobras",
+      "obras paralizadas",
+      "obra paralizada",
+      "ssi",
+      "ositran",
+      "punku",
+      "osiptel",
+      "onsv",
+      "seguridad vial",
+      "apn",
+      "puerto",
+      "puertos",
+      "chancay",
+      "callao",
+      "lpi",
+      "logistica",
+      "conectividad",
+      "banda ancha",
+      "telecomunicaciones",
+      "brecha digital",
+      "carreteras",
+      "concesiones",
+      "transporte",
+      "aeropuertos",
+      "mtc",
+      "atu",
+      "cui",
+      "invierte.pe",
+    ],
+    terms: [
+      "infobras",
+      "obras paralizadas",
+      "ssi",
+      "invierte.pe",
+      "cui",
+      "ositran",
+      "punku",
+      "osiptel",
+      "onsv",
+      "seguridad vial",
+      "apn",
+      "puertos",
+      "lpi",
+      "logistica",
+      "infraestructura",
+      "transporte",
+      "conectividad",
+      "banda ancha",
+      "telecomunicaciones",
+      "concesiones",
+      "mtc",
+      "atu",
+      "anin",
+      "itu",
+    ],
+  },
 ];
 
 // Backward-compatible flat synonym dictionary derived from clusters & acronyms
@@ -1986,20 +2236,26 @@ export function searchApocunaGlobal(bundle: ApocunaBundle, rawQuery: string, lim
   }
 
   const topPapersByObs = bundle.live_feeds.observatorios_top_papers?.observatorios || {};
-  for (const [obsSlug, papers] of Object.entries(topPapersByObs)) {
+  for (const [obsSlug, entry] of Object.entries(topPapersByObs)) {
     const targetPath = obsSlug === "fen" ? "/fen?tab=radar" : `/observatorio/${obsSlug}?tab=radar`;
-    for (const paper of papers || []) {
+    const bucket = resolveTopPapersBucket(entry);
+    const taggedPapers: Array<{ paper: ObservatorioTopPaper; scope: "peru" | "global" }> = [
+      ...bucket.peru.map((paper) => ({ paper, scope: "peru" as const })),
+      ...bucket.global.map((paper) => ({ paper, scope: "global" as const })),
+    ];
+    for (const { paper, scope } of taggedPapers) {
+      const scopeLabel = scope === "peru" ? "PERÚ" : "GLOBAL";
       pushHit(
         {
-          id: `obs_paper_${obsSlug}_${paper.id}`,
+          id: `obs_paper_${obsSlug}_${scope}_${paper.id}`,
           module: "Observatorios",
-          badge: `TOP PAPER · ${obsSlug.toUpperCase()}`,
+          badge: `TOP PAPER ${scopeLabel} · ${obsSlug.toUpperCase()}`,
           title: paper.titulo,
           subtitle: `${paper.revista || "Revista científica"} (${paper.anio || ""})${typeof paper.cited_by_count === "number" ? ` · ${paper.cited_by_count} citas` : ""}`,
           to: targetPath,
           externalUrl: paper.url,
         },
-        `${paper.titulo} ${paper.revista || ""} ${paper.tema_disciplina || ""} ${obsSlug}`,
+        `${paper.titulo} ${paper.revista || ""} ${paper.tema_disciplina || ""} ${obsSlug} ${scope === "peru" ? "peru" : "global"}`,
         `${paper.resumen || ""} ${paper.autores || ""}`,
         1
       );

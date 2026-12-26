@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bookmark,
   BookOpen,
+  Building2,
   Compass,
   Database,
   ExternalLink,
@@ -27,6 +28,7 @@ import type {
   NormaOficial,
   ObservatorioCatalogo,
 } from "../types/apocuna";
+import { resolveTopPapersBucket } from "../types/observatorio";
 import { useAuth } from "../context/AuthContext";
 import { useBookmarks } from "../context/BookmarksContext";
 import {
@@ -35,6 +37,7 @@ import {
   getObservatorioSlugsForIntereses,
   getPersonalizationKeywords,
   getRoleLabel,
+  type ObservatorioAreaSlug,
 } from "../types/user";
 import { normalizeText } from "../lib/searchEngine";
 import {
@@ -144,8 +147,10 @@ const GRD_LOPE_ROUTE = [
   },
 ] as const;
 
+type NonFenObservatorioSlug = Exclude<ObservatorioAreaSlug, "fen">;
+
 const OBS_HOME_META: Record<
-  "seguridad" | "salud" | "conflictividad",
+  NonFenObservatorioSlug,
   {
     titulo: string;
     subtitulo: string;
@@ -169,6 +174,18 @@ const OBS_HOME_META: Record<
     titulo: "Observatorio de Conflictividad, Infraestructura y Macro",
     subtitulo: "Zonas calientes: Planes de Infraestructura + Marco Macroeconómico, OEFA y SENACE.",
     badge: "Conflictividad · Zonas Calientes",
+    accentClass: "accent-gold",
+  },
+  integridad: {
+    titulo: "Observatorio de Integridad, Justicia y Contrataciones",
+    subtitulo: "CONOSCE/OECE, SEACE, Índice de Capacidad Preventiva (ICP), RNSSC, UIF-Perú, CPI y V-Dem.",
+    badge: "Integridad · Justicia · OECE",
+    accentClass: "accent-blue",
+  },
+  infraestructura: {
+    titulo: "Observatorio de Infraestructura, Transporte y Conectividad",
+    subtitulo: "INFOBRAS, SSI Invierte.pe, OSITRAN, PUNKU-OSIPTEL, ONSV, APN y World Bank LPI.",
+    badge: "Infraestructura · Conectividad",
     accentClass: "accent-gold",
   },
 };
@@ -214,7 +231,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
 
   const promotedNonFenObservatorios = useMemo(() => {
     const slugs = personalizedObsSlugs.filter(
-      (s): s is "seguridad" | "salud" | "conflictividad" => s !== "fen"
+      (s): s is NonFenObservatorioSlug => s !== "fen"
     );
     const catalogObs = bundle.catalog?.observatorios || [];
     const papersMap = bundle.live_feeds?.observatorios_top_papers?.observatorios || {};
@@ -231,7 +248,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
         topVisores: (obs?.visores_principales || []).slice(0, 3),
         comunidadCount: (obs?.proyectos_comunidad || []).length,
         toolsCount: (obs?.caja_herramientas || []).length,
-        papersCount: (papersMap[slug] || []).length,
+        papersCount: resolveTopPapersBucket(papersMap[slug]).total,
       };
     });
   }, [personalizedObsSlugs, bundle.catalog?.observatorios, bundle.live_feeds?.observatorios_top_papers]);
@@ -442,7 +459,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                 </h2>
                 <p className="section-sub" style={{ marginBottom: 0 }}>
                   Acceso directo a visores, comunidad peruana, caja de herramientas, radar legal y
-                  Top 5 artículos científicos según tus áreas seleccionadas.
+                  Top 5 Perú + Global de artículos científicos según tus áreas seleccionadas.
                 </p>
               </div>
               <Link to="/observatorios" className="btn-secondary">
@@ -458,7 +475,11 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                     ? ShieldAlert
                     : item.slug === "salud"
                       ? HeartPulse
-                      : Flame;
+                      : item.slug === "conflictividad"
+                        ? Flame
+                        : item.slug === "integridad"
+                          ? Scale
+                          : Building2;
                 return (
                   <article
                     key={item.slug}
@@ -470,7 +491,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                           <span className="badge badge-blue">{item.badge}</span>
                           {item.papersCount > 0 && (
                             <span className="badge badge-gold">
-                              Top {item.papersCount} Papers
+                              {item.papersCount} Papers
                             </span>
                           )}
                           {item.comunidadCount > 0 && (
@@ -995,7 +1016,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                 <span>
                   <span className="task-link-title">Explorar Observatorios Temáticos</span>
                   <span className="task-link-sub">
-                    El Niño/GRD, Seguridad Ciudadana, Salud Pública y Conflictividad
+                    El Niño/GRD, Seguridad, Salud, Conflictividad, Integridad e Infraestructura
                   </span>
                 </span>
               </span>

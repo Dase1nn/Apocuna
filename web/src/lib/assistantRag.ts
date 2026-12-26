@@ -263,8 +263,12 @@ export async function buildAssistantRagContext(
   }
 
   // Inyectar observatorios temáticos directos si coinciden con las palabras clave de la consulta
-  for (const obs of bundle.catalog.observatorios || []) {
+  const catalogObservatorios = bundle.catalog.observatorios || [];
+  const coveredObsSlugs = new Set<string>();
+  for (const obs of catalogObservatorios) {
+    coveredObsSlugs.add(obs.slug);
     const obsBlob = [
+      obs.slug,
       obs.nombre,
       obs.nombre_corto,
       obs.subtitulo,
@@ -273,7 +277,9 @@ export async function buildAssistantRagContext(
       obs.pilar_analitico?.resumen || "",
       ...(obs.referencias_apocuna?.radar_keywords || []),
       ...(obs.visores_principales || []).map((v) => `${v.titulo} ${v.entidad}`),
+      ...(obs.proyectos_comunidad || []).map((p) => `${p.titulo} ${p.autor_colectivo || p.organizacion || ""}`),
       ...(obs.caja_herramientas || []).map((h) => `${h.nombre} ${h.institucion} ${h.categoria}`),
+      ...(obs.documentos_gestion || []).map((d) => `${d.titulo} ${d.institucion} ${d.norma_o_codigo || ""}`),
     ].join(" ");
     const obsScore = scoreTokensInText(keywords, obsBlob);
     if (obsScore > 0) {
@@ -286,6 +292,44 @@ export async function buildAssistantRagContext(
           tipo: "fen",
           titulo: obs.nombre,
           resumen: `${obs.subtitulo}${obs.pilar_analitico?.titulo ? ` · Pilar: ${obs.pilar_analitico.titulo}` : ""}`,
+          ruta_interna: obsRoute,
+          fuente: "Observatorios",
+        });
+      }
+    }
+  }
+
+  // Cobertura garantizada para observatorios nuevos mientras se sincroniza el bundle
+  const fallbackObservatorios = [
+    {
+      slug: "integridad",
+      titulo: "Observatorio de Integridad, Justicia y Contrataciones",
+      resumen:
+        "CONOSCE/OECE, SEACE, Índice de Capacidad Preventiva (ICP-PCM), RNSSC, UIF-Perú, CPI y V-Dem.",
+      keywordsText:
+        "integridad justicia contrataciones conosce oece seace rnssc icp uif cpi v-dem corrupcion anticorrupcion ley 32069 proetica",
+    },
+    {
+      slug: "infraestructura",
+      titulo: "Observatorio de Infraestructura, Transporte y Conectividad",
+      resumen:
+        "INFOBRAS, SSI Invierte.pe, OSITRAN, PUNKU-OSIPTEL, ONSV, APN y World Bank LPI.",
+      keywordsText:
+        "infraestructura transporte conectividad infobras obras paralizadas ssi invierte cui ositran punku osiptel onsv apn puertos lpi logistica banda ancha",
+    },
+  ];
+  for (const fb of fallbackObservatorios) {
+    if (coveredObsSlugs.has(fb.slug)) continue;
+    if (scoreTokensInText(keywords, `${fb.titulo} ${fb.resumen} ${fb.keywordsText}`) > 0) {
+      const obsRoute = `/observatorio/${fb.slug}`;
+      const dedupKey = `fen:${obsRoute}:${fb.titulo}`;
+      if (!seenRoutes.has(dedupKey)) {
+        seenRoutes.add(dedupKey);
+        buckets.fen.unshift({
+          id: `obs_${fb.slug}`,
+          tipo: "fen",
+          titulo: fb.titulo,
+          resumen: fb.resumen,
           ruta_interna: obsRoute,
           fuente: "Observatorios",
         });

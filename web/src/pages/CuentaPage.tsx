@@ -310,8 +310,9 @@ export const CuentaPage: React.FC = () => {
                 Áreas temáticas activas ({areasDraft.length} de {THEMATIC_AREAS_CATALOG.length})
               </span>
               <p className="card-footnote" style={{ margin: "0.2rem 0 0.45rem 0" }}>
-                Las áreas con observatorio dedicado (GRD/El Niño, Seguridad, Salud y Conflictividad)
-                se promueven directamente en tu barra lateral y en tu Inicio personalizado.
+                Las áreas con observatorio dedicado (GRD/El Niño, Seguridad, Salud, Conflictividad,
+                Integridad e Infraestructura) se promueven directamente en tu barra lateral y en tu
+                Inicio personalizado.
               </p>
               <div className="onb-chips-wrap" style={{ marginTop: "0.4rem" }}>
                 {THEMATIC_AREAS_CATALOG.map((area) => {

@@ -1,0 +1,1097 @@
+{
+  "slug": "infraestructura",
+  "nombre": "Observatorio de Infraestructura, Transporte y Conectividad",
+  "nombre_corto": "Infraestructura",
+  "subtitulo": "Seguimiento de inversión pública (Invierte.pe y CUI), obras paralizadas, concesiones de transporte, desempeño portuario, conectividad digital y brechas territoriales en el Perú y América Latina.",
+  "enfoque_experto": "La brecha de infraestructura en el Perú no se explica únicamente por falta de presupuesto, sino por fallas de formulación (expedientes técnicos deficientes), paralizaciones contractuales y arbitrajes, desconexión entre nodos logísticos y accesos viales, y desigualdades territoriales en banda ancha y transporte urbano. Un análisis técnico riguroso articula cinco capas: (1) ciclo de inversión y ejecución por CUI (SSI y Formato 12-B del MEF), (2) control y estado físico real de obras paralizadas (INFOBRAS y reportes de Contraloría), (3) desempeño de infraestructura concesionada, portuaria y vial (OSITRAN, APN, SUTRAN y ONSV), (4) conectividad digital y brecha territorial (OSIPTEL, Ookla y OWID), y (5) comparación regional e internacional (LPI, PPI, UNCTADstat e INFRALATAM).",
+  "pilar_analitico": {
+    "titulo": "Del presupuesto aprobado a la obra operativa: cómo rastrear una brecha de infraestructura",
+    "resumen": "Ruta metodológica para auditar proyectos públicos, concesiones y corredores logísticos en el Perú cruzando ejecución financiera, avance físico, paralizaciones, conectividad y desempeño comparado.",
+    "pasos_rastreo": [
+      "Identifica el proyecto con su Código Único de Inversiones (CUI) en el SSI y el Formato 12-B del MEF para verificar viabilidad, costo actualizado, entidad ejecutora y devengado acumulado frente al calendario programado.",
+      "Contrasta el avance financiero con el estado físico real en INFOBRAS y el último Informe de Obras Paralizadas de la Contraloría para detectar obras detenidas, incumplimientos contractuales, adicionales y arbitrajes.",
+      "Evalúa la operación y la congestión en la infraestructura de transporte mediante los tableros de OSITRAN Data, estadísticas portuarias de la APN (Callao y Chancay), alertas viales de SUTRAN y siniestralidad del ONSV.",
+      "Mide la conectividad territorial y las brechas digitales con reportes de fibra óptica y cobertura de OSIPTEL, series de velocidad de Ookla Speedtest y capas abiertas de red vial en OpenStreetMap y GEOPERÚ.",
+      "Posiciona el desempeño peruano frente a pares de América Latina y la OCDE con el Logistics Performance Index (LPI), la base PPI del Banco Mundial, UNCTADstat (LSCI) e INFRALATAM."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Por qué se paralizan las obras públicas en el Perú y cómo el eje Callao–Chancay reordena la agenda logística",
+      "resumen": "Nota técnica en preparación que cruza las causales de paralización reportadas por la Contraloría con los cuellos de botella de acceso vial, ferroviario y digital necesarios para aprovechar la nueva capacidad portuaria del país."
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "infobras_contraloria",
+      "entidad": "Contraloría General de la República — Perú",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "INFOBRAS — Sistema de Información de Obras Públicas",
+      "descripcion": "Plataforma oficial de transparencia y control social de la Contraloría que registra el estado situacional, avance físico y financiero, contratistas, plazos y geolocalización de obras públicas en todo el país, incluidas las obras paralizadas.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/infobras_contraloria",
+      "metricas": [
+        "Obras en ejecución y paralizadas",
+        "Avance físico y financiero",
+        "Búsqueda por CUI / UBIGEO",
+        "Mapa nacional"
+      ],
+      "url": "https://infobras.contraloria.gob.pe/InfobrasWeb",
+      "btn": "Abrir INFOBRAS",
+      "guia_leyenda": {
+        "que_es": "Registro público obligatorio del Estado peruano, administrado por la Contraloría General de la República, para seguir obras ejecutadas por administración directa, contrata, Obras por Impuestos u otras modalidades en los tres niveles de gobierno.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador de obras públicas",
+            "descripcion": "Permite localizar proyectos por código INFOBRAS, CUI, entidad pública, departamento/provincia/distrito, sector o estado (En ejecución, Paralizada, Finalizada, Sin ejecución)."
+          },
+          {
+            "elemento": "Ficha técnica y cronograma",
+            "descripcion": "Expone modalidad de ejecución, contratista, supervisor, monto de contrato, ampliaciones de plazo, adicionales y porcentaje de avance físico reportado."
+          },
+          {
+            "elemento": "Mapa interactivo y evidencias",
+            "descripcion": "Ubica geográficamente las obras y enlaza fotografías de avance, actas y servicios de control vinculados cuando están disponibles."
+          }
+        ],
+        "como_usar": [
+          "Filtra por departamento o entidad y selecciona el estado 'Paralizada' para mapear obras detenidas en un territorio específico.",
+          "Ingresa el CUI obtenido en el SSI del MEF para contrastar si el avance financiero (devengado) coincide con el avance físico declarado.",
+          "Revisa el historial de adicionales y ampliaciones de plazo como señal temprana de controversia contractual o expediente técnico deficiente."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (gobierno nacional, gobiernos regionales y municipalidades). Actualización continua según reporte mensual de las entidades ejecutoras.",
+        "llaves_cruce": "Código INFOBRAS, Código Único de Inversiones (CUI), RUC del contratista/entidad y UBIGEO distrital.",
+        "precauciones": [
+          "La calidad y oportunidad de los datos dependen del registro que realizan las propias entidades públicas; algunas obras presentan rezagos de actualización.",
+          "Una obra con avance físico alto pero estado 'Paralizada' puede estar detenida por controversias de liquidación, arbitrajes o falta de presupuesto de cierre."
+        ]
+      }
+    },
+    {
+      "id": "mef_ssi_invierte",
+      "entidad": "MEF — Invierte.pe",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "SSI — Sistema de Seguimiento de Inversiones",
+      "descripcion": "Aplicativo oficial del Ministerio de Economía y Finanzas que integra en una sola consulta por CUI la información de Invierte.pe, SIAF (ejecución presupuestal), SEACE (contrataciones) e INFOBRAS (estado de obra).",
+      "previewBase": "/assets/observatorios_previews/infraestructura/mef_ssi_invierte",
+      "metricas": [
+        "Consulta directa por CUI",
+        "Costo actualizado y viable",
+        "Devengado SIAF",
+        "Vínculo SEACE / INFOBRAS"
+      ],
+      "url": "https://ofi5.mef.gob.pe/ssi/",
+      "btn": "Abrir SSI Invierte.pe",
+      "guia_leyenda": {
+        "que_es": "Herramienta operativa central del Sistema Nacional de Programación Multianual y Gestión de Inversiones (Invierte.pe) que consolida en una ficha única todo el ciclo de vida técnico, presupuestal y contractual de un proyecto público.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Búsqueda por CUI / nombre",
+            "descripcion": "Permite consultar un proyecto de inversión o IOARR mediante su Código Único de Inversiones (CUI) o antiguo código SNIP."
+          },
+          {
+            "elemento": "Bloque financiero (SIAF)",
+            "descripcion": "Muestra costo de inversión viable, costo actualizado, PIM del año fiscal, devengado anual y devengado acumulado histórico."
+          },
+          {
+            "elemento": "Bloque contractual y físico",
+            "descripcion": "Integra contratos adjudicados en SEACE, hitos del Formato 12-B y estado físico registrado en INFOBRAS."
+          }
+        ],
+        "como_usar": [
+          "Digita el CUI exacto de 7 dígitos (o el código SNIP histórico) para abrir la hoja consolidada del proyecto.",
+          "Compara el 'Costo viable' contra el 'Costo actualizado' para medir el sobrepeso presupuestal acumulado durante la ejecución.",
+          "Verifica el saldo por ejecutar (Costo actualizado menos Devengado acumulado) y el cronograma de cierre previsto en el Formato 12-B."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (toda la inversión pública en Invierte.pe). Actualización diaria/periódica según sincronización SIAF–SEACE–INFOBRAS.",
+        "llaves_cruce": "Código Único de Inversiones (CUI), código SNIP, unidad ejecutora de inversiones (UEI), cadena funcional y UBIGEO.",
+        "precauciones": [
+          "Un alto porcentaje de devengado no garantiza que la obra esté concluida ni operando en condiciones adecuadas si hubo adicionales o controversias.",
+          "Proyectos muy antiguos o ejecutados bajo convenios especiales pueden requerir verificación adicional en los anexos de Contraloría o entidades sectoriales."
+        ]
+      }
+    },
+    {
+      "id": "ositran_data",
+      "entidad": "OSITRAN — Perú",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "OSITRAN Data — Portal de Infraestructura de Transporte Concesionada",
+      "descripcion": "Portal oficial de datos abiertos y tableros interactivos del regulador sobre carreteras concesionadas, puertos, aeropuertos, vías férreas y líneas del Metro supervisadas a nivel nacional.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/ositran_data",
+      "metricas": [
+        "Concesiones supervisadas",
+        "Tráfico y recaudación",
+        "Inversiones valorizadas",
+        "Carreteras, puertos y Metro"
+      ],
+      "url": "https://serviciosdigitales.ositran.gob.pe:8443/PortalDatosOsitran/",
+      "btn": "Abrir OSITRAN Data",
+      "enlaces_secundarios": [
+        {
+          "label": "Campaña oficial OSITRAN Data (gob.pe)",
+          "url": "https://www.gob.pe/institucion/ositran/campa%C3%B1as/106696-portal-de-datos-abiertos-ositran-data"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Plataforma analítica interactiva del Organismo Supervisor de la Inversión en Infraestructura de Transporte de Uso Público (OSITRAN) que publica indicadores operativos, económicos y de inversión de las concesiones bajo su ámbito.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Módulos por infraestructura",
+            "descripcion": "Paneles separados para carreteras concesionadas, terminales portuarios, aeropuertos, ferrocarriles y líneas de Metro de Lima y Callao."
+          },
+          {
+            "elemento": "Inversiones reconocidas y valorizadas",
+            "descripcion": "Series históricas de ejecución de compromisos contractuales de inversión por concesionaria y año."
+          },
+          {
+            "elemento": "Tráfico, pasajeros y carga",
+            "descripcion": "Flujos vehiculares en peajes, movimiento de pasajeros aéreos/ferroviarios, carga movilizada y métricas de atención a usuarios."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el modo de transporte (p. ej., Carreteras o Puertos) y filtra por concesionaria y rango anual.",
+          "Contrasta la ejecución acumulada de inversiones con los hitos comprometidos en el contrato de concesión.",
+          "Descarga las series tabulares cuando requieras evaluar el impacto de choques climáticos o sociales en el tráfico de un corredor."
+        ],
+        "cobertura_frecuencia": "Nacional (infraestructura de transporte de uso público concesionada bajo supervisión de OSITRAN). Actualización periódica mensual/trimestral.",
+        "llaves_cruce": "Nombre del contrato de concesión, concesionaria, modo de transporte, periodo (año/mes) y unidad de medida (TEU, pasajeros, vehículos, USD).",
+        "precauciones": [
+          "No incluye puertos privados de uso exclusivo ni el Megapuerto de Chancay en lo que compete a supervisión contractual de concesión pública, ni vías no concesionadas.",
+          "Las cifras de inversión valorizada pueden revisarse retrospectivamente por liquidaciones o pronunciamientos arbitrales."
+        ]
+      }
+    },
+    {
+      "id": "apn_piep",
+      "entidad": "Autoridad Portuaria Nacional (APN) — Perú",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "PIEP — Plataforma de Información de Estadísticas Portuarias",
+      "descripcion": "Portal estadístico oficial del Sistema Portuario Nacional que consolida tráfico de carga (TM), contenedores (TEU), naves, pasajeros y rankings mensuales de terminales públicos y privados, incluidos Callao y Chancay.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/apn_piep",
+      "metricas": [
+        "Movimiento de carga (TM)",
+        "Contenedores (TEU)",
+        "Ranking Callao / Chancay",
+        "Terminales públicos y privados"
+      ],
+      "url": "https://piep.apn.gob.pe/",
+      "btn": "Abrir PIEP APN",
+      "enlaces_secundarios": [
+        {
+          "label": "Estadísticas APN 2026: Tráfico de Carga",
+          "url": "https://www.gob.pe/institucion/apn/informes-publicaciones/7934987-estadisticas-apn-2026-trafico-de-carga"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Sistema especializado de estadísticas oficiales de la Autoridad Portuaria Nacional (APN) sobre la operación comercial del conjunto de terminales marítimos, fluviales y lacustres del Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Tráfico de carga y contenedores",
+            "descripcion": "Reportes por tipo de carga (contenerizada, granel sólido, granel líquido, carga fraccionada, rodante) en toneladas métricas y TEU."
+          },
+          {
+            "elemento": "Ranking portuario",
+            "descripcion": "Comparativa mensual y acumulada entre terminales portuarios de uso público y privado (Callao, Chancay, Paita, Matarani, Paracas, Salaverry, entre otros)."
+          },
+          {
+            "elemento": "Publicaciones y boletines",
+            "descripcion": "Acceso a boletines mensuales, trimestrales y anuarios estadísticos del Sistema Portuario Nacional."
+          }
+        ],
+        "como_usar": [
+          "Revisa el ranking mensual de TEU para seguir la evolución conjunta del eje portuario Callao–Chancay frente a puertos regionales.",
+          "Distingue entre carga de comercio exterior (importación/exportación), cabotaje y transbordo para evaluar el rol hub.",
+          "Complementa el volumen portuario con el índice de conectividad marítima (LSCI) en UNCTADstat."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (terminales portuarios de uso público y privado). Actualización mensual.",
+        "llaves_cruce": "Terminal portuario, código/nombre de puerto, ámbito (marítimo/fluvial/lacustre), tipo de carga y mes/año.",
+        "precauciones": [
+          "Algunas series de transbordo o carga en terminales recién entrados en operación pueden presentar ajustes preliminares antes del cierre anual.",
+          "La medición del volumen en toneladas no distingue el valor monetario ni los tiempos de acceso terrestre desde las carreteras."
+        ]
+      }
+    },
+    {
+      "id": "sutran_alertas_viales",
+      "entidad": "SUTRAN — Perú",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "Mapa Interactivo de Alertas Viales — Red Vial Nacional",
+      "descripcion": "Visor oficial en tiempo real de puntos de tránsito interrumpido, restringido o normal en las carreteras de la Red Vial Nacional por derrumbes, huaicos, obras, accidentes o bloqueos sociales.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/sutran_alertas_viales",
+      "metricas": [
+        "Tránsito en tiempo real",
+        "Puntos rojos / amarillos / verdes",
+        "Causa de interrupción",
+        "Progresiva kilométrica"
+      ],
+      "url": "https://alertasviales.sutran.gob.pe/",
+      "btn": "Abrir Alertas SUTRAN",
+      "guia_leyenda": {
+        "que_es": "Mapa operativo del Centro de Gestión y Monitoreo de la SUTRAN que consolida reportes de transitabilidad en las principales carreteras nacionales del Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Semáforo de transitabilidad",
+            "descripcion": "Rojo: tránsito interrumpido total; Amarillo: tránsito restringido (pase alternado o un carril); Verde: tránsito reestablecido/normal."
+          },
+          {
+            "elemento": "Tipología del evento",
+            "descripcion": "Diferencia incidencias por factor climatológico (huaicos, deslizamientos, lluvias), factor humano (bloqueos), accidentes viales e infraestructura/obras."
+          },
+          {
+            "elemento": "Detalle de tramo",
+            "descripcion": "Al seleccionar un marcador se muestra la vía afectada, progresiva (km), región, provincia, fecha/hora del reporte y estado de atención."
+          }
+        ],
+        "como_usar": [
+          "Filtra por región o tipo de evento para detectar corredores logísticos crónicamente interrumpidos durante temporada de lluvias.",
+          "Registra las progresivas (km) recurrentemente bloqueadas y crúzalas con la cartera de mantenimiento o prevención vial en Invierte.pe.",
+          "Úsalo junto con el ONSV para distinguir zonas de vulnerabilidad geomorfológica frente a puntos de alta siniestralidad."
+        ],
+        "cobertura_frecuencia": "Red Vial Nacional (Perú). Actualización continua 24/7.",
+        "llaves_cruce": "Código de ruta nacional (PE-XX), kilómetro/progresiva, departamento/provincia, fecha/hora y causa del evento.",
+        "precauciones": [
+          "No cubre el total de caminos vecinales ni la mayoría de vías departamentales a cargo de gobiernos regionales o municipios.",
+          "Es un visor de estado operativo instantáneo; no provee por sí solo series históricas descargables completas."
+        ]
+      }
+    },
+    {
+      "id": "worldbank_lpi",
+      "entidad": "Banco Mundial — Global",
+      "estado": "GLOBAL · EN VIVO",
+      "ambito": "global",
+      "titulo": "Logistics Performance Index (LPI) — Desempeño Logístico Global",
+      "descripcion": "Índice de referencia internacional del Banco Mundial que compara la eficiencia logística y comercial de más de 135 países en aduanas, infraestructura, embarques internacionales, competencia logística, trazabilidad y puntualidad.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/worldbank_lpi",
+      "metricas": [
+        "Ranking global (+135 países)",
+        "6 dimensiones logísticas",
+        "Subindicador de infraestructura",
+        "Descarga de puntajes"
+      ],
+      "url": "https://lpi.worldbank.org/en/home",
+      "btn": "Abrir World Bank LPI",
+      "guia_leyenda": {
+        "que_es": "Herramienta interactiva de comparación internacional que combina encuestas a operadores logísticos globales con indicadores objetivos de seguimiento de contenedores y tiempos de despacho aduanero y portuario.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Puntaje agregado y ranking",
+            "descripcion": "Escala de 1 a 5 donde los países se ordenan por desempeño logístico general y por cada uno de sus seis componentes."
+          },
+          {
+            "elemento": "Dimensión de infraestructura",
+            "descripcion": "Mide específicamente la calidad percibida de infraestructura portuaria, ferroviaria, carretera y tecnologías de información."
+          },
+          {
+            "elemento": "Series históricas y comparador",
+            "descripcion": "Permite comparar la evolución de Perú (2007–2023) frente a Chile, Colombia, México, Brasil y el promedio OCDE."
+          }
+        ],
+        "como_usar": [
+          "Ingresa al comparador internacional y selecciona Perú junto a los países de la Alianza del Pacífico para identificar la brecha específica en infraestructura y aduanas.",
+          "Revisa por separado el componente de puntualidad y trazabilidad frente al de infraestructura física para diagnosticar cuellos de botella de gestión.",
+          "Utiliza los reportes metodológicos y tablas descargables para sustentar análisis de competitividad y costos logísticos."
+        ],
+        "cobertura_frecuencia": "Global (+135 economías, incluido Perú). Publicación periódica multianual (edición vigente 2023).",
+        "llaves_cruce": "Código de país ISO-3 ('PER'), año de edición, dimensión LPI y grupo de ingreso/región.",
+        "precauciones": [
+          "Los puntajes combinan percepción de operadores logísticos y métricas agregadas nacionales; no capturan diferencias entre corredores internos dentro del Perú.",
+          "Por su frecuencia multianual, los impactos de nueva infraestructura reciente (p. ej., nuevos terminales portuarios o aeroportuarios) se reflejarán recién en futuras ediciones."
+        ]
+      }
+    },
+    {
+      "id": "ookla_speedtest_peru",
+      "entidad": "Ookla — Global",
+      "estado": "GLOBAL · EN VIVO",
+      "ambito": "global",
+      "titulo": "Speedtest Global Index — Conectividad Fija y Móvil (Perú)",
+      "descripcion": "Monitor mensual global de velocidades medianas de descarga, carga y latencia en banda ancha fija y móvil para el Perú, con posición en el ranking mundial y evolución histórica de los últimos 12 meses.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/ookla_speedtest_peru",
+      "metricas": [
+        "Velocidad mediana fija y móvil",
+        "Ranking global mensual",
+        "Latencia (ms)",
+        "Serie de 12 meses"
+      ],
+      "url": "https://www.speedtest.net/global-index/peru",
+      "btn": "Abrir Speedtest Perú",
+      "guia_leyenda": {
+        "que_es": "Tablero global de referencia para medir la experiencia real de velocidad de internet fijo y móvil en el Perú frente a más de 100 países, basado en millones de pruebas realizadas por usuarios.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Indicadores de banda ancha fija y móvil",
+            "descripcion": "Presenta la mediana (no promedio) de descarga (Mbps), subida (Mbps) y latencia (ms) junto con el puesto mundial y su variación mensual."
+          },
+          {
+            "elemento": "Evolución histórica",
+            "descripcion": "Gráfico interactivo de los últimos 12 meses que permite observar la expansión de la fibra óptica y mejoras en redes móviles."
+          },
+          {
+            "elemento": "Comparador de ciudades",
+            "descripcion": "Muestra también indicadores de grandes urbes cuando el volumen de pruebas es suficiente."
+          }
+        ],
+        "como_usar": [
+          "Compara la velocidad mediana de internet fijo con los reportes trimestrales de penetración de fibra óptica de OSIPTEL.",
+          "Contrasta la posición de Perú frente a Chile, Uruguay, Brasil o Colombia para contextualizar brechas de calidad de conectividad.",
+          "Observa la latencia y la velocidad de subida como métricas clave para servicios digitales, telemedicina y trabajo remoto."
+        ],
+        "cobertura_frecuencia": "Cobertura global con perfil específico de Perú. Actualización mensual.",
+        "llaves_cruce": "País ('Peru'), tipo de red (Fixed Broadband / Mobile), mes/año y métrica (Mbps / ms / rank).",
+        "precauciones": [
+          "La muestra proviene de usuarios que ejecutan pruebas activamente (mayor peso en áreas urbanas y dispositivos recientes), por lo que no refleja la brecha rural sin cobertura.",
+          "Complementa siempre con estadísticas oficiales de acceso y cobertura por centro poblado del OSIPTEL."
+        ]
+      }
+    },
+    {
+      "id": "worldbank_ppi",
+      "entidad": "Banco Mundial — Global",
+      "estado": "GLOBAL · EN VIVO",
+      "ambito": "global",
+      "titulo": "PPI Database — Participación Privada en Infraestructura",
+      "descripcion": "Base de datos global del Banco Mundial que registra inversiones con participación privada (APP, concesiones y contratos de gestión) en energía, transporte, agua, saneamiento y TIC en economías emergentes, incluido el Perú.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/worldbank_ppi",
+      "metricas": [
+        "Proyectos APP y concesiones",
+        "Montos comprometidos (USD)",
+        "Sectores transporte / energía / TIC",
+        "Series desde 1990"
+      ],
+      "url": "https://ppi.worldbank.org/en/ppi",
+      "btn": "Abrir World Bank PPI",
+      "guia_leyenda": {
+        "que_es": "Repositorio internacional estandarizado que documenta el cierre financiero de proyectos de infraestructura con participación privada en más de 130 países de ingresos bajos y medios.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Perfil por país y sector",
+            "descripcion": "Resume número de proyectos, inversión total comprometida y desagregación en carreteras, puertos, aeropuertos, ferrocarriles, energía, agua y telecomunicaciones."
+          },
+          {
+            "elemento": "Modalidad contractual",
+            "descripcion": "Clasifica proyectos según concesión, proyecto nuevo (greenfield), privatización o contrato de gestión/arrendamiento."
+          },
+          {
+            "elemento": "Descarga y estado del proyecto",
+            "descripcion": "Permite filtrar proyectos activos, concluidos, en distress o cancelados y exportar series históricas."
+          }
+        ],
+        "como_usar": [
+          "Filtra la base por 'Peru' para obtener una serie histórica comparable de cierres financieros de concesiones de transporte y energía.",
+          "Contrasta la composición público-privada peruana con pares de América Latina (Colombia, Chile, México, Brasil).",
+          "Identifica el porcentaje de proyectos cancelados o en estrés financiero como indicador de riesgo contractual de largo plazo."
+        ],
+        "cobertura_frecuencia": "Global (economías emergentes, incluye Perú desde 1990). Actualización semestral.",
+        "llaves_cruce": "País ISO ('PER'), año de cierre financiero, sector/subsector, modalidad PPI y estado contractual.",
+        "precauciones": [
+          "Registra compromisos de inversión al cierre financiero; no refleja necesariamente el ritmo real de obra ejecutada cada año ni adendas posteriores.",
+          "La base solo capta proyectos con participación privada y no incluye la obra pública tradicional financiada 100% con tesoro público."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "comexperu_seguimiento_proyectos",
+      "autor_colectivo": "ComexPerú",
+      "tipo": "Gremio técnico / Datos abiertos",
+      "estado": "Activo",
+      "titulo": "Dashboard de Seguimiento de Proyectos e Inversión Pública",
+      "descripcion": "Tablero interactivo en Power BI de acceso libre elaborado por ComexPerú para monitorear la ejecución mensual de proyectos de inversión pública por nivel de gobierno, departamento y sector, con foco en obras paralizadas.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/comexperu_seguimiento_proyectos",
+      "metricas": [
+        "Ejecución mensual por región",
+        "Nivel de gobierno",
+        "Proyectos paralizados",
+        "Power BI interactivo"
+      ],
+      "url": "https://www.comexperu.org.pe/dashboard/seguimiento-de-proyectos",
+      "btn": "Abrir Dashboard ComexPerú",
+      "guia_leyenda": {
+        "que_es": "Herramienta ciudadana y empresarial de visualización de datos que procesa la información oficial de inversión pública y obras paralizadas en gráficos comparativos fáciles de filtrar.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Panel de ejecución de proyectos",
+            "descripcion": "Muestra PIA, PIM, devengado y porcentaje de avance acumulado desagregado por gobierno nacional, regional y local."
+          },
+          {
+            "elemento": "Filtros territoriales y sectoriales",
+            "descripcion": "Permite aislar departamentos, funciones presupuestales (Transporte, Saneamiento, Salud, Educación) y tramos temporales."
+          },
+          {
+            "elemento": "Indicadores de proyectos paralizados",
+            "descripcion": "Resume la magnitud y distribución geográfica de la inversión pública detenida."
+          }
+        ],
+        "como_usar": [
+          "Selecciona la función 'Transporte' o 'Saneamiento' para evaluar qué gobiernos regionales presentan mayor subejecución relativa.",
+          "Compara los rezagos de ejecución de un departamento frente al promedio nacional antes de revisar obras puntuales en INFOBRAS.",
+          "Utiliza el tablero como síntesis rápida mensual y valida el dato fino por CUI directamente en el SSI del MEF."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (Perú). Actualización mensual según cortes oficiales del MEF y Contraloría.",
+        "llaves_cruce": "Departamento, nivel de gobierno, función/sector presupuestal, año/mes.",
+        "precauciones": [
+          "Corresponde a un procesamiento secundario elaborado por un gremio empresarial; cita siempre la fuente primaria (MEF/SIAF o Contraloría) en investigaciones formales.",
+          "Los tableros embebidos en Power BI pueden tardar unos segundos en cargar completamente sus visualizaciones."
+        ]
+      }
+    },
+    {
+      "id": "afin_estudios_infraestructura",
+      "autor_colectivo": "AFIN — Asociación para el Fomento de la Infraestructura Nacional",
+      "tipo": "Think tank / Gremio sectorial",
+      "estado": "Activo",
+      "titulo": "Repositorio de Estudios sobre Brecha e Infraestructura en el Perú",
+      "descripcion": "Biblioteca técnica de informes especiales, estudios de impacto de concesiones portuarias, diagnósticos de agua y saneamiento, transporte urbano y estimaciones de brecha de infraestructura regional en el Perú.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/afin_estudios_infraestructura",
+      "metricas": [
+        "Estudios de brecha sectorial",
+        "Impacto de concesiones",
+        "Informes macrozona norte/sur",
+        "Acceso abierto"
+      ],
+      "url": "https://afin.org.pe/estudios/",
+      "btn": "Abrir Estudios AFIN",
+      "guia_leyenda": {
+        "que_es": "Centro documental de la principal asociación especializada en infraestructura del Perú, con análisis cuantitativos sobre desempeño sectorial, productividad logística y modelos de asociación público-privada.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Estudios de brecha e impacto",
+            "descripcion": "Publicaciones sobre déficit de infraestructura, impacto económico de concesiones portuarias y diagnóstico de servicios públicos."
+          },
+          {
+            "elemento": "Informes especiales regionales",
+            "descripcion": "Análisis focalizados en corredores productivos y macrozonas (como norte y sur) para priorizar inversiones."
+          }
+        ],
+        "como_usar": [
+          "Explora los estudios recientes para identificar estimaciones sectoriales de brecha y argumentos sobre cuellos de botella normativos.",
+          "Contrasta los hallazgos sobre desempeño de concesiones con las series independientes de OSITRAN Data y el Anuario del MTC.",
+          "Usa las presentaciones descargables para extraer gráficos de referencia y fuentes metodológicas."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y por macrozonas (Perú). Publicación continua.",
+        "llaves_cruce": "Sector de infraestructura (transporte, puertos, agua, energía, telecomunicaciones), año y tipo de informe.",
+        "precauciones": [
+          "AFIN representa a empresas concesionarias e inversionistas en infraestructura; sus recomendaciones de política deben triangularse con evaluaciones académicas y organismos reguladores."
+        ]
+      }
+    },
+    {
+      "id": "observatorio_infraestructura_as",
+      "autor_colectivo": "Red Sudamericana de Infraestructura (con apoyo BID / CAF / FONPLATA)",
+      "tipo": "Observatorio regional multilateral",
+      "estado": "Activo",
+      "titulo": "Observatorio de Infraestructura de América del Sur",
+      "descripcion": "Plataforma colaborativa regional que integra información y geoportal de proyectos estratégicos de integración física, corredores de transporte, logística y conectividad en América del Sur, incluyendo proyectos que involucran al Perú.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/observatorio_infraestructura_as",
+      "metricas": [
+        "Corredores sudamericanos",
+        "Proyectos transfronterizos",
+        "Geoportal regional",
+        "Respaldo multilateral"
+      ],
+      "url": "https://observatorio-infraestructura-as.org/",
+      "btn": "Abrir Observatorio AS",
+      "guia_leyenda": {
+        "que_es": "Iniciativa regional orientada a sistematizar y visibilizar la cartera de proyectos de infraestructura de integración, conectividad y logística en Sudamérica con foco en desarrollo sostenible.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Base de proyectos y corredores",
+            "descripcion": "Fichas de proyectos estratégicos de transporte vial, ferroviario, portuario, fluvial y energético que articulan mercados vecinos."
+          },
+          {
+            "elemento": "Enfoque de integración y sostenibilidad",
+            "descripcion": "Información conceptual y cartográfica sobre pasos fronterizos, nodos logísticos y corredores bioceánicos."
+          }
+        ],
+        "como_usar": [
+          "Identifica qué corredores regionales conectan los puertos y regiones fronterizas del Perú con Brasil, Bolivia, Ecuador y Chile.",
+          "Contrasta la madurez de los proyectos transfronterizos con las prioridades de inversión interna del MTC y ProInversión.",
+          "Combina el contexto regional con los datos de inversión agregada de INFRALATAM."
+        ],
+        "cobertura_frecuencia": "Regional (América del Sur, incluye Perú). Actualización periódica.",
+        "llaves_cruce": "País, corredor de integración, modo de transporte y etapa del proyecto.",
+        "precauciones": [
+          "Las carteras de integración regional pueden incluir iniciativas en fase de idea o preinversión de largo plazo sin financiamiento comprometido."
+        ]
+      }
+    },
+    {
+      "id": "trujillo_omus",
+      "autor_colectivo": "Trufi Association · Comunidad OMUS Trujillo",
+      "tipo": "Ciencia ciudadana y datos abiertos",
+      "estado": "Activo",
+      "titulo": "OMUS Trujillo — Observatorio de Movilidad Urbana Sostenible (GTFS / OSM)",
+      "descripcion": "Proyecto piloto de código abierto que documenta y transforma la red de transporte público de Trujillo en datos abiertos estándar GTFS a partir de OpenStreetMap, con scripts y herramientas de visualización urbana.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/trujillo_omus",
+      "metricas": [
+        "Estándar abierto GTFS",
+        "Mapeo OpenStreetMap",
+        "Scripts reproducibles",
+        "Ciudad intermedia peruana"
+      ],
+      "url": "https://github.com/trufi-association/Trujillo-OMUS",
+      "btn": "Abrir Repositorio OMUS",
+      "guia_leyenda": {
+        "que_es": "Repositorio abierto de movilidad urbana sostenible enfocado en ciudades intermedias peruanas, demostrando cómo convertir rutas informales o semiformales en datos interoperables (GTFS).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Documentación y arquitectura",
+            "descripcion": "Explica el flujo de levantamiento colaborativo en OpenStreetMap, generación de feeds GTFS y publicación de indicadores."
+          },
+          {
+            "elemento": "Código y scripts",
+            "descripcion": "Utilidades reutilizables por municipalidades, universidades y colectivos urbanos en otras ciudades del Perú."
+          }
+        ],
+        "como_usar": [
+          "Revisa la estructura del repositorio y los pipelines de datos para replicar observatorios locales de transporte en ciudades regionales.",
+          "Contrasta la metodología participativa con los datos de infraestructura vial de Geofabrik Perú.",
+          "Úsalo como caso de estudio de digitalización del transporte público fuera de Lima Metropolitana."
+        ],
+        "cobertura_frecuencia": "Piloto urbano (Trujillo, La Libertad). Mantenimiento colaborativo en GitHub.",
+        "llaves_cruce": "ID de ruta/paradero OSM, feed GTFS (routes, stops, shapes) y coordenadas WGS84.",
+        "precauciones": [
+          "Los datos colaborativos de rutas reflejan el momento del levantamiento comunitario; el transporte urbano seminformal modifica recorridos con frecuencia."
+        ]
+      }
+    },
+    {
+      "id": "conecta_lima",
+      "autor_colectivo": "Comunidad abierta (guisa17)",
+      "tipo": "Investigación abierta / Civic tech",
+      "estado": "Activo",
+      "titulo": "Conecta Lima — Investigación Abierta de Transporte Público en Lima",
+      "descripcion": "Proyecto de código abierto orientado a la planificación de viajes y análisis reproducible del transporte público en Lima Metropolitana, iniciando con la red troncal y alimentadora del Metropolitano.",
+      "previewBase": "/assets/observatorios_previews/infraestructura/conecta_lima",
+      "metricas": [
+        "Investigación reproducible",
+        "Red BRT Metropolitano",
+        "Código abierto",
+        "Enfoque Lima Metropolitana"
+      ],
+      "url": "https://github.com/guisa17/conecta-lima",
+      "btn": "Abrir Conecta Lima",
+      "guia_leyenda": {
+        "que_es": "Iniciativa independiente de investigación y software abierto enfocada en mejorar el acceso a información estructurada sobre tiempos de viaje, conectividad y operación del transporte masivo en Lima.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Código fuente y modelos",
+            "descripcion": "Componentes de representación de red de transporte masivo y planificación de viajes en Lima."
+          },
+          {
+            "elemento": "Documentación técnica",
+            "descripcion": "Notas de investigación abierta sobre cobertura, transferencias y estructura de servicios del sistema BRT."
+          }
+        ],
+        "como_usar": [
+          "Explora el repositorio para comprender cómo se modelan rutas, estaciones y trasbordos en el contexto limeño.",
+          "Combínalo con los informes oficiales de OSITRAN/ATU y las capas de red vial de OpenStreetMap Perú.",
+          "Utilízalo como referencia metodológica para trabajos universitarios o prototipos cívicos de accesibilidad urbana."
+        ],
+        "cobertura_frecuencia": "Lima Metropolitana (foco inicial en Metropolitano). Desarrollo comunitario abierto.",
+        "llaves_cruce": "Nombre/código de estación, ruta/servicio, coordenadas geográficas y grafos de red.",
+        "precauciones": [
+          "Es un proyecto comunitario en evolución; no reemplaza horarios oficiales, avisos operativos ni tarifas publicadas por la ATU."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "tool_mef_f12b",
+      "nombre": "Portal de Seguimiento de Inversiones — Formato 12-B (MEF)",
+      "institucion": "Ministerio de Economía y Finanzas (MEF)",
+      "ambito": "peru",
+      "categoria": "Inversión Pública y CUI",
+      "frecuencia": "Mensual / Continua",
+      "utilidad": "Resumen oficial del Formato 12-B de Invierte.pe con hitos físicos, situación de expedientes técnicos, ejecución financiera y fechas estimadas de culminación por entidad y departamento.",
+      "url": "https://ofi5.mef.gob.pe/inviertews/Repseguim/ResumF12B",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_mef_f12b",
+      "guia_leyenda": {
+        "que_es": "Tablero de seguimiento operativo del MEF que agrega los reportes mensuales del Formato 12-B obligatorios para todas las inversiones en fase de ejecución.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Estado situacional de cartera",
+            "descripcion": "Segmenta proyectos con expediente técnico vigente, en elaboración, en obra, en controversia o con retrasos de reporte."
+          },
+          {
+            "elemento": "Filtros por nivel de gobierno y sector",
+            "descripcion": "Permite analizar carteras de ministerios, gobiernos regionales y municipalidades."
+          }
+        ],
+        "como_usar": [
+          "Filtra por sector (p. ej., Transportes o Vivienda) y región para detectar cuántos proyectos están estancados en expediente técnico antes de licitar obra.",
+          "Cruza los códigos CUI identificados con el SSI e INFOBRAS para verificar el estado físico en campo."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (cartera Invierte.pe). Actualización mensual.",
+        "llaves_cruce": "Código Único de Inversiones (CUI), UEI, sector, nivel de gobierno y UBIGEO.",
+        "precauciones": [
+          "La falta de actualización del Formato 12-B por parte de la entidad ejecutora también constituye un indicador de baja capacidad de gestión."
+        ]
+      }
+    },
+    {
+      "id": "tool_geoperu_visor",
+      "nombre": "GEOPERÚ — Plataforma Nacional de Datos Georreferenciados",
+      "institucion": "Presidencia del Consejo de Ministros (PCM)",
+      "ambito": "peru",
+      "categoria": "Brechas Territoriales y GIS",
+      "frecuencia": "Periódica",
+      "utilidad": "Visor oficial multisectorial del Estado peruano que superpone infraestructura de servicios públicos, brechas sociales, red vial y proyectos de inversión sobre límites distritales y centros poblados.",
+      "url": "https://visor.geoperu.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_geoperu_visor",
+      "guia_leyenda": {
+        "que_es": "Geoportal nacional de la PCM diseñado para integrar capas cartográficas e indicadores de brecha territorial de múltiples ministerios en una sola interfaz web.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Capas temáticas multisectoriales",
+            "descripcion": "Agrupa infraestructura educativa, salud, saneamiento, energía, vías, centros poblados e indicadores socioeconómicos."
+          },
+          {
+            "elemento": "Herramientas de consulta y superposición",
+            "descripcion": "Permite combinar capas por región/distrito y visualizar fichas resumidas por ámbito territorial."
+          }
+        ],
+        "como_usar": [
+          "Activa la capa de red vial o centros poblados junto con brechas de agua, electrificación o conectividad en una provincia rural.",
+          "Identifica distritos donde coinciden alta pobreza, ausencia de vías pavimentadas y baja inversión pública."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (Perú). Actualización periódica según entrega de datos por cada sector.",
+        "llaves_cruce": "UBIGEO distrital, código de centro poblado (INEI) y coordenadas geográficas (WGS84).",
+        "precauciones": [
+          "Cada capa proviene de un ministerio distinto y puede tener distinta fecha de corte; verifica la metadata antes de comparar series."
+        ]
+      }
+    },
+    {
+      "id": "tool_onsv_mtc",
+      "nombre": "Observatorio Nacional de Seguridad Vial (ONSV)",
+      "institucion": "Ministerio de Transportes y Comunicaciones (MTC)",
+      "ambito": "peru",
+      "categoria": "Transporte y Seguridad Vial",
+      "frecuencia": "Periódica",
+      "utilidad": "Portal oficial de datos abiertos, boletines regionales y reportes interinstitucionales sobre siniestralidad vial, fatalidades y puntos críticos en carreteras y vías urbanas del Perú.",
+      "url": "https://www.onsv.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_onsv_mtc",
+      "enlaces_secundarios": [
+        {
+          "label": "Visor de Alertas de Siniestros (SRATMA)",
+          "url": "https://sratma.mtc.gob.pe/SRATMA/mapa/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Plataforma técnica de la Dirección de Seguridad Vial del MTC que articula estadísticas de accidentes de tránsito con información de la PNP, MINSA, Ministerio Público e INEI.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Datos abiertos y publicaciones",
+            "descripcion": "Boletines departamentales y bases descargables sobre siniestros, lesionados y fallecidos por tipo de vía y causa probable."
+          },
+          {
+            "elemento": "Enlace a cartografía de siniestros",
+            "descripcion": "Articula recursos de georreferenciación (como el visor SRATMA) para localizar puntos de alta concentración de accidentes."
+          }
+        ],
+        "como_usar": [
+          "Descarga el boletín estadístico reciente de tu región o mancomunidad para evaluar tendencias de fatalidad vial.",
+          "Cruza los puntos críticos de siniestralidad con tramos de carreteras concesionadas (OSITRAN) o sin mantenimiento."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (Perú). Actualización periódica.",
+        "llaves_cruce": "UBIGEO, tipo de vía, clase de siniestro, año/mes y entidad fuente.",
+        "precauciones": [
+          "Las cifras preliminares policiales y los cierres consolidados forenses pueden diferir; revisa la nota metodológica y fecha de corte."
+        ]
+      }
+    },
+    {
+      "id": "tool_osiptel_cobertura",
+      "nombre": "Checa tu Señal y Estadísticas de Conectividad (OSIPTEL)",
+      "institucion": "OSIPTEL — Perú",
+      "ambito": "peru",
+      "categoria": "Conectividad Digital",
+      "frecuencia": "Continua / Trimestral",
+      "utilidad": "Servicio oficial de orientación y acceso para verificar cobertura móvil y de internet fijo por centro poblado y empresa operadora, articulado con el portal estadístico PUNKU de telecomunicaciones.",
+      "url": "https://www.gob.pe/9161-conocer-la-cobertura-del-servicio-de-internet-por-empresa-operadora-checa-tu-senal",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_osiptel_cobertura",
+      "enlaces_secundarios": [
+        {
+          "label": "Portal PUNKU OSIPTEL (acceso directo en navegador)",
+          "url": "https://punku.osiptel.gob.pe/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Página oficial de acceso ciudadano en gob.pe al sistema Checa tu Señal del OSIPTEL, complementada por el portal de datos PUNKU para series de conexiones de internet fijo, fibra óptica y telefonía móvil.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Verificación de cobertura por centro poblado",
+            "descripcion": "Permite consultar disponibilidad de señal 2G/3G/4G/5G y operadores presentes en cada distrito y centro poblado."
+          },
+          {
+            "elemento": "Acceso a series estadísticas (PUNKU)",
+            "descripcion": "Enlace al repositorio oficial de líneas móviles, conexiones de banda ancha fija, tecnología de acceso (fibra vs. HFC) y velocidades contratadas."
+          }
+        ],
+        "como_usar": [
+          "Usa Checa tu Señal para mapear centros poblados sin cobertura o dependientes de un único operador.",
+          "Abre PUNKU desde tu navegador habitual para extraer series trimestrales de penetración de fibra óptica por departamento."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (Perú, por centro poblado y departamento). Actualización periódica/trimestral.",
+        "llaves_cruce": "Código de centro poblado (UBIGEO 10 dígitos), operador, tecnología (FTTH, HFC, 4G, 5G) y trimestre.",
+        "precauciones": [
+          "Los aplicativos interactivos `punku.osiptel.gob.pe` y `checatusenal.osiptel.gob.pe` aplican protección WAF anti-bots que puede bloquear accesos automatizados; ábrelos directamente desde un navegador convencional.",
+          "La cobertura declarada por operadores puede diferir de la calidad efectiva percibida en campo."
+        ]
+      }
+    },
+    {
+      "id": "tool_mtc_mapas_viales",
+      "nombre": "Mapas Viales Oficiales del Perú (SINAC)",
+      "institucion": "Ministerio de Transportes y Comunicaciones (MTC)",
+      "ambito": "peru",
+      "categoria": "Transporte Terrestre",
+      "frecuencia": "Periódica",
+      "utilidad": "Catálogo oficial de mapas viales departamentales y del Sistema Nacional de Carreteras (Red Vial Nacional, Departamental y Vecinal) con jerarquía de rutas y superficie de rodadura.",
+      "url": "https://portal.mtc.gob.pe/transportes/caminos/normas_carreteras/mapas_viales.html",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_mtc_mapas_viales",
+      "enlaces_secundarios": [
+        {
+          "label": "Orientación GeoPortal del MTC (gob.pe)",
+          "url": "https://www.gob.pe/74825-geoportal-del-mtc"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Repositorio cartográfico institucional del MTC con planos viales oficiales por departamento y red jerárquica de carreteras del país.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Clasificación de redes viales",
+            "descripcion": "Distingue Red Vial Nacional (código PE), Red Departamental/Regional y Red Vecinal/Rural."
+          },
+          {
+            "elemento": "Descarga por departamento",
+            "descripcion": "Mapas de consulta para planificación territorial, inventarios viales y verificación de códigos de ruta."
+          }
+        ],
+        "como_usar": [
+          "Descarga el mapa departamental correspondiente antes de analizar alertas de SUTRAN o brechas de pavimentación.",
+          "Verifica la titularidad de la vía (nacional, regional o municipal) para identificar qué entidad es responsable de su mantenimiento."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (24 departamentos + Callao). Actualización según resoluciones de clasificación vial.",
+        "llaves_cruce": "Código de ruta (PE-XX, departamental, vecinal), departamento y superficie (asfaltado/afirmado/trocha).",
+        "precauciones": [
+          "Los mapas estáticos reflejan la fecha de corte publicada; confirma reclasificaciones recientes en las resoluciones ministeriales del MTC."
+        ]
+      }
+    },
+    {
+      "id": "tool_infralatam",
+      "nombre": "INFRALATAM — Inversión en Infraestructura Económica en ALC",
+      "institucion": "BID · CAF · CEPAL",
+      "ambito": "regional",
+      "categoria": "Comparativa Regional",
+      "frecuencia": "Anual",
+      "utilidad": "Base de datos estandarizada de inversión pública y privada en infraestructura económica (transporte, energía, telecomunicaciones, agua y saneamiento) como % del PBI para América Latina y el Caribe.",
+      "url": "https://www.infralatam.info/",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_infralatam",
+      "guia_leyenda": {
+        "que_es": "Plataforma interinstitucional de referencia para América Latina y el Caribe que armoniza cuánto invierte cada país (sector público y privado) en infraestructura económica.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Series por sector y fuente de financiamiento",
+            "descripcion": "Desagrega inversión en transporte, energía, telecomunicaciones y agua/saneamiento según origen público o privado."
+          },
+          {
+            "elemento": "Indicadores normalizados (% del PBI)",
+            "descripcion": "Permite comparar la intensidad de inversión de Perú frente a Chile, Colombia, Brasil, México y el promedio regional."
+          }
+        ],
+        "como_usar": [
+          "Compara la inversión total en transporte (% del PBI) de Perú contra la región para contextualizar la persistencia de la brecha.",
+          "Distingue la evolución del componente privado (concesiones/APP) frente a la obra pública directa en la última década."
+        ],
+        "cobertura_frecuencia": "Regional (América Latina y el Caribe, incluye Perú). Actualización anual con rezago estadístico.",
+        "llaves_cruce": "País, año, sector (transporte/energía/agua/TIC), fuente (pública/privada) y unidad (% PBI / USD).",
+        "precauciones": [
+          "Las definiciones contables armonizadas pueden diferir ligeramente del devengado SIAF nacional reportado por el MEF.",
+          "La serie suele publicarse con rezago de 1 a 2 años para consolidar información entre países."
+        ]
+      }
+    },
+    {
+      "id": "tool_unctadstat_maritimo",
+      "nombre": "UNCTADstat — Conectividad Marítima (LSCI) y Transporte",
+      "institucion": "UNCTAD — Naciones Unidas",
+      "ambito": "global",
+      "categoria": "Puertos y Comercio Marítimo",
+      "frecuencia": "Trimestral / Anual",
+      "utilidad": "Centro estadístico global de la ONU que incluye el Liner Shipping Connectivity Index (LSCI) por país y puerto, flota mercante, tráfico de contenedores y tiempos de escala.",
+      "url": "https://unctadstat.unctad.org/datacentre/",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_unctadstat_maritimo",
+      "guia_leyenda": {
+        "que_es": "Base estadística oficial de comercio y transporte marítimo de UN Trade and Development (UNCTAD) para medir la inserción portuaria de cada país en las cadenas globales de suministro.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Maritime Transport — LSCI / PLSCI",
+            "descripcion": "Índice trimestral de conectividad marítima de línea por país y por puerto (frecuencia de recaladas, capacidad en TEU, servicios directos y navieras)."
+          },
+          {
+            "elemento": "Exportación de tablas",
+            "descripcion": "Descarga en CSV y Excel con series trimestrales comparables internacionalmente."
+          }
+        ],
+        "como_usar": [
+          "Navega al bloque 'Maritime Transport' -> 'Liner shipping connectivity index' y selecciona Perú junto con Chile, Colombia, Ecuador y Panamá.",
+          "Utiliza el indicador por puerto (PLSCI) para seguir el posicionamiento del Callao y otros terminales del Pacífico sudamericano."
+        ],
+        "cobertura_frecuencia": "Global (incluye Perú). Series trimestrales para LSCI/PLSCI.",
+        "llaves_cruce": "Código de país/economía, código de puerto UN/LOCODE, trimestre y año.",
+        "precauciones": [
+          "La metodología del LSCI fue actualizada con base Q1 2023 = 100; evita mezclar puntajes de la serie antigua con la serie revisada."
+        ]
+      }
+    },
+    {
+      "id": "tool_owid_internet",
+      "nombre": "Our World in Data — Internet y Conectividad Digital",
+      "institucion": "Our World in Data (Universidad de Oxford)",
+      "ambito": "global",
+      "categoria": "Conectividad Digital",
+      "frecuencia": "Anual / Periódica",
+      "utilidad": "Gráficos interactivos y datos descargables de uso de internet, suscripciones de banda ancha fija y móvil por cada 100 habitantes y brecha digital comparada entre Perú y el mundo.",
+      "url": "https://ourworldindata.org/internet",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_owid_internet",
+      "guia_leyenda": {
+        "que_es": "Compendio abierto de visualización científica que sistematiza series armonizadas del Banco Mundial, UIT y otras agencias sobre expansión global de la conectividad digital.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Gráficos comparativos interactivos",
+            "descripcion": "Series temporales y mapas mundiales sobre porcentaje de población conectada y suscripciones de banda ancha."
+          },
+          {
+            "elemento": "Descarga de datos y metadatos",
+            "descripcion": "Cada gráfico permite descargar el CSV subyacente con la cita exacta de la fuente original."
+          }
+        ],
+        "como_usar": [
+          "Abre cualquier gráfico, pulsa 'Add country' y agrega Perú junto a pares de América Latina y la OCDE.",
+          "Combina la serie macro de acceso digital con los reportes trimestrales de fibra óptica de OSIPTEL y Ookla Speedtest."
+        ],
+        "cobertura_frecuencia": "Global (+200 países/territorios, incluye Perú). Actualización continua según fuentes primarias (UIT/Banco Mundial).",
+        "llaves_cruce": "Código ISO-3 ('PER'), año e indicador de acceso/banda ancha.",
+        "precauciones": [
+          "Las métricas nacionales promedian áreas urbanas altamente conectadas con zonas rurales con brechas severas; desagrega siempre con fuentes peruanas."
+        ]
+      }
+    },
+    {
+      "id": "tool_geofabrik_peru",
+      "nombre": "Geofabrik Perú — Extractos Abiertos OpenStreetMap",
+      "institucion": "OpenStreetMap / Geofabrik",
+      "ambito": "comunidad",
+      "categoria": "Datos Geoespaciales Abiertos",
+      "frecuencia": "Diaria",
+      "utilidad": "Descarga directa y actualizada diariamente de capas abiertas de carreteras, vías férreas, puentes, puertos, aeródromos y edificios del Perú en formatos `.osm.pbf` y Shapefile para QGIS o Python.",
+      "url": "https://download.geofabrik.de/south-america/peru/index.html",
+      "previewBase": "/assets/observatorios_previews/infraestructura/tool_geofabrik_peru",
+      "guia_leyenda": {
+        "que_es": "Servidor espejo especializado que empaqueta cada día la base colaborativa OpenStreetMap correspondiente al territorio completo del Perú lista para análisis SIG y enrutamiento.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Archivos `peru-latest.osm.pbf`",
+            "descripcion": "Extracto compacto óptimo para motores de rutas (OSRM, Valhalla, GraphHopper) y análisis en Python/DuckDB/PostGIS."
+          },
+          {
+            "elemento": "Shapefiles (`.shp.zip`)",
+            "descripcion": "Capas listas para abrir directamente en QGIS: `gis_osm_roads_free_1`, `railways`, `transport`, `buildings` y `waterways`."
+          }
+        ],
+        "como_usar": [
+          "Descarga el archivo `.shp.zip` para cruzar la red vial y de transporte en QGIS con capas oficiales de centros poblados o zonas de riesgo.",
+          "Usa el `.osm.pbf` para calcular tiempos de viaje o accesibilidad territorial hacia hospitales, escuelas o puertos."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (Perú). Actualización diaria.",
+        "llaves_cruce": "ID de nodo/vía OSM, etiqueta `highway` / `railway` / `surface` y geometría WGS84.",
+        "precauciones": [
+          "La completitud de atributos (p. ej., tipo de superficie o estado de vía) varía entre ciudades principales y distritos amazónicos o altoandinos.",
+          "Atribuye los datos a '© OpenStreetMap contributors' (licencia ODbL) en publicaciones y mapas."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_contraloria_obras_paralizadas_2026",
+      "titulo": "Informe de Obras Paralizadas en el Territorio Nacional a marzo 2026",
+      "institucion": "Contraloría General de la República",
+      "tipo": "Informe Oficial de Control",
+      "anio": 2026,
+      "norma_o_codigo": "Corte marzo 2026",
+      "descripcion": "Catastro oficial nacional de obras públicas paralizadas con desglose por nivel de gobierno, departamento, sector, monto de inversión, saldo pendiente por ejecutar y principales causales de paralización (incumplimiento contractual, falta de liquidez y deficiencias técnicas). Incluye anexos descargables.",
+      "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/8147812-informe-de-obras-paralizadas-en-el-territorio-nacional-a-marzo-2026"
+    },
+    {
+      "id": "doc_mtc_anuario_2025",
+      "titulo": "Anuario Estadístico del MTC 2025",
+      "institucion": "Ministerio de Transportes y Comunicaciones (MTC)",
+      "tipo": "Anuario Estadístico",
+      "anio": 2025,
+      "norma_o_codigo": "OGPP — MTC",
+      "descripcion": "Compendio anual oficial con capítulos descargables (PDF y XLSX) sobre infraestructura vial, concesiones, transporte terrestre, ferroviario, aéreo y acuático, además de indicadores de telecomunicaciones en el Perú.",
+      "url": "https://www.gob.pe/institucion/mtc/informes-publicaciones/8195835-anuario-estadistico-2025"
+    },
+    {
+      "id": "doc_ositran_anuario_2025",
+      "titulo": "Anuario Estadístico del OSITRAN 2025",
+      "institucion": "OSITRAN",
+      "tipo": "Anuario Estadístico",
+      "anio": 2025,
+      "norma_o_codigo": "GREE — OSITRAN",
+      "descripcion": "Consolidación anual de inversiones valorizadas, tráfico vehicular, recaudación de peajes, operaciones aeroportuarias y portuarias y desempeño del Metro y ferrovías bajo contratos de concesión supervisados.",
+      "url": "https://www.gob.pe/institucion/ositran/informes-publicaciones/8730314-anuario-estadistico-de-2025"
+    },
+    {
+      "id": "doc_apn_boletines_2026",
+      "titulo": "Boletines Portuarios 2026 — Sistema Portuario Nacional",
+      "institucion": "Autoridad Portuaria Nacional (APN)",
+      "tipo": "Boletín Estadístico Mensual",
+      "anio": 2026,
+      "norma_o_codigo": "APN — 2026",
+      "descripcion": "Serie mensual oficial de movimiento de carga (TM), contenedores (TEU), recaladas de naves y dinámica operativa en terminales portuarios de uso público y privado del Perú.",
+      "url": "https://www.gob.pe/institucion/apn/informes-publicaciones/7694147-boletines-portuarios-2026"
+    },
+    {
+      "id": "doc_osiptel_internet_fijo_2026",
+      "titulo": "Reporte Estadístico N° 01 (febrero 2026): Más del 82% de conexiones de internet fijo usan fibra óptica",
+      "institucion": "OSIPTEL",
+      "tipo": "Reporte Estadístico",
+      "anio": 2026,
+      "norma_o_codigo": "Reporte N° 01-2026",
+      "descripcion": "Informe técnico trimestral sobre evolución de conexiones de banda ancha fija, despliegue de fibra óptica (FTTH), velocidades contratadas y participación de mercado por operador y región.",
+      "url": "https://www.gob.pe/institucion/osiptel/informes-publicaciones/7802468-reporte-estadistico-n-01-febrero-2026-mas-del-82-de-conexiones-de-internet-fijo-usan-fibra-optica"
+    },
+    {
+      "id": "doc_afin_concesiones_portuarias",
+      "titulo": "Estudio: Impacto de las concesiones portuarias en el Perú",
+      "institucion": "AFIN",
+      "tipo": "Estudio Sectorial",
+      "anio": 2024,
+      "norma_o_codigo": "AFIN — Infraestructura Portuaria",
+      "descripcion": "Análisis económico del desempeño de las concesiones portuarias peruanas, evolución de inversiones comprometidas, capacidad instalada y desafíos de conectividad terrestre complementaria.",
+      "url": "https://afin.org.pe/estudio-impacto-de-las-concesiones-portuarias-en-el-peru/"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "infra_impact_mef_invierte",
+      "institucion": "MINISTERIO DE ECONOMÍA Y FINANZAS (MEF)",
+      "eje": "INVERSIÓN PÚBLICA • INVIERTE.PE Y CUI",
+      "titulo": "Banco de Inversiones y Seguimiento por CUI (Invierte.pe)",
+      "descripcion": "Consulta proyectos de inversión pública e IOARR desde su formulación y viabilidad hasta su ejecución física y financiera, articulando presupuesto (SIAF) y contrataciones (SEACE).",
+      "indicadores": [
+        "Consulta por CUI",
+        "Costo viable vs. actualizado",
+        "Devengado acumulado",
+        "Estado de cierre"
+      ],
+      "url": "https://ofi5.mef.gob.pe/invierte/consultapublica/consultainversiones",
+      "btn_label": "Abrir Consulta de Inversiones",
+      "ficha_ref_id": "mef_datos_abiertos"
+    },
+    {
+      "id": "infra_impact_contraloria_obras",
+      "institucion": "CONTRALORÍA GENERAL DE LA REPÚBLICA",
+      "eje": "OBRAS PARALIZADAS • CONTROL GUBERNAMENTAL",
+      "titulo": "Portal Ciudadano de Obras Públicas y Control Social (INFOBRAS)",
+      "descripcion": "Accede directamente al módulo ciudadano de la Contraloría para consultar obras públicas paralizadas, avance físico, contratistas y reportes de supervisión en los tres niveles de gobierno.",
+      "indicadores": [
+        "Obras paralizadas",
+        "Avance físico real",
+        "Adicionales y plazos",
+        "Control social"
+      ],
+      "url": "https://apps.contraloria.gob.pe/ciudadano/",
+      "btn_label": "Abrir Portal Ciudadano",
+      "ficha_ref_id": "contraloria_control"
+    },
+    {
+      "id": "infra_impact_anin_boletin",
+      "institucion": "AUTORIDAD NACIONAL DE INFRAESTRUCTURA (ANIN)",
+      "eje": "INFRAESTRUCTURA RESILIENTE • PREVENCIÓN",
+      "titulo": "Boletín Estadístico y Cartera de Infraestructura Estratégica (ANIN)",
+      "descripcion": "Sigue la cartera de megaproyectos de prevención de desastres, drenaje pluvial, defensas ribereñas, hospitales y escuelas bajo ejecución rápida y estándares de resiliencia climática.",
+      "indicadores": [
+        "Cartera resiliente",
+        "Avance de ejecución",
+        "Drenaje y defensas",
+        "Contratos G2G / NEC"
+      ],
+      "url": "https://www.gob.pe/institucion/anin/informes-publicaciones/7308006-boletin-estadistico",
+      "btn_label": "Abrir Boletín ANIN",
+      "ficha_ref_id": "anin_infraestructura"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "pn_transporte_urbano",
+      "pn_seguridad_vial_2030",
+      "pn_maritima",
+      "pn_vivienda_urbanismo_2030"
+    ],
+    "lope_ids": [
+      "apunte_004",
+      "apunte_001",
+      "apunte_007",
+      "apunte_005"
+    ],
+    "ficha_ids": [
+      "mef_datos_abiertos",
+      "mef_consulta_amigable",
+      "contraloria_control",
+      "anin_infraestructura",
+      "ipe_incore"
+    ],
+    "norma_entidades": [
+      "TRANSPORTES Y COMUNICACIONES",
+      "AUTORIDAD DE TRANSPORTE URBANO PARA LIMA Y CALLAO",
+      "ORGANISMO SUPERVISOR DE INVERSIÓN PRIVADA EN TELECOMUNICACIONES",
+      "VIVIENDA, CONSTRUCCIÓN Y SANEAMIENTO"
+    ],
+    "radar_keywords": [
+      "infraestructura",
+      "transporte",
+      "carretera",
+      "red vial",
+      "puerto",
+      "chancay",
+      "callao",
+      "aeropuerto",
+      "ferrocarril",
+      "metro de lima",
+      "obra paralizada",
+      "obras paralizadas",
+      "infobras",
+      "invierte.pe",
+      "cui",
+      "expediente técnico",
+      "ositran",
+      "osiptel",
+      "apn",
+      "sutran",
+      "atu",
+      "provías",
+      "pronatel",
+      "fibra óptica",
+      "banda ancha",
+      "conectividad",
+      "seguridad vial",
+      "concesión",
+      "adenda",
+      "anin",
+      "saneamiento",
+      "brecha de infraestructura"
+    ]
+  }
+}

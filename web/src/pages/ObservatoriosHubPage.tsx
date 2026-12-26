@@ -3,9 +3,11 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BookOpen,
+  Building2,
   Flame,
   HeartPulse,
   Radar,
+  Scale,
   ShieldAlert,
   Sparkles,
   Users,
@@ -13,6 +15,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { ApocunaBundle, ObservatorioCatalogo } from "../types/apocuna";
+import { resolveTopPapersBucket } from "../types/observatorio";
 import { normalizeText } from "../lib/searchEngine";
 import { formatHumanDate } from "../lib/formatters";
 
@@ -95,8 +98,15 @@ interface HubCardDescriptor {
   radarTabUrl: string;
 }
 
+type CoreObservatorioSlug =
+  | "seguridad"
+  | "salud"
+  | "conflictividad"
+  | "integridad"
+  | "infraestructura";
+
 const FALLBACK_META: Record<
-  "seguridad" | "salud" | "conflictividad",
+  CoreObservatorioSlug,
   {
     badge: string;
     accentClass: string;
@@ -132,6 +142,24 @@ const FALLBACK_META: Record<
     enfoque:
       "Cruza cartera de infraestructura (PNISC/APP/OxI), Marco Macroeconómico Multianual, canon/regalías y fiscalización ambiental (OEFA/SENACE/GEOCATMIN) con mapas de la sociedad civil.",
   },
+  integridad: {
+    badge: "Integridad · Justicia · OECE",
+    accentClass: "accent-blue",
+    nombre: "Observatorio de Integridad, Justicia y Contrataciones",
+    subtitulo:
+      "CONOSCE/OECE, SEACE, Índice de Capacidad Preventiva (ICP), RNSSC, UIF-Perú, CPI y V-Dem.",
+    enfoque:
+      "Articula contratación pública, integridad preventiva, sanciones administrativas, transparencia judicial e iniciativas ciudadanas de control en el Perú.",
+  },
+  infraestructura: {
+    badge: "Infraestructura · Conectividad",
+    accentClass: "accent-gold",
+    nombre: "Observatorio de Infraestructura, Transporte y Conectividad",
+    subtitulo:
+      "INFOBRAS, SSI Invierte.pe, OSITRAN, PUNKU-OSIPTEL, ONSV, APN y World Bank LPI.",
+    enfoque:
+      "Monitorea obras paralizadas, ejecución físico-financiera por CUI, concesiones de transporte, movimiento portuario y brechas de conectividad digital.",
+  },
 };
 
 export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
@@ -149,7 +177,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
 
     const fenTools = bundle.catalog?.fen_catalogo?.master_tools || [];
     const fenRadar = countRadarMatches(bundle, [], FEN_KEYWORDS);
-    const fenPapers = (topPapersMap.fen || []).length;
+    const fenPapers = resolveTopPapersBucket(topPapersMap.fen).total;
 
     const fenCard: HubCardDescriptor = {
       slug: "fen",
@@ -173,7 +201,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
     };
 
     const buildSlugCard = (
-      slug: "seguridad" | "salud" | "conflictividad",
+      slug: CoreObservatorioSlug,
       icon: React.ReactNode
     ): HubCardDescriptor => {
       const obs = obsBySlug.get(slug);
@@ -197,7 +225,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
         comunidadCount: (obs?.proyectos_comunidad || []).length,
         herramientasCount: (obs?.caja_herramientas || []).length,
         radarCount,
-        papersCount: (topPapersMap[slug] || []).length,
+        papersCount: resolveTopPapersBucket(topPapersMap[slug]).total,
         visoresTabUrl: `/observatorio/${slug}?tab=visores`,
         herramientasTabUrl: `/observatorio/${slug}?tab=catalogo`,
         radarTabUrl: `/observatorio/${slug}?tab=radar`,
@@ -209,11 +237,17 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
       buildSlugCard("seguridad", <ShieldAlert size={20} aria-hidden="true" />),
       buildSlugCard("salud", <HeartPulse size={20} aria-hidden="true" />),
       buildSlugCard("conflictividad", <Flame size={20} aria-hidden="true" />),
+      buildSlugCard("integridad", <Scale size={20} aria-hidden="true" />),
+      buildSlugCard("infraestructura", <Building2 size={20} aria-hidden="true" />),
     ];
 
     // Any additional future observatorios automatically surface here
     for (const extra of observatorios) {
-      if (!["fen", "seguridad", "salud", "conflictividad"].includes(extra.slug)) {
+      if (
+        !["fen", "seguridad", "salud", "conflictividad", "integridad", "infraestructura"].includes(
+          extra.slug
+        )
+      ) {
         const refs = extra.referencias_apocuna;
         list.push({
           slug: extra.slug,
@@ -232,7 +266,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
             refs?.norma_entidades || [],
             refs?.radar_keywords || []
           ),
-          papersCount: (topPapersMap[extra.slug] || []).length,
+          papersCount: resolveTopPapersBucket(topPapersMap[extra.slug]).total,
           visoresTabUrl: `/observatorio/${extra.slug}?tab=visores`,
           herramientasTabUrl: `/observatorio/${extra.slug}?tab=catalogo`,
           radarTabUrl: `/observatorio/${extra.slug}?tab=radar`,
@@ -261,8 +295,8 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
         <h1 className="page-title">Observatorios Temáticos</h1>
         <p className="page-lead">
           {cards.length} salas especializadas ({totals.visores} visores, {totals.herramientas}{" "}
-          herramientas, {totals.comunidad} proyectos comunitarios y {totals.papers} papers Top 5)
-          con la misma estructura editorial que Monitoreo El Niño.
+          herramientas, {totals.comunidad} proyectos comunitarios y {totals.papers} papers Top 5
+          Perú y Global) con la misma estructura editorial que Monitoreo El Niño.
         </p>
       </header>
 
@@ -354,9 +388,9 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
               Cada observatorio cruza referencias directas hacia las fichas metodológicas de{" "}
               <Link to="/datos">Políticas y Datos</Link>, los 11{" "}
               <Link to="/escuela?tab=sistemas">Sistemas LOPE</Link> y el radar diario de{" "}
-              <Link to="/normas">El Peruano</Link>, complementado cada mes con los 5 artículos
-              científicos más citados (últimos 2 años) en Ciencia Política y Políticas Públicas vía
-              OpenAlex / Crossref.
+              <Link to="/normas">El Peruano</Link>, complementado cada mes con los 5 artículos más
+              citados sobre Perú y los 5 más citados a nivel global (últimos 2 años) en Ciencia
+              Política y Políticas Públicas vía OpenAlex / Crossref.
             </p>
           </div>
         </div>

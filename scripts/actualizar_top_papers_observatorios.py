@@ -1,18 +1,28 @@
-"""Actualiza mensualmente el Top 5 de artículos científicos por observatorio en Apocuna Hub.
+"""Actualiza mensualmente el Top 5 Global + Top 5 Perú de artículos científicos
+por cada uno de los 6 observatorios de Apocuna Hub.
 
-Consulta OpenAlex API (`https://api.openalex.org/works`) filtrando estrictamente:
+Observatorios cubiertos (60 artículos únicos en total = 6 × (5 global + 5 peru)):
+  - fen              — El Niño y Gestión del Riesgo de Desastres
+  - seguridad        — Seguridad Ciudadana y Crimen Organizado
+  - salud            — Salud Pública, Sistemas de Salud y Sanidad
+  - conflictividad   — Conflictividad Social, Extractivismo y Territorio
+  - integridad       — Integridad Pública, Justicia y Contrataciones del Estado
+  - infraestructura  — Infraestructura Pública, Transporte y Conectividad
+
+Consulta OpenAlex API (`https://api.openalex.org/works`) y complementa/enriquece
+con Crossref API (`https://api.crossref.org/works`) filtrando estrictamente:
   - Últimos 2 años (`from_publication_date:<hoy - 2 años>`, `to_publication_date:<hoy>`).
   - Tipo `article`, revistas académicas (`primary_location.source.type:journal`),
     idiomas `es|en|pt`, `cited_by_count:>0`.
-  - Subcampos verificados de OpenAlex ligados a Ciencia Política, Políticas Públicas,
-    Administración Pública y Gobernanza Ambiental/Política:
-      * 3320 — Political Science and International Relations (Field 33)
-      * 3312 — Sociology and Political Science (Field 33)
-      * 3321 — Public Administration (Field 33)
-      * 2308 — Management, Monitoring, Policy and Law (Field 23)
-  - Cero duplicidades entre los 4 observatorios (`fen`, `seguridad`, `salud`,
-    `conflictividad`) y contra `data/generated/academico.json` (por DOI y título).
-  - Enriquecimiento opcional con Crossref API cuando falta resumen o revista.
+  - Subcampos verificados contra https://api.openalex.org/subfields:
+      * Global: Ciencia Política, Políticas Públicas, Administración Pública,
+                Sociología Política, Política Ambiental (y Economía/Derecho/Transporte
+                cuando es el eje directo del observatorio).
+      * Perú:   Ciencias Sociales, Economía, Derecho Público, Desarrollo, Planificación,
+                Transporte y Salud Pública/Políticas de Salud (estrictamente no clínico).
+  - Cero duplicidades por DOI normalizado y título normalizado entre `global` y `peru`,
+    entre los 6 observatorios y contra `data/generated/academico.json`.
+  - En cada bloque de 5 artículos, orden estricto por `cited_by_count:desc`.
 
 Salida: `data/generated/observatorios_top_papers.json`
 """
@@ -43,7 +53,8 @@ CROSSREF_WORKS_URL = "https://api.crossref.org/works"
 USER_AGENT_BASE = "ApocunaBot/1.0 (+https://github.com/Dase1nn/Apocuna)"
 REQUEST_TIMEOUT = 25
 MAX_ABSTRACT_LEN = 320
-TOP_N_PER_OBS = 5
+TOP_N_PER_BUCKET = 5
+MAX_RETRIES = 4
 
 # Subfield IDs verificados directamente contra https://api.openalex.org/subfields
 OPENALEX_DISCIPLINAS: dict[str, str] = {
@@ -51,36 +62,81 @@ OPENALEX_DISCIPLINAS: dict[str, str] = {
     "3312": "Sociology and Political Science",
     "3321": "Public Administration",
     "2308": "Management, Monitoring, Policy and Law",
+    "2002": "Economics and Econometrics",
+    "2000": "General Economics, Econometrics and Finance",
+    "3308": "Law",
+    "3303": "Development",
+    "3305": "Geography, Planning and Development",
+    "3313": "Transportation",
+    "3322": "Urban Studies",
+    "2739": "Public Health, Environmental and Occupational Health",
+}
+
+CORE_GLOBAL_SUBFIELDS = {"3320", "3312", "3321", "2308"}
+PERU_SOCIAL_SUBFIELDS = {
+    "3320",
+    "3312",
+    "3321",
+    "2308",
+    "2002",
+    "2000",
+    "3308",
+    "3303",
+    "3305",
+    "3313",
+    "3322",
 }
 
 DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$", re.I)
 TAG_RE = re.compile(r"<[^>]+>")
 NON_ALNUM_RE = re.compile(r"[^a-z0-9áéíóúüñ]+", re.I)
 
+# Repositorios, preprints y revistas de baja calidad / mega-revistas / granjas de citas
 REJECTED_SOURCES_RE = re.compile(
     r"(zenodo|ssrn|osf|arxiv|preprint|research square|authorea|medrxiv|biorxiv|"
     r"research consortium archive|figshare|philpapers|hal\s|repec|mpra|"
     r"hidroponik|al ghazali|arac[êe]|ilmu pertanian|jurnal pendidikan|pendidikan|"
-    r"jurnal ilmu|jurnal ilmiah|jejak digital|multidisiplin|international journal of sciences and|"
-    r"ni[ñn]ez y juventud)",
+    r"jurnal ilmu|jurnal ilmiah|jejaring administrasi|jejak digital|multidisiplin|"
+    r"international journal of sciences and|ni[ñn]ez y juventud|"
+    r"journal of ecohumanism|migration letters|remittances review|cureus|"
+    r"ciencia latina|polo del conocimiento|dominio de las ciencias|latam revista|"
+    r"impulso,\s*revista de administraci|transdigital|sapienza:\s*international journal|"
+    r"arandu utic|gestio et productio|estudios y perspectivas revista cient|"
+    r"concordia\.?$|noesis\.\s*revista electr|jurnal kesmas|malaysian journal of public health|"
+    r"edelweiss applied science|international journal of academic and|"
+    r"journal of administrative and social|journal of computer science and techno|"
+    r"lex localis|revista de ciencia e investigaci[oó]n en defensa|"
+    r"international journal of business and social|international journal of business and economics|"
+    r"environmental research and ecotoxicity|veritas et scientia|perspectivas sociales y|"
+    r"revista brasileira de pol[ií]ticas p[uú]blicas|open public health journal|"
+    r"educational process international|revista eletr[oô]nica de direito processu|"
+    r"tem journal|working paper|bulletin of|proceedings|conference|"
+    r"revista internacional de investigaci[oó]n en ciencias sociales|"
+    r"revista internacional de doctrina)",
     re.I,
 )
 
 # Filtra títulos en indonesio/malayo mal etiquetados en OpenAlex como en|es|pt
 REJECTED_TITLE_LANG_RE = re.compile(
-    r"\b(pemerintah|strategi pemerintah|ketahanan pangan|daerah|kebijakan|masyarakat|"
-    r"dampak|dalam mewujudkan|pertambangan|wilayah|pengelolaan|lingkungan)\b",
+    r"\b(pemerintah|pemerintahan|strategi pemerintah|ketahanan pangan|daerah|kebijakan|"
+    r"masyarakat|dampak|dalam mewujudkan|pertambangan|wilayah|pengelolaan|lingkungan|"
+    r"transformasi|pelayanan publik|menuju|sebagai|instrumen|aksesibilitas|hukum|pidana|"
+    r"analisis|implementasi|kualitas|negara|pencegahan|korupsi|pembangunan|ekonomi|"
+    r"kinerja|pengaruh|peran|pengembangan|tata kelola|kabupaten|kota|desa|provinsi)\b",
     re.I,
 )
 
-# Prioridad para revistas de Ciencia Política, Políticas Públicas, Administración Pública y Gobernanza
+# Señales de política pública, gobernanza, derecho público y administración pública
 POLICY_SIGNAL_RE = re.compile(
     r"\b(policy|policies|pol[ií]tica|pol[ií]ticas|governance|gobernanza|government|gobierno|"
     r"public administration|administraci[oó]n p[uú]blica|state|estado|institutional|institucional|"
     r"regulation|regulaci[oó]n|regulatory|accountability|democratic|democracia|bureaucracy|"
     r"public sector|decentralization|descentralizaci[oó]n|municipal|subnational|framework|"
     r"implementation|reform|reforma|legitimacy|protest|protesta|oversight|fiscal|equity|"
-    r"cooperation|treaty|sendai|early warning|decision.making|participatory|stakeholder)\b",
+    r"cooperation|treaty|sendai|early warning|decision.making|participatory|stakeholder|"
+    r"public investment|inversi[oó]n p[uú]blica|political economy|econom[ií]a pol[ií]tica|"
+    r"public procurement|contrataci[oó]n|contrataciones|control gubernamental|rule of law|"
+    r"judicial|justicia|transparencia|transparency|public health|salud p[uú]blica)\b",
     re.I,
 )
 
@@ -91,77 +147,154 @@ LATAM_SIGNAL_RE = re.compile(
     re.I,
 )
 
+PERU_TITLE_RE = re.compile(
+    r"\b(per[uú]|peruvian|peruano|peruana|peruanos|peruanas|lima|callao|chancay|"
+    r"piura|tumbes|lambayeque|la libertad|trujillo|arequipa|cusco|cuzco|puno|"
+    r"loreto|iquitos|ucayali|pucallpa|[aá]ncash|cajamarca|jun[ií]n|huancayo|"
+    r"huancavelica|apur[ií]mac|las bambas|t[ií]a mar[ií]a|moquegua|tacna|ica|"
+    r"san mart[ií]n|ayacucho|hu[aá]nuco|pasco|amazonas|madre de dios|utcubamba|"
+    r"chili river|r[ií]o chili|minsa|essalud|indeci|cenepred|senamhi|osce|oece|"
+    r"seace|contralor[ií]a|ositran|osiptel|pronautel|pronatel|sunass|oe[f]a|"
+    r"pnp|defensor[ií]a del pueblo|seguro integral de salud|internet para todos|"
+    r"congreso de la rep[uú]blica|peruvian andes|andes peruanos)\b",
+    re.I,
+)
+
+PERU_ABS_RE = re.compile(
+    r"\b(per[uú]|peruvian|peruano|peruana|lima metropolitan|metropolitan lima|"
+    r"government of peru|gobierno del per[uú]|state of peru|estado peruano|"
+    r"peruvian government|peruvian state|peruvian regions|regiones del per[uú]|"
+    r"peruvian municipalities|municipalidades del per[uú]|minsa|essalud|indeci|"
+    r"cenepred|senamhi|contralor[ií]a general|osce|oece|seace|ositran|osiptel|"
+    r"seguro integral de salud|congreso del per[uú]|poder judicial del per[uú]|"
+    r"ministerio p[uú]blico del per[uú]|chancay|las bambas|t[ií]a mar[ií]a)\b",
+    re.I,
+)
+
+OTHER_COUNTRY_TITLE_RE = re.compile(
+    r"\b(ecuador|ecuatoriano|ecuatoriana|paraguay|paraguayo|bolivia|boliviano|"
+    r"colombia|colombiano|colombian|colombian andes|chile|chileno|chilean|"
+    r"argentina|argentino|brazil|brasil|brazilian|mexico|m[eé]xico|mexican|"
+    r"ghana|kenya|nigeria|india|indian|china|chinese|indonesia|indonesian|"
+    r"vietnam|malaysia|pakistan|bangladesh|ethiopia|tanzania|uganda|europe|"
+    r"united states|u\.s\.|turkey|türkiye|iran|iraq|russia|ukraine|spain|españa|"
+    r"portugal|italy|france|germany|japan|philippines|nepal|canada|australia|"
+    r"south africa|zimbabwe|morocco|egypt|tunisia|jordan|venezuela|uruguay|"
+    r"costa rica|guatemala|honduras|el salvador|panama|panam[aá]|dominican)\b",
+    re.I,
+)
+
+# Rechazo explícito de medicina clínica pura, geología, biología molecular, ML puro, etc.
+COMMON_EXCLUDE_RE = re.compile(
+    r"(random forest|xgboost|shap\s|deep learning|convolutional neural|machine learning|"
+    r"llm\s|large language model|digital twin|immersive|remote sensing only|"
+    r"molecular|genomic|protein|in vitro|mice\b|rat model|zebrafish|biomarker|"
+    r"randomized clinical trial|double-blind|surgery|surgical|carcinoma|tumor|"
+    r"cancer patient|pediatric patient|obstetric|neonatal|psychotherap|"
+    r"pitahaya|crop suitability|soil mechanics|seismic waveform|stratigraph|"
+    r"electrolyte|catalyst|flotation|metallurgy|battery chemistry|phubbing|nomophobia|"
+    r"curriculum|course on global warming|nursing student|future health professionals|"
+    r"bibliometric review of|bibliometric analysis of)",
+    re.I,
+)
+
 OBSERVATORIOS_CONFIG: list[dict[str, Any]] = [
     {
         "slug": "fen",
         "nombre": "El Niño y Gestión del Riesgo de Desastres",
-        "subfields": "3320|3321|3312|2308",
-        "queries": [
-            'title_and_abstract.search:(("El Niño" OR ENSO OR "disaster risk" OR "disaster governance" OR "flood risk" OR "emergency management" OR "gestión del riesgo") AND (Peru OR "Latin America" OR "América Latina" OR policy OR governance))',
+        "global_subfields": "3320|3321|3312|2308",
+        "peru_subfields": "3320|3321|3312|2308|2002|2000|3308|3303|3305|3322",
+        "global_queries": [
+            'title_and_abstract.search:(("El Niño" OR ENSO OR "disaster risk" OR "disaster governance" OR "flood risk" OR "emergency management" OR "gestión del riesgo") AND ("Latin America" OR "América Latina" OR policy OR governance OR institutional))',
             'title_and_abstract.search:("disaster risk reduction" OR "disaster governance" OR "disaster risk management" OR "climate adaptation policy" OR "early warning system" OR "flood governance")',
-            'title_and_abstract.search:(("El Niño" OR ENSO) AND (governance OR policy OR disaster OR vulnerability OR Peru OR "Latin America"))',
+            'title_and_abstract.search:(("El Niño" OR ENSO) AND (governance OR policy OR disaster OR vulnerability))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR Piura OR Arequipa OR Cusco OR Andes OR Utcubamba) AND ("El Niño" OR ENSO OR disaster OR desastre OR flood OR flooding OR inundación OR "risk management" OR "gestión del riesgo" OR drought OR sequía OR landslide OR huaico OR hazard OR resilience OR resiliencia))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("disaster risk" OR "gestión del riesgo" OR "El Niño" OR ENSO OR flood OR inundation OR landslide OR INDECI OR CENEPRED OR "climate adaptation") AND (policy OR governance OR resilience OR community OR institutional OR gestión))',
         ],
         "require_re": re.compile(
-            r"(el ni[ñn]o|enso|disaster|desastre|em-dat|flood|inundaci|hazard|sendai|early warning|"
-            r"alerta temprana|emergency management|emergencia|climate adaptation|resilience|"
-            r"resiliencia|riesgo de desastre|landslide governance|drought|sequ[ií]a|vulnerab)",
+            r"(el ni[ñn]o|enso|disaster|desastre|em-dat|flood|inundaci|inundation|hazard|sendai|"
+            r"early warning|alerta temprana|emergency management|emergencia|climate adaptation|"
+            r"resilience|resiliencia|riesgo de desastre|landslide|drought|sequ[ií]a|"
+            r"water security|hydrosocial|risk governance|risk reduction|huaico)",
             re.I,
         ),
         "exclude_re": re.compile(
-            r"(xgboost|shap|random forest|neural network|deep learning|convolutional|"
-            r"machine learning|geotechnical|susceptibility prediction|digital twin|immersive|"
-            r"remote sensing|sar\s|molecular|genomic|protein|vaccine|ocean equity|fisheries|"
-            r"tourism|landslides in a changing world|soil mechanics|seismic waveform|"
-            r"hydrodynamic model|mental wellbeing|phone policies|ai swarms|disinformation|"
-            r"labeling ai)",
+            r"(geotechnical|susceptibility prediction|landslides in a changing world|"
+            r"explosive eruptions|earth sciences|earthquake-induced landslide hazard|"
+            r"soil dynamics|hydrodynamic model|mental wellbeing|phone policies|"
+            r"ai swarms|disinformation|labeling ai|ocean equity|fisheries|tourism|"
+            r"ecocide|repsol|oil spill|food system resilience|cold wave disasters|"
+            r"global perspective on cold wave|chilean|colombian andes|"
+            r"green corridor along the chili river|web application for.*forecast|"
+            r"geospatial landslide risk mapping using ahp)",
             re.I,
         ),
         "boost_re": re.compile(
             r"(sendai|governance|gobernanza|policy|pol[ií]tica|early warning|reduction|"
-            r"emergency management|adaptive|resilience|public administration|peru|latin america|"
-            r"em-dat|institutional|risk management|preparedness)",
+            r"emergency management|adaptive|resilience|public administration|peru|"
+            r"latin america|em-dat|institutional|risk management|preparedness|inundation|"
+            r"flood|el ni[ñn]o|enso|hydrosocial|water security)",
             re.I,
         ),
+        "crossref_peru_query": "Peru disaster risk governance flood resilience El Nino",
     },
     {
         "slug": "seguridad",
         "nombre": "Seguridad Ciudadana y Crimen Organizado",
-        "subfields": "3320|3321|3312",
-        "queries": [
-            'title_and_abstract.search:(("citizen security" OR "seguridad ciudadana" OR "criminal governance" OR "organized crime" OR "public security" OR "extortion" OR "policing") AND ("Latin America" OR "América Latina" OR Peru OR Perú OR Colombia OR Mexico OR Brazil OR Chile))',
+        "global_subfields": "3320|3321|3312",
+        "peru_subfields": "3320|3321|3312|2308|2002|2000|3308|3303|3305|3322",
+        "global_queries": [
+            'title_and_abstract.search:(("citizen security" OR "seguridad ciudadana" OR "criminal governance" OR "organized crime" OR "public security" OR "extortion" OR "policing") AND ("Latin America" OR "América Latina" OR Colombia OR Mexico OR Brazil OR Chile OR El Salvador))',
             'title_and_abstract.search:("criminal governance" OR "organized crime" OR "citizen security" OR "public security policy" OR "police oversight" OR "legitimacy-based policing" OR "gangs" OR "homicide")',
             'title_and_abstract.search:("extortion" OR "crime prevention" OR "prisons" OR "penal policy" OR "policing" OR "violencia armada") AND (governance OR policy OR state OR democracy)',
         ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR Callao) AND (crime OR crimen OR criminalidad OR extortion OR extorsión OR security OR seguridad OR police OR policía OR gang OR homicide OR homicidio OR prison OR penal OR violencia OR criminal))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("citizen security" OR "seguridad ciudadana" OR "criminal governance" OR "organized crime" OR "crimen organizado" OR "extortion" OR "extorsión" OR "policing" OR "política criminal" OR "trata de personas" OR "prisons"))',
+        ],
         "require_re": re.compile(
             r"(citizen security|seguridad ciudadana|criminal governance|gobernanza criminal|"
-            r"organized crime|crimen organizado|public security|seguridad p[uú]blica|"
+            r"organized crime|crimen organizado|criminalidad|public security|seguridad p[uú]blica|"
             r"policing|police|polic[ií]|extortion|extorsi[oó]n|homicide|homicidio|gangs?|"
             r"pandillas?|narco|drug trafficking|organized violence|crime|delito|prison|penal|"
-            r"inseguridad|law enforcement)",
+            r"pol[ií]tica criminal|inseguridad|law enforcement|trata de personas|illegal economy|"
+            r"criminal miner|violence)",
             re.I,
         ),
         "exclude_re": re.compile(
             r"(pregnancy-associated|maternal|suicide|drug overdose|obstetric|clinical|"
             r"prosocial religions|folk-technologies|mutual policing|algorithmic management|"
             r"workplace|environmental protest|climate protest|bangladesh nationalist|"
-            r"sexual assault|cancer|cardiac|pediatric|psychotherap)",
+            r"sexual assault|cancer|cardiac|pediatric|psychotherap|ecocide|repsol|"
+            r"water security|hydrosocial|mobile application based on kdd|"
+            r"corte interamericana|violencia de g[eé]nero en la jurisprudencia|"
+            r"arts-based participatory|long shadow of conflict on human capital|"
+            r"urban agriculture|artificial intelligence in law enforcement)",
             re.I,
         ),
         "boost_re": re.compile(
             r"(criminal governance|latin america|am[eé]rica latina|peru|policing|oversight|"
             r"legitimacy|organized crime|gangs|state|policy|governance|citizen security|"
-            r"criminology|extortion|violence)",
+            r"criminology|extortion|violence|criminalidad|seguridad ciudadana|pol[ií]tica criminal)",
             re.I,
         ),
+        "crossref_peru_query": "Peru organized crime extortion citizen security policy policing",
     },
     {
         "slug": "salud",
         "nombre": "Salud Pública, Sistemas de Salud y Sanidad",
-        "subfields": "3320|3321|3312",
-        "queries": [
-            'title_and_abstract.search:(("health policy" OR "health governance" OR "health system" OR "universal health" OR "política de salud" OR "sistema de salud") AND ("Latin America" OR "América Latina" OR Peru OR Perú OR WHO OR pandemic OR governance OR reform))',
+        "global_subfields": "3320|3321|3312",
+        "peru_subfields": "3320|3321|3312|2308|2002|2000|3308|3303|3305|3322|2739",
+        "global_queries": [
+            'title_and_abstract.search:(("health policy" OR "health governance" OR "health system" OR "universal health" OR "política de salud" OR "sistema de salud") AND ("Latin America" OR "América Latina" OR WHO OR pandemic OR governance OR reform))',
             'title_and_abstract.search:("health policy" OR "health governance" OR "global health governance" OR "pandemic governance" OR "universal health coverage" OR "health system resilience" OR "health systems")',
-            'title_and_abstract.search:(("public health" OR "WHO" OR "World Health Organization" OR "sanitary") AND (policy OR governance OR sovereignty OR financing OR equity OR reform OR "Latin America"))',
+            'title_and_abstract.search:(("public health" OR "WHO" OR "World Health Organization" OR "sanitary") AND (policy OR governance OR sovereignty OR financing OR equity OR reform))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima) AND ("health policy" OR "health system" OR "public health" OR "salud pública" OR "sistema de salud" OR "health governance" OR "health insurance" OR "seguro de salud" OR "Seguro Integral de Salud" OR "cobertura" OR "health equity" OR "health reform" OR MINSA OR EsSalud OR "primary health" OR "atención primaria" OR "medical oxygen" OR "social protection" OR "health research"))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("health policy" OR "health system" OR "universal health" OR "health insurance" OR "health financing" OR "política de salud" OR "sistema de salud" OR "Seguro Integral de Salud" OR MINSA OR EsSalud OR "primary health care" OR "atención primaria" OR "social protection policies"))',
         ],
         "require_re": re.compile(
             r"(health policy|pol[ií]tica[s]? de salud|health governance|gobernanza en salud|"
@@ -169,8 +302,10 @@ OBSERVATORIOS_CONFIG: list[dict[str, Any]] = [
             r"public health|salud p[uú]blica|pandemic governance|global health|salud global|"
             r"health emergenc|emergencia[s]? sanitaria|social determinant[s]? of health|"
             r"who\b|world health organization|oms\b|ops\b|paho\b|health reform|reforma de salud|"
-            r"health equity|sanidad|health financing|health insurance|seguro de salud|"
-            r"primary health care|atenci[oó]n primaria)",
+            r"health equity|sanidad|health financing|financiamiento.*salud|health insurance|"
+            r"seguro de salud|seguro integral de salud|primary health|atenci[oó]n primaria|"
+            r"medical oxygen|social protection policies|health research portfolio|"
+            r"public health system|cobertura prestacional|healthcare utilization)",
             re.I,
         ),
         "exclude_re": re.compile(
@@ -180,48 +315,154 @@ OBSERVATORIOS_CONFIG: list[dict[str, Any]] = [
             r"cancer|surgery|surgical|biomarker|protein|gene\b|genomic|in vitro|"
             r"pakistan.*feminist|disaster risk reduction in africa|digital labour|"
             r"data workers|artificial intelligence in latin america|pollution transfer|"
-            r"yangtze river)",
+            r"yangtze river|testing an experimental vaccine|mass gatherings|"
+            r"occupational health and safety management|competencias laborales|"
+            r"criminalidad organizada|fus[ií][oó]n de los procesos de identidad)",
             re.I,
         ),
         "boost_re": re.compile(
             r"(health policy|health system|health governance|global health|who\b|world health|"
             r"universal health|pandemic|financing|equity|latin america|peru|governance|"
-            r"reform|cooperation|sovereignty|misinformation|trust|public administration)",
+            r"reform|cooperation|sovereignty|misinformation|trust|public administration|"
+            r"health insurance|seguro integral|political economy|social protection)",
             re.I,
         ),
+        "crossref_peru_query": "Peru health system policy insurance financing MINSA SIS",
     },
     {
         "slug": "conflictividad",
         "nombre": "Conflictividad Social, Extractivismo y Territorio",
-        "subfields": "3320|3321|3312|2308",
-        "queries": [
-            'title_and_abstract.search:(("social conflict" OR "mining conflict" OR "socio-environmental" OR "extractivism" OR "conflicto social" OR "conflictividad" OR "environmental protest") AND ("Latin America" OR "América Latina" OR Peru OR Perú OR Andes OR Chile OR Colombia OR Bolivia OR Ecuador))',
+        "global_subfields": "3320|3321|3312|2308",
+        "peru_subfields": "3320|3321|3312|2308|2002|2000|3308|3303|3305|3322",
+        "global_queries": [
+            'title_and_abstract.search:(("social conflict" OR "mining conflict" OR "socio-environmental" OR "extractivism" OR "conflicto social" OR "conflictividad" OR "environmental protest") AND ("Latin America" OR "América Latina" OR Andes OR Chile OR Colombia OR Bolivia OR Ecuador))',
             'title_and_abstract.search:("mining conflict" OR "mining conflicts" OR "extractivism" OR "socio-environmental conflict" OR "socio-ecological" OR "green colonialism" OR "resource governance" OR "environmental protest" OR "social conflict")',
-            'title_and_abstract.search:(("lithium" OR "mining" OR "infrastructure" OR "extractive") AND (conflict OR protest OR governance OR resistance OR community OR "Latin America" OR Peru))',
+            'title_and_abstract.search:(("lithium" OR "mining" OR "extractive") AND (conflict OR protest OR governance OR resistance OR community OR "Latin America"))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Andes OR "Las Bambas" OR Cajamarca OR Puno OR Apurímac OR "Madre de Dios") AND ("social conflict" OR "mining conflict" OR "conflicto" OR "conflictos" OR extractivism OR extractivismo OR "socio-environmental" OR socioambiental OR mining OR minería OR "canon minero" OR protest OR protesta OR indigenous OR indígena OR "water governance" OR extractive OR formalization OR formalización))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("social conflict" OR "conflicto social" OR "mining conflict" OR "extractivism" OR "socio-environmental" OR "canon minero" OR "small-scale and artisanal mining" OR "informal mining" OR "indigenous peoples"))',
         ],
         "require_re": re.compile(
             r"(social conflict|conflicto[s]? social|conflictividad|mining conflict|"
             r"socio-environmental|socioambiental|socio-ecological|socioecol[oó]g|"
-            r"extractivism|extractivismo|extraction frontier|extractive|"
+            r"extractivism|extractivismo|extraction frontier|extractive|extractive industries|"
             r"resource governance|environmental protest|protesta ambiental|estallido social|"
-            r"lithium|litio|mineral|mining|miner[ií]a|green colonialism|water governance|"
-            r"territorial conflict|land conflict|indigenous|ind[ií]gena|collective action|"
-            r"acci[oó]n colectiva|infrastructure conflict|protest)",
+            r"lithium|litio|mineral|mining|miner[ií]a|canon minero|green colonialism|"
+            r"water governance|territorial conflict|land conflict|indigenous|ind[ií]gena|"
+            r"collective action|acci[oó]n colectiva|infrastructure conflict|protest|"
+            r"artisanal and small-scale|formalization)",
             re.I,
         ),
         "exclude_re": re.compile(
             r"(islam nusantara|pendidikan|fiqh|juvenil.*revisi[oó]n|blue commons|fisheries|"
             r"new zealand|central asia|corporate sustainability report|esg score|"
             r"marketing|tourism|hotel|supply chain optimization|algorithm|battery chemistry|"
-            r"electrolyte|catalyst|metallurgy|flotation|post-war|ukraine.*forest|nature recovery)",
+            r"electrolyte|catalyst|metallurgy|flotation|post-war|ukraine.*forest|nature recovery|"
+            r"revegetation|landscape controls on water availability|ghana|"
+            r"colonial labor institutions|why gen-z is rising|ecotoxicity)",
             re.I,
         ),
         "boost_re": re.compile(
             r"(mining conflict|extractivism|latin america|am[eé]rica latina|peru|andes|"
             r"chile|colombia|bolivia|ecuador|socio-environmental|socio-ecological|protest|"
-            r"governance|resource|green colonialism|estallido|lithium|ejatlas|indigenous)",
+            r"governance|resource|green colonialism|estallido|lithium|ejatlas|indigenous|"
+            r"canon minero|conflicto|social conflict|formalization)",
             re.I,
         ),
+        "crossref_peru_query": "Peru mining conflict social conflict extractivism governance indigenous",
+    },
+    {
+        "slug": "integridad",
+        "nombre": "Integridad Pública, Justicia y Contrataciones del Estado",
+        "global_subfields": "3320|3321|3312|3308|2002",
+        "peru_subfields": "3320|3321|3312|2308|2002|2000|3308|3303|3305|3322",
+        "global_queries": [
+            'title.search:(("anti-corruption" OR "anticorruption" OR "corruption" OR "public integrity" OR "public procurement" OR "judicial independence" OR "rule of law" OR "open government") AND (governance OR policy OR state OR democracy OR reform OR accountability OR public))',
+            'title_and_abstract.search:(("anti-corruption" OR "public integrity" OR "public procurement" OR "judicial independence" OR "rule of law" OR "whistleblowing" OR "beneficial ownership") AND (governance OR state OR policy OR democracy OR reform OR corruption))',
+            'title_and_abstract.search:(("corruption" OR "corrupción") AND ("public procurement" OR "contrataciones" OR "accountability" OR "judicial" OR "Latin America" OR "open contracting" OR "transparency"))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima) AND (corruption OR corrupción OR anticorrupción OR integrity OR integridad OR procurement OR contratación OR contrataciones OR "public contracting" OR "control gubernamental" OR Contraloría OR accountability OR judicial OR justicia OR transparencia OR transparency OR bribery OR soborno OR audit OR auditoría OR "gobierno abierto"))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND (corruption OR corrupción OR "public procurement" OR "contrataciones públicas" OR "contratación pública" OR "control gubernamental" OR "public integrity" OR "integridad pública" OR "judicial reform" OR "reforma judicial" OR "acceso a la justicia" OR "open government" OR "gobierno abierto" OR OSCE OR SEACE OR Contraloría))',
+        ],
+        "require_re": re.compile(
+            r"(anti-?corruption|anticorrupci[oó]n|corruption|corrupci[oó]n|public integrity|"
+            r"integridad p[uú]blica|integrity|integridad|public procurement|procurement|"
+            r"contrataci[oó]n|contrataciones|compras p[uú]blicas|public contracting|"
+            r"control gubernamental|internal control|auditor[ií]a|financial audit|audit\b|"
+            r"judicial|justicia|rule of law|estado de derecho|debido proceso|"
+            r"accountability|rendici[oó]n de cuentas|transparencia|transparency|"
+            r"gobierno abierto|open government|open contracting|bribery|soborno|"
+            r"whistleblow|beneficial ownership|fiscalizaci[oó]n|contralor[ií]a)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(state-owned enterprise reform.*atransparency|chapel hill expert survey|"
+            r"ai act|disinformation|financial access in the environmental|"
+            r"toward trustworthy artificial intelligence in law|automation bias|"
+            r"blockchain|cryptocurrency|deepfake|facial recognition|tax evasion in smes|"
+            r"corporate governance board|earnings management|accounting students|"
+            r"auditor choice|firm value|stock market|esg disclosure|"
+            r"why gen-z is rising|accesibilidad f[ií]sica|discapacidad|"
+            r"digitalizaci[oó]n.*proceso penal ecuatoriano|modernizaci[oó]n de la gesti|"
+            r"natural resources.*sustainable development.*sn social|"
+            r"evaluaci[oó]n de pol[ií]ticas educat)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(anti-?corruption|corruption|corrupci[oó]n|public integrity|procurement|"
+            r"contrataciones|control gubernamental|accountability|judicial|rule of law|"
+            r"transparency|open government|open contracting|latin america|peru|"
+            r"governance|policy|reform|state|institutional|auditor[ií]a|justicia)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru corruption integrity public procurement justice accountability",
+    },
+    {
+        "slug": "infraestructura",
+        "nombre": "Infraestructura Pública, Transporte y Conectividad",
+        "global_subfields": "3320|3321|3312|3313|2002|3305",
+        "peru_subfields": "3320|3321|3312|2308|2002|2000|3308|3303|3305|3313|3322",
+        "global_queries": [
+            'title.search:(("public infrastructure" OR "transport infrastructure" OR "infrastructure governance" OR "infrastructure investment" OR "public investment" OR "public-private partnership" OR "port governance" OR "broadband policy" OR "digital infrastructure" OR "rail") AND (policy OR governance OR development OR economic OR growth OR state OR investment OR public OR transition))',
+            'title_and_abstract.search:(("infrastructure governance" OR "public-private partnership" OR "port governance" OR "transport policy" OR "broadband policy" OR "infrastructure gap" OR "public investment") AND (policy OR governance OR institutional OR development OR state))',
+            'title_and_abstract.search:(("transport infrastructure" OR "port" OR "broadband" OR "digital divide") AND ("economic development" OR "public policy" OR "governance" OR "Latin America"))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR Callao OR Chancay) AND (infrastructure OR infraestructura OR transport OR transporte OR port OR puerto OR Chancay OR road OR carretera OR carreteras OR broadband OR "banda ancha" OR telecom OR connectivity OR conectividad OR "Internet Para Todos" OR "public investment" OR "inversión pública" OR "obras" OR metro OR railway OR aeropuerto OR airport OR logistics OR logística OR "cierre de brechas"))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian OR Chancay) AND ("public investment" OR "inversión pública" OR "infrastructure" OR "infraestructura" OR "broadband" OR "banda ancha" OR "connectivity" OR "public transport" OR "transporte público" OR "Chancay" OR "OSITRAN" OR "Invierte.pe" OR "obras paralizadas" OR "obras públicas"))',
+        ],
+        "require_re": re.compile(
+            r"(infrastructure|infraestructura|transport|transporte|port\b|ports\b|puerto|"
+            r"chancay|road\b|roads\b|carretera|highway|broadband|banda ancha|telecom|"
+            r"connectivity|conectividad|internet para todos|digital divide|brecha digital|"
+            r"public investment|inversi[oó]n p[uú]blica|obras?\b|metro\b|railway|rail\b|"
+            r"aeropuerto|airport|logistics|log[ií]stica|public-private partnership|app\b|"
+            r"concesi[oó]n|concession|cierre de brechas|agglomeration|mobility|movilidad)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(culture and society|healthcare.*digital divide|digital transformation in governance|"
+            r"e-government in increasing transparency|social inclusion in public services|"
+            r"urban industrial chain|pitahaya|land use and land cover|short supply chains|"
+            r"circular strategies|producci[oó]n agropecuaria|green corridor along the chili river|"
+            r"prueba digital en el proceso penal|garant[ií]a del derecho fundamental|"
+            r"government digital.*modernizaci[oó]n|landslide risk mapping|"
+            r"long-run effects of government spending|electric vehicle charging|"
+            r"autonomous vehicle|pavement material|asphalt|concrete mix|beam|bridge deck|"
+            r"traffic signal optimization|pedestrian detection)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(infrastructure|infraestructura|transport|transporte|port|puerto|chancay|"
+            r"broadband|banda ancha|connectivity|conectividad|public investment|"
+            r"inversi[oó]n p[uú]blica|public-private|governance|policy|economic development|"
+            r"digital divide|latin america|peru|callao|lima|road|carretera|railway|metro|"
+            r"regional science|telecommunications)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru public infrastructure transport port Chancay broadband connectivity investment",
     },
 ]
 
@@ -236,7 +477,6 @@ def _safe_years_ago(d: date, years: int) -> date:
     try:
         return d.replace(year=d.year - years)
     except ValueError:
-        # 29 de febrero -> 28 de febrero
         return d.replace(year=d.year - years, day=28)
 
 
@@ -289,6 +529,34 @@ def _is_valid_http_url(url: str) -> bool:
     return bool(url and (url.startswith("https://") or url.startswith("http://")) and " " not in url)
 
 
+def _http_get_with_retry(
+    session: requests.Session,
+    url: str,
+    params: dict[str, Any] | None = None,
+    timeout: int = REQUEST_TIMEOUT,
+) -> requests.Response | None:
+    for attempt in range(MAX_RETRIES):
+        try:
+            r = session.get(url, params=params, headers=_polite_headers(), timeout=timeout)
+            if r.status_code == 200:
+                return r
+            if r.status_code in (429, 500, 502, 503, 504):
+                retry_after = r.headers.get("Retry-After")
+                if r.status_code == 429 and retry_after and retry_after.isdigit() and int(retry_after) > 60:
+                    # Cuota diaria agotada (ej. presupuesto anónimo de OpenAlex); abortar rápido para activar fallback Crossref
+                    return r
+                wait = float(retry_after) if retry_after and retry_after.isdigit() else (1.5 * (attempt + 1))
+                time.sleep(min(wait, 10.0))
+                continue
+            return r
+        except Exception as exc:
+            if attempt == MAX_RETRIES - 1:
+                print(f"[WARN] HTTP fallo definitivo {url}: {exc}", file=sys.stderr)
+                return None
+            time.sleep(1.5 * (attempt + 1))
+    return None
+
+
 def _load_academico_dedup() -> tuple[set[str], set[str]]:
     seen_dois: set[str] = set()
     seen_titles: set[str] = set()
@@ -317,17 +585,13 @@ def _load_academico_dedup() -> tuple[set[str], set[str]]:
 
 
 def _fetch_crossref_enrichment(doi: str, session: requests.Session) -> dict[str, str]:
-    """Enriquece resumen/revista/fecha desde Crossref cuando faltan en OpenAlex."""
+    """Enriquece resumen/revista/url desde Crossref cuando faltan en OpenAlex."""
     if not doi:
         return {}
+    r = _http_get_with_retry(session, f"{CROSSREF_WORKS_URL}/{doi}", timeout=15)
+    if not r or r.status_code != 200:
+        return {}
     try:
-        r = session.get(
-            f"{CROSSREF_WORKS_URL}/{doi}",
-            headers=_polite_headers(),
-            timeout=15,
-        )
-        if r.status_code != 200:
-            return {}
         msg = (r.json() or {}).get("message") or {}
         out: dict[str, str] = {}
         raw_abs = msg.get("abstract") or ""
@@ -368,7 +632,20 @@ def _format_authors(work: dict[str, Any]) -> str:
     return ", ".join(names)
 
 
-def _extract_work_record(work: dict[str, Any]) -> dict[str, Any] | None:
+def _has_pe_affiliation(work: dict[str, Any]) -> bool:
+    for a in work.get("authorships") or []:
+        if not isinstance(a, dict):
+            continue
+        countries = a.get("countries") or []
+        if "PE" in countries:
+            return True
+        for inst in a.get("institutions") or []:
+            if isinstance(inst, dict) and inst.get("country_code") == "PE":
+                return True
+    return False
+
+
+def _extract_work_record(work: dict[str, Any], allowed_subfields: set[str]) -> dict[str, Any] | None:
     wid = str(work.get("id") or "").strip()
     title = _clean_text(work.get("title") or "", 260)
     if not wid or not title or len(title) < 12:
@@ -405,7 +682,7 @@ def _extract_work_record(work: dict[str, Any]) -> dict[str, Any] | None:
     anio = int(pub_year) if isinstance(pub_year, int) else int(pub_date[:4])
 
     sf_id, sf_name = _extract_subfield_info(work)
-    if sf_id not in OPENALEX_DISCIPLINAS:
+    if sf_id not in allowed_subfields:
         return None
 
     oa = bool((work.get("open_access") or {}).get("is_oa", False))
@@ -426,100 +703,264 @@ def _extract_work_record(work: dict[str, Any]) -> dict[str, Any] | None:
         "resumen": resumen,
         "tema_disciplina": sf_name,
         "_subfield_id": sf_id,
+        "_has_pe_affiliation": _has_pe_affiliation(work),
     }
 
 
-def _score_candidate(record: dict[str, Any], cfg: dict[str, Any]) -> float | None:
-    if REJECTED_TITLE_LANG_RE.search(record["titulo"]):
+def _fetch_crossref_fallback(
+    cfg: dict[str, Any],
+    ambito: str,
+    cutoff: str,
+    max_date: str,
+    session: requests.Session,
+) -> list[dict[str, Any]]:
+    """Complementa un bloque con Crossref (`query.title`) si OpenAlex aporta menos de 5 papers citados."""
+    q = cfg["crossref_peru_query"] if ambito == "peru" else cfg.get("crossref_global_query") or cfg["crossref_peru_query"].replace("Peru ", "")
+    params = {
+        "query.title": q,
+        "filter": f"type:journal-article,from-pub-date:{cutoff},until-pub-date:{max_date}",
+        "sort": "relevance",
+        "order": "desc",
+        "rows": 35,
+    }
+    r = _http_get_with_retry(session, CROSSREF_WORKS_URL, params=params, timeout=25)
+    if not r or r.status_code != 200:
+        return []
+    out: list[dict[str, Any]] = []
+    try:
+        items = ((r.json() or {}).get("message") or {}).get("items") or []
+    except Exception:
+        return []
+
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        cited = int(it.get("is-referenced-by-count") or 0)
+        if cited <= 0:
+            continue
+        titles = it.get("title") or []
+        title = _clean_text(titles[0], 260) if titles else ""
+        if not title or len(title) < 12:
+            continue
+        containers = it.get("container-title") or []
+        source_name = html.unescape(" ".join(str(containers[0]).split())) if containers else ""
+        if not source_name or REJECTED_SOURCES_RE.search(source_name):
+            continue
+        doi = _normalize_doi(it.get("DOI"))
+        if not doi:
+            continue
+        url = f"https://doi.org/{doi}"
+        date_parts = (
+            (it.get("published-online") or it.get("published-print") or it.get("issued") or {})
+            .get("date-parts", [[0]])[0]
+        )
+        if not date_parts or not date_parts[0]:
+            continue
+        yr = int(date_parts[0])
+        mo = int(date_parts[1]) if len(date_parts) > 1 else 1
+        dy = int(date_parts[2]) if len(date_parts) > 2 else 1
+        pub_date = f"{yr:04d}-{mo:02d}-{dy:02d}"
+        if pub_date < cutoff or pub_date > max_date:
+            continue
+        authors = []
+        for a in it.get("author") or []:
+            if not isinstance(a, dict):
+                continue
+            full = f"{a.get('given', '')} {a.get('family', '')}".strip()
+            if full:
+                authors.append(full)
+        autores = (", ".join(authors[:6]) + " et al.") if len(authors) > 6 else (", ".join(authors) or "Autoría institucional")
+        resumen = _clean_text(it.get("abstract") or "", MAX_ABSTRACT_LEN)
+        out.append(
+            {
+                "id": f"https://doi.org/{doi}",
+                "doi": doi,
+                "titulo": title,
+                "autores": autores,
+                "anio": yr,
+                "fecha_publicacion": pub_date,
+                "revista": source_name,
+                "cited_by_count": cited,
+                "fuente_api": "Crossref",
+                "open_access": bool(it.get("license")),
+                "url": url,
+                "resumen": resumen,
+                "tema_disciplina": "Public Policy & Social Sciences",
+                "_subfield_id": "3320",
+                "_has_pe_affiliation": False,
+            }
+        )
+    return out
+
+
+def _fetch_crossref_peru_fallback(
+    cfg: dict[str, Any],
+    cutoff: str,
+    max_date: str,
+    session: requests.Session,
+) -> list[dict[str, Any]]:
+    return _fetch_crossref_fallback(cfg, "peru", cutoff, max_date, session)
+
+
+def _is_genuinely_about_peru(record: dict[str, Any]) -> bool:
+    """Valida que un paper del bloque Perú trate genuinamente sobre Perú."""
+    title = record["titulo"]
+    abstract = record.get("resumen") or ""
+
+    has_peru_title = bool(PERU_TITLE_RE.search(title))
+    has_other_country_title = bool(OTHER_COUNTRY_TITLE_RE.search(title))
+
+    # Rechaza títulos centrados en otro país aunque mencionen Perú de pasada
+    if has_other_country_title and not has_peru_title:
+        return False
+
+    if has_peru_title:
+        return True
+
+    # Si no está en el título, exige mención institucional/contextual explícita en el resumen
+    # (y rechaza estudios globales/multinacionales donde Perú sería solo una fila en una tabla)
+    if abstract and PERU_ABS_RE.search(abstract):
+        if re.search(r"\b(\d{2,3}\s+countries|global sample|cross-national panel|worldwide)\b", abstract, re.I):
+            return False
+        return True
+
+    # Autoría/institución peruana (PE) solo si no menciona otro país como foco del título
+    if record.get("_has_pe_affiliation") and not has_other_country_title:
+        if re.search(r"\b(per[uú]|peruvian|lima|andes|andino|latin america|am[eé]rica latina)\b", abstract, re.I):
+            return True
+
+    return False
+
+
+def _score_candidate(record: dict[str, Any], cfg: dict[str, Any], ambito: str) -> float | None:
+    title = record["titulo"]
+    if REJECTED_TITLE_LANG_RE.search(title):
         return None
-    text = f"{record['titulo']} {record['resumen']} {record['revista']}"
-    if cfg["exclude_re"].search(text):
+    if REJECTED_SOURCES_RE.search(record["revista"]):
         return None
-    if not cfg["require_re"].search(record["titulo"]):
+
+    text = f"{title} {record['resumen']} {record['revista']}"
+    if COMMON_EXCLUDE_RE.search(text) or cfg["exclude_re"].search(text):
         return None
+    if not cfg["require_re"].search(title):
+        return None
+
+    # Evitar colisiones por formato no-ASCII en títulos en indonesio o spam con espacios rotos
+    if re.search(r"\b[a-z]+:[a-z]*atransparency\b", title, re.I):
+        return None
+
+    if ambito == "peru":
+        if not _is_genuinely_about_peru(record):
+            return None
+        # Para subfield 2739 (Salud Pública) en Perú exigir eje explícito de política/sistema/financiamiento
+        if record.get("_subfield_id") == "2739":
+            if not re.search(
+                r"(health policy|health system|public health system|health insurance|"
+                r"seguro integral|salud p[uú]blica|sistema de salud|health research portfolio|"
+                r"financing|financiamiento|cobertura|primary health|atenci[oó]n primaria|"
+                r"healthcare utilization|social protection|health reform|minsa|essalud)",
+                text,
+                re.I,
+            ):
+                return None
+    else:
+        # En el bloque global evitamos papers estrictamente monocountry de Perú
+        # (ya están reservados para el bloque Perú)
+        if PERU_TITLE_RE.search(title) and not re.search(r"\b(latin america|comparative|global|americas|countries)\b", title, re.I):
+            return None
 
     cited = max(1, int(record["cited_by_count"]))
-    # Base fuerte en impacto real (citas) sin que un único outlier genérico opaque papers relevantes
     score = math.log1p(cited) * 18.0 + min(cited, 150) * 0.12
 
-    # Bonus por subcampos estrictos de Ciencia Política / Administración Pública / Política Ambiental
     sf_id = record.get("_subfield_id", "")
     if sf_id in ("3320", "3321"):
         score += 9.0
-    elif sf_id == "2308":
+    elif sf_id in ("2308", "2002", "3313"):
         score += 5.0
 
-    # Bonus por señales de política pública, gobernanza y administración pública
     policy_hits = len(set(m.group(0).lower() for m in POLICY_SIGNAL_RE.finditer(text)))
     score += min(policy_hits * 2.5, 10.0)
 
-    # Bonus por foco temático del observatorio
     boost_hits = len(set(m.group(0).lower() for m in cfg["boost_re"].finditer(text)))
     score += min(boost_hits * 3.0, 12.0)
 
-    # Bonus por relevancia directa a Perú / América Latina
-    if LATAM_SIGNAL_RE.search(text):
-        score += 11.0
+    if ambito == "peru":
+        if PERU_TITLE_RE.search(title):
+            score += 20.0
+        if record.get("_has_pe_affiliation"):
+            score += 5.0
+    else:
+        if LATAM_SIGNAL_RE.search(text):
+            score += 6.0
 
-    # Bonus leve por disponer de resumen estructurado y DOI verificable
     if record.get("resumen"):
         score += 3.0
     if record.get("doi"):
         score += 2.0
 
-    # Bonus por título en español o inglés (prioridad editorial del hub)
-    if re.search(r"[ñáéíóú]|pol[ií]tica|gesti[oó]n|salud|seguridad|conflicto|gobernanza", record["titulo"], re.I):
-        score += 2.5
-
     return round(score, 3)
 
 
-def _fetch_candidates_for_obs(
+def _fetch_candidates_for_bucket(
     cfg: dict[str, Any],
+    ambito: str,
     cutoff: str,
     max_date: str,
     session: requests.Session,
 ) -> list[dict[str, Any]]:
     candidates: dict[str, dict[str, Any]] = {}
     email = os.environ.get("OPENALEX_EMAIL", "").strip()
+    api_key = os.environ.get("OPENALEX_API_KEY", "").strip()
+    subfields_str = cfg["peru_subfields"] if ambito == "peru" else cfg["global_subfields"]
+    allowed_subfields = set(subfields_str.split("|"))
+    queries = cfg["peru_queries"] if ambito == "peru" else cfg["global_queries"]
 
-    for query in cfg["queries"]:
+    for query in queries:
         flt = (
             f"type:article,"
             f"primary_location.source.type:journal,"
             f"language:en|es|pt,"
             f"from_publication_date:{cutoff},"
             f"to_publication_date:{max_date},"
-            f"primary_topic.subfield.id:{cfg['subfields']},"
+            f"primary_topic.subfield.id:{subfields_str},"
             f"cited_by_count:>0,"
             f"{query}"
         )
         params: dict[str, Any] = {
             "filter": flt,
             "sort": "cited_by_count:desc",
-            "per-page": 25,
+            "per-page": 35,
         }
         if email:
             params["mailto"] = email
+        if api_key:
+            params["api_key"] = api_key
+
+        r = _http_get_with_retry(session, OPENALEX_WORKS_URL, params=params, timeout=REQUEST_TIMEOUT)
+        if not r or r.status_code != 200:
+            code = r.status_code if r else "ERR"
+            body = r.text[:160] if r else ""
+            print(f"[WARN] OpenAlex [{cfg['slug']}:{ambito}] HTTP {code}: {body}", file=sys.stderr)
+            if r is not None and r.status_code == 429:
+                retry_after = r.headers.get("Retry-After")
+                if retry_after and retry_after.isdigit() and int(retry_after) > 60:
+                    # Cortar bucle para pasar inmediatamente al respaldo Crossref
+                    break
+            time.sleep(1.0)
+            continue
 
         try:
-            r = session.get(OPENALEX_WORKS_URL, params=params, headers=_polite_headers(), timeout=REQUEST_TIMEOUT)
-            if r.status_code != 200:
-                print(
-                    f"[WARN] OpenAlex [{cfg['slug']}] HTTP {r.status_code}: {r.text[:160]}",
-                    file=sys.stderr,
-                )
-                continue
             results = (r.json() or {}).get("results") or []
-            for work in results:
-                rec = _extract_work_record(work)
-                if not rec:
-                    continue
-                if rec["id"] not in candidates:
-                    candidates[rec["id"]] = rec
-        except Exception as exc:
-            print(f"[WARN] Error consultando OpenAlex [{cfg['slug']}]: {exc}", file=sys.stderr)
-        time.sleep(0.25)
+        except Exception:
+            results = []
+
+        for work in results:
+            rec = _extract_work_record(work, allowed_subfields)
+            if not rec:
+                continue
+            if rec["id"] not in candidates:
+                candidates[rec["id"]] = rec
+        time.sleep(0.85)
 
     return list(candidates.values())
 
@@ -527,6 +968,7 @@ def _fetch_candidates_for_obs(
 def _select_top_papers(
     candidates: list[dict[str, Any]],
     cfg: dict[str, Any],
+    ambito: str,
     seen_dois: set[str],
     seen_titles: set[str],
     session: requests.Session,
@@ -537,17 +979,37 @@ def _select_top_papers(
         tkey = _normalize_title(rec.get("titulo"))
         if (doi and doi in seen_dois) or (tkey and tkey in seen_titles):
             continue
-        score = _score_candidate(rec, cfg)
+        score = _score_candidate(rec, cfg, ambito)
         if score is None:
             continue
         scored.append((score, rec))
 
-    # Ordena por puntuación combinada (impacto citado + pertinencia política/LatAm)
+    # Primero filtra por relevancia y elige los más pertinentes; luego ordena estrictamente por citas desc
     scored.sort(key=lambda pair: (pair[0], pair[1]["cited_by_count"]), reverse=True)
 
-    selected: list[dict[str, Any]] = []
+    # Tomamos los mejores candidatos relevantes (deduplicando dentro del lote) y ordenamos los 5 finales por citas desc
+    pool: list[dict[str, Any]] = []
+    local_dois: set[str] = set()
+    local_titles: set[str] = set()
     for _score, rec in scored:
-        if len(selected) >= TOP_N_PER_OBS:
+        doi = rec.get("doi") or ""
+        tkey = _normalize_title(rec.get("titulo"))
+        if (doi and (doi in seen_dois or doi in local_dois)) or (tkey and (tkey in seen_titles or tkey in local_titles)):
+            continue
+        if doi:
+            local_dois.add(doi)
+        if tkey:
+            local_titles.add(tkey)
+        pool.append(rec)
+        if len(pool) >= 12:
+            break
+
+    # Selección final: entre los candidatos altamente pertinentes, orden estricto por cited_by_count:desc
+    pool.sort(key=lambda r: (int(r["cited_by_count"]), r["fecha_publicacion"]), reverse=True)
+
+    selected: list[dict[str, Any]] = []
+    for rec in pool:
+        if len(selected) >= TOP_N_PER_BUCKET:
             break
         doi = rec.get("doi") or ""
         tkey = _normalize_title(rec.get("titulo"))
@@ -555,19 +1017,21 @@ def _select_top_papers(
             continue
 
         # Enriquecer con Crossref si falta resumen o revista
-        if doi and not rec.get("resumen"):
+        if doi and (not rec.get("resumen") or not rec.get("revista")):
             cr = _fetch_crossref_enrichment(doi, session)
-            if cr.get("resumen"):
+            if cr.get("resumen") and not rec.get("resumen"):
                 rec["resumen"] = cr["resumen"]
-                rec["fuente_api"] = "OpenAlex + Crossref"
+                if rec["fuente_api"] == "OpenAlex":
+                    rec["fuente_api"] = "OpenAlex + Crossref"
             if cr.get("revista") and not rec.get("revista"):
                 rec["revista"] = cr["revista"]
-            time.sleep(0.15)
+            time.sleep(0.2)
 
         if not rec.get("resumen"):
+            src_label = rec["fuente_api"].split(" + ")[0]
             rec["resumen"] = (
                 f"Artículo publicado en {rec['revista']} ({rec['anio']}), "
-                f"clasificado en {rec['tema_disciplina']}, con {rec['cited_by_count']} citas registradas en OpenAlex."
+                f"clasificado en {rec['tema_disciplina']}, con {rec['cited_by_count']} citas registradas en {src_label}."
             )
 
         if doi:
@@ -575,22 +1039,24 @@ def _select_top_papers(
         if tkey:
             seen_titles.add(tkey)
 
-        clean_rec = {
-            "id": rec["id"],
-            "doi": doi,
-            "titulo": rec["titulo"],
-            "autores": rec["autores"],
-            "anio": rec["anio"],
-            "fecha_publicacion": rec["fecha_publicacion"],
-            "revista": rec["revista"],
-            "cited_by_count": rec["cited_by_count"],
-            "fuente_api": rec["fuente_api"],
-            "open_access": rec["open_access"],
-            "url": rec["url"],
-            "resumen": rec["resumen"],
-            "tema_disciplina": rec["tema_disciplina"],
-        }
-        selected.append(clean_rec)
+        selected.append(
+            {
+                "id": rec["id"],
+                "doi": doi,
+                "titulo": rec["titulo"],
+                "autores": rec["autores"],
+                "anio": rec["anio"],
+                "fecha_publicacion": rec["fecha_publicacion"],
+                "revista": rec["revista"],
+                "cited_by_count": rec["cited_by_count"],
+                "fuente_api": rec["fuente_api"],
+                "open_access": rec["open_access"],
+                "url": rec["url"],
+                "resumen": rec["resumen"],
+                "tema_disciplina": rec["tema_disciplina"],
+                "ambito": ambito,
+            }
+        )
 
     return selected
 
@@ -604,31 +1070,69 @@ def build_top_papers_payload() -> dict[str, Any]:
     initial_academico_count = len(seen_dois) + len(seen_titles)
 
     session = requests.Session()
-    observatorios_out: dict[str, list[dict[str, Any]]] = {}
+    observatorios_out: dict[str, dict[str, list[dict[str, Any]]]] = {}
 
     print(
-        f"Consultando OpenAlex ({cutoff} .. {max_date}) | "
+        f"Consultando OpenAlex + Crossref ({cutoff} .. {max_date}) | "
         f"Claves previas de academico.json para deduplicación: {initial_academico_count}"
     )
 
     for cfg in OBSERVATORIOS_CONFIG:
         slug = cfg["slug"]
-        candidates = _fetch_candidates_for_obs(cfg, cutoff, max_date, session)
-        top = _select_top_papers(candidates, cfg, seen_dois, seen_titles, session)
-        observatorios_out[slug] = top
-        print(f"  [{slug}] candidatos={len(candidates)} -> seleccionados={len(top)}")
-        for i, p in enumerate(top, 1):
-            print(
-                f"    {i}. [{p['cited_by_count']:>3} citas | {p['fecha_publicacion']} | "
-                f"{p['tema_disciplina']}] {p['titulo'][:82]} — {p['revista']}"
-            )
+        # Seleccionamos PERÚ primero para que el pool más estrecho preserve sus mejores papers
+        # sin que el bloque global los duplique ni desplace.
+        peru_candidates = _fetch_candidates_for_bucket(cfg, "peru", cutoff, max_date, session)
+        peru_top = _select_top_papers(peru_candidates, cfg, "peru", seen_dois, seen_titles, session)
+
+        if len(peru_top) < TOP_N_PER_BUCKET:
+            cr_extra = _fetch_crossref_peru_fallback(cfg, cutoff, max_date, session)
+            if cr_extra:
+                merged = peru_candidates + cr_extra
+                # Reintentar solo los faltantes
+                extra_selected = _select_top_papers(merged, cfg, "peru", seen_dois, seen_titles, session)
+                for item in extra_selected:
+                    if len(peru_top) >= TOP_N_PER_BUCKET:
+                        break
+                    peru_top.append(item)
+                peru_top.sort(key=lambda r: (int(r["cited_by_count"]), r["fecha_publicacion"]), reverse=True)
+
+        global_candidates = _fetch_candidates_for_bucket(cfg, "global", cutoff, max_date, session)
+        global_top = _select_top_papers(global_candidates, cfg, "global", seen_dois, seen_titles, session)
+
+        if len(global_top) < TOP_N_PER_BUCKET:
+            cr_global = _fetch_crossref_fallback(cfg, "global", cutoff, max_date, session)
+            if cr_global:
+                merged_g = global_candidates + cr_global
+                extra_g = _select_top_papers(merged_g, cfg, "global", seen_dois, seen_titles, session)
+                for item in extra_g:
+                    if len(global_top) >= TOP_N_PER_BUCKET:
+                        break
+                    global_top.append(item)
+                global_top.sort(key=lambda r: (int(r["cited_by_count"]), r["fecha_publicacion"]), reverse=True)
+
+        observatorios_out[slug] = {
+            "global": global_top,
+            "peru": peru_top,
+        }
+
+        print(
+            f"  [{slug}] peru={len(peru_top)} (cands={len(peru_candidates)}) | "
+            f"global={len(global_top)} (cands={len(global_candidates)})"
+        )
+        for ambito in ("peru", "global"):
+            print(f"    [{ambito.upper()}]")
+            for i, p in enumerate(observatorios_out[slug][ambito], 1):
+                print(
+                    f"      {i}. [{p['cited_by_count']:>3} citas | {p['fecha_publicacion']} | "
+                    f"{p['tema_disciplina']}] {p['titulo'][:88]} — {p['revista']}"
+                )
 
     return {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "ventana_desde": cutoff,
         "ventana_hasta": max_date,
         "frecuencia": "mensual",
-        "fuente": "OpenAlex API (con enriquecimiento Crossref)",
+        "fuente": "OpenAlex + Crossref",
         "disciplinas_openalex": OPENALEX_DISCIPLINAS,
         "observatorios": observatorios_out,
     }
@@ -643,39 +1147,82 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 
 def main() -> int:
     payload = build_top_papers_payload()
-    total = sum(len(v) for v in payload["observatorios"].values())
-    short = [k for k, v in payload["observatorios"].items() if len(v) < TOP_N_PER_OBS]
+    total = sum(
+        len(bucket["global"]) + len(bucket["peru"])
+        for bucket in payload["observatorios"].values()
+    )
+    short = [
+        f"{slug}:{ambito}({len(bucket[ambito])})"
+        for slug, bucket in payload["observatorios"].items()
+        for ambito in ("global", "peru")
+        if len(bucket[ambito]) < TOP_N_PER_BUCKET
+    ]
 
     if short:
         print(
-            f"[ERROR] Observatorios incompletos (<{TOP_N_PER_OBS} papers): {short}",
+            f"[ERROR] Bloques incompletos (<{TOP_N_PER_BUCKET} papers): {short}",
             file=sys.stderr,
         )
+        _atomic_write_json(OUT_FILE.with_suffix(".debug.json"), payload)
         return 1
 
-    # Validación final de integridad y cero duplicados
-    seen_dois: set[str] = set()
-    seen_titles: set[str] = set()
-    for slug, papers in payload["observatorios"].items():
-        for p in papers:
-            if not _is_valid_http_url(p.get("url", "")):
-                print(f"[ERROR] URL inválida en {slug}: {p.get('url')}", file=sys.stderr)
-                return 1
-            if p.get("cited_by_count", 0) <= 0:
-                print(f"[ERROR] Paper sin citas en {slug}: {p.get('titulo')}", file=sys.stderr)
-                return 1
-            d = _normalize_doi(p.get("doi"))
-            t = _normalize_title(p.get("titulo"))
-            if (d and d in seen_dois) or (t and t in seen_titles):
-                print(f"[ERROR] Duplicado detectado en {slug}: {p.get('titulo')}", file=sys.stderr)
-                return 1
-            if d:
-                seen_dois.add(d)
-            if t:
-                seen_titles.add(t)
+    # Validación final de integridad, orden desc por citas y cero duplicados (incl. academico.json)
+    acad_dois, acad_titles = _load_academico_dedup()
+    seen_dois: set[str] = set(acad_dois)
+    seen_titles: set[str] = set(acad_titles)
+
+    required_keys = {
+        "id",
+        "doi",
+        "titulo",
+        "autores",
+        "anio",
+        "fecha_publicacion",
+        "revista",
+        "cited_by_count",
+        "fuente_api",
+        "open_access",
+        "url",
+        "resumen",
+        "tema_disciplina",
+        "ambito",
+    }
+
+    for slug, bucket in payload["observatorios"].items():
+        for ambito in ("global", "peru"):
+            papers = bucket[ambito]
+            prev_cites = 10**9
+            for p in papers:
+                missing = required_keys - set(p.keys())
+                if missing:
+                    print(f"[ERROR] Claves faltantes en {slug}:{ambito}: {missing}", file=sys.stderr)
+                    return 1
+                if p.get("ambito") != ambito:
+                    print(f"[ERROR] ambito inválido en {slug}:{ambito}: {p.get('ambito')}", file=sys.stderr)
+                    return 1
+                if not _is_valid_http_url(p.get("url", "")):
+                    print(f"[ERROR] URL inválida en {slug}:{ambito}: {p.get('url')}", file=sys.stderr)
+                    return 1
+                cites = int(p.get("cited_by_count", 0))
+                if cites <= 0:
+                    print(f"[ERROR] Paper sin citas en {slug}:{ambito}: {p.get('titulo')}", file=sys.stderr)
+                    return 1
+                if cites > prev_cites:
+                    print(f"[ERROR] Orden no descendente por citas en {slug}:{ambito}", file=sys.stderr)
+                    return 1
+                prev_cites = cites
+                d = _normalize_doi(p.get("doi"))
+                t = _normalize_title(p.get("titulo"))
+                if (d and d in seen_dois) or (t and t in seen_titles):
+                    print(f"[ERROR] Duplicado detectado en {slug}:{ambito}: {p.get('titulo')}", file=sys.stderr)
+                    return 1
+                if d:
+                    seen_dois.add(d)
+                if t:
+                    seen_titles.add(t)
 
     _atomic_write_json(OUT_FILE, payload)
-    print(f"OK: {total} artículos guardados en {OUT_FILE}")
+    print(f"OK: {total} artículos únicos guardados en {OUT_FILE}")
     return 0
 
 

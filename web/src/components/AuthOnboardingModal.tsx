@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BarChart3,
   Briefcase,
+  Building2,
   Check,
   CheckCircle2,
   Compass,
@@ -15,6 +16,7 @@ import {
   Landmark,
   Microscope,
   Newspaper,
+  Scale,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -51,6 +53,8 @@ const AREA_ICONS: Record<ThematicAreaId, React.ReactNode> = {
   seguridad: <ShieldAlert size={18} aria-hidden="true" />,
   salud: <HeartPulse size={18} aria-hidden="true" />,
   conflictividad: <Flame size={18} aria-hidden="true" />,
+  integridad: <Scale size={18} aria-hidden="true" />,
+  infraestructura: <Building2 size={18} aria-hidden="true" />,
   economia: <BarChart3 size={18} aria-hidden="true" />,
   sociales: <Users size={18} aria-hidden="true" />,
   instituciones: <Landmark size={18} aria-hidden="true" />,
@@ -504,6 +508,12 @@ export const AuthOnboardingModal: React.FC = () => {
                       )}
                       {previewObsSlugs.includes("conflictividad") && (
                         <span>Observatorio de Conflictividad promovido</span>
+                      )}
+                      {previewObsSlugs.includes("integridad") && (
+                        <span>Observatorio de Integridad promovido</span>
+                      )}
+                      {previewObsSlugs.includes("infraestructura") && (
+                        <span>Observatorio de Infraestructura promovido</span>
                       )}
                     </div>
                   </div>

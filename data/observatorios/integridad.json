@@ -1,0 +1,1162 @@
+{
+  "slug": "integridad",
+  "nombre": "Observatorio de Integridad, Justicia y Contrataciones",
+  "nombre_corto": "Integridad",
+  "subtitulo": "Contrataciones públicas (OECE/SEACE/OCDS), capacidad preventiva institucional (ICP-PCM), sanciones a servidores civiles (RNSSC), inteligencia financiera (UIF-Perú), justicia y estándares globales de integridad y corrupción.",
+  "enfoque_experto": "Ningún indicador aislado mide la corrupción real en un Estado. Un análisis riguroso articula cuatro capas complementarias: (1) trazabilidad transaccional y banderas rojas en compras públicas (OECE Contrataciones Abiertas, CONOSCE, SEACE, FUP y sanciones TCE); (2) prevención institucional y control gubernamental (ICP-PCM, Portal de Transparencia Estándar, INCO e informes de la Contraloría); (3) sanciones administrativas, jurisprudencia e inteligencia financiera (RNSSC-SERVIR, Poder Judicial y UIF-Perú/SBS); y (4) comparación internacional y escrutinio ciudadano (Transparency International CPI, V-Dem, Open Budget Survey, OCDE, Banco Mundial, Basel AML Index, Proética, OjoPúblico y Convoca).",
+  "pilar_analitico": {
+    "titulo": "Cómo auditar una contratación, una entidad pública o un riesgo de integridad",
+    "resumen": "Ruta metodológica para investigar adjudicaciones, conflictos de interés, capacidad preventiva e incidencia de inconducta funcional combinando datos abiertos del OECE, controles de la PCM/SERVIR/CGR y fuentes comparadas.",
+    "pasos_rastreo": [
+      "Mapeo de la compra y competencia: ubica el procedimiento o contrato en el Portal de Contrataciones Abiertas (OCDS) o en el Buscador Público SEACE 3.0 y revisa el número de postores, el valor adjudicado frente al estimado y la recurrencia del proveedor en CONOSCE.",
+      "Debida diligencia de proveedores y sanciones: verifica socios, historial contractual y vigencia en la Ficha Única del Proveedor (FUP), y descarta inhabilitaciones vigentes en el Registro de Sancionados del Tribunal de Contrataciones (TCE).",
+      "Cruces de integridad en servidores y entidad: consulta impedimentos en el RNSSC (SERVIR), contrasta el puntaje preventivo de la entidad en el Tablero ICP (PCM) y revisa la publicación obligatoria de presupuesto y personal en el Portal de Transparencia Estándar.",
+      "Contexto de control y riesgos financieros: revisa hallazgos de control e indicadores de riesgo institucional en el INCO (Contraloría), complementa con criterios judiciales en Jurisprudencia Sistematizada y dimensiona el riesgo sectorial de lavado de activos en UIF-Perú y Basel AML Index.",
+      "Comparación internacional y contraste ciudadano: sitúa la tendencia peruana en CPI, V-Dem, Open Budget Survey, OCDE y WGI, y contrasta con bases independientes de periodismo de datos y sociedad civil (Proética, Funes de OjoPúblico y Convoca)."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "De la Ley N° 30225 a la Ley General de Contrataciones Públicas N° 32069: qué cambia para la transparencia y el análisis de banderas rojas",
+      "resumen": "Nota técnica en preparación sobre el tránsito institucional del OSCE al OECE, el enfoque de valor por dinero, la publicación bajo el estándar OCDS y los retos de seguimiento ciudadano en compras públicas."
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "oece_contrataciones_abiertas",
+      "entidad": "OECE (ex-OSCE)",
+      "estado": "OFICIAL · OCDS",
+      "ambito": "peru",
+      "titulo": "Portal de Contrataciones Abiertas de la Compra Pública — Perú (OCDS)",
+      "descripcion": "Plataforma oficial del Organismo Especializado para las Contrataciones Públicas Eficientes (OECE) estructurada bajo el estándar internacional Open Contracting Data Standard (OCDS). Integra tableros, buscador de entidades y proveedores, API pública y descargas masivas de las etapas de contratación estatal.",
+      "previewBase": "/assets/observatorios_previews/integridad/oece_contrataciones_abiertas",
+      "metricas": [
+        "Estándar OCDS",
+        "Entidades y proveedores",
+        "API pública",
+        "Descargas JSON/CSV"
+      ],
+      "url": "https://contratacionesabiertas.oece.gob.pe/",
+      "btn": "Abrir Contrataciones Abiertas",
+      "guia_leyenda": {
+        "que_es": "Portal oficial del OECE que estandariza y abre los datos de las compras públicas peruanas provenientes del SEACE bajo el esquema OCDS, facilitando auditoría ciudadana, análisis algorítmico y reutilización automatizada.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Entidades y Proveedores",
+            "descripcion": "Fichas individuales por unidad compradora y empresa adjudicada con montos, procesos asociados y evolución temporal."
+          },
+          {
+            "elemento": "Tableros analíticos",
+            "descripcion": "Visualizaciones agregadas sobre montos adjudicados, tipos de procedimiento, sectores y distribución territorial."
+          },
+          {
+            "elemento": "API y Descargas",
+            "descripcion": "Endpoints abiertos y archivos masivos en formatos estructurados para reproducir indicadores de competencia y concentración."
+          }
+        ],
+        "como_usar": [
+          "Utiliza el menú Búsqueda para localizar una entidad pública o un proveedor por nombre o RUC.",
+          "Abre la sección Tableros para identificar patrones generales por año fiscal y objeto contractual.",
+          "Descarga los paquetes OCDS o consulta la API si necesitas calcular indicadores de postor único o fraccionamiento en Python o R."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de procedimientos registrados en SEACE bajo migración progresiva OCDS. Actualización periódica continua.",
+        "llaves_cruce": "OCID (identificador único de contratación), RUC de entidad y proveedor, nomenclatura SEACE, año fiscal.",
+        "precauciones": [
+          "Algunas compras menores o regímenes especiales fuera del SEACE pueden no aparecer completas en los paquetes OCDS.",
+          "Revisa siempre la fecha de corte publicada antes de comparar totales anuales con el SIAF del MEF."
+        ]
+      }
+    },
+    {
+      "id": "conosce_oece",
+      "entidad": "OECE — SEACE",
+      "estado": "OFICIAL · BI",
+      "ambito": "peru",
+      "titulo": "CONOSCE — Sistema de Inteligencia de Negocios de Contrataciones Públicas",
+      "descripcion": "Plataforma oficial de analítica e inteligencia de negocios del OECE (sobre infraestructura SEACE) que concentra estadísticas agregadas del mercado estatal de bienes, servicios y obras, convocatorias, adjudicaciones y desempeño de entidades contratantes.",
+      "previewBase": "/assets/observatorios_previews/integridad/conosce_oece",
+      "metricas": [
+        "Mercado estatal",
+        "Tableros BI",
+        "Adjudicaciones",
+        "Por entidad y región"
+      ],
+      "url": "https://www.gob.pe/14265-acceder-al-sistema-de-inteligencia-de-negocios-del-osce-conosce",
+      "btn": "Abrir Ecosistema CONOSCE",
+      "enlaces_secundarios": [
+        {
+          "label": "Acceso directo BI CONOSCE",
+          "url": "https://bi.seace.gob.pe/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Entorno oficial de inteligencia de negocios para explorar estadísticas descriptivas e históricas sobre la demanda pública y los procesos gestionados en el Sistema Electrónico de Contrataciones del Estado (SEACE).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Acceso al sistema BI",
+            "descripcion": "Puerta de entrada a los módulos temáticos interactivos sobre convocatorias, adjudicaciones, contratos y proveedores."
+          },
+          {
+            "elemento": "Filtros institucionales y territoriales",
+            "descripcion": "Segmentación por nivel de gobierno, sector, entidad contratante, objeto (bienes, servicios, obras, consultorías) y región."
+          },
+          {
+            "elemento": "Gráficos y exportación",
+            "descripcion": "Series temporales y tablas dinámicas para contrastar montos convocados versus adjudicados."
+          }
+        ],
+        "como_usar": [
+          "Haz clic en Acceder para ingresar a los tableros públicos de inteligencia de negocios sin requerir cuenta institucional.",
+          "Selecciona el año y el nivel de gobierno para comparar concentración de adjudicaciones entre ministerios, gobiernos regionales o municipios.",
+          "Contrasta las cifras de CONOSCE con la ejecución presupuestal (devengado) en Consulta Amigable del MEF."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de contrataciones registradas en el SEACE. Actualización periódica por corte.",
+        "llaves_cruce": "RUC de entidad, departamento, tipo de procedimiento, objeto contractual y periodo fiscal.",
+        "precauciones": [
+          "Los montos adjudicados reflejan compromisos contractuales iniciales, no pagos efectivos ni adicionales posteriores.",
+          "Al ser un aplicativo BI pesado, algunos tableros tardan unos segundos en cargar tras el acceso."
+        ]
+      }
+    },
+    {
+      "id": "icp_integridad_pcm",
+      "entidad": "PCM — SIP",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "Índice de Capacidad Preventiva (ICP) — Implementación del Modelo de Integridad",
+      "descripcion": "Servicio oficial y acceso al tablero de resultados de la Secretaría de Integridad Pública (SIP) de la Presidencia del Consejo de Ministros. Mide el grado de implementación del Modelo de Integridad y las brechas preventivas en ministerios, organismos públicos, poderes del Estado, gobiernos regionales, locales y universidades.",
+      "previewBase": "/assets/observatorios_previews/integridad/icp_integridad_pcm",
+      "metricas": [
+        "Puntaje ICP",
+        "Por etapas",
+        "Componentes preventivos",
+        "Cobertura nacional"
+      ],
+      "url": "https://www.gob.pe/reporteicp",
+      "btn": "Abrir Tablero ICP",
+      "enlaces_secundarios": [
+        {
+          "label": "Portal de Integridad Pública (PCM)",
+          "url": "https://www.gob.pe/integridad"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Herramienta oficial del Estado peruano para consultar los resultados anuales de la evaluación del Índice de Capacidad Preventiva frente a la Corrupción (ICP) en entidades públicas obligadas a implementar el Modelo de Integridad.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Puntaje global ICP",
+            "descripcion": "Calificación estandarizada del avance en la implementación de componentes de prevención (compromiso de alta dirección, riesgos, transparencia, canales de denuncia y supervisión)."
+          },
+          {
+            "elemento": "Evaluación por etapas",
+            "descripcion": "Diferenciación entre cumplimiento inicial, institucionalización y consolidación según exigencias de la directiva de la SIP."
+          },
+          {
+            "elemento": "Desagregación por red y nivel de gobierno",
+            "descripcion": "Comparación entre entidades del Poder Ejecutivo, Judicial, organismos autónomos, gobiernos subnacionales y universidades públicas."
+          }
+        ],
+        "como_usar": [
+          "Ingresa desde la ficha de servicio a la plataforma interactiva de resultados del Modelo de Integridad.",
+          "Filtra por sector o entidad específica para revisar su puntaje frente al promedio de su grupo comparable.",
+          "Cruza un puntaje ICP bajo con hallazgos de control posterior o riesgo elevado en el INCO de la Contraloría."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de cientos de entidades evaluadas en los tres niveles de gobierno. Publicación anual.",
+        "llaves_cruce": "Nombre o código de entidad pública, nivel de gobierno, sector, etapa y año de evaluación.",
+        "precauciones": [
+          "El ICP mide capacidad preventiva y cumplimiento formal de estándares; no equivale a ausencia comprobada de actos de corrupción.",
+          "Al comparar años, revisa los cambios en la guía de evaluación y la adición de nuevas etapas obligatorias."
+        ]
+      }
+    },
+    {
+      "id": "rnssc_servir",
+      "entidad": "SERVIR",
+      "estado": "OFICIAL · CONSULTA",
+      "ambito": "peru",
+      "titulo": "RNSSC — Consulta Pública del Registro Nacional de Sanciones contra Servidores Civiles",
+      "descripcion": "Plataforma pública oficial administrada por SERVIR que permite verificar en línea sanciones vigentes, destituciones e inhabilitaciones administrativas o judiciales que impiden ejercer función pública en el Estado peruano.",
+      "previewBase": "/assets/observatorios_previews/integridad/rnssc_servir",
+      "metricas": [
+        "Sanciones vigentes",
+        "Inhabilitaciones",
+        "Destituciones",
+        "Búsqueda por DNI"
+      ],
+      "url": "https://www.sanciones.gob.pe/rnssc/#/transparencia/consulta",
+      "btn": "Abrir consulta RNSSC",
+      "guia_leyenda": {
+        "que_es": "Módulo ciudadano de transparencia del Registro Nacional de Sanciones contra Servidores Civiles (RNSSC), de consulta obligatoria en procesos de contratación de personal y fiscalización de nombramientos públicos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Identificación del consultante",
+            "descripcion": "Registro inicial con tipo y número de documento antes de ejecutar la verificación pública en cumplimiento de la trazabilidad de accesos."
+          },
+          {
+            "elemento": "Buscador de inscripciones vigentes",
+            "descripcion": "Permite consultar por documento de identidad o nombres y apellidos si existen impedimentos activos para contratar con el Estado."
+          },
+          {
+            "elemento": "Detalle de la sanción",
+            "descripcion": "Entidad que inscribió la medida, tipo de sanción, periodo de vigencia y sustento administrativo o judicial."
+          }
+        ],
+        "como_usar": [
+          "Completa los datos básicos solicitados para habilitar el módulo ciudadano de consulta.",
+          "Verifica por número de DNI o nombres completos antes de concluir procesos de evaluación de idoneidad.",
+          "Complementa la búsqueda con la relación de proveedores inhabilitados del Tribunal de Contrataciones (TCE) si el perfil también contrata como proveedor."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en todas las entidades sujetas al sistema administrativo de gestión de recursos humanos. Actualización continua.",
+        "llaves_cruce": "DNI / Carné de Extranjería, nombres y apellidos, entidad sancionadora, periodo de vigencia.",
+        "precauciones": [
+          "La consulta pública muestra principalmente sanciones vigentes e impedimentos activos; las sanciones rehabilitadas o cumplidas tienen tratamiento diferenciado.",
+          "Úsalo junto con verificaciones judiciales y fiscales cuando evalúes altos cargos o postulantes."
+        ]
+      }
+    },
+    {
+      "id": "ti_cpi_2025",
+      "entidad": "Transparency International",
+      "estado": "GLOBAL · ÍNDICE 2025",
+      "ambito": "global",
+      "titulo": "Corruption Perceptions Index (CPI 2025) — Índice de Percepción de la Corrupción",
+      "descripcion": "Referencia internacional principal de Transparency International que clasifica a 180 países y territorios según el nivel percibido de corrupción en el sector público en una escala de 0 (altamente corrupto) a 100 (muy íntegro), combinando hasta 13 evaluaciones y encuestas independientes.",
+      "previewBase": "/assets/observatorios_previews/integridad/ti_cpi_2025",
+      "metricas": [
+        "Escala 0–100",
+        "180 países",
+        "Serie histórica",
+        "Perú: 30 pts (2025)"
+      ],
+      "url": "https://www.transparency.org/en/cpi/2025",
+      "btn": "Abrir CPI 2025",
+      "guia_leyenda": {
+        "que_es": "Índice compuesto anual publicado por Transparency International que sintetiza percepciones de expertos y ejecutivos sobre soborno, desvío de fondos, captura del Estado, controles de integridad y eficacia judicial.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa y ranking global",
+            "descripcion": "Escala cromática de 0 a 100 y posición relativa de cada país respecto a su región y al promedio mundial."
+          },
+          {
+            "elemento": "Ficha de país",
+            "descripcion": "Al seleccionar Perú se visualiza el puntaje anual, la variación histórica y el número de fuentes primarias empleadas."
+          },
+          {
+            "elemento": "Descargas metodológicas",
+            "descripcion": "Tablas en Excel/CSV con fuentes individuales, intervalos de confianza y nota metodológica."
+          }
+        ],
+        "como_usar": [
+          "Ubica a Perú en el ranking o en el mapa de las Américas para comparar su desempeño con pares de la OCDE y la Alianza del Pacífico.",
+          "Revisa la evolución de varios años (y el error estándar) antes de interpretar cambios de uno o dos puntos.",
+          "Contrasta la percepción experta del CPI con registros objetivos nacionales como el INCO y las sanciones TCE."
+        ],
+        "cobertura_frecuencia": "180 países y territorios. Publicación anual (edición 2025 publicada a inicios de 2026).",
+        "llaves_cruce": "Código ISO3 (PER), año, región, puntaje CPI, rango y desviación estándar.",
+        "precauciones": [
+          "Mide percepción de corrupción en el sector público, no el volumen exacto de sobornos ni lavado de activos privado.",
+          "No permite desagregación por ministerios, gobiernos regionales ni municipios peruanos."
+        ]
+      }
+    },
+    {
+      "id": "vdem_country_graph",
+      "entidad": "V-Dem Institute",
+      "estado": "GLOBAL · INTERACTIVO",
+      "ambito": "global",
+      "titulo": "V-Dem Country Graph — Indicadores de Corrupción, Justicia y Democracia",
+      "descripcion": "Visualizador interactivo del Instituto Varieties of Democracy (Universidad de Gotemburgo) con series históricas de largo plazo sobre corrupción política, corrupción ejecutiva, independencia judicial, cumplimiento del Estado de derecho y financiamiento electoral en más de 200 países.",
+      "previewBase": "/assets/observatorios_previews/integridad/vdem_country_graph",
+      "metricas": [
+        "Series 1789–2025",
+        "Corrupción política",
+        "Independencia judicial",
+        "Comparador multipaís"
+      ],
+      "url": "https://www.v-dem.net/data_analysis/CountryGraph/",
+      "btn": "Abrir V-Dem Country Graph",
+      "guia_leyenda": {
+        "que_es": "Herramienta gráfica interactiva de V-Dem que permite trazar y comparar en tiempo real indicadores institucionales basados en codificación de miles de expertos por país, con intervalos de credibilidad estadística.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Selector de países (Countries)",
+            "descripcion": "Permite superponer a Perú con cualquier combinación de países de América Latina, la OCDE o el mundo."
+          },
+          {
+            "elemento": "Selector de indicadores (Indicators)",
+            "descripcion": "Acceso a índices compuestos como Political Corruption Index (v2x_corr), Rule of Law (v2x_rule), Judicial Constraints on the Executive y Executive Bribery."
+          },
+          {
+            "elemento": "Gráfico temporal con bandas de incertidumbre",
+            "descripcion": "Curvas anuales con márgenes superior e inferior que reflejan el grado de consenso entre codificadores expertos."
+          }
+        ],
+        "como_usar": [
+          "Selecciona Peru en la lista de países y agrega comparables regionales (por ejemplo, Chile, Colombia o Uruguay).",
+          "Elige 'Political corruption index' o indicadores específicos de independencia judicial y transparencia de campañas.",
+          "Ajusta el rango de años en la barra inferior (por ejemplo, 2000–2025) para analizar quiebres institucionales recientes."
+        ],
+        "cobertura_frecuencia": "Más de 200 entidades políticas con series históricas anuales. Actualización anual.",
+        "llaves_cruce": "Código país (PER / country_text_id), año, identificador técnico del indicador V-Dem.",
+        "precauciones": [
+          "Los índices combinan juicios expertos; interpreta siempre las bandas de incertidumbre antes de afirmar diferencias finas entre dos países.",
+          "Ten en cuenta la polaridad de cada variable: en corrupción valores más altos suelen indicar mayor corrupción, mientras que en Estado de derecho indican mayor solidez."
+        ]
+      }
+    },
+    {
+      "id": "ocp_data_registry",
+      "entidad": "Open Contracting Partnership",
+      "estado": "GLOBAL · OCDS",
+      "ambito": "global",
+      "titulo": "Open Contracting Data Registry — Repositorio Mundial de Compras Abiertas",
+      "descripcion": "Registro global mantenido por Open Contracting Partnership que cataloga, valida y enlaza publicaciones oficiales de contrataciones públicas en formato OCDS de decenas de países y gobiernos subnacionales, incluido el Perú, para análisis comparados y detección de banderas rojas.",
+      "previewBase": "/assets/observatorios_previews/integridad/ocp_data_registry",
+      "metricas": [
+        "Catálogo mundial",
+        "Validador OCDS",
+        "Descargas masivas",
+        "Comparativa regional"
+      ],
+      "url": "https://data.open-contracting.org/",
+      "btn": "Abrir Data Registry OCP",
+      "guia_leyenda": {
+        "que_es": "Directorio centralizado internacional que indexa feeds de datos abiertos de compras públicas publicados bajo el estándar OCDS, facilitando su descarga, verificación de calidad y comparación entre jurisdicciones.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Listado de publicaciones",
+            "descripcion": "Tarjetas por país y portal comprador indicando alcance temporal, cobertura de etapas y estado de actualización."
+          },
+          {
+            "elemento": "Filtros por país y calidad",
+            "descripcion": "Permite localizar fuentes de América Latina (Perú, Colombia, México, Chile, Paraguay) con datos estructurados en JSON/CSV."
+          },
+          {
+            "elemento": "Resúmenes de cobertura",
+            "descripcion": "Indicadores sobre qué campos críticos están presentes (postores, montos, contratos, adendas, beneficiarios o implementaciones)."
+          }
+        ],
+        "como_usar": [
+          "Busca 'Peru' en el registro para verificar la cobertura y última actualización de los datasets nacionales sincronizados con el OECE.",
+          "Compara la completitud de campos entre Perú y otros países latinoamericanos para evaluar brechas de transparencia.",
+          "Descarga esquemas de referencia si estás construyendo indicadores automáticos de competencia o red flags."
+        ],
+        "cobertura_frecuencia": "Cobertura global de decenas de portales nacionales y subnacionales adheridos a OCDS. Actualización continua según feed.",
+        "llaves_cruce": "País, nombre de publicación, OCID, rango de fechas y formato (JSON/CSV/XLSX).",
+        "precauciones": [
+          "La calidad y cobertura real de cada feed depende exclusivamente de la entidad publicadora nacional.",
+          "No todos los países publican la fase de ejecución y pagos con el mismo nivel de detalle que la convocatoria."
+        ]
+      }
+    },
+    {
+      "id": "ibp_obs_peru",
+      "entidad": "International Budget Partnership",
+      "estado": "GLOBAL · PERFIL PERÚ",
+      "ambito": "global",
+      "titulo": "Open Budget Survey 2025 — Resultados Oficiales de Perú",
+      "descripcion": "Evaluación independiente internacional de la International Budget Partnership (IBP) sobre la transparencia presupuestal (72/100), la participación ciudadana formal (39/100) y la fortaleza de la supervisión legislativa y auditora (74/100) en el presupuesto público del Perú.",
+      "previewBase": "/assets/observatorios_previews/integridad/ibp_obs_peru",
+      "metricas": [
+        "Transparencia: 72/100",
+        "Participación: 39/100",
+        "Supervisión: 74/100",
+        "Edición 2025"
+      ],
+      "url": "https://internationalbudget.org/open-budget-survey/country-results/2025/peru",
+      "btn": "Abrir OBS 2025 Perú",
+      "guia_leyenda": {
+        "que_es": "Ficha oficial del Perú en la encuesta comparada internacional más reconocida sobre apertura, control fiscal y rendición de cuentas en el ciclo del presupuesto nacional.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Tres pilares de puntuación (0–100)",
+            "descripcion": "Transparencia (disponibilidad pública de los 8 documentos presupuestarios clave), Participación Pública y Supervisión Presupuestaria (Congreso y Contraloría)."
+          },
+          {
+            "elemento": "Disponibilidad de documentos clave",
+            "descripcion": "Checklist que indica qué documentos fiscales publica oportunamente el MEF (propuesta, aprobado, ciudadano, informes trimestrales y auditoría)."
+          },
+          {
+            "elemento": "Recomendaciones y tendencia histórica",
+            "descripcion": "Evolución interanual de los puntajes y acciones concretas para cerrar brechas en participación ciudadana y fiscalización."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero el desglose de los tres puntajes para distinguir fortalezas técnicas (transparencia) de debilidades crónicas (participación).",
+          "Inspecciona los enlaces a los cuestionarios detallados para verificar qué preguntas específicas explican cada calificación.",
+          "Contrasta la evaluación institucional con la ejecución real en Consulta Amigable del MEF."
+        ],
+        "cobertura_frecuencia": "Cobertura comparada internacional (más de 120 países). Publicación bienal (edición 2025).",
+        "llaves_cruce": "País (Peru), edición OBS, pilar evaluado y tipo de documento presupuestario.",
+        "precauciones": [
+          "Evalúa principalmente el presupuesto del gobierno central, no las prácticas de transparencia de cada gobierno regional o municipalidad.",
+          "Una nota alta en publicación documental no garantiza calidad ni integridad del gasto ejecutado."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "proetica_encuesta_corrupcion",
+      "autor_colectivo": "Proética (Capítulo Peruano de Transparency International)",
+      "organizacion": "Sociedad civil Perú",
+      "entidad": "Proética",
+      "tipo": "Encuesta nacional · Serie histórica",
+      "estado": "ACTIVO · 2025",
+      "titulo": "Encuesta Nacional sobre Percepciones de la Corrupción en el Perú",
+      "descripcion": "Serie histórica ciudadana más importante del Perú sobre percepciones, tolerancia y victimización por soborno (coimas). Documenta cómo evoluciona la confianza en instituciones de justicia, gobiernos subnacionales, Congreso, policía y el impacto percibido de la corrupción en los servicios públicos y la economía.",
+      "previewBase": "/assets/observatorios_previews/integridad/proetica_encuesta_corrupcion",
+      "metricas": [
+        "XIII Edición (2025)",
+        "Victimización por coima",
+        "Confianza institucional",
+        "Serie desde 2002"
+      ],
+      "url": "https://www.proetica.org.pe/contenido/encuesta-nacional-sobre-percepciones-de-la-corrupcion-en-el-peru/",
+      "btn": "Abrir serie Proética",
+      "enlaces_secundarios": [
+        {
+          "label": "Resultados XIII Encuesta Nacional 2025",
+          "url": "https://www.proetica.org.pe/noticias/la-corrupcion-alcanza-su-mayor-impacto-en-la-desconfianza-la-economia-y-los-servicios-publicos-segun-la-xiii-encuesta-nacional-de-proetica-2025/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Repositorio oficial de la Encuesta Nacional sobre Percepciones de la Corrupción elaborada por Proética junto con firmas encuestadoras independientes, con informes descargables por edición.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Ediciones históricas descargables",
+            "descripcion": "Compilación de informes técnicos y resúmenes de resultados desde inicios de los años 2000 hasta la edición XIII (2025)."
+          },
+          {
+            "elemento": "Indicadores de tolerancia y experiencia",
+            "descripcion": "Preguntas sobre si el ciudadano pagó o fue solicitado a pagar sobornos en trámites cotidianos, además de actitudes frente a la corrupción."
+          },
+          {
+            "elemento": "Desconfianza institucional",
+            "descripcion": "Percepción de gravedad de la corrupción por entidad (Poder Judicial, Fiscalía, PNP, Congreso, municipalidades y gobiernos regionales)."
+          }
+        ],
+        "como_usar": [
+          "Consulta la edición XIII (2025) en el enlace secundario para ver el diagnóstico ciudadano más reciente.",
+          "Distingue entre 'percepción de corrupción' (creencia general) y 'experiencia directa / victimización por coima' (hecho vivido).",
+          "Contrasta la tendencia de percepción nacional con el puntaje del Perú en el CPI de Transparency International."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional urbana y rural según ficha técnica de cada ola. Periodicidad aproximada bienal.",
+        "llaves_cruce": "Año/edición, ámbito geográfico, institución evaluada y tipo de pregunta (percepción vs. experiencia).",
+        "precauciones": [
+          "Las muestras y cuestionarios pueden incorporar ajustes menores entre ediciones; revisa la ficha técnica antes de construir series largas.",
+          "La percepción ciudadana es sensible a escándalos mediáticos recientes en la fecha de trabajo de campo."
+        ]
+      }
+    },
+    {
+      "id": "ojopublico_funes",
+      "autor_colectivo": "OjoPúblico (Equipo de Datos e Investigación)",
+      "organizacion": "OjoPúblico",
+      "entidad": "Periodismo de datos Perú",
+      "tipo": "Algoritmo y metodología abierta",
+      "estado": "REFERENCIA · PREMIADO",
+      "titulo": "Proyecto Funes — Algoritmo para detectar riesgos de corrupción en contratos públicos",
+      "descripcion": "Iniciativa pionera del periodismo de datos peruano (premiada en los Sigma Awards) que diseñó un modelo estadístico basado en metodologías académicas internacionales para procesar cientos de miles de adjudicaciones del Estado y alertar sobre banderas rojas como postor único, falta de competencia y concentración de presupuesto.",
+      "previewBase": "/assets/observatorios_previews/integridad/ojopublico_funes",
+      "metricas": [
+        "Riesgo de colusión",
+        "Postor único",
+        "Concentración",
+        "Premio Sigma Awards"
+      ],
+      "url": "https://ojo-publico.com/1499/proyecto-funes-riesgos-corrupcion-contratos-publicos",
+      "btn": "Abrir Proyecto Funes",
+      "guia_leyenda": {
+        "que_es": "Investigación y documentación del modelo algorítmico Funes creado por OjoPúblico para identificar contratos públicos estatales con indicadores proxy de riesgo de corrupción o colusión.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Hallazgos nacionales",
+            "descripcion": "Sistematización de contratos analizados y proporción de procesos y montos con alertas tempranas de riesgo."
+          },
+          {
+            "elemento": "Variables proxy de riesgo",
+            "descripcion": "Explicación de indicadores como adjudicación a postor único, concentración presupuestal en proveedores específicos y antigüedad empresarial."
+          },
+          {
+            "elemento": "Casos y contexto territorial",
+            "descripcion": "Ejemplos documentados en ministerios, gobiernos regionales y municipalidades."
+          }
+        ],
+        "como_usar": [
+          "Usa la metodología de Funes como referencia conceptual para definir tus propias reglas de alerta sobre datos actuales de OECE Contrataciones Abiertas.",
+          "Revisa cómo combinan variables estadísticas con reporteo documental antes de imputar irregularidades.",
+          "Complementa las alertas algorítmicas con consultas reales en FUP, TCE y el buscador de informes de Contraloría."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional histórica documentada por OjoPúblico (referencia metodológica consolidada).",
+        "llaves_cruce": "RUC de proveedor, entidad contratante, objeto contractual, número de postores.",
+        "precauciones": [
+          "Un puntaje alto de riesgo o una bandera roja NO constituyen prueba legal ni sentencia de corrupción, sino una señal para priorizar auditoría.",
+          "Los resultados históricos del reportaje corresponden al periodo evaluado; replica las métricas con cortes actuales del OECE para diagnósticos vigentes."
+        ]
+      }
+    },
+    {
+      "id": "convoca_investiga_lavajato",
+      "autor_colectivo": "Convoca.pe y red latinoamericana de periodistas",
+      "organizacion": "Convoca",
+      "entidad": "Periodismo colaborativo",
+      "tipo": "Portal investigativo y bases abiertas",
+      "estado": "ACTIVO · ARCHIVO",
+      "titulo": "Investiga Lava Jato — Trazabilidad transfronteriza de sobornos, sobrecostos y contratos",
+      "descripcion": "Especial colaborativo liderado desde Perú por Convoca.pe que documenta planillas de pagos ilícitos, adendas, sobrecostos en infraestructura, aportes a campañas y el impacto fiscal del entramado Lava Jato en el Perú y América Latina mediante reportajes de datos y búsquedas temáticas.",
+      "previewBase": "/assets/observatorios_previews/integridad/convoca_investiga_lavajato",
+      "metricas": [
+        "Red transfronteriza",
+        "Sobornos y codinomes",
+        "Sobrecostos",
+        "Archivo verificable"
+      ],
+      "url": "https://investigalavajato.convoca.pe/",
+      "btn": "Abrir Investiga Lava Jato",
+      "guia_leyenda": {
+        "que_es": "Plataforma monográfica de periodismo investigativo y análisis de datos centrada en las redes transnacionales de corrupción, obra pública y financiamiento político vinculadas a Lava Jato.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Reportajes y series especiales",
+            "descripcion": "Entregas investigativas como División de Sobornos, Vía Sobrecosto y análisis de empresas supervisoras y constructoras."
+          },
+          {
+            "elemento": "Herramientas y archivo",
+            "descripcion": "Acceso a visualizaciones, cronologías y documentación filtrada o de origen judicial."
+          },
+          {
+            "elemento": "Enfoque comparado regional",
+            "descripcion": "Vínculos entre operaciones en Perú, Brasil y otros países latinoamericanos."
+          }
+        ],
+        "como_usar": [
+          "Navega por la sección de reportajes y herramientas para reconstruir el patrón de adendas y arbitrajes en grandes proyectos públicos.",
+          "Contrasta los nombres de proyectos o consorcios con registros vigentes de contrataciones y sanciones del Estado peruano.",
+          "Utiliza el archivo como línea base histórica para evaluar la efectividad de reformas posteriores como la Ley N° 32069."
+        ],
+        "cobertura_frecuencia": "Cobertura Perú y América Latina; repositorio histórico de acceso abierto.",
+        "llaves_cruce": "Nombre de obra/proyecto, empresa constructora o supervisora, país, año.",
+        "precauciones": [
+          "Diferencia siempre entre hechos con sentencia firme, colaboraciones eficaces e imputaciones aún en proceso judicial.",
+          "Algunas investigaciones reflejan cortes temporales de archivo; verifica el estado procesal actual en fuentes judiciales."
+        ]
+      }
+    },
+    {
+      "id": "transparencia_peru",
+      "autor_colectivo": "Asociación Civil Transparencia",
+      "organizacion": "Transparencia Perú",
+      "entidad": "Sociedad civil Perú",
+      "tipo": "Vigilancia cívica e incidencia",
+      "estado": "ACTIVO · NACIONAL",
+      "titulo": "Transparencia Perú — Observación cívica, reformas políticas e integridad institucional",
+      "descripcion": "Portal oficial de la Asociación Civil Transparencia, organización ciudadana sin fines de lucro dedicada al fortalecimiento democrático, la reforma electoral y política, el acceso a la información pública y el monitoreo de estándares de integridad en el Estado peruano.",
+      "previewBase": "/assets/observatorios_previews/integridad/transparencia_peru",
+      "metricas": [
+        "Observación cívica",
+        "Reforma política",
+        "Integridad electoral",
+        "Informes y pronunciamientos"
+      ],
+      "url": "https://www.transparencia.org.pe/",
+      "btn": "Abrir Transparencia Perú",
+      "guia_leyenda": {
+        "que_es": "Plataforma institucional de una de las organizaciones civiles más antiguas del Perú en observación electoral, vigilancia democrática y propuestas de integridad pública.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Ejes de trabajo y propuestas",
+            "descripcion": "Documentos sobre reforma política, fortalecimiento del sistema de justicia, transparencia legislativa y calidad de la representación."
+          },
+          {
+            "elemento": "Informes y reportes de observación",
+            "descripcion": "Análisis periódicos sobre procesos electorales, desempeño institucional y riesgos para la integridad democrática."
+          },
+          {
+            "elemento": "Iniciativas ciudadanas",
+            "descripcion": "Programas de voluntariado, incidencia y vigilancia de políticas públicas junto con academia y sociedad civil."
+          }
+        ],
+        "como_usar": [
+          "Revisa sus publicaciones e informes recientes para incorporar propuestas de reforma institucional al análisis técnico.",
+          "Contrasta sus observaciones sobre calidad normativa y transparencia con los indicadores comparados de V-Dem y el ICP-PCM.",
+          "Utiliza sus comunicados para identificar hitos críticos en el debate sobre independencia judicial y control político."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional con red de voluntarios y alianzas académicas. Actualización continua.",
+        "llaves_cruce": "Tema de reforma, ciclo electoral, institución pública y fecha de informe.",
+        "precauciones": [
+          "Al ser una organización de incidencia cívica, sus documentos combinan diagnóstico empírico con recomendaciones normativas; cita la fuente de datos subyacente.",
+          "Complementa sus reportes cualitativos con estadísticas oficiales y comparadas."
+        ]
+      }
+    },
+    {
+      "id": "seace_emergencia_github",
+      "autor_colectivo": "Comunidad manosaladata (Código abierto Perú)",
+      "organizacion": "GitHub · Tecnología cívica",
+      "entidad": "Proyecto abierto Perú",
+      "tipo": "Repositorio de análisis abierto",
+      "estado": "ABIERTO · GITHUB",
+      "titulo": "Contrataciones del Estado en Emergencia — Repositorio de Análisis Abierto",
+      "descripcion": "Iniciativa comunitaria de código abierto en GitHub orientada a descargar, procesar y generar reportes reproducibles de transparencia sobre contrataciones directas y compras públicas flexibilizadas en contextos de emergencia en el Perú.",
+      "previewBase": "/assets/observatorios_previews/integridad/seace_emergencia_github",
+      "metricas": [
+        "Código abierto",
+        "Compras directas",
+        "Reproducible",
+        "Reportes de alerta"
+      ],
+      "url": "https://github.com/manosaladata/contrataciones-estado-emergencia",
+      "btn": "Abrir repositorio GitHub",
+      "guia_leyenda": {
+        "que_es": "Proyecto colaborativo de tecnología cívica alojado en GitHub que documenta flujos de trabajo y scripts para fiscalizar contrataciones públicas bajo regímenes excepcionales de emergencia.",
+        "leyenda_secciones": [
+          {
+            "elemento": "README y documentación",
+            "descripcion": "Propósito del proyecto, dependencias técnicas y pautas para replicar el procesamiento de datos de compras públicas."
+          },
+          {
+            "elemento": "Scripts de análisis y limpieza",
+            "descripcion": "Código fuente abierto para estandarizar registros de contrataciones directas, montos y proveedores adjudicados."
+          },
+          {
+            "elemento": "Historial de commits e issues",
+            "descripcion": "Trazabilidad completa de cambios, supuestos metodológicos y contribuciones de la comunidad."
+          }
+        ],
+        "como_usar": [
+          "Revisa la estructura de carpetas y scripts para adaptarlos a los nuevos esquemas descargados de OECE Contrataciones Abiertas.",
+          "Verifica la licencia y cita la autoría comunitaria si reutilizas lógica de limpieza de RUC o entidades.",
+          "Audita siempre la fecha de los insumos antes de extrapolar hallazgos a emergencias recientes."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en escenarios de emergencia documentados. Repositorio público de consulta histórica y reutilización técnica.",
+        "llaves_cruce": "RUC de proveedor, unidad ejecutora, causal de contratación directa y fecha de adjudicación.",
+        "precauciones": [
+          "Es un proyecto comunitario independiente; valida las salidas y reglas normativas frente a la Ley N° 32069 y los datos oficiales del OECE.",
+          "Los scripts pueden requerir actualización de dependencias o rutas si se ejecutan localmente."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "seace_buscador_publico",
+      "nombre": "Buscador Público SEACE 3.0 — Procedimientos de Selección y Contratos",
+      "institucion": "OECE — SEACE",
+      "ambito": "peru",
+      "categoria": "Contrataciones públicas",
+      "frecuencia": "Diaria / Tiempo real",
+      "utilidad": "Consulta oficial abierta sin login de procedimientos convocados, bases integradas, actas, cronogramas, postores, buena pro y contratos adjudicados por entidades públicas peruanas.",
+      "url": "https://prod2.seace.gob.pe/seacebus-uiwd-pub/buscadorPublico/buscadorPublico.xhtml",
+      "previewBase": "/assets/observatorios_previews/integridad/seace_buscador_publico",
+      "guia_leyenda": {
+        "que_es": "Interfaz pública transaccional del Sistema Electrónico de Contrataciones del Estado (SEACE 3.0) para revisar expediente por expediente las licitaciones, concursos y adjudicaciones.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Filtros de búsqueda",
+            "descripcion": "Búsqueda por nombre o RUC de entidad, objeto de contratación, tipo de procedimiento, año de convocatoria y departamento."
+          },
+          {
+            "elemento": "Tabla de resultados",
+            "descripcion": "Lista paginada con nomenclatura oficial, fecha de publicación, estado del proceso, valor estimado/referencial y acciones."
+          },
+          {
+            "elemento": "Ficha del procedimiento",
+            "descripcion": "Descarga de bases, absolución de consultas, actas de evaluación, otorgamiento de buena pro y vínculo al contrato."
+          }
+        ],
+        "como_usar": [
+          "Ingresa el año fiscal y filtra por entidad contratante o palabra clave en la descripción del objeto.",
+          "Abre la ficha individual para descargar las bases y revisar requisitos técnicos potencialmente restrictivos.",
+          "Anota el código de nomenclatura o RUC para cruzarlo luego con CONOSCE, FUP y el buscador de informes de Contraloría."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional obligatoria para contrataciones sujetas a la normativa general. Actualización en tiempo real.",
+        "llaves_cruce": "Nomenclatura SEACE, código único de procedimiento, RUC entidad/proveedor, CUI (en obras).",
+        "precauciones": [
+          "Las búsquedas muy amplias pueden activar límites de paginación o tiempos de espera; usa filtros específicos por entidad o fecha.",
+          "Revisa siempre si existen impugnaciones, nulidades o adendas registradas en las secciones de detalle."
+        ]
+      }
+    },
+    {
+      "id": "fup_proveedores_oece",
+      "nombre": "Buscador de Proveedores del Estado y Ficha Única del Proveedor (FUP)",
+      "institucion": "OECE — RNP",
+      "ambito": "peru",
+      "categoria": "Debida diligencia",
+      "frecuencia": "Continua",
+      "utilidad": "Consulta ciudadana por nombre, RUC o rubro para verificar vigencia en el Registro Nacional de Proveedores (RNP), experiencia, contratos estatales, conformación societaria y sanciones.",
+      "url": "https://apps.osce.gob.pe/perfilprov-ui/",
+      "previewBase": "/assets/observatorios_previews/integridad/fup_proveedores_oece",
+      "guia_leyenda": {
+        "que_es": "Buscador oficial que consolida el perfil público de cada proveedor inscrito en el RNP para transparentar su capacidad, antecedentes y vínculos antes o después de una adjudicación.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Barra de búsqueda libre",
+            "descripcion": "Permite localizar personas naturales o jurídicas por razón social, RUC o especialidad/rubro."
+          },
+          {
+            "elemento": "Indicadores de vigencia y sanciones",
+            "descripcion": "Estado de habilitación en bienes, servicios, obras o consultorías y alertas de impedimento o penalidad."
+          },
+          {
+            "elemento": "Ficha Única del Proveedor (FUP)",
+            "descripcion": "Detalle de accionistas, representantes, experiencia acreditada, contratos y consorcios registrados."
+          }
+        ],
+        "como_usar": [
+          "Busca por RUC (11 dígitos) para evitar homonimias en razones sociales similares.",
+          "Revisa la pestaña de composición societaria y representantes legales para detectar posibles vínculos cruzados entre postores.",
+          "Contrasta el historial de contratos con la fecha de inicio de actividades para detectar empresas recién creadas con adjudicaciones altas."
+        ],
+        "cobertura_frecuencia": "Todos los proveedores inscritos en el RNP a nivel nacional. Actualización continua.",
+        "llaves_cruce": "RUC, DNI de representante/accionista (según publicidad legal), código de proceso SEACE.",
+        "precauciones": [
+          "Verifica el alcance temporal de las sanciones: diferencia entre multas cumplidas e inhabilitaciones vigentes.",
+          "En consorcios, revisa la FUP de cada empresa integrante de forma individual."
+        ]
+      }
+    },
+    {
+      "id": "rnp_inhabilitados_tce",
+      "nombre": "Relación de Proveedores Inhabilitados y Sancionados (TCE)",
+      "institucion": "OECE — Tribunal de Contrataciones",
+      "ambito": "peru",
+      "categoria": "Sanciones y cumplimiento",
+      "frecuencia": "Diaria",
+      "utilidad": "Registro público oficial de personas y empresas sancionadas por el Tribunal de Contrataciones Públicas o impedidas por mandato judicial para contratar con el Estado peruano.",
+      "url": "https://www.rnp.gob.pe/consultasenlinea/inhabilitados/",
+      "previewBase": "/assets/observatorios_previews/integridad/rnp_inhabilitados_tce",
+      "guia_leyenda": {
+        "que_es": "Módulo directo del RNP para consultar la lista oficial de proveedores con sanciones temporales, definitivas, multas o medidas cautelares emitidas por el Tribunal de Contrataciones.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Consulta por RUC o razón social",
+            "descripcion": "Filtros para verificar rápidamente si un proveedor registra sanción vigente o histórica."
+          },
+          {
+            "elemento": "Tipo y periodo de sanción",
+            "descripcion": "Indica inhabilitación temporal, definitiva, suspensión por multa y fechas exactas de inicio y término."
+          },
+          {
+            "elemento": "Resolución administrativa o judicial",
+            "descripcion": "Referencia al número de resolución del Tribunal o mandato que sustenta el impedimento."
+          }
+        ],
+        "como_usar": [
+          "Consulta obligatoriamente cada proveedor antes de cerrar análisis de riesgo sobre un contrato o consorcio.",
+          "Compara la fecha de la resolución sancionadora con la fecha de adjudicación en SEACE para verificar si contrató estando impedido.",
+          "Cruza los apellidos de representantes con la consulta pública del RNSSC (SERVIR)."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de sanciones inscritas por el Tribunal de Contrataciones y órganos judiciales. Actualización diaria.",
+        "llaves_cruce": "RUC, número de resolución del TCE, periodo de vigencia.",
+        "precauciones": [
+          "Un proveedor puede tener medida cautelar judicial que suspende temporalmente una sanción administrativa; revisa la columna de estado.",
+          "La ausencia en este registro no descarta sanciones penales o civiles en trámite en el Poder Judicial o Fiscalía."
+        ]
+      }
+    },
+    {
+      "id": "pte_transparencia_estandar",
+      "nombre": "Portal de Transparencia Estándar (PTE) del Estado Peruano",
+      "institucion": "PCM / DGTAIP",
+      "ambito": "peru",
+      "categoria": "Transparencia activa",
+      "frecuencia": "Trimestral / Continua",
+      "utilidad": "Plataforma obligatoria de transparencia activa donde cada entidad pública reporta presupuesto, contrataciones de bienes y servicios, personal, remuneraciones, proyectos de inversión y registro de visitas.",
+      "url": "https://www.transparencia.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/integridad/pte_transparencia_estandar",
+      "guia_leyenda": {
+        "que_es": "Ventanilla única del Estado peruano que estandariza los rubros de transparencia activa exigidos por la Ley de Transparencia y Acceso a la Información Pública.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador de entidades",
+            "descripcion": "Acceso directo por nombre o sector a los portales de transparencia de ministerios, regiones, municipios y organismos públicos."
+          },
+          {
+            "elemento": "Rubros temáticos obligatorios",
+            "descripcion": "Bloques uniformes de Datos Generales, Planeamiento y Organización, Presupuesto, Proyectos de Inversión, Personal, Contrataciones y Actividades Oficiales."
+          },
+          {
+            "elemento": "Registro de visitas y agendas",
+            "descripcion": "Trazabilidad de reuniones de autoridades y funcionarios con terceros, útil para verificar gestión de intereses."
+          }
+        ],
+        "como_usar": [
+          "Ubica la entidad de interés y revisa si sus rubros obligatorios tienen cortes actualizados o presentan omisiones.",
+          "Cruza el rubro de registro de visitas con los días previos a adjudicaciones relevantes detectadas en SEACE.",
+          "Si un documento obligatorio no figura publicado, emplea la solicitud de acceso a la información pública dejando constancia de la fecha."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional obligatoria en los tres niveles de gobierno. Actualización periódica según directiva de la ANTAIP.",
+        "llaves_cruce": "Código de entidad, periodo trimestral/mensual, DNI/RUC en registro de visitas y órdenes de compra.",
+        "precauciones": [
+          "El cumplimiento de actualización es desigual entre gobiernos locales; el vacío de información constituye por sí mismo un indicador de riesgo.",
+          "Algunos rubros redirigen a plataformas centrales del MEF u OECE."
+        ]
+      }
+    },
+    {
+      "id": "opensanctions_pep",
+      "nombre": "OpenSanctions — Base Abierta de Personas Expuestas Políticamente (PEPs) y Sanciones",
+      "institucion": "OpenSanctions",
+      "ambito": "global",
+      "categoria": "Debida diligencia y PEPs",
+      "frecuencia": "Diaria",
+      "utilidad": "Base de datos internacional abierta y descargable que consolida más de 1.8 millones de entidades de más de 500 fuentes públicas de sanciones, listas de control y personas expuestas políticamente (PEPs) para debida diligencia, periodismo de datos y prevención de lavado de activos.",
+      "url": "https://www.opensanctions.org/",
+      "previewBase": "/assets/observatorios_previews/integridad/opensanctions_pep",
+      "guia_leyenda": {
+        "que_es": "Plataforma abierta de inteligencia y cumplimiento que integra listas oficiales de sanciones, alertas internacionales y registros públicos de PEPs de cientos de jurisdicciones (incluida información pública de autoridades peruanas).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador global de entidades",
+            "descripcion": "Consulta directa por nombre de persona, empresa u organización con desambiguación de alias, nacionalidad y cargos."
+          },
+          {
+            "elemento": "Catálogo de fuentes (Data sources)",
+            "descripcion": "Trazabilidad explícita de qué registro oficial o lista internacional respalda cada coincidencia."
+          },
+          {
+            "elemento": "Descargas masivas (Bulk data)",
+            "descripcion": "Conjuntos estructurados en JSON/CSV (esquema FollowTheMoney) para cruces automatizados con proveedores del Estado."
+          }
+        ],
+        "como_usar": [
+          "Busca nombres de representantes legales, accionistas o altos funcionarios para detectar condición PEP o presencia en listas de sanción.",
+          "Verifica siempre la fuente original enlazada en la ficha antes de reportar una coincidencia (evita falsos positivos por homonimia).",
+          "Cruza los resultados con la Ficha Única del Proveedor (FUP) y el registro de inhabilitados del TCE."
+        ],
+        "cobertura_frecuencia": "Cobertura global (más de 1.8 millones de entidades y 500 fuentes públicas). Actualización diaria.",
+        "llaves_cruce": "Nombre normalizado, fecha de nacimiento, nacionalidad, identificador fiscal o código de entidad FollowTheMoney.",
+        "precauciones": [
+          "Ser listado como PEP (Persona Expuesta Políticamente) NO implica delito ni sanción, sino obligación de debida diligencia reforzada.",
+          "Valida siempre homonimias contrastando fecha de nacimiento, país y cargo público."
+        ]
+      }
+    },
+    {
+      "id": "pj_jurisprudencia_sistematizada",
+      "nombre": "Jurisprudencia Nacional Sistematizada — Poder Judicial",
+      "institucion": "Poder Judicial del Perú",
+      "ambito": "peru",
+      "categoria": "Justicia y jurisprudencia",
+      "frecuencia": "Continua",
+      "utilidad": "Repositorio público oficial de ejecutorias supremas, casaciones, acuerdos plenarios y plenos jurisdiccionales en materia penal, anticorrupción, contencioso-administrativa y constitucional.",
+      "url": "https://jurisprudencia.pj.gob.pe/jurisprudenciaweb/faces/page/inicio.xhtml",
+      "previewBase": "/assets/observatorios_previews/integridad/pj_jurisprudencia_sistematizada",
+      "guia_leyenda": {
+        "que_es": "Buscador documental administrado por el Centro de Investigaciones Judiciales del Poder Judicial para consultar criterios vinculantes y resoluciones relevantes.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador por palabra clave y materia",
+            "descripcion": "Filtros por especialidad (penal, civil, constitucional, contencioso-administrativo), tipo de delito (colusión, peculado, cohecho) y año."
+          },
+          {
+            "elemento": "Acuerdos plenarios y casaciones",
+            "descripcion": "Acceso directo a criterios vinculantes que unifican la interpretación judicial en delitos contra la administración pública."
+          },
+          {
+            "elemento": "Descarga de resoluciones",
+            "descripcion": "Visualización del texto completo de la ejecutoria o sumilla para cita técnica y jurídica."
+          }
+        ],
+        "como_usar": [
+          "Filtra por especialidad 'Penal' y busca términos como 'colusión agravada', 'peculado' o 'lavado de activos' para revisar criterios probatorios vigentes.",
+          "Prioriza acuerdos plenarios y sentencias casatorias vinculantes al fundamentar análisis institucionales.",
+          "Combina la revisión jurídica con los expedientes y sanciones administrativas del TCE y RNSSC."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de jurisprudencia sistematizada de la Corte Suprema y plenos jurisdiccionales. Actualización continua.",
+        "llaves_cruce": "Número de expediente/casación, año, sala suprema, materia/delito.",
+        "precauciones": [
+          "El repositorio prioriza resoluciones sistematizadas y precedentes; no contiene el universo completo de sentencias de primera instancia.",
+          "Verifica siempre la vigencia de cada criterio ante modificatorias penales posteriores."
+        ]
+      }
+    },
+    {
+      "id": "oecd_public_integrity",
+      "nombre": "OECD Public Integrity Indicators — Indicadores de Integridad Pública",
+      "institucion": "OCDE",
+      "ambito": "global",
+      "categoria": "Estándares comparados",
+      "frecuencia": "Periódica / Anual",
+      "utilidad": "Plataforma oficial de la OCDE que evalúa de forma comparable el marco normativo y la práctica real en cabildeo, conflictos de interés, financiamiento político, control interno, rendición de cuentas y estrategias anticorrupción.",
+      "url": "https://oecd-public-integrity-indicators.org/",
+      "previewBase": "/assets/observatorios_previews/integridad/oecd_public_integrity",
+      "guia_leyenda": {
+        "que_es": "Tablero global de evaluación de la OCDE basado en su Recomendación sobre Integridad Pública, clave para el seguimiento de reformas de adhesión de países como Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Perfiles por país",
+            "descripcion": "Indicadores agregados y subindicadores sobre salvaguardas de integridad en el Poder Ejecutivo, Legislativo y organismos de control."
+          },
+          {
+            "elemento": "Regulación vs. Práctica",
+            "descripcion": "Distinción explícita entre existencia de normas formales en papel y evidencia objetiva de implementación efectiva."
+          },
+          {
+            "elemento": "Comparador temático",
+            "descripcion": "Rankings por pilar (transparencia en lobby, declaraciones patrimoniales, gestión de riesgos, financiamiento electoral)."
+          }
+        ],
+        "como_usar": [
+          "Busca el perfil de Perú (si cuenta con datos validados en el pilar) o usa el promedio OCDE como estándar de referencia para reformas locales.",
+          "Contrasta la brecha entre 'regulación' y 'práctica' frente a los resultados nacionales del ICP-PCM.",
+          "Descarga las fichas metodológicas para alinear diagnósticos de política pública."
+        ],
+        "cobertura_frecuencia": "Países miembros de la OCDE y socios estratégicos en proceso de adhesión. Actualización periódica por rondas temáticas.",
+        "llaves_cruce": "País, pilar de integridad OCDE, código de indicador y dimensión (normativa vs. práctica).",
+        "precauciones": [
+          "No todos los pilares se publican simultáneamente para todos los países no miembros.",
+          "Combina siempre estas evaluaciones macro con evidencia transaccional local."
+        ]
+      }
+    },
+    {
+      "id": "wb_governance_indicators",
+      "nombre": "Worldwide Governance Indicators (WGI) — Control de Corrupción y Estado de Derecho",
+      "institucion": "Banco Mundial",
+      "ambito": "global",
+      "categoria": "Estándares comparados",
+      "frecuencia": "Anual",
+      "utilidad": "Conjunto global de referencia con series históricas desde 1996 en seis dimensiones de gobernanza: Voz y rendición de cuentas, Estabilidad política, Efectividad gubernamental, Calidad regulatoria, Estado de derecho y Control de la corrupción.",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+      "previewBase": "/assets/observatorios_previews/integridad/wb_governance_indicators",
+      "guia_leyenda": {
+        "que_es": "Base estadística del Banco Mundial que consolida más de 30 fuentes globales de encuestas, think tanks y organismos internacionales en seis indicadores agregados de gobernanza.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Acceso a datos y descargas",
+            "descripcion": "Sección de archivos Excel/CSV y documentación metodológica completa con todas las fuentes subyacentes por país."
+          },
+          {
+            "elemento": "Seis dimensiones WGI",
+            "descripcion": "Estimaciones en escala aproximada de -2.5 a +2.5 y rangos percentiles (0 a 100) para más de 200 economías."
+          },
+          {
+            "elemento": "Márgenes de error",
+            "descripcion": "Intervalos de confianza que permiten determinar si los cambios anuales son estadísticamente significativos."
+          }
+        ],
+        "como_usar": [
+          "Descarga el archivo consolidado para analizar la trayectoria del Perú en 'Control of Corruption' y 'Rule of Law' desde 1996.",
+          "Usa rangos percentiles al comparar visualmente al Perú con América Latina o la OCDE.",
+          "Revisa los márgenes de error antes de atribuir significado a variaciones anuales mínimas."
+        ],
+        "cobertura_frecuencia": "Más de 200 países y territorios desde 1996. Actualización anual.",
+        "llaves_cruce": "Código ISO3 (PER), año, código de dimensión (CC, RL, GE, RQ, VA, PV).",
+        "precauciones": [
+          "Al ser un índice agregado de percepciones, refleja tendencias estructurales y no responde a reformas legales inmediatas.",
+          "Revisa los cambios metodológicos entre versiones si citas puntajes antiguos publicados en reportes previos."
+        ]
+      }
+    },
+    {
+      "id": "basel_aml_index",
+      "nombre": "Basel AML Index — Riesgo Global de Lavado de Activos",
+      "institucion": "Basel Institute on Governance",
+      "ambito": "global",
+      "categoria": "Inteligencia financiera",
+      "frecuencia": "Anual",
+      "utilidad": "Ranking independiente que evalúa la vulnerabilidad de 247 jurisdicciones frente al lavado de activos, financiamiento ilícito y delitos financieros conexos, integrando evaluaciones GAFI/GAFILAT, corrupción, transparencia financiera y Estado de derecho.",
+      "url": "https://index.baselgovernance.org/",
+      "previewBase": "/assets/observatorios_previews/integridad/basel_aml_index",
+      "guia_leyenda": {
+        "que_es": "Herramienta analítica anual que asigna puntajes de riesgo de 0 (bajo riesgo) a 10 (alto riesgo) combinando 17 fuentes públicas de organismos internacionales.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa interactivo y ranking público",
+            "descripcion": "Visualización global de niveles de exposición al lavado de activos y financiamiento ilícito."
+          },
+          {
+            "elemento": "Cinco dominios de riesgo",
+            "descripcion": "Calidad del marco ALA/CFT (peso principal), corrupción y soborno, transparencia financiera, transparencia pública y riesgo legal/político."
+          },
+          {
+            "elemento": "Reportes anuales y metodología",
+            "descripcion": "Informes descargables con tendencias regionales y cambios de posición destacados."
+          }
+        ],
+        "como_usar": [
+          "Consulta la edición pública y ubica a Perú frente a los países miembros de GAFILAT.",
+          "Revisa qué dominio explica el mayor aporte de riesgo (p. ej., corrupción/soborno o cumplimiento efectivo vs. normas).",
+          "Complementa el diagnóstico macro con las alertas de PEPs y sanciones en OpenSanctions y los boletines periódicos de UIF-Perú (SBS)."
+        ],
+        "cobertura_frecuencia": "Cobertura global (247 jurisdicciones en la edición 2026). Publicación anual.",
+        "llaves_cruce": "País, región, edición anual, puntaje global (0–10) y subdominio de riesgo.",
+        "precauciones": [
+          "En este índice un puntaje más ALTO significa MAYOR riesgo (escala inversa a CPI y Open Budget Survey).",
+          "No mide montos ilícitos exactos lavados en el país, sino riesgo estructural e institucional."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_pnilc_2017",
+      "titulo": "Política Nacional de Integridad y Lucha contra la Corrupción",
+      "institucion": "Presidencia del Consejo de Ministros (PCM)",
+      "tipo": "Política Nacional",
+      "anio": 2017,
+      "norma_o_codigo": "D.S. N° 092-2017-PCM",
+      "descripcion": "Instrumento rector obligatorio para todos los poderes del Estado, organismos autónomos y niveles de gobierno que fija objetivos en capacidad preventiva, identificación de riesgos y sanción efectiva de la corrupción.",
+      "url": "https://www.gob.pe/institucion/pcm/normas-legales/212009-decreto-supremo-n-092-2017-pcm"
+    },
+    {
+      "id": "doc_ley_32069_oece",
+      "titulo": "Ley General de Contrataciones Públicas y su Reglamento Actualizados",
+      "institucion": "OECE (ex-OSCE)",
+      "tipo": "Compendio Normativo",
+      "anio": 2025,
+      "norma_o_codigo": "Ley N° 32069",
+      "descripcion": "Compilación oficial actualizada publicada por el OECE con el nuevo marco de compras públicas bajo el principio de valor por dinero, transparencia y transformación institucional del OSCE al OECE.",
+      "url": "https://www.gob.pe/institucion/oece/informes-publicaciones/6444155-ley-n-32069-ley-general-de-contrataciones-publicas-y-su-reglamento-actualizados"
+    },
+    {
+      "id": "doc_ds_009_2025_ef",
+      "titulo": "Reglamento de la Ley N° 32069, Ley General de Contrataciones Públicas",
+      "institucion": "Ministerio de Economía y Finanzas (MEF)",
+      "tipo": "Decreto Supremo",
+      "anio": 2025,
+      "norma_o_codigo": "D.S. N° 009-2025-EF",
+      "descripcion": "Norma reglamentaria que desarrolla procedimientos de selección, contratos, resolución de disputas, proveedores y reglas de transparencia y supervisión en la contratación estatal.",
+      "url": "https://www.gob.pe/institucion/mef/normas-legales/6401561-009-2025-ef"
+    },
+    {
+      "id": "doc_inco_2024_cgr",
+      "titulo": "Índice de Riesgos de la Corrupción e Inconducta Funcional — INCO 2024",
+      "institucion": "Contraloría General de la República (CGR)",
+      "tipo": "Informe de Indicadores",
+      "anio": 2024,
+      "norma_o_codigo": "INCO 2024",
+      "descripcion": "Medición basada en analítica de datos objetivos (control gubernamental, SIAF, SEACE y SERVIR) que clasifica el nivel de riesgo de corrupción e inconducta funcional en entidades de los tres niveles de gobierno.",
+      "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/5686160-indice-de-riesgos-de-la-corrupcion-e-inconducta-funcional-inco-2024"
+    },
+    {
+      "id": "doc_icp_modelo_integridad_2024",
+      "titulo": "Reporte Nacional de la Implementación del Modelo de Integridad 2024",
+      "institucion": "PCM — Secretaría de Integridad Pública",
+      "tipo": "Reporte de Seguimiento",
+      "anio": 2025,
+      "norma_o_codigo": "ICP-PCM 2024",
+      "descripcion": "Resultados consolidados de la evaluación del Índice de Capacidad Preventiva frente a la Corrupción (ICP) en entidades públicas obligadas a implementar el Modelo de Integridad.",
+      "url": "https://www.gob.pe/institucion/bosques/informes-publicaciones/6436534-reporte-nacional-de-la-implementacion-del-modelo-de-integridad-2024"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "int_impact_contrataciones",
+      "institucion": "MEF / OECE",
+      "eje": "COMPRAS PÚBLICAS • LEY N° 32069",
+      "titulo": "Normativa de Contrataciones Públicas y Ejecución Presupuestal (MEF)",
+      "descripcion": "Accede al compendio oficial de normas expedidas en el marco de la Ley N° 32069 y crúzalo con la ficha técnica de Consulta Amigable del MEF para rastrear cómo se presupuesta, compromete y devenga el gasto estatal.",
+      "indicadores": [
+        "Ley N° 32069",
+        "Reglamento y directivas",
+        "Devengado vs. adjudicado",
+        "Valor por dinero"
+      ],
+      "url": "https://www.gob.pe/institucion/mef/colecciones/66745-normas-expedidas-en-el-marco-de-la-ley-n-32069",
+      "btn_label": "Abrir compendio Ley 32069",
+      "ficha_ref_id": "mef_consulta_amigable"
+    },
+    {
+      "id": "int_impact_control",
+      "institucion": "CONTRALORÍA GENERAL DE LA REPÚBLICA",
+      "eje": "CONTROL • ÉTICA E INCONDUCTA FUNCIONAL",
+      "titulo": "Control Gubernamental, Alertas y Estudio de Inconducta Funcional",
+      "descripcion": "Consulta las publicaciones técnicas de la Contraloría sobre ética, corrupción e inconducta funcional y enlaza con la ficha del Buscador de Informes de Control para auditar hallazgos específicos por entidad.",
+      "indicadores": [
+        "Control concurrente",
+        "Informes de control posterior",
+        "Riesgo INCO",
+        "Perjuicio económico"
+      ],
+      "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/5597650-corrupcion-etica-e-inconducta-funcional",
+      "btn_label": "Abrir estudio CGR",
+      "ficha_ref_id": "contraloria_control"
+    },
+    {
+      "id": "int_impact_datos_abiertos",
+      "institucion": "PCM — DATOS ABIERTOS",
+      "eje": "TRANSPARENCIA • MICRODATOS",
+      "titulo": "Conjuntos de Datos Abiertos de Integridad y Gobernanza",
+      "descripcion": "Explora datasets descargables en CSV y XLSX etiquetados por integridad, declaraciones, sanciones y gestión pública en el catálogo nacional para construir auditorías y tableros reproducibles.",
+      "indicadores": [
+        "Datasets CSV/XLSX",
+        "Licencia abierta",
+        "Diccionarios de datos",
+        "Auditoría reproducible"
+      ],
+      "url": "https://catalogo.datosabiertos.gob.pe/dataset/?q=integridad",
+      "btn_label": "Abrir Datos Abiertos Integridad",
+      "ficha_ref_id": "pcm_datos_abiertos"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "pn_modernizacion_2030",
+      "pn_derechos_humanos_2040"
+    ],
+    "lope_ids": [
+      "apunte_005",
+      "apunte_007",
+      "apunte_011",
+      "apunte_002",
+      "apunte_006"
+    ],
+    "ficha_ids": [
+      "contraloria_control",
+      "pcm_gestion_publica",
+      "mef_consulta_amigable",
+      "pcm_datos_abiertos"
+    ],
+    "norma_entidades": [
+      "CONTRALORÍA GENERAL",
+      "CONSEJO EJECUTIVO DEL PODER JUDICIAL",
+      "MINISTERIO PÚBLICO",
+      "JUSTICIA Y DERECHOS HUMANOS",
+      "PRESIDENCIA DEL CONSEJO DE MINISTROS"
+    ],
+    "radar_keywords": [
+      "integridad",
+      "corrupción",
+      "corrupcion",
+      "anticorrupción",
+      "anticorrupcion",
+      "contrataciones públicas",
+      "contrataciones publicas",
+      "oece",
+      "osce",
+      "seace",
+      "conosce",
+      "ocds",
+      "ley 32069",
+      "32069",
+      "rnp",
+      "tce",
+      "rnssc",
+      "servir",
+      "sanciones",
+      "inhabilitación",
+      "contraloría",
+      "contraloria",
+      "inconducta funcional",
+      "inco",
+      "declaración jurada",
+      "conflicto de intereses",
+      "uif",
+      "lavado de activos",
+      "transparencia",
+      "datos abiertos",
+      "acceso a la información",
+      "poder judicial",
+      "ministerio público",
+      "fiscalía",
+      "justicia",
+      "colusión",
+      "peculado",
+      "cohecho",
+      "soborno"
+    ]
+  }
+}

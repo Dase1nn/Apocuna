@@ -20,7 +20,7 @@ DATA_DIR = ROOT / "data"
 GEN_DIR = DATA_DIR / "generated"
 NOTAS_DIR = DATA_DIR / "notas"
 OBSERVATORIOS_DIR = DATA_DIR / "observatorios"
-OBSERVATORIOS_ORDER = ("seguridad", "salud", "conflictividad")
+OBSERVATORIOS_ORDER = ("seguridad", "salud", "conflictividad", "integridad", "infraestructura")
 ASSETS_DIR = ROOT / "assets"
 WEB_PUBLIC = ROOT / "web" / "public"
 OUT_DATA_DIR = WEB_PUBLIC / "data"
@@ -96,6 +96,54 @@ def _load_generated_with_git_fallback(filename: str, default: Any) -> Any:
     return _read_json(GEN_DIR / filename, default)
 
 
+def _parse_iso_utc(raw: Any) -> datetime | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    s = raw.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(s)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _load_generated_prefer_newest(filename: str, default: Any) -> Any:
+    """Compara `generated_at_utc` entre la copia local y `origin/data` y devuelve la más reciente."""
+    local_data = _read_json(GEN_DIR / filename, None)
+    git_data: Any = None
+    try:
+        show = subprocess.run(
+            ["git", "show", f"origin/data:data/generated/{filename}"],
+            cwd=ROOT,
+            capture_output=True,
+            timeout=8,
+        )
+        if show.returncode == 0:
+            git_data = json.loads(show.stdout.decode("utf-8"))
+    except Exception:
+        pass
+
+    if local_data is None and git_data is None:
+        return default
+    if local_data is None:
+        return git_data
+    if git_data is None:
+        return local_data
+
+    local_ts = _parse_iso_utc(local_data.get("generated_at_utc") if isinstance(local_data, dict) else None)
+    git_ts = _parse_iso_utc(git_data.get("generated_at_utc") if isinstance(git_data, dict) else None)
+
+    if local_ts and git_ts:
+        return local_data if local_ts >= git_ts else git_data
+    if local_ts and not git_ts:
+        return local_data
+    if git_ts and not local_ts:
+        return git_data
+    return local_data
+
+
 def _parse_frontmatter(md_text: str) -> tuple[dict[str, str], str]:
     match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", md_text, re.S)
     if not match:
@@ -151,6 +199,25 @@ def _load_observatorios() -> list[dict[str, Any]]:
     return items
 
 
+def _count_top_papers(payload: Any) -> int:
+    """Cuenta artículos tanto en el esquema dual {global, peru} como en el formato legacy de lista."""
+    if not isinstance(payload, dict):
+        return 0
+    obs_map = payload.get("observatorios") or {}
+    if not isinstance(obs_map, dict):
+        return 0
+    total = 0
+    for val in obs_map.values():
+        if isinstance(val, list):
+            total += len(val)
+        elif isinstance(val, dict):
+            for ambito in ("global", "peru"):
+                items = val.get(ambito)
+                if isinstance(items, list):
+                    total += len(items)
+    return total
+
+
 def build_bundle() -> dict[str, Any]:
     fuentes = _read_json(DATA_DIR / "fuentes.json", [])
     fichas_tecnicas = _read_json(DATA_DIR / "fichas_tecnicas.json", [])
@@ -170,18 +237,14 @@ def build_bundle() -> dict[str, Any]:
     polity_alertas = _load_generated_with_git_fallback("polity_alertas.json", [])
     academico = _load_generated_with_git_fallback("academico.json", [])
     eventos_alertas = _load_generated_with_git_fallback("eventos_alertas.json", [])
-    observatorios_top_papers = _load_generated_with_git_fallback(
+    observatorios_top_papers = _load_generated_prefer_newest(
         "observatorios_top_papers.json",
         {"observatorios": {}},
     )
     estado = _load_generated_with_git_fallback("estado.json", {})
     normas_oficiales = _load_normas_oficiales()
     notas = _load_notas()
-    top_papers_count = sum(
-        len(v)
-        for v in (observatorios_top_papers.get("observatorios") or {}).values()
-        if isinstance(v, list)
-    ) if isinstance(observatorios_top_papers, dict) else 0
+    top_papers_count = _count_top_papers(observatorios_top_papers)
 
     return {
         "meta": {
