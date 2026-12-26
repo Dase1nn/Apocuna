@@ -4861,3 +4861,93 @@ textarea::placeholder {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   SISTEMA DE GUARDADOS (BOOKMARKS) Y PÁGINA /guardados
+   ========================================================================== */
+
+.bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.38rem 0.68rem;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-body);
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border-ui);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out),
+    color 0.15s var(--ease-out);
+  white-space: nowrap;
+}
+
+.bookmark-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--surface-border-strong);
+  color: var(--text-title);
+}
+
+.bookmark-btn.is-compact {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0.35rem;
+}
+
+.bookmark-btn.is-saved {
+  color: #164e3d;
+  background: rgba(27, 134, 104, 0.14);
+  border-color: rgba(27, 134, 104, 0.5);
+}
+
+:root[data-resolved-theme="dark"] .bookmark-btn.is-saved {
+  color: #7ee2c4;
+  background: rgba(27, 134, 104, 0.24);
+  border-color: rgba(126, 226, 196, 0.48);
+}
+
+.bookmark-btn--full {
+  width: 100%;
+}
+
+.bookmark-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.bookmark-card-actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.bookmark-inline-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bookmark-remove-btn {
+  color: var(--text-muted);
+}
+
+.bookmark-remove-btn:hover {
+  color: #b42318;
+}
+
+:root[data-resolved-theme="dark"] .bookmark-remove-btn:hover {
+  color: #f97066;
+}
+
+.bookmark-edit-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--surface-border-subtle);
+}

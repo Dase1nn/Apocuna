@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { ApocunaBundle } from "../types/apocuna";
 import { resolveFichaForItem } from "../lib/dataService";
 import { CopyButton } from "../components/CopyButton";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -195,6 +196,16 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
                 <ExternalLink size={15} aria-hidden="true" />
               </a>
             )}
+
+            <BookmarkButton
+              item={{
+                itemId: ficha.id,
+                itemType: "ficha_tecnica",
+                title: ficha.nombre,
+                url: `/ficha/${ficha.id}`,
+              }}
+              className="bookmark-btn--full"
+            />
 
             <dl className="meta-dl">
               <div className="meta-dl-row">

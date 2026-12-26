@@ -5,6 +5,7 @@ import { Layout } from "./components/Layout";
 import { ApocunaCubeLoader } from "./components/ApocunaCubeLoader";
 import { AuthOnboardingModal } from "./components/AuthOnboardingModal";
 import { AuthProvider } from "./context/AuthContext";
+import { BookmarksProvider } from "./context/BookmarksContext";
 import { loadApocunaBundle } from "./lib/dataService";
 import type { ApocunaBundle, ThemeMode } from "./types/apocuna";
 import { HomePage } from "./pages/HomePage";
@@ -44,6 +45,9 @@ const CuentaPage = lazy(() =>
 );
 const AsistentePage = lazy(() =>
   import("./pages/AsistentePage").then((m) => ({ default: m.AsistentePage }))
+);
+const GuardadosPage = lazy(() =>
+  import("./pages/GuardadosPage").then((m) => ({ default: m.GuardadosPage }))
 );
 
 const THEME_STORAGE_KEY = "apocuna_theme_mode";
@@ -166,32 +170,35 @@ export const App: React.FC = () => {
       {bundle && (
         <BrowserRouter>
           <AuthProvider>
-            <Layout
-              bundle={bundle}
-              theme={theme}
-              onChangeTheme={setTheme}
-              revealing={splashPhase !== "loading"}
-            >
-              <Suspense fallback={<RouteFallback />}>
-                <Routes>
-                  <Route path="/" element={<HomePage bundle={bundle} />} />
-                  <Route path="/normas" element={<NormasPage bundle={bundle} />} />
-                  <Route path="/norma/:id" element={<NormaDetailPage bundle={bundle} />} />
-                  <Route path="/datos" element={<DatosPage bundle={bundle} />} />
-                  <Route path="/ficha/:id" element={<FichaDetailPage bundle={bundle} />} />
-                  <Route path="/fen" element={<FenPage bundle={bundle} />} />
-                  <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
-                  <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
-                  <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />
-                  <Route path="/sistema/:id" element={<SistemaDetailPage bundle={bundle} />} />
-                  <Route path="/sobre" element={<SobrePage />} />
-                  <Route path="/cuenta" element={<CuentaPage />} />
-                  <Route path="/asistente" element={<AsistentePage bundle={bundle} />} />
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-              </Suspense>
-            </Layout>
-            <AuthOnboardingModal />
+            <BookmarksProvider>
+              <Layout
+                bundle={bundle}
+                theme={theme}
+                onChangeTheme={setTheme}
+                revealing={splashPhase !== "loading"}
+              >
+                <Suspense fallback={<RouteFallback />}>
+                  <Routes>
+                    <Route path="/" element={<HomePage bundle={bundle} />} />
+                    <Route path="/normas" element={<NormasPage bundle={bundle} />} />
+                    <Route path="/norma/:id" element={<NormaDetailPage bundle={bundle} />} />
+                    <Route path="/datos" element={<DatosPage bundle={bundle} />} />
+                    <Route path="/ficha/:id" element={<FichaDetailPage bundle={bundle} />} />
+                    <Route path="/fen" element={<FenPage bundle={bundle} />} />
+                    <Route path="/biblioteca" element={<BibliotecaPage bundle={bundle} />} />
+                    <Route path="/nota/:id" element={<NotaDetailPage bundle={bundle} />} />
+                    <Route path="/escuela" element={<EscuelaPage bundle={bundle} />} />
+                    <Route path="/sistema/:id" element={<SistemaDetailPage bundle={bundle} />} />
+                    <Route path="/sobre" element={<SobrePage />} />
+                    <Route path="/cuenta" element={<CuentaPage />} />
+                    <Route path="/guardados" element={<GuardadosPage />} />
+                    <Route path="/asistente" element={<AsistentePage bundle={bundle} />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Routes>
+                </Suspense>
+              </Layout>
+              <AuthOnboardingModal />
+            </BookmarksProvider>
           </AuthProvider>
         </BrowserRouter>
       )}

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowRight,
+  Bookmark,
   BookOpen,
   Compass,
   Database,
@@ -17,6 +18,13 @@ import {
 } from "lucide-react";
 import type { ApocunaBundle, FeedItem, FichaTecnica, NormaOficial } from "../types/apocuna";
 import { useAuth } from "../context/AuthContext";
+import { useBookmarks } from "../context/BookmarksContext";
+import {
+  ALL_LOPE_OPTIONS,
+  getAreaSummaryLabel,
+  getPersonalizationKeywords,
+  getRoleLabel,
+} from "../types/user";
 import { normalizeText } from "../lib/searchEngine";
 import {
   cleanNewsSummary,
@@ -132,8 +140,37 @@ function matchesGrdKeywords(text: string): boolean {
 
 export const HomePage: React.FC<Props> = ({ bundle }) => {
   const { profile, isPersonalizedActive, setViewMode } = useAuth();
+  const { bookmarks } = useBookmarks();
   const [newsTab, setNewsTab] = useState<NewsTab>("politicas_publicas");
   const [visibleLimit, setVisibleLimit] = useState(6);
+
+  const activeKeywords = useMemo(() => {
+    const kws = getPersonalizationKeywords(profile?.intereses);
+    return kws.length > 0 ? kws : GRD_KEYWORDS;
+  }, [profile?.intereses]);
+
+  const matchesProfileKeywords = (text: string): boolean => {
+    const normalized = normalizeText(text);
+    return activeKeywords.some((kw) => normalized.includes(kw));
+  };
+
+  const personalizedLopeCards = useMemo(() => {
+    const chosenIds = profile?.intereses?.sistemas_lope || [];
+    if (chosenIds.length > 0) {
+      return chosenIds
+        .map((id) => ALL_LOPE_OPTIONS.find((opt) => opt.id === id))
+        .filter((x): x is (typeof ALL_LOPE_OPTIONS)[number] => Boolean(x))
+        .slice(0, 4)
+        .map((opt) => ({
+          id: opt.id,
+          to: `/sistema/${opt.id}`,
+          tag: opt.nombre.includes("(") ? opt.nombre.split("(")[1].replace(")", "") : "LOPE",
+          titulo: opt.nombre.split(" (")[0],
+          enfoque: opt.relevanciaGrd,
+        }));
+    }
+    return GRD_LOPE_ROUTE;
+  }, [profile?.intereses?.sistemas_lope]);
 
   const noticias = bundle.live_feeds?.noticias || [];
   const oficiales = bundle.live_feeds?.normas_oficiales || [];
@@ -152,7 +189,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
     const matchedIds = new Set<string>();
     for (const n of oficiales) {
       const blob = `${n.entidad || ""} ${n.sumilla || ""} ${n.subtema || ""} ${n.que_dispone || ""} ${n.motivo_clasificacion || ""}`;
-      if (matchesGrdKeywords(blob)) {
+      if (matchesProfileKeywords(blob)) {
         matched.push(n);
         matchedIds.add(n.id);
       }
@@ -175,12 +212,12 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
       }
     }
     return { items, matchedCount: matched.length, usedFallback };
-  }, [oficiales]);
+  }, [oficiales, activeKeywords]);
 
   const grdAlerts = useMemo(() => {
     const combined = [...polityAlertas, ...noticias];
     const matched = combined.filter((item) =>
-      matchesGrdKeywords(`${item.titulo} ${item.resumen || ""} ${item.fuente || ""} ${item.entidad || ""}`)
+      matchesProfileKeywords(`${item.titulo} ${item.resumen || ""} ${item.fuente || ""} ${item.entidad || ""}`)
     );
     if (matched.length >= 2) {
       return { items: matched.slice(0, 4), isFallback: false };
@@ -188,7 +225,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
     const seen = new Set(matched.map((x) => x.id));
     const fallback = combined.filter((x) => !seen.has(x.id)).slice(0, Math.max(0, 4 - matched.length));
     return { items: [...matched, ...fallback].slice(0, 4), isFallback: matched.length === 0 };
-  }, [noticias, polityAlertas]);
+  }, [noticias, polityAlertas, activeKeywords]);
 
   const grdFichas = useMemo(() => {
     const scored = fichas.map((f: FichaTecnica) => {
@@ -196,7 +233,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
         `${f.nombre} ${f.institucion} ${f.categoria || ""} ${f.resumen_ejecutivo || ""} ${(f.aliases || []).join(" ")}`
       );
       let score = 0;
-      if (matchesGrdKeywords(blob)) score += 3;
+      if (matchesProfileKeywords(blob)) score += 3;
       if (blob.includes("sigrid") || blob.includes("cenepred") || blob.includes("senamhi") || blob.includes("enfen")) score += 4;
       if (blob.includes("siaf") || blob.includes("mef") || blob.includes("ceplan") || blob.includes("inei") || blob.includes("enaho")) score += 2;
       return { f, score };
@@ -246,8 +283,10 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
   };
 
   if (isPersonalizedActive && profile) {
-    const firstName = (profile.displayName || "Estudiante").trim().split(/\s+/)[0];
-    const focusLabel = profile.subEnfoqueLabel || "Riesgo de Desastres, Clima y Territorio";
+    const firstName = (profile.displayName || "Usuario").trim().split(/\s+/)[0];
+    const focusLabel = profile.subEnfoqueLabel || getAreaSummaryLabel(profile.intereses);
+    const roleLabel = getRoleLabel(profile.perfil);
+    const showFenBlock = Boolean(profile.intereses?.alertas_fen);
 
     return (
       <div className="grd-home">
@@ -263,12 +302,16 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
             <div className="badge-group">
               <span className="badge badge-green">
                 <Sparkles size={12} aria-hidden="true" />
-                Estudiante · {focusLabel}
+                {roleLabel} · {focusLabel}
               </span>
               <span className="badge badge-blue">Modo Personalizado</span>
             </div>
 
             <div className="grd-hero-actions">
+              <Link to="/guardados" className="btn-secondary">
+                <Bookmark size={14} aria-hidden="true" />
+                Guardados ({bookmarks.length})
+              </Link>
               <Link to="/cuenta" className="btn-secondary">
                 <Settings2 size={14} aria-hidden="true" />
                 Mi perfil
@@ -283,34 +326,35 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
             </div>
           </div>
 
-          <h1 className="page-title">Tu espacio GRD y Clima</h1>
+          <h1 className="page-title">Tu espacio: {getAreaSummaryLabel(profile.intereses)}</h1>
           <p className="page-lead">
-            Hola, {firstName}. Monitoreo del Fenómeno El Niño y normativa clave de gestión del
-            riesgo.
+            Hola, {firstName}. Normativa filtrada y sistemas clave según tu perfil de {roleLabel}.
           </p>
 
-          <div className="metric-strip" aria-label="Resumen de tu ruta GRD">
-            <a href="#grd-radar" className="metric-inline-link">
-              <strong>4</strong>
-              <span>visores críticos en vivo</span>
-            </a>
+          <div className="metric-strip" aria-label="Resumen de tu ruta personalizada">
+            {showFenBlock && (
+              <a href="#grd-radar" className="metric-inline-link">
+                <strong>4</strong>
+                <span>visores críticos en vivo</span>
+              </a>
+            )}
             <a href="#grd-normas" className="metric-inline-link">
               <strong>{grdNormsData.matchedCount}</strong>
-              <span>normas GRD detectadas</span>
+              <span>normas afines</span>
             </a>
             <a href="#grd-sistemas" className="metric-inline-link">
-              <strong>4</strong>
-              <span>sistemas LOPE clave</span>
+              <strong>{personalizedLopeCards.length}</strong>
+              <span>sistemas LOPE</span>
             </a>
-            <a href="#grd-datos" className="metric-inline-link">
-              <strong>{grdFichas.length}</strong>
-              <span>fichas territoriales destacadas</span>
-            </a>
+            <Link to="/guardados" className="metric-inline-link">
+              <strong>{bookmarks.length}</strong>
+              <span>guardados</span>
+            </Link>
           </div>
         </header>
 
-        {/* BLOQUE 1 (Protagonista): Radar FEN & GRD en vivo */}
-        <section id="grd-radar" className="grd-section" aria-labelledby="grd-radar-heading">
+        {/* BLOQUE 1 (condicional cuando alertas_fen está activo): Radar FEN & GRD en vivo */}
+        {showFenBlock && <section id="grd-radar" className="grd-section" aria-labelledby="grd-radar-heading">
           <div className="section-head-bar">
             <div>
               <div className="grd-section-eyebrow">Bloque 1 · Monitoreo Prioritario</div>
@@ -374,19 +418,19 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
               </Link>
             </div>
           </div>
-        </section>
+        </section>}
 
-        {/* BLOQUE 2: Normas y Alertas de Emergencia, Clima y Territorio */}
+        {/* BLOQUE 2: Normas y Alertas */}
         <section id="grd-normas" className="grd-section" aria-labelledby="grd-normas-heading">
           <div className="section-head-bar">
             <div>
               <div className="grd-section-eyebrow">Bloque 2 · Seguimiento Diario</div>
               <h2 id="grd-normas-heading" className="section-heading">
-                Normas y Alertas de Emergencia, Clima y Territorio
+                Normas y alertas: {focusLabel}
               </h2>
               <p className="section-sub" style={{ marginBottom: 0 }}>
-                Filtrado automático de <strong>El Peruano</strong> y alertas por palabras clave de
-                emergencia, FEN, CENEPRED, INDECI, SENAMHI, agua, territorio e infraestructura.
+                Filtrado automático de <strong>El Peruano</strong> y noticias según tus áreas
+                temáticas seleccionadas.
               </p>
             </div>
             <Link to="/normas" className="btn-secondary">
@@ -405,7 +449,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                   </span>
                   {grdNormsData.usedFallback && (
                     <span className="badge">
-                      Incluye prioridad alta del día ({grdNormsData.matchedCount} directas GRD)
+                      Incluye prioridad alta del día ({grdNormsData.matchedCount} directas)
                     </span>
                   )}
                 </div>
@@ -425,7 +469,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                                 {isFallback ? (
                                   <span className="badge badge-gold">Prioridad alta</span>
                                 ) : (
-                                  <span className="badge badge-green">GRD / Clima</span>
+                                  <span className="badge badge-green">Afín</span>
                                 )}
                                 <span className={`badge ${isPolicy ? "badge-green" : "badge-blue"}`}>
                                   {isPolicy ? "Policy" : "Polity"}
@@ -457,7 +501,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
               <div className="card-meta-row" style={{ marginBottom: 0 }}>
                 <span className="badge badge-blue">
                   <AlertTriangle size={12} aria-hidden="true" />
-                  Alertas y Prensa GRD
+                  Alertas y prensa afín
                 </span>
                 {grdAlerts.isFallback && <span className="badge">Coyuntura reciente</span>}
               </div>
@@ -496,11 +540,10 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
             <div>
               <div className="grd-section-eyebrow">Bloque 3 · Marco Institucional LOPE</div>
               <h2 id="grd-sistemas-heading" className="section-heading">
-                Ruta de Estudio: Sistemas Administrativos clave para GRD
+                Tus Sistemas Administrativos (LOPE)
               </h2>
               <p className="section-sub" style={{ marginBottom: 0 }}>
-                Los cuatro sistemas rectores que explican cómo el Estado planifica, financia,
-                ejecuta y controla la prevención y reconstrucción ante desastres.
+                Los sistemas rectores priorizados para tu rol de {roleLabel} y tus temas de estudio.
               </p>
             </div>
             <Link to="/escuela?tab=sistemas" className="btn-secondary">
@@ -510,7 +553,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
           </div>
 
           <div className="grd-lope-grid">
-            {GRD_LOPE_ROUTE.map((sys, idx) => (
+            {personalizedLopeCards.map((sys, idx) => (
               <Link key={sys.id} to={sys.to} className="apoc-card apoc-card--interactive grd-lope-card">
                 <div className="card-meta-row">
                   <span className="badge badge-mono">0{idx + 1}</span>

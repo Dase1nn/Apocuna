@@ -3,27 +3,33 @@ import { Link } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowLeft,
+  Bookmark,
   Check,
-  GraduationCap,
+  CheckCircle2,
   LogOut,
-  Save,
+  RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Trash2,
-  UserCircle2,
-  Waves,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useBookmarks } from "../context/BookmarksContext";
 import {
-  GRD_DEMO_PRESET,
-  GRD_SISTEMAS_LOPE_CATALOG,
-  GRD_SUBFOCOS_CATALOG,
+  ALL_LOPE_OPTIONS,
+  THEMATIC_AREAS_CATALOG,
+  USER_ROLES_CATALOG,
+  buildInteresesForAreas,
+  detectAreasFromIntereses,
+  getAreaSummaryLabel,
+  getRoleLabel,
+  type PerfilRol,
+  type ThematicAreaId,
 } from "../types/user";
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "AP";
+  if (parts.length === 0) return "A";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 }
@@ -37,131 +43,48 @@ export const CuentaPage: React.FC = () => {
     isPersonalizedActive,
     openLoginModal,
     openOnboardingModal,
-    startDemoSession,
-    updateIntereses,
+    saveOnboardingProfile,
     setViewMode,
     signOutUser,
     deleteAccountData,
   } = useAuth();
+  const { bookmarks } = useBookmarks();
 
-  const [sectores, setSectores] = useState<string[]>([]);
-  const [sistemasLope, setSistemasLope] = useState<string[]>([]);
-  const [alertasFen, setAlertasFen] = useState<boolean>(true);
-  const [saving, setSaving] = useState<boolean>(false);
-  const [saveMessage, setSaveMessage] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
-  const [deleting, setDeleting] = useState<boolean>(false);
+  const [roleDraft, setRoleDraft] = useState<PerfilRol>("estudiante");
+  const [areasDraft, setAreasDraft] = useState<ThematicAreaId[]>(["grd"]);
+  const [lopeDraft, setLopeDraft] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!profile) return;
-    setSectores([...profile.intereses.sectores]);
-    setSistemasLope([...profile.intereses.sistemas_lope]);
-    setAlertasFen(Boolean(profile.intereses.alertas_fen));
+    setRoleDraft(profile.perfil || "estudiante");
+    setAreasDraft(detectAreasFromIntereses(profile.intereses));
+    setLopeDraft(profile.intereses?.sistemas_lope || []);
   }, [profile]);
-
-  const toggleSubfoco = (sectorValue: string, activatesFenAlerts?: boolean) => {
-    setSaveMessage(null);
-    setSectores((prev) => {
-      const exists = prev.includes(sectorValue);
-      const next = exists
-        ? prev.filter((item) => item !== sectorValue)
-        : [...prev, sectorValue];
-      if (activatesFenAlerts) {
-        setAlertasFen(!exists);
-      }
-      return next;
-    });
-  };
-
-  const toggleLope = (lopeId: string) => {
-    setSaveMessage(null);
-    setSistemasLope((prev) =>
-      prev.includes(lopeId)
-        ? prev.filter((item) => item !== lopeId)
-        : [...prev, lopeId]
-    );
-  };
-
-  const handleSaveIntereses = async () => {
-    if (!profile) return;
-    setErrorMessage(null);
-    setSaveMessage(null);
-    if (sectores.length === 0) {
-      setErrorMessage("Mantén al menos un foco temático GRD seleccionado.");
-      return;
-    }
-
-    setSaving(true);
-    try {
-      await updateIntereses({
-        ejes: profile.intereses.ejes.length
-          ? profile.intereses.ejes
-          : [...GRD_DEMO_PRESET.intereses.ejes],
-        sectores,
-        politicas_ceplan_ids: profile.intereses.politicas_ceplan_ids.length
-          ? profile.intereses.politicas_ceplan_ids
-          : [...GRD_DEMO_PRESET.intereses.politicas_ceplan_ids],
-        sistemas_lope:
-          sistemasLope.length > 0
-            ? sistemasLope
-            : [...GRD_DEMO_PRESET.intereses.sistemas_lope],
-        alertas_fen: alertasFen,
-      });
-      setSaveMessage("Tus sub-intereses GRD se guardaron correctamente.");
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "No se pudieron actualizar tus intereses."
-      );
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDeleteAccount = async () => {
-    setErrorMessage(null);
-    setDeleting(true);
-    try {
-      await deleteAccountData();
-      setConfirmDelete(false);
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "No se pudieron eliminar los datos de tu cuenta."
-      );
-    } finally {
-      setDeleting(false);
-    }
-  };
 
   if (loading) {
     return (
-      <div className="page-container">
-        <div className="panel panel-framed">
-          <div className="panel-body">
-            <p className="page-lead">Verificando estado de tu cuenta…</p>
-          </div>
-        </div>
+      <div className="panel panel-body">
+        <p className="page-lead">Verificando estado de tu cuenta…</p>
       </div>
     );
   }
 
   if (!user || !profile) {
     return (
-      <div className="page-container">
+      <div>
         <header className="page-header">
-          <div className="page-header-row">
-            <div>
-              <span className="badge badge-neutral">Modo Base activo · Acceso abierto</span>
-              <h1 className="page-title">Mi Cuenta</h1>
-              <p className="page-lead">
-                Gestiona tu perfil personalizado y tus preferencias de apariencia.
-              </p>
-            </div>
+          <div className="badge-group" style={{ marginBottom: "0.45rem" }}>
+            <span className="badge badge-neutral">Modo Base activo · Acceso abierto</span>
           </div>
+          <h1 className="page-title">Mi Cuenta</h1>
+          <p className="page-lead">
+            Gestiona tu perfil personalizado y tus preferencias de apariencia.
+          </p>
         </header>
 
         <section className="panel panel-framed auth-account-empty">
@@ -173,20 +96,13 @@ export const CuentaPage: React.FC = () => {
           </div>
           <div className="panel-body">
             <div className="auth-account-empty-head">
-              <UserCircle2 size={28} aria-hidden="true" />
-              <div>
-                <h2 className="card-title">
-                  {user && !profile
-                    ? "Completa tu configuración inicial"
-                    : "Activa tu experiencia personalizada GRD"}
-                </h2>
-                <p className="card-desc">
-                  Inicia sesión con Google para guardar tu perfil en la nube, o prueba la
-                  demostración interactiva local sin cuenta.
-                </p>
-              </div>
+              <Sparkles size={20} aria-hidden="true" />
+              <h2>Activa tu experiencia personalizada</h2>
             </div>
-
+            <p className="card-desc" style={{ marginBottom: "1rem" }}>
+              Elige tu rol (Estudiante, Investigador, Gestor Público, Periodista o Ciudadano), tus
+              áreas temáticas y guarda normas, fichas y sistemas LOPE para revisarlos después.
+            </p>
             <div className="action-row">
               {user ? (
                 <button
@@ -194,30 +110,14 @@ export const CuentaPage: React.FC = () => {
                   className="btn-primary"
                   onClick={openOnboardingModal}
                 >
-                  <Sparkles size={15} aria-hidden="true" />
-                  Completar asistente de personalización
+                  Completar configuración
                 </button>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={openLoginModal}
-                  >
-                    <Sparkles size={15} aria-hidden="true" />
-                    Iniciar sesión con Google
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={() => startDemoSession()}
-                  >
-                    Probar demostración interactiva (sin Google)
-                  </button>
-                </>
+                <button type="button" className="btn-primary" onClick={openLoginModal}>
+                  Acceder con Google o Demo
+                </button>
               )}
-              <Link to="/" className="btn-quiet">
-                <ArrowLeft size={15} aria-hidden="true" />
+              <Link to="/" className="btn-secondary">
                 Volver al Inicio
               </Link>
             </div>
@@ -227,15 +127,71 @@ export const CuentaPage: React.FC = () => {
     );
   }
 
+  const toggleArea = (areaId: ThematicAreaId) => {
+    setSavedNotice(false);
+    setAreasDraft((prev) =>
+      prev.includes(areaId)
+        ? prev.length > 1
+          ? prev.filter((id) => id !== areaId)
+          : prev
+        : [...prev, areaId]
+    );
+  };
+
+  const toggleLope = (lopeId: string) => {
+    setSavedNotice(false);
+    setLopeDraft((prev) =>
+      prev.includes(lopeId) ? prev.filter((id) => id !== lopeId) : [...prev, lopeId]
+    );
+  };
+
+  const handleSavePrefs = async () => {
+    setActionError(null);
+    setSavedNotice(false);
+    setSaving(true);
+    try {
+      const nextIntereses = buildInteresesForAreas(roleDraft, areasDraft, lopeDraft);
+      await saveOnboardingProfile({
+        displayName: profile.displayName,
+        perfil: roleDraft,
+        subEnfoqueLabel: getAreaSummaryLabel(nextIntereses),
+        intereses: nextIntereses,
+        tema: profile.tema || "auto",
+        frecuencia_resumen: profile.frecuencia_resumen || "diario",
+        privacidad_aceptada: true,
+      });
+      setSavedNotice(true);
+    } catch (err) {
+      setActionError(
+        err instanceof Error ? err.message : "No se pudieron guardar los cambios."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await deleteAccountData();
+    } catch (err) {
+      setActionError(
+        err instanceof Error ? err.message : "No se pudo eliminar tu información."
+      );
+      setDeleting(false);
+    }
+  };
+
   return (
-    <div className="page-container">
+    <div>
       <header className="page-header">
         <div className="page-header-row">
           <div>
-            <div className="badge-group">
+            <div className="badge-group" style={{ marginBottom: "0.45rem" }}>
               <span className="badge badge-blue">
-                <GraduationCap size={13} aria-hidden="true" />
-                Estudiante · {profile.subEnfoqueLabel || GRD_DEMO_PRESET.subEnfoqueLabel}
+                {getRoleLabel(profile.perfil)} ·{" "}
+                {profile.subEnfoqueLabel || getAreaSummaryLabel(profile.intereses)}
               </span>
               <span className={`badge ${user.isDemo ? "badge-gold" : "badge-green"}`}>
                 {user.isDemo ? "Sesión Demo local" : "Sincronizado con Google / Firestore"}
@@ -246,259 +202,224 @@ export const CuentaPage: React.FC = () => {
               Gestiona tu perfil personalizado y tus preferencias de apariencia.
             </p>
           </div>
-          <Link to="/" className="btn-secondary">
-            <ArrowLeft size={15} aria-hidden="true" />
-            Ir al Inicio
-          </Link>
+          <div className="action-row">
+            <Link to="/guardados" className="btn-secondary">
+              <Bookmark size={15} aria-hidden="true" />
+              Guardados ({bookmarks.length})
+            </Link>
+            <Link to="/" className="btn-secondary">
+              <ArrowLeft size={15} aria-hidden="true" />
+              Ir al Inicio
+            </Link>
+          </div>
         </div>
       </header>
 
       <div className="auth-account-grid">
-        {/* Resumen de perfil y cambio de modo */}
         <section className="panel panel-framed auth-account-card">
-          <div className="kene-strip" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
           <div className="panel-body">
             <div className="auth-profile-row">
               {user.photoURL ? (
                 <img
                   src={user.photoURL}
                   alt=""
+                  width={48}
+                  height={48}
                   className="auth-avatar-img"
                   referrerPolicy="no-referrer"
                 />
               ) : (
                 <div className="auth-avatar-fallback" aria-hidden="true">
-                  {getInitials(profile.displayName)}
+                  {getInitials(profile.displayName || user.displayName)}
                 </div>
               )}
               <div className="auth-profile-meta">
-                <h2 className="card-title">{profile.displayName}</h2>
-                <p className="card-inst">{profile.email}</p>
-                <p className="card-footnote">
-                  Tema: <strong>{profile.tema}</strong> · Resumen:{" "}
-                  <strong>{profile.frecuencia_resumen}</strong>
-                </p>
+                <strong>{profile.displayName}</strong>
+                <span>{user.email}</span>
               </div>
             </div>
 
             <div className="auth-mode-box">
               <div>
-                <span className="onb-label">Modo de navegación actual</span>
-                <p className="card-desc">
-                  {isPersonalizedActive
-                    ? "Modo Personalizado (GRD, Clima y Territorio): la barra lateral y el Inicio priorizan ENFEN, PP 0068, normas de emergencia y sistemas LOPE."
-                    : "Modo Base: ves el catálogo completo estándar de Apocuna Hub sin filtros personalizados."}
+                <strong>Vista actual: {isPersonalizedActive ? "Personalizada" : "Modo Base"}</strong>
+                <p className="card-desc" style={{ margin: "0.2rem 0 0 0" }}>
+                  Alterna cuando quieras sin perder tus preferencias ni tus guardados.
                 </p>
               </div>
-              <div className="onb-segmented" role="group" aria-label="Cambiar modo de vista">
+              <div className="action-row">
                 <button
                   type="button"
-                  className={`onb-seg-btn ${viewMode === "personalized" ? "is-active" : ""}`}
-                  aria-pressed={viewMode === "personalized"}
+                  className={viewMode === "personalized" ? "btn-primary" : "btn-secondary"}
                   onClick={() => setViewMode("personalized")}
                 >
-                  <Waves size={14} aria-hidden="true" />
-                  <span>Personalizado (GRD)</span>
+                  Personalizado
                 </button>
                 <button
                   type="button"
-                  className={`onb-seg-btn ${viewMode === "base" ? "is-active" : ""}`}
-                  aria-pressed={viewMode === "base"}
+                  className={viewMode === "base" ? "btn-primary" : "btn-secondary"}
                   onClick={() => setViewMode("base")}
                 >
-                  <span>Modo Base</span>
+                  Modo Base
                 </button>
               </div>
             </div>
 
-            <div className="action-row">
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={openOnboardingModal}
-              >
-                <SlidersHorizontal size={15} aria-hidden="true" />
+            <div className="action-row" style={{ marginTop: "1rem" }}>
+              <button type="button" className="btn-secondary" onClick={openOnboardingModal}>
+                <RotateCcw size={14} aria-hidden="true" />
                 Reabrir asistente guiado
               </button>
-              <button
-                type="button"
-                className="btn-quiet"
-                onClick={() => {
-                  void signOutUser();
-                }}
-              >
-                <LogOut size={15} aria-hidden="true" />
+              <button type="button" className="btn-quiet" onClick={() => void signOutUser()}>
+                <LogOut size={14} aria-hidden="true" />
                 Cerrar sesión
               </button>
             </div>
           </div>
         </section>
 
-        {/* Edición de sub-intereses GRD */}
-        <section className="panel auth-account-card">
+        <section className="panel panel-framed auth-account-card">
           <div className="panel-body">
-            <h2 className="card-title">Sub-intereses GRD y Sistemas LOPE</h2>
-            <p className="card-desc">
-              Ajusta qué focos y sistemas administrativos priorizar en tu Briefing GRD.
-            </p>
+            <h2 className="card-title" style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
+              <SlidersHorizontal size={17} aria-hidden="true" />
+              <span>Editar rol, áreas y sistemas LOPE</span>
+            </h2>
 
-            {errorMessage && (
-              <div className="auth-error-box" role="alert">
-                <AlertTriangle size={16} aria-hidden="true" />
-                <span>{errorMessage}</span>
-              </div>
-            )}
-
-            {saveMessage && (
-              <div className="auth-success-box" role="status">
-                <Check size={16} aria-hidden="true" />
-                <span>{saveMessage}</span>
-              </div>
-            )}
-
-            <div className="onb-chips-section">
-              <span className="onb-label">Focos temáticos</span>
-              <div className="onb-chips-wrap">
-                {GRD_SUBFOCOS_CATALOG.map((chip) => {
-                  const active = sectores.includes(chip.sectorValue);
-                  return (
-                    <button
-                      key={chip.id}
-                      type="button"
-                      className={`filter-chip ${active ? "selected" : ""}`}
-                      aria-pressed={active}
-                      onClick={() =>
-                        toggleSubfoco(chip.sectorValue, chip.activatesFenAlerts)
-                      }
-                    >
-                      {active && <Check size={13} aria-hidden="true" />}
-                      <span>{chip.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="onb-lope-section">
-              <span className="onb-label">Sistemas LOPE en tu ruta</span>
-              <div className="onb-lope-grid">
-                {GRD_SISTEMAS_LOPE_CATALOG.map((sys) => {
-                  const active = sistemasLope.includes(sys.id);
-                  return (
-                    <button
-                      key={sys.id}
-                      type="button"
-                      className={`onb-lope-item ${active ? "is-selected" : ""}`}
-                      aria-pressed={active}
-                      onClick={() => toggleLope(sys.id)}
-                    >
-                      <span className="onb-lope-check" aria-hidden="true">
-                        {active ? <Check size={13} /> : null}
-                      </span>
-                      <span className="onb-lope-text">
-                        <strong>{sys.nombre}</strong>
-                        <span>{sys.relevanciaGrd}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <label className="onb-consent-box">
-              <input
-                type="checkbox"
-                checked={alertasFen}
+            <div className="field-group" style={{ marginTop: "0.75rem" }}>
+              <label htmlFor="cuenta-role" className="field-label">
+                Rol principal
+              </label>
+              <select
+                id="cuenta-role"
+                className="select-field"
+                value={roleDraft}
                 onChange={(e) => {
-                  setSaveMessage(null);
-                  setAlertasFen(e.target.checked);
+                  setRoleDraft(e.target.value as PerfilRol);
+                  setSavedNotice(false);
                 }}
-              />
-              <span>
-                Destacar alertas del Fenómeno El Niño (ENFEN / SENAMHI) en mi Briefing.
-              </span>
-            </label>
+              >
+                {USER_ROLES_CATALOG.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <div className="action-row">
+            <div style={{ marginTop: "0.85rem" }}>
+              <span className="onb-label">Áreas temáticas activas</span>
+              <div className="onb-chips-wrap" style={{ marginTop: "0.4rem" }}>
+                {THEMATIC_AREAS_CATALOG.map((area) => {
+                  const active = areasDraft.includes(area.id);
+                  return (
+                    <button
+                      key={area.id}
+                      type="button"
+                      className={`chip-btn ${active ? "active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => toggleArea(area.id)}
+                    >
+                      {active && <Check size={12} aria-hidden="true" style={{ marginRight: "0.25rem" }} />}
+                      {area.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div style={{ marginTop: "0.85rem" }}>
+              <span className="onb-label">Sistemas Administrativos (LOPE)</span>
+              <div className="onb-chips-wrap" style={{ marginTop: "0.4rem" }}>
+                {ALL_LOPE_OPTIONS.map((sis) => {
+                  const active = lopeDraft.includes(sis.id);
+                  return (
+                    <button
+                      key={sis.id}
+                      type="button"
+                      className={`chip-btn ${active ? "active" : ""}`}
+                      aria-pressed={active}
+                      onClick={() => toggleLope(sis.id)}
+                    >
+                      {sis.nombre.split(" (")[0]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {actionError && (
+              <div className="auth-error-box" role="alert" style={{ marginTop: "0.8rem" }}>
+                <AlertTriangle size={15} aria-hidden="true" />
+                <span>{actionError}</span>
+              </div>
+            )}
+
+            {savedNotice && (
+              <div className="auth-success-box" role="status" style={{ marginTop: "0.8rem" }}>
+                <CheckCircle2 size={15} aria-hidden="true" />
+                <span>Preferencias actualizadas correctamente.</span>
+              </div>
+            )}
+
+            <div className="action-row" style={{ marginTop: "1rem" }}>
               <button
                 type="button"
                 className="btn-primary"
-                onClick={handleSaveIntereses}
                 disabled={saving}
+                onClick={() => void handleSavePrefs()}
               >
-                <Save size={15} aria-hidden="true" />
-                {saving ? "Guardando cambios…" : "Guardar sub-intereses"}
+                {saving ? "Guardando…" : "Guardar preferencias"}
               </button>
             </div>
           </div>
         </section>
+      </div>
 
-        {/* Privacidad y Derechos ARCO (Ley N° 29733) */}
-        <section className="panel auth-account-card auth-danger-panel">
-          <div className="panel-body">
-            <div className="auth-danger-head">
-              <ShieldCheck size={18} aria-hidden="true" />
-              <div>
-                <h2 className="card-title">
-                  Privacidad y eliminación de datos (Ley N° 29733)
-                </h2>
-                <p className="card-desc">
-                  En ejercicio de tus derechos ARCO (Cancelación), puedes eliminar de
-                  inmediato tu documento de perfil{" "}
-                  {user.isDemo
-                    ? "almacenado localmente en este navegador"
-                    : "en Cloud Firestore"}{" "}
-                  y cerrar sesión. El Hub seguirá funcionando en Modo Base.
-                </p>
-              </div>
+      <section className="panel auth-danger-panel" style={{ marginTop: "1.2rem" }}>
+        <div className="panel-body">
+          <div className="auth-danger-head">
+            <ShieldCheck size={18} aria-hidden="true" />
+            <div>
+              <strong>Privacidad y eliminación de datos (Ley N° 29733 — ARCO)</strong>
+              <p className="card-desc" style={{ margin: "0.2rem 0 0 0" }}>
+                Puedes borrar permanentemente tu perfil personalizado de Apocuna Hub en cualquier
+                momento.
+              </p>
             </div>
+          </div>
 
-            {!confirmDelete ? (
+          {!confirmDelete ? (
+            <button
+              type="button"
+              className="btn-secondary auth-danger-btn"
+              onClick={() => setConfirmDelete(true)}
+            >
+              <Trash2 size={14} aria-hidden="true" />
+              Eliminar mis datos de perfil
+            </button>
+          ) : (
+            <div className="auth-confirm-box">
+              <span>¿Confirmas que deseas eliminar tu perfil y volver al Modo Base?</span>
               <div className="action-row">
                 <button
                   type="button"
-                  className="btn-secondary auth-danger-btn"
-                  onClick={() => setConfirmDelete(true)}
+                  className="btn-primary auth-danger-confirm"
+                  disabled={deleting}
+                  onClick={() => void handleDelete()}
                 >
-                  <Trash2 size={15} aria-hidden="true" />
-                  Eliminar datos de mi perfil
+                  {deleting ? "Eliminando…" : "Sí, eliminar mi perfil"}
+                </button>
+                <button
+                  type="button"
+                  className="btn-quiet"
+                  onClick={() => setConfirmDelete(false)}
+                >
+                  Cancelar
                 </button>
               </div>
-            ) : (
-              <div className="auth-confirm-box" role="alert">
-                <p>
-                  <strong>¿Confirmas la eliminación permanente de tu perfil?</strong> Se
-                  borrarán tus preferencias guardadas y regresarás al Modo Base.
-                </p>
-                <div className="action-row">
-                  <button
-                    type="button"
-                    className="btn-primary auth-danger-confirm"
-                    onClick={handleDeleteAccount}
-                    disabled={deleting}
-                  >
-                    <Trash2 size={15} aria-hidden="true" />
-                    {deleting ? "Eliminando datos…" : "Sí, eliminar definitivamente"}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-quiet"
-                    onClick={() => setConfirmDelete(false)}
-                    disabled={deleting}
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      </div>
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 };

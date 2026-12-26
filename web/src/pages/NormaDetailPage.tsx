@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowLeft, CheckCircle2, ExternalLink, Flag, Info } from
 import type { ApocunaBundle } from "../types/apocuna";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { CopyButton } from "../components/CopyButton";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -271,6 +272,16 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
                 <ExternalLink size={15} aria-hidden="true" />
               </a>
             )}
+
+            <BookmarkButton
+              item={{
+                itemId: norma.id,
+                itemType: "norma",
+                title: normLabel,
+                url: `/norma/${norma.id}`,
+              }}
+              className="bookmark-btn--full"
+            />
 
             <a
               href={reportErrorUrl}

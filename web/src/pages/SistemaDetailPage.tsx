@@ -20,6 +20,7 @@ import type { SistemaFicha, SistemasBundle } from "../types/sistema";
 import { sanitizeMarkdownHtml, stripMarkdown } from "../lib/formatters";
 import { ApocunaCubeLoader } from "../components/ApocunaCubeLoader";
 import { CopyButton } from "../components/CopyButton";
+import { BookmarkButton } from "../components/BookmarkButton";
 import { SistemaInteractiveGuide } from "../components/SistemaInteractiveGuide";
 
 interface Props {
@@ -331,6 +332,15 @@ export const SistemaDetailPage: React.FC<Props> = ({ bundle }) => {
             <span>{sistema.url_oficial_label || "Ir al portal oficial del sistema"}</span>
             <ExternalLink size={15} aria-hidden="true" />
           </a>
+
+          <BookmarkButton
+            item={{
+              itemId: sistema.id,
+              itemType: "sistema",
+              title: sistema.titulo_oficial,
+              url: `/sistema/${sistema.id}`,
+            }}
+          />
 
           <a href="#guia-interactiva" className="btn-secondary">
             <span>Explorar guía interactiva</span>

@@ -10,6 +10,7 @@ import {
   truncateWords,
 } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 type NotaExtended = NotaEnsayo & {
   lectura_min?: number;
@@ -268,6 +269,15 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
                       : "Leer ensayo y maqueta"}
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
+                  <BookmarkButton
+                    compact
+                    item={{
+                      itemId: nota.id,
+                      itemType: "nota",
+                      title: nota.titulo,
+                      url: `/nota/${nota.id}`,
+                    }}
+                  />
                 </div>
               </article>
             );
@@ -361,6 +371,15 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
                         Ir a la revista
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>
+                      <BookmarkButton
+                        compact
+                        item={{
+                          itemId: r.id,
+                          itemType: "revista",
+                          title: r.titulo,
+                          url: r.url,
+                        }}
+                      />
                     </div>
                   </article>
                 ))}
@@ -628,6 +647,15 @@ export const BibliotecaPage: React.FC<Props> = ({ bundle }) => {
                             Ver convocatoria
                             <ExternalLink size={14} aria-hidden="true" />
                           </a>
+                          <BookmarkButton
+                            compact
+                            item={{
+                              itemId: ev.id,
+                              itemType: "evento",
+                              title: ev.titulo,
+                              url: ev.enlace,
+                            }}
+                          />
                         </div>
                       </article>
                     );

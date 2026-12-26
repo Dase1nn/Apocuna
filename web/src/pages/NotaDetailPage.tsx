@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronDown, ChevronUp, Clock, Download, ExternalLink } from
 import { marked } from "marked";
 import type { ApocunaBundle, NotaEnsayo } from "../types/apocuna";
 import { formatHumanDate, sanitizeMarkdownHtml, stripMarkdown } from "../lib/formatters";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 type NotaExtended = NotaEnsayo & {
   lectura_min?: number;
@@ -118,11 +119,19 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
 
   return (
     <div>
-      <div className="breadcrumb-bar">
+      <div className="breadcrumb-bar" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "0.6rem" }}>
         <Link to="/biblioteca?tab=notas" className="btn-secondary">
           <ArrowLeft size={15} aria-hidden="true" />
           Volver a Notas y Ensayos
         </Link>
+        <BookmarkButton
+          item={{
+            itemId: nota.id,
+            itemType: "nota",
+            title: nota.titulo,
+            url: `/nota/${nota.id}`,
+          }}
+        />
       </div>
 
       <header className="page-header">

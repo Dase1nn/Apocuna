@@ -68,7 +68,7 @@ rules_version = '2';
 //   - id: string (required, immutable, must equal bookmarkId)
 //   - uid: string (required, immutable, must equal userId & request.auth.uid)
 //   - itemId: string (required, immutable, 1..160 chars)
-//   - itemType: string (required, immutable, enum: norma | fuente | ficha_tecnica | politica_nacional | evaluacion | fen | revista | nota | evento | beca | curso)
+//   - itemType: string (required, immutable, enum: norma | fuente | ficha_tecnica | politica_nacional | evaluacion | fen | revista | nota | evento | beca | curso | sistema)
 //   - title: string (required, 1..300 chars)
 //   - url: string (optional, valid http/https URL, <= 600 chars)
 //   - folder: string (optional, 1..80 chars)
@@ -291,7 +291,8 @@ service cloud.firestore {
           'nota',
           'evento',
           'beca',
-          'curso'
+          'curso',
+          'sistema'
         ] &&
         isValidString(data.title, 1, 300) &&
         (!('url' in data) || isValidUrl(data.url, 600)) &&

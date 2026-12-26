@@ -6,6 +6,7 @@ import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 type FenImpactExtended = FenImpactCard & {
   url_secundaria?: string;
@@ -260,6 +261,15 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                     {v.btn}
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>
+                  <BookmarkButton
+                    compact
+                    item={{
+                      itemId: `visor_${v.entidad.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`,
+                      itemType: "fen",
+                      title: v.titulo,
+                      url: v.url,
+                    }}
+                  />
                   {v.enlaces_secundarios.map((sec) => (
                     <a
                       key={sec.url}
@@ -501,6 +511,15 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                         {c.btn_label || "Abrir plataforma"}
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>
+                      <BookmarkButton
+                        compact
+                        item={{
+                          itemId: `impact_${c.id}`,
+                          itemType: "fen",
+                          title: c.titulo,
+                          url: c.url,
+                        }}
+                      />
                       {ficha && (
                         <Link to={`/ficha/${ficha.id}?origen=fen`} className="btn-quiet">
                           <FileText size={14} aria-hidden="true" />
@@ -634,6 +653,15 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                           Abrir plataforma
                           <ExternalLink size={14} aria-hidden="true" />
                         </a>
+                        <BookmarkButton
+                          compact
+                          item={{
+                            itemId: ficha ? ficha.id : `tool_${tool.id}`,
+                            itemType: ficha ? "ficha_tecnica" : "fen",
+                            title: tool.nombre,
+                            url: ficha ? `/ficha/${ficha.id}?origen=fen` : tool.url,
+                          }}
+                        />
                       </div>
                     </article>
                   );

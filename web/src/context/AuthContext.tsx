@@ -26,6 +26,7 @@ import {
 } from "../lib/firebase";
 import {
   GRD_DEMO_PRESET,
+  getAreaSummaryLabel,
   type FrecuenciaResumen,
   type PerfilRol,
   type TemaPreferido,
@@ -84,6 +85,8 @@ export interface AuthContextValue {
   startDemoSession: (name?: string) => void;
   saveOnboardingProfile: (draft: {
     displayName: string;
+    perfil?: PerfilRol;
+    subEnfoqueLabel?: string;
     intereses: UserIntereses;
     tema: TemaPreferido;
     frecuencia_resumen: FrecuenciaResumen;
@@ -232,7 +235,7 @@ function readDemoProfileFromStorage(): UserProfile | null {
 
     return {
       uid: String(parsed.uid),
-      displayName: sanitizeDisplayName(String(parsed.displayName || "Estudiante GRD")),
+      displayName: sanitizeDisplayName(String(parsed.displayName || "Usuario Demo")),
       email: String(parsed.email || "demo.estudiante@apocuna.pe"),
       photoURL: sanitizeHttpUrl(parsed.photoURL),
       perfil,
@@ -507,7 +510,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const startDemoSession = useCallback((name?: string) => {
     setAuthError(null);
-    const displayName = sanitizeDisplayName(name || "Estudiante GRD");
+    const displayName = sanitizeDisplayName(name || "Usuario Demo");
     const demoUser: AuthUserSummary = {
       uid: "demo-estudiante-grd",
       displayName,
@@ -545,6 +548,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const saveOnboardingProfile = useCallback(
     async (draft: {
       displayName: string;
+      perfil?: PerfilRol;
+      subEnfoqueLabel?: string;
       intereses: UserIntereses;
       tema: TemaPreferido;
       frecuencia_resumen: FrecuenciaResumen;
@@ -560,7 +565,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       }
 
       const cleanName = sanitizeDisplayName(draft.displayName, user.email);
+      const cleanPerfil: PerfilRol =
+        draft.perfil && ALLOWED_PERFILES.has(draft.perfil)
+          ? draft.perfil
+          : profile?.perfil || GRD_DEMO_PRESET.perfil;
       const cleanIntereses = sanitizeIntereses(draft.intereses);
+      const cleanAreaLabel =
+        draft.subEnfoqueLabel?.trim() || getAreaSummaryLabel(cleanIntereses);
       const cleanTema: TemaPreferido = ALLOWED_TEMAS.has(draft.tema)
         ? draft.tema
         : "auto";
@@ -578,13 +589,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           displayName: cleanName,
           email: user.email,
           ...(cleanPhotoUrl ? { photoURL: cleanPhotoUrl } : {}),
-          perfil: GRD_DEMO_PRESET.perfil,
+          perfil: cleanPerfil,
           intereses: cleanIntereses,
           tema: cleanTema,
           frecuencia_resumen: cleanFrecuencia,
           privacidad_aceptada: true,
           isDemo: true,
-          subEnfoqueLabel: GRD_DEMO_PRESET.subEnfoqueLabel,
+          subEnfoqueLabel: cleanAreaLabel,
           createdAt: profile?.createdAt ?? nowIso,
           updatedAt: nowIso,
         };
@@ -611,7 +622,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         // Strict firestore.rules allowlist: never touch immutable uid/createdAt, never send isDemo/subEnfoqueLabel
         const updatePayload: UpdateData<DocumentData> = {
           displayName: cleanName,
-          perfil: GRD_DEMO_PRESET.perfil,
+          perfil: cleanPerfil,
           intereses: cleanIntereses,
           tema: cleanTema,
           frecuencia_resumen: cleanFrecuencia,
@@ -628,7 +639,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           uid: user.uid,
           displayName: cleanName,
           email: user.email,
-          perfil: GRD_DEMO_PRESET.perfil,
+          perfil: cleanPerfil,
           intereses: cleanIntereses,
           tema: cleanTema,
           frecuencia_resumen: cleanFrecuencia,
@@ -647,13 +658,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         displayName: cleanName,
         email: user.email,
         ...(cleanPhotoUrl ? { photoURL: cleanPhotoUrl } : {}),
-        perfil: GRD_DEMO_PRESET.perfil,
+        perfil: cleanPerfil,
         intereses: cleanIntereses,
         tema: cleanTema,
         frecuencia_resumen: cleanFrecuencia,
         privacidad_aceptada: true,
         isDemo: false,
-        subEnfoqueLabel: GRD_DEMO_PRESET.subEnfoqueLabel,
+        subEnfoqueLabel: cleanAreaLabel,
         createdAt: profile?.createdAt ?? new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };

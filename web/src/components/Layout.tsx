@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   BookMarked,
   BookOpen,
+  Bookmark,
   ChevronDown,
   ChevronRight,
   ExternalLink,
@@ -25,6 +26,8 @@ import {
 } from "lucide-react";
 import type { ApocunaBundle, ThemeMode } from "../types/apocuna";
 import { useAuth } from "../context/AuthContext";
+import { useBookmarks } from "../context/BookmarksContext";
+import { getAreaSummaryLabel } from "../types/user";
 import {
   PERU_ACRONYMS,
   getSearchModuleGroup,
@@ -158,6 +161,14 @@ const NAV_CONOCIMIENTO: NavSectionItem[] = [
     ],
   },
   {
+    id: "guardados",
+    to: "/guardados",
+    label: "Guardados",
+    icon: Bookmark,
+    prefixes: ["/guardados"],
+    subItems: [],
+  },
+  {
     id: "asistente",
     to: "/asistente",
     label: "Asistente IA",
@@ -247,6 +258,14 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
     ],
   },
   {
+    id: "guardados",
+    to: "/guardados",
+    label: "Guardados",
+    icon: Bookmark,
+    prefixes: ["/guardados"],
+    subItems: [],
+  },
+  {
     id: "asistente",
     to: "/asistente",
     label: "Asistente IA",
@@ -311,6 +330,7 @@ export const Layout: React.FC<LayoutProps> = ({
   children,
 }) => {
   const { user, profile, isPersonalizedActive, toggleViewMode, openLoginModal } = useAuth();
+  const { bookmarks } = useBookmarks();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [otherSectionsOpen, setOtherSectionsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -766,10 +786,10 @@ export const Layout: React.FC<LayoutProps> = ({
               </span>
               <span className="mode-switch-sub">
                 {isPersonalizedActive
-                  ? "GRD, Clima y Territorio"
+                  ? getAreaSummaryLabel(profile?.intereses)
                   : profile
                   ? "Modo Base activo"
-                  : "Activar vista GRD"}
+                  : "Configurar mi ruta"}
               </span>
             </span>
             <span
@@ -824,7 +844,7 @@ export const Layout: React.FC<LayoutProps> = ({
           className="sidebar-nav"
           aria-label={
             isPersonalizedActive
-              ? "Navegación personalizada GRD, Clima y Territorio"
+              ? `Navegación personalizada: ${getAreaSummaryLabel(profile?.intereses)}`
               : "Navegación principal"
           }
         >
@@ -832,9 +852,31 @@ export const Layout: React.FC<LayoutProps> = ({
             <>
               <div className="nav-group">
                 <div className="nav-group-label nav-group-label--grd">
-                  Tu Ruta: GRD, Clima y Territorio
+                  Tu Ruta: {getAreaSummaryLabel(profile?.intereses)}
                 </div>
-                {NAV_GRD_MAIN.map(renderNavSection)}
+                {(profile?.intereses?.alertas_fen
+                  ? NAV_GRD_MAIN
+                  : [
+                      {
+                        ...NAV_GRD_MAIN[0],
+                        label: "Inicio",
+                        subItems: [
+                          { to: "/#grd-normas", label: "Normas y alertas afines", matchHash: "#grd-normas", isDefault: true },
+                          { to: "/#grd-sistemas", label: "Sistemas LOPE clave", matchHash: "#grd-sistemas" },
+                          { to: "/#grd-datos", label: "Datos y Tesis", matchHash: "#grd-datos" },
+                        ],
+                      },
+                      { ...NAV_GRD_MAIN[3], label: "Normas" },
+                      { ...NAV_GRD_MAIN[2], label: "Políticas y Datos" },
+                      { ...NAV_GRD_MAIN[4], label: "Sistemas LOPE" },
+                      NAV_GRD_MAIN[5],
+                      NAV_GRD_MAIN[6],
+                    ]
+                ).map((item) =>
+                  item.id === "guardados" && bookmarks.length > 0
+                    ? renderNavSection({ ...item, badge: String(bookmarks.length) })
+                    : renderNavSection(item)
+                )}
               </div>
 
               <div className="nav-group nav-group-collapsible">

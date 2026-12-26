@@ -14,6 +14,7 @@ import type { ApocunaBundle } from "../types/apocuna";
 import { normalizeText } from "../lib/searchEngine";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -645,6 +646,15 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                               <Link to={detailHref} className="btn-secondary">
                                 Analizar ficha
                               </Link>
+                              <BookmarkButton
+                                compact
+                                item={{
+                                  itemId: n.id,
+                                  itemType: "norma",
+                                  title: `${n.tipo} ${n.numero_raw || n.numero}`.trim(),
+                                  url: `/norma/${n.id}`,
+                                }}
+                              />
                               {n.url_oficial && (
                                 <a
                                   href={n.url_oficial}
@@ -716,6 +726,15 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
                         <Link to={detailHref} className="btn-secondary">
                           Analizar ficha
                         </Link>
+                        <BookmarkButton
+                          compact
+                          item={{
+                            itemId: n.id,
+                            itemType: "norma",
+                            title: `${n.tipo} ${n.numero_raw || n.numero}`.trim(),
+                            url: `/norma/${n.id}`,
+                          }}
+                        />
                         {n.url_oficial && (
                           <a
                             href={n.url_oficial}

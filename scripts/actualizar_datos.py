@@ -19,7 +19,7 @@ from fuentes.polity_alertas import fetch_polity_alertas
 from fuentes.eventos_alertas import fetch_eventos_alertas
 
 try:
-    import google.generativeai as genai
+    from google import genai
     HAS_GENAI = True
 except ImportError:
     HAS_GENAI = False
@@ -77,11 +77,15 @@ def generate_summary_with_gemini(text):
     if not (HAS_GENAI and text and api_key):
         return text
     try:
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel("gemini-1.5-flash")
-        prompt = f"Resume esta noticia en una sola frase corta (máximo 150 caracteres), directo al grano sin mencionar que es un resumen:\n\n{text}"
-        response = model.generate_content(prompt)
-        return response.text.strip() if response.text else text
+        client = genai.Client(api_key=api_key)
+        model_name = os.getenv("GEMINI_SUMMARY_MODEL", "gemini-3.5-flash-lite")
+        prompt = (
+            "Resume esta noticia en una sola frase corta (máximo 150 caracteres), "
+            f"directo al grano sin mencionar que es un resumen:\n\n{text}"
+        )
+        response = client.models.generate_content(model=model_name, contents=prompt)
+        summary = (getattr(response, "text", None) or "").strip()
+        return summary if summary else text
     except Exception as e:
         print(f"Error con Gemini: {e}")
         return text

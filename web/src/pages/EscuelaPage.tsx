@@ -5,6 +5,7 @@ import type { ApocunaBundle, CursoItem } from "../types/apocuna";
 import { normalizeText } from "../lib/searchEngine";
 import { formatHumanDate, isUnverifiedStatus } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 type CursoExtended = CursoItem & {
   descripcion_corta?: string;
@@ -231,6 +232,15 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
                         Ir al curso
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>
+                      <BookmarkButton
+                        compact
+                        item={{
+                          itemId: c.id,
+                          itemType: "curso",
+                          title: c.nombre,
+                          url: c.url,
+                        }}
+                      />
                     </div>
                   </article>
                 );
@@ -304,6 +314,15 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
                       <span>Ficha técnica y guía interactiva</span>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
+                    <BookmarkButton
+                      compact
+                      item={{
+                        itemId: sis.id,
+                        itemType: "sistema",
+                        title: displayTitle,
+                        url: `/sistema/${sis.id}`,
+                      }}
+                    />
                     {sis.url && (
                       <a
                         href={sis.url}
@@ -361,6 +380,15 @@ export const EscuelaPage: React.FC<Props> = ({ bundle }) => {
                       Ir al portal
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>
+                    <BookmarkButton
+                      compact
+                      item={{
+                        itemId: b.id,
+                        itemType: "beca",
+                        title: b.nombre,
+                        url: b.url,
+                      }}
+                    />
                   </div>
                 </article>
               ))}

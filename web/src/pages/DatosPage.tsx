@@ -6,6 +6,7 @@ import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
 import { formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
+import { BookmarkButton } from "../components/BookmarkButton";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -274,6 +275,15 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
                         Portal oficial
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>
+                      <BookmarkButton
+                        compact
+                        item={{
+                          itemId: ficha ? ficha.id : f.id,
+                          itemType: ficha ? "ficha_tecnica" : "fuente",
+                          title: f.nombre,
+                          url: ficha ? `/ficha/${ficha.id}` : f.url,
+                        }}
+                      />
                     </div>
                   </article>
                 );
@@ -340,6 +350,15 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
                             Abrir portal
                             <ExternalLink size={14} aria-hidden="true" />
                           </a>
+                          <BookmarkButton
+                            compact
+                            item={{
+                              itemId: ficha ? ficha.id : portal.id,
+                              itemType: ficha ? "ficha_tecnica" : "fuente",
+                              title: portal.nombre,
+                              url: ficha ? `/ficha/${ficha.id}` : portal.url,
+                            }}
+                          />
                         </div>
                       </article>
                     );
@@ -399,6 +418,15 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
                     <Download size={14} aria-hidden="true" />
                     Descargar Excel
                   </a>
+                  <BookmarkButton
+                    compact
+                    item={{
+                      itemId: "ceplan_bd_politicas_nacionales",
+                      itemType: "politica_nacional",
+                      title: "Base de Datos de Políticas Nacionales de los Sectores (CEPLAN)",
+                      url: "https://www.gob.pe/institucion/ceplan/informes-publicaciones/7665898-base-de-datos-politicas-nacionales-de-los-sectores",
+                    }}
+                  />
                 </div>
               </div>
             </div>
@@ -513,6 +541,15 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
                               Ver evaluación
                               <ExternalLink size={14} aria-hidden="true" />
                             </a>
+                            <BookmarkButton
+                              compact
+                              item={{
+                                itemId: ev.id,
+                                itemType: "evaluacion",
+                                title: ev.titulo,
+                                url: ev.url,
+                              }}
+                            />
                           </div>
                         )}
                       </article>
@@ -558,6 +595,15 @@ export const DatosPage: React.FC<Props> = ({ bundle }) => {
                               Ver evaluación
                               <ExternalLink size={14} aria-hidden="true" />
                             </a>
+                            <BookmarkButton
+                              compact
+                              item={{
+                                itemId: ev.id,
+                                itemType: "evaluacion",
+                                title: ev.titulo,
+                                url: ev.url,
+                              }}
+                            />
                           </div>
                         )}
                       </article>

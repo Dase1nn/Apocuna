@@ -1,45 +1,54 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
+  BarChart3,
+  Briefcase,
   Check,
+  CheckCircle2,
   Compass,
+  Globe,
   GraduationCap,
   Landmark,
-  Layers,
-  Lock,
-  Monitor,
-  Moon,
-  Scale,
+  Microscope,
+  Newspaper,
   ShieldCheck,
   Sparkles,
-  Sun,
-  Waves,
+  Users,
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import {
-  GRD_DEMO_PRESET,
-  GRD_SISTEMAS_LOPE_CATALOG,
-  GRD_SUBFOCOS_CATALOG,
+  ALL_LOPE_OPTIONS,
+  THEMATIC_AREAS_CATALOG,
+  USER_ROLES_CATALOG,
+  buildInteresesForAreas,
+  detectAreasFromIntereses,
+  getAreaSummaryLabel,
+  getRoleLabel,
   type FrecuenciaResumen,
+  type PerfilRol,
   type TemaPreferido,
+  type ThematicAreaId,
 } from "../types/user";
 
-const DISABLED_ROLES = [
-  { id: "investigador", label: "Investigador", desc: "Series, microdatos y citas académicas" },
-  { id: "gestor_publico", label: "Gestor Público", desc: "Sistemas administrativos y normas" },
-  { id: "periodista", label: "Periodista", desc: "Alertas rápidas y verificación oficial" },
-  { id: "ciudadano", label: "Ciudadano", desc: "Seguimiento cívico y transparencia" },
-];
+const ROLE_ICONS: Record<PerfilRol, React.ReactNode> = {
+  estudiante: <GraduationCap size={18} aria-hidden="true" />,
+  investigador: <Microscope size={18} aria-hidden="true" />,
+  gestor_publico: <Landmark size={18} aria-hidden="true" />,
+  periodista: <Newspaper size={18} aria-hidden="true" />,
+  ciudadano: <Users size={18} aria-hidden="true" />,
+  otro: <Briefcase size={18} aria-hidden="true" />,
+};
 
-const DISABLED_AREAS = [
-  { id: "economia", label: "Economía y Presupuesto", desc: "MEF, gasto público y macroeconomía" },
-  { id: "sociales", label: "Políticas Sociales", desc: "Educación, salud y protección social" },
-  { id: "instituciones", label: "Instituciones y Control", desc: "Gobernanza, elecciones y control" },
-];
+const AREA_ICONS: Record<ThematicAreaId, React.ReactNode> = {
+  grd: <Globe size={18} aria-hidden="true" />,
+  economia: <BarChart3 size={18} aria-hidden="true" />,
+  sociales: <Users size={18} aria-hidden="true" />,
+  instituciones: <Landmark size={18} aria-hidden="true" />,
+  metodologia: <Compass size={18} aria-hidden="true" />,
+};
 
 export const AuthOnboardingModal: React.FC = () => {
   const {
@@ -54,142 +63,120 @@ export const AuthOnboardingModal: React.FC = () => {
   } = useAuth();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [displayName, setDisplayName] = useState<string>("");
-  const [privacidadAceptada, setPrivacidadAceptada] = useState<boolean>(false);
-  const [selectedSectores, setSelectedSectores] = useState<string[]>([
-    ...GRD_DEMO_PRESET.intereses.sectores,
+  const [selectedRole, setSelectedRole] = useState<PerfilRol>("estudiante");
+  const [displayName, setDisplayName] = useState("");
+  const [privacidadAceptada, setPrivacidadAceptada] = useState(false);
+  const [selectedAreas, setSelectedAreas] = useState<ThematicAreaId[]>(["grd"]);
+  const [selectedLopeIds, setSelectedLopeIds] = useState<string[]>([
+    "apunte_004",
+    "apunte_001",
+    "apunte_003",
+    "apunte_005",
   ]);
-  const [selectedLope, setSelectedLope] = useState<string[]>([
-    ...GRD_DEMO_PRESET.intereses.sistemas_lope,
-  ]);
-  const [alertasFen, setAlertasFen] = useState<boolean>(true);
   const [tema, setTema] = useState<TemaPreferido>("auto");
-  const [frecuencia, setFrecuencia] = useState<FrecuenciaResumen>("semanal");
-  const [submitting, setSubmitting] = useState<boolean>(false);
-  const [googleBusy, setGoogleBusy] = useState<boolean>(false);
-  const [localError, setLocalError] = useState<string | null>(null);
+  const [frecuencia, setFrecuencia] = useState<FrecuenciaResumen>("diario");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  // Sync draft state whenever modal opens
   useEffect(() => {
-    if (modalMode === "closed") return;
+    if (modalMode !== "onboarding") return;
     setStep(1);
-    setLocalError(null);
-    setDisplayName(profile?.displayName || user?.displayName || "Estudiante GRD");
+    setFormError(null);
+    const role = profile?.perfil || "estudiante";
+    setSelectedRole(role);
+    setDisplayName(profile?.displayName || user?.displayName || "Estudiante Apocuna");
     setPrivacidadAceptada(Boolean(profile?.privacidad_aceptada));
-    setSelectedSectores(
-      profile?.intereses.sectores.length
-        ? [...profile.intereses.sectores]
-        : [...GRD_DEMO_PRESET.intereses.sectores]
+    const areas = profile?.intereses
+      ? detectAreasFromIntereses(profile.intereses)
+      : [USER_ROLES_CATALOG.find((r) => r.id === role)?.defaultArea || "grd"];
+    setSelectedAreas(areas);
+    setSelectedLopeIds(
+      profile?.intereses?.sistemas_lope?.length
+        ? profile.intereses.sistemas_lope
+        : THEMATIC_AREAS_CATALOG.find((a) => a.id === areas[0])?.defaultLopeIds || []
     );
-    setSelectedLope(
-      profile?.intereses.sistemas_lope.length
-        ? [...profile.intereses.sistemas_lope]
-        : [...GRD_DEMO_PRESET.intereses.sistemas_lope]
-    );
-    setAlertasFen(profile?.intereses.alertas_fen ?? true);
-    setTema(profile?.tema ?? "auto");
-    setFrecuencia(profile?.frecuencia_resumen ?? "semanal");
-  }, [modalMode, profile, user?.displayName]);
+    setTema(profile?.tema || "auto");
+    setFrecuencia(profile?.frecuencia_resumen || "diario");
+  }, [modalMode, profile, user]);
 
-  // Close on Escape and lock body scroll while open
   useEffect(() => {
     if (modalMode === "closed") return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeModal();
-      }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal();
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [modalMode, closeModal]);
+
+  const previewIntereses = useMemo(
+    () => buildInteresesForAreas(selectedRole, selectedAreas, selectedLopeIds),
+    [selectedRole, selectedAreas, selectedLopeIds]
+  );
+
+  const previewAreaLabel = useMemo(
+    () => getAreaSummaryLabel(previewIntereses),
+    [previewIntereses]
+  );
 
   if (modalMode === "closed") return null;
 
-  const toggleSubfoco = (sectorValue: string, activatesFenAlerts?: boolean) => {
-    setSelectedSectores((prev) => {
-      const exists = prev.includes(sectorValue);
-      const next = exists
-        ? prev.filter((item) => item !== sectorValue)
-        : [...prev, sectorValue];
-      if (activatesFenAlerts) {
-        setAlertasFen(!exists);
+  const handleSelectRole = (role: PerfilRol) => {
+    setSelectedRole(role);
+    if (!profile) {
+      const roleOpt = USER_ROLES_CATALOG.find((r) => r.id === role);
+      if (roleOpt) {
+        setSelectedAreas([roleOpt.defaultArea]);
+        const areaOpt = THEMATIC_AREAS_CATALOG.find((a) => a.id === roleOpt.defaultArea);
+        if (areaOpt) setSelectedLopeIds(areaOpt.defaultLopeIds);
+      }
+    }
+  };
+
+  const toggleArea = (areaId: ThematicAreaId) => {
+    setSelectedAreas((prev) => {
+      const next = prev.includes(areaId)
+        ? prev.length > 1
+          ? prev.filter((id) => id !== areaId)
+          : prev
+        : [...prev, areaId];
+      // Add default LOPE IDs for newly added area
+      if (!prev.includes(areaId)) {
+        const added = THEMATIC_AREAS_CATALOG.find((a) => a.id === areaId);
+        if (added) {
+          setSelectedLopeIds((curr) =>
+            Array.from(new Set([...curr, ...added.defaultLopeIds])).slice(0, 11)
+          );
+        }
       }
       return next;
     });
   };
 
   const toggleLope = (lopeId: string) => {
-    setSelectedLope((prev) =>
-      prev.includes(lopeId)
-        ? prev.filter((item) => item !== lopeId)
-        : [...prev, lopeId]
+    setSelectedLopeIds((prev) =>
+      prev.includes(lopeId) ? prev.filter((id) => id !== lopeId) : [...prev, lopeId]
     );
   };
 
-  const handleGoogleClick = async () => {
-    setGoogleBusy(true);
-    try {
-      await signInWithGoogle();
-    } finally {
-      setGoogleBusy(false);
-    }
-  };
-
-  const handleNextFromStep1 = () => {
-    setLocalError(null);
-    if (!displayName.trim()) {
-      setLocalError("Ingresa un nombre para personalizar tu saludo en Apocuna Hub.");
-      return;
-    }
+  const handleFinish = async () => {
+    setFormError(null);
     if (!privacidadAceptada) {
-      setLocalError(
-        "Debes aceptar el consentimiento informado (Ley N° 29733) para continuar."
-      );
+      setFormError("Debes aceptar el consentimiento de privacidad (Ley N° 29733).");
       return;
     }
-    setStep(2);
-  };
-
-  const handleNextFromStep2 = () => {
-    setLocalError(null);
-    if (selectedSectores.length === 0) {
-      setLocalError("Selecciona al menos un foco dentro de Riesgo de Desastres, Clima y Territorio.");
-      return;
-    }
-    setStep(3);
-  };
-
-  const handleActivateGrd = async () => {
-    setLocalError(null);
     setSubmitting(true);
     try {
       await saveOnboardingProfile({
-        displayName: displayName.trim(),
-        intereses: {
-          ejes: [...GRD_DEMO_PRESET.intereses.ejes],
-          sectores:
-            selectedSectores.length > 0
-              ? selectedSectores
-              : [...GRD_DEMO_PRESET.intereses.sectores],
-          politicas_ceplan_ids: [...GRD_DEMO_PRESET.intereses.politicas_ceplan_ids],
-          sistemas_lope:
-            selectedLope.length > 0
-              ? selectedLope
-              : [...GRD_DEMO_PRESET.intereses.sistemas_lope],
-          alertas_fen: alertasFen,
-        },
+        displayName,
+        perfil: selectedRole,
+        subEnfoqueLabel: previewAreaLabel,
+        intereses: previewIntereses,
         tema,
         frecuencia_resumen: frecuencia,
-        privacidad_aceptada: privacidadAceptada,
+        privacidad_aceptada: true,
       });
     } catch (err) {
-      setLocalError(
+      setFormError(
         err instanceof Error
           ? err.message
           : "No se pudo guardar tu perfil personalizado. Inténtalo nuevamente."
@@ -231,9 +218,9 @@ export const AuthOnboardingModal: React.FC = () => {
               {modalMode === "login"
                 ? "Personaliza tu Apocuna Hub"
                 : step === 1
-                  ? "Rol académico y privacidad"
+                  ? "Elige tu perfil y privacidad"
                   : step === 2
-                    ? "Área temática: GRD, Clima y Territorio"
+                    ? "Tus áreas temáticas y sistemas LOPE"
                     : "Vista previa y preferencias"}
             </h2>
           </div>
@@ -250,16 +237,15 @@ export const AuthOnboardingModal: React.FC = () => {
         {modalMode === "login" ? (
           <div className="auth-modal-body">
             <p className="auth-modal-lead">
-              Activa una vista curada para tu estudio en{" "}
-              <strong>Riesgo de Desastres, Clima y Territorio</strong> con radar
-              ENFEN/SENAMHI, normas de emergencia, PP 0068 y sistemas LOPE prioritarios.
+              Inicia sesión para adaptar Apocuna Hub a tu rol y temas de interés, y guardar normas,
+              fichas, sistemas LOPE y ensayos en tu propia lista de lectura.
             </p>
 
             <div className="auth-open-note">
               <ShieldCheck size={16} aria-hidden="true" />
               <span>
-                <strong>Acceso 100% abierto sin cuenta:</strong> puedes seguir usando todo
-                el catálogo oficial en Modo Base sin iniciar sesión.
+                <strong>Acceso 100% abierto sin cuenta:</strong> todo el catálogo oficial sigue
+                disponible en Modo Base sin iniciar sesión.
               </span>
             </div>
 
@@ -274,26 +260,37 @@ export const AuthOnboardingModal: React.FC = () => {
               <button
                 type="button"
                 className="btn-primary auth-google-btn"
-                onClick={handleGoogleClick}
-                disabled={googleBusy}
+                onClick={() => void signInWithGoogle()}
               >
                 <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
                   className="auth-google-icon"
+                  viewBox="0 0 24 24"
+                  width={18}
+                  height={18}
+                  aria-hidden="true"
                 >
                   <path
-                    fill="currentColor"
-                    d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.48-1.71 4.35-5.27 4.35-3.17 0-5.76-2.63-5.76-5.87s2.59-5.87 5.76-5.87c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.16 14.68 3.2 12.17 3.2 7.21 3.2 3.2 7.21 3.2 12.17s4.01 8.97 8.97 8.97c5.18 0 8.61-3.64 8.61-8.77 0-.59-.06-1.04-.15-1.27z"
+                    fill="#EA4335"
+                    d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"
+                  />
+                  <path
+                    fill="#4285F4"
+                    d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.1-1.7.4-2.5L1.6 7C.6 8.9 0 11.1 0 13.5s.6 4.6 1.6 6.5l3.7-2.8z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"
                   />
                 </svg>
-                {googleBusy ? "Conectando con Google…" : "Continuar con Google"}
+                <span>Continuar con Google</span>
               </button>
 
-              <div className="auth-divider" aria-hidden="true">
-                <span>o explora el flujo completo ahora</span>
+              <div className="auth-divider">
+                <span>o prueba la experiencia en local</span>
               </div>
 
               <button
@@ -301,100 +298,80 @@ export const AuthOnboardingModal: React.FC = () => {
                 className="btn-secondary auth-demo-btn"
                 onClick={() => startDemoSession()}
               >
-                <Sparkles size={16} aria-hidden="true" />
-                {authError
-                  ? "Entrar en modo Demostración (sin Google)"
-                  : "Probar demostración interactiva (sin cuenta Google)"}
+                <Sparkles size={15} aria-hidden="true" />
+                <span>Entrar en modo Demostración (sin Google)</span>
               </button>
             </div>
 
             <p className="auth-footnote">
-              Tu perfil guarda únicamente tus preferencias de estudio (Ley N° 29733).
-              Puedes alternar a Modo Base o eliminar tus datos en cualquier momento.
+              Tu perfil guarda únicamente preferencias de estudio y guardados (Ley N° 29733). Puedes
+              volver al Modo Base o eliminar tus datos en cualquier momento.
             </p>
           </div>
         ) : (
           <div className="auth-modal-body onb-body">
-            <ol className="onb-stepper" aria-label="Pasos de configuración">
-              <li className={`onb-step ${step === 1 ? "is-current" : step > 1 ? "is-done" : ""}`}>
-                <span className="onb-step-num">{step > 1 ? <Check size={12} /> : "1"}</span>
-                <span>Rol y privacidad</span>
-              </li>
-              <li className={`onb-step ${step === 2 ? "is-current" : step > 2 ? "is-done" : ""}`}>
-                <span className="onb-step-num">{step > 2 ? <Check size={12} /> : "2"}</span>
-                <span>Enfoque GRD</span>
-              </li>
-              <li className={`onb-step ${step === 3 ? "is-current" : ""}`}>
-                <span className="onb-step-num">3</span>
-                <span>Vista previa</span>
-              </li>
-            </ol>
-
-            {localError && (
-              <div className="auth-error-box" role="alert">
-                <AlertTriangle size={16} aria-hidden="true" />
-                <span>{localError}</span>
-              </div>
-            )}
+            <div className="onb-stepper" role="list" aria-label="Pasos de configuración">
+              {[
+                { num: 1, label: "Rol y privacidad" },
+                { num: 2, label: "Áreas y LOPE" },
+                { num: 3, label: "Vista previa" },
+              ].map((s) => (
+                <div
+                  key={s.num}
+                  role="listitem"
+                  className={`onb-step ${step === s.num ? "active" : step > s.num ? "done" : ""}`}
+                >
+                  <span className="onb-step-num">
+                    {step > s.num ? <Check size={12} aria-hidden="true" /> : s.num}
+                  </span>
+                  <span>{s.label}</span>
+                </div>
+              ))}
+            </div>
 
             {step === 1 && (
               <div className="onb-step-panel">
                 <div className="onb-section-head">
-                  <h3 className="onb-section-title">1. Selecciona tu perfil</h3>
+                  <h3 className="onb-section-title">¿Cómo usas Apocuna Hub?</h3>
                   <p className="onb-section-desc">
-                    En esta demostración interactiva está habilitada la experiencia completa
-                    para <strong>Estudiante</strong>.
+                    Elige tu rol principal; podrás cambiarlo o editar tus áreas cuando quieras.
                   </p>
                 </div>
 
                 <div className="onb-card-grid">
-                  <button
-                    type="button"
-                    className="onb-option-card is-selected"
-                    aria-pressed="true"
-                  >
-                    <div className="onb-option-top">
-                      <span className="onb-option-icon">
-                        <GraduationCap size={18} aria-hidden="true" />
-                      </span>
-                      <span className="badge badge-green">Activo en Demo</span>
-                    </div>
-                    <strong className="onb-option-title">Estudiante</strong>
-                    <span className="onb-option-desc">
-                      Briefing de estudio, sistemas LOPE, fichas metodológicas y radar GRD.
-                    </span>
-                  </button>
-
-                  {DISABLED_ROLES.map((role) => (
-                    <div
-                      key={role.id}
-                      className="onb-option-card is-disabled"
-                      aria-disabled="true"
-                    >
-                      <div className="onb-option-top">
-                        <span className="onb-option-icon">
-                          <Lock size={15} aria-hidden="true" />
-                        </span>
-                        <span className="badge badge-neutral">Próximamente</span>
-                      </div>
-                      <strong className="onb-option-title">{role.label}</strong>
-                      <span className="onb-option-desc">{role.desc}</span>
-                    </div>
-                  ))}
+                  {USER_ROLES_CATALOG.map((role) => {
+                    const selected = selectedRole === role.id;
+                    return (
+                      <button
+                        key={role.id}
+                        type="button"
+                        className={`onb-option-card ${selected ? "is-selected" : ""}`}
+                        aria-pressed={selected}
+                        onClick={() => handleSelectRole(role.id)}
+                      >
+                        <div className="onb-option-top">
+                          <span className="onb-option-icon">{ROLE_ICONS[role.id]}</span>
+                          {selected && <span className="badge badge-green">Activo</span>}
+                        </div>
+                        <span className="onb-option-title">{role.label}</span>
+                        <span className="onb-option-desc">{role.shortDesc}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="onb-field">
                   <label htmlFor="onb-display-name" className="onb-label">
-                    Nombre visible en tu Briefing
+                    Nombre visible
                   </label>
                   <input
                     id="onb-display-name"
                     type="text"
                     className="onb-input"
-                    value={displayName}
                     maxLength={100}
+                    value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="Ej. María Fernanda"
+                    placeholder="¿Cómo te saludamos en tu espacio?"
                   />
                 </div>
 
@@ -405,298 +382,211 @@ export const AuthOnboardingModal: React.FC = () => {
                     onChange={(e) => setPrivacidadAceptada(e.target.checked)}
                   />
                   <span>
-                    Acepto el almacenamiento de mis preferencias de estudio conforme a la{" "}
-                    <strong>Ley N° 29733</strong> (Protección de Datos Personales) y el{" "}
-                    <strong>D.S. N° 016-2024-JUS</strong>. Puedo editar o eliminar mi
-                    perfil en cualquier momento desde <em>Mi Cuenta</em> (derechos ARCO).
+                    Acepto el uso de mis preferencias únicamente para personalizar mi experiencia en
+                    Apocuna Hub (consentimiento informado, <strong>Ley N° 29733</strong>). Puedo
+                    eliminar mis datos desde Mi Cuenta en cualquier momento.
                   </span>
                 </label>
-
-                <div className="onb-footer-actions">
-                  <button type="button" className="btn-quiet" onClick={closeModal}>
-                    Seguir en Modo Base
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={handleNextFromStep1}
-                  >
-                    Continuar al enfoque
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </button>
-                </div>
               </div>
             )}
 
             {step === 2 && (
               <div className="onb-step-panel">
                 <div className="onb-section-head">
-                  <h3 className="onb-section-title">2. Área temática y sub-focos GRD</h3>
+                  <h3 className="onb-section-title">Elige una o más áreas temáticas</h3>
                   <p className="onb-section-desc">
-                    Ajusta los focos prioritarios que alimentarán tu Inicio personalizado y
-                    tu ruta de estudio.
+                    Tu Inicio y tu menú lateral priorizarán normas, alertas y datos de estas áreas.
                   </p>
                 </div>
 
                 <div className="onb-card-grid">
-                  <button
-                    type="button"
-                    className="onb-option-card is-selected"
-                    aria-pressed="true"
-                  >
-                    <div className="onb-option-top">
-                      <span className="onb-option-icon">
-                        <Waves size={18} aria-hidden="true" />
-                      </span>
-                      <span className="badge badge-green">Activo en Demo</span>
-                    </div>
-                    <strong className="onb-option-title">
-                      Riesgo de Desastres, Clima y Territorio
-                    </strong>
-                    <span className="onb-option-desc">
-                      ENFEN, SENAMHI, SIGRID, PP 0068, PNGRD al 2050 y normas de emergencia.
-                    </span>
-                  </button>
-
-                  {DISABLED_AREAS.map((area) => (
-                    <div
-                      key={area.id}
-                      className="onb-option-card is-disabled"
-                      aria-disabled="true"
-                    >
-                      <div className="onb-option-top">
-                        <span className="onb-option-icon">
-                          <Lock size={15} aria-hidden="true" />
-                        </span>
-                        <span className="badge badge-neutral">Próximamente</span>
-                      </div>
-                      <strong className="onb-option-title">{area.label}</strong>
-                      <span className="onb-option-desc">{area.desc}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="onb-chips-section">
-                  <span className="onb-label">Focos prioritarios dentro de GRD</span>
-                  <div className="onb-chips-wrap">
-                    {GRD_SUBFOCOS_CATALOG.map((chip) => {
-                      const active = selectedSectores.includes(chip.sectorValue);
-                      return (
-                        <button
-                          key={chip.id}
-                          type="button"
-                          className={`filter-chip ${active ? "selected" : ""}`}
-                          aria-pressed={active}
-                          onClick={() =>
-                            toggleSubfoco(chip.sectorValue, chip.activatesFenAlerts)
-                          }
-                        >
-                          {active && <Check size={13} aria-hidden="true" />}
-                          <span>{chip.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  {THEMATIC_AREAS_CATALOG.map((area) => {
+                    const selected = selectedAreas.includes(area.id);
+                    return (
+                      <button
+                        key={area.id}
+                        type="button"
+                        className={`onb-option-card ${selected ? "is-selected" : ""}`}
+                        aria-pressed={selected}
+                        onClick={() => toggleArea(area.id)}
+                      >
+                        <div className="onb-option-top">
+                          <span className="onb-option-icon">{AREA_ICONS[area.id]}</span>
+                          {selected && <span className="badge badge-blue">Incluida</span>}
+                        </div>
+                        <span className="onb-option-title">{area.label}</span>
+                        <span className="onb-option-desc">{area.shortDesc}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="onb-lope-section">
-                  <span className="onb-label">
-                    Sistemas administrativos LOPE clave para tu ruta
-                  </span>
+                  <h4 className="onb-label">Sistemas Administrativos (LOPE) destacados</h4>
                   <div className="onb-lope-grid">
-                    {GRD_SISTEMAS_LOPE_CATALOG.map((sys) => {
-                      const active = selectedLope.includes(sys.id);
+                    {ALL_LOPE_OPTIONS.map((sis) => {
+                      const active = selectedLopeIds.includes(sis.id);
                       return (
                         <button
-                          key={sys.id}
+                          key={sis.id}
                           type="button"
                           className={`onb-lope-item ${active ? "is-selected" : ""}`}
                           aria-pressed={active}
-                          onClick={() => toggleLope(sys.id)}
+                          onClick={() => toggleLope(sis.id)}
                         >
                           <span className="onb-lope-check" aria-hidden="true">
-                            {active ? <Check size={13} /> : null}
+                            {active && <Check size={12} />}
                           </span>
                           <span className="onb-lope-text">
-                            <strong>{sys.nombre}</strong>
-                            <span>{sys.relevanciaGrd}</span>
+                            <strong>{sis.nombre}</strong>
+                            <small>{sis.relevanciaGrd}</small>
                           </span>
                         </button>
                       );
                     })}
                   </div>
-                </div>
-
-                <div className="onb-footer-actions">
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={() => setStep(1)}
-                  >
-                    <ArrowLeft size={15} aria-hidden="true" />
-                    Atrás
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={handleNextFromStep2}
-                  >
-                    Ver vista previa
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </button>
                 </div>
               </div>
             )}
 
             {step === 3 && (
               <div className="onb-step-panel">
-                <div className="onb-section-head">
-                  <h3 className="onb-section-title">
-                    3. Así se adaptará tu Apocuna Hub
-                  </h3>
-                  <p className="onb-section-desc">
-                    Revisa tu ruta personalizada para{" "}
-                    <strong>{displayName.trim() || "Estudiante GRD"}</strong>. Siempre
-                    podrás volver al Modo Base con el switch de la barra lateral.
-                  </p>
-                </div>
-
                 <div className="onb-preview-box">
                   <div className="onb-preview-col">
-                    <span className="onb-preview-kicker">
-                      <Compass size={14} aria-hidden="true" />
-                      Barra lateral · Tu Ruta GRD
-                    </span>
-                    <ol className="onb-preview-list">
+                    <span className="onb-preview-kicker">Perfil configurado</span>
+                    <ul className="onb-preview-list">
                       <li>
-                        <strong>1. Inicio · Briefing GRD</strong>
-                        <span className="badge badge-blue">Personalizado</span>
+                        <strong>Rol:</strong> {getRoleLabel(selectedRole)}
                       </li>
                       <li>
-                        <strong>2. Monitoreo El Niño y GRD</strong>
-                        <span className="badge badge-gold">Prioritario</span>
+                        <strong>Enfoque:</strong> {previewAreaLabel}
                       </li>
                       <li>
-                        <strong>3. Datos Territoriales y Microdatos</strong>
+                        <strong>Ejes:</strong> {previewIntereses.ejes.join(", ").toUpperCase()}
                       </li>
                       <li>
-                        <strong>4. Rastrea la Norma (GRD)</strong>
-                      </li>
-                      <li>
-                        <strong>5. Escuela y Sistemas LOPE</strong>
-                        <span className="badge badge-neutral">
-                          {selectedLope.length} sistemas
-                        </span>
-                      </li>
-                    </ol>
-                  </div>
-
-                  <div className="onb-preview-col">
-                    <span className="onb-preview-kicker">
-                      <Layers size={14} aria-hidden="true" />
-                      Bloques del Inicio personalizado
-                    </span>
-                    <ul className="onb-preview-blocks">
-                      <li>
-                        <Waves size={14} aria-hidden="true" />
-                        Radar FEN &amp; GRD en vivo (ENFEN, SENAMHI, SIGRID, COEN)
-                      </li>
-                      <li>
-                        <Scale size={14} aria-hidden="true" />
-                        Normas de emergencia y clima filtradas de El Peruano
-                      </li>
-                      <li>
-                        <Landmark size={14} aria-hidden="true" />
-                        Ruta de estudio: Invierte.pe, PP 0068, SINAPLAN y Control
-                      </li>
-                      <li>
-                        <BookOpen size={14} aria-hidden="true" />
-                        Datos territoriales y cursos R/Python ({selectedSectores.length} focos)
+                        <strong>Sistemas LOPE:</strong> {previewIntereses.sistemas_lope.length}{" "}
+                        seleccionados
                       </li>
                     </ul>
+                  </div>
+                  <div className="onb-preview-col">
+                    <span className="onb-preview-kicker">Qué cambia en tu Inicio</span>
+                    <div className="onb-preview-blocks">
+                      <span>Normas y noticias filtradas por tus áreas</span>
+                      <span>Accesos rápidos a tus sistemas LOPE</span>
+                      <span>Carpetas y Guardados en 1 clic</span>
+                      {previewIntereses.alertas_fen && <span>Radar FEN & GRD en vivo</span>}
+                    </div>
                   </div>
                 </div>
 
                 <div className="onb-prefs-grid">
                   <div className="onb-pref-group">
-                    <span className="onb-label">Apariencia preferida</span>
-                    <div className="onb-segmented" role="radiogroup" aria-label="Tema preferido">
+                    <span className="onb-label">Apariencia</span>
+                    <div className="onb-segmented" role="group" aria-label="Tema preferido">
                       {(
                         [
-                          { id: "auto", label: "Auto", icon: Monitor },
-                          { id: "claro", label: "Claro", icon: Sun },
-                          { id: "oscuro", label: "Oscuro", icon: Moon },
-                        ] as const
-                      ).map((opt) => {
-                        const Icon = opt.icon;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={tema === opt.id}
-                            className={`onb-seg-btn ${tema === opt.id ? "is-active" : ""}`}
-                            onClick={() => setTema(opt.id)}
-                          >
-                            <Icon size={14} aria-hidden="true" />
-                            <span>{opt.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="onb-pref-group">
-                    <span className="onb-label">Resumen de alertas GRD</span>
-                    <div
-                      className="onb-segmented"
-                      role="radiogroup"
-                      aria-label="Frecuencia de resumen"
-                    >
-                      {(
-                        [
-                          { id: "diario", label: "Diario" },
-                          { id: "semanal", label: "Semanal" },
-                          { id: "ninguno", label: "Ninguno" },
+                          { id: "auto", label: "Auto" },
+                          { id: "oscuro", label: "Oscuro" },
+                          { id: "claro", label: "Claro" },
                         ] as const
                       ).map((opt) => (
                         <button
                           key={opt.id}
                           type="button"
-                          role="radio"
-                          aria-checked={frecuencia === opt.id}
+                          className={`onb-seg-btn ${tema === opt.id ? "is-active" : ""}`}
+                          aria-pressed={tema === opt.id}
+                          onClick={() => setTema(opt.id)}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="onb-pref-group">
+                    <span className="onb-label">Frecuencia del Briefing</span>
+                    <div className="onb-segmented" role="group" aria-label="Frecuencia de resumen">
+                      {(
+                        [
+                          { id: "diario", label: "Diario" },
+                          { id: "semanal", label: "Semanal" },
+                          { id: "ninguno", label: "Manual" },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
                           className={`onb-seg-btn ${frecuencia === opt.id ? "is-active" : ""}`}
+                          aria-pressed={frecuencia === opt.id}
                           onClick={() => setFrecuencia(opt.id)}
                         >
-                          <span>{opt.label}</span>
+                          {opt.label}
                         </button>
                       ))}
                     </div>
                   </div>
                 </div>
-
-                <div className="onb-footer-actions">
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={() => setStep(2)}
-                    disabled={submitting}
-                  >
-                    <ArrowLeft size={15} aria-hidden="true" />
-                    Atrás
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={handleActivateGrd}
-                    disabled={submitting}
-                  >
-                    <Sparkles size={15} aria-hidden="true" />
-                    {submitting ? "Guardando experiencia…" : "Activar mi experiencia GRD"}
-                  </button>
-                </div>
               </div>
             )}
+
+            {formError && (
+              <div className="auth-error-box" role="alert">
+                <AlertTriangle size={16} aria-hidden="true" />
+                <span>{formError}</span>
+              </div>
+            )}
+
+            <div className="onb-footer-actions">
+              {step > 1 ? (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => {
+                    setFormError(null);
+                    setStep((prev) => (prev === 3 ? 2 : 1));
+                  }}
+                >
+                  <ArrowLeft size={15} aria-hidden="true" />
+                  Anterior
+                </button>
+              ) : (
+                <button type="button" className="btn-quiet" onClick={closeModal}>
+                  Seguir en Modo Base
+                </button>
+              )}
+
+              {step < 3 ? (
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => {
+                    if (step === 1 && !privacidadAceptada) {
+                      setFormError(
+                        "Marca el consentimiento de privacidad (Ley N° 29733) para continuar."
+                      );
+                      return;
+                    }
+                    setFormError(null);
+                    setStep((prev) => (prev === 1 ? 2 : 3));
+                  }}
+                >
+                  Siguiente
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn-primary"
+                  disabled={submitting}
+                  onClick={() => void handleFinish()}
+                >
+                  <CheckCircle2 size={15} aria-hidden="true" />
+                  {submitting ? "Guardando…" : "Activar mi experiencia"}
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>
