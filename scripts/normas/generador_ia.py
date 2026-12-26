@@ -219,7 +219,8 @@ def generar_y_verificar_ia(
             etiq = f"{type(exc).__name__} {detalle}".strip()
             errores_ultimos = [f"Intento {intento} ({modelo_intento}): error de respuesta o JSON ({etiq})."]
             if intento < gestor.max_reintentos:
-                time.sleep(2.5)
+                es_transitorio = cod in (429, 500, 502, 503, 504) or "UNAVAILABLE" in est or "RESOURCE_EXHAUSTED" in est if isinstance(est, str) else cod in (429, 500, 502, 503, 504)
+                time.sleep(min(2.5 * intento, 8.0) if es_transitorio else 2.5)
             continue
 
         es_valida, errs = verificar_salida_ia_contra_texto(

@@ -1,4 +1,4 @@
-name: Actualizar Top 5 Papers Observatorios
+name: Actualizar Top 5 Papers Observatorios (Global y Perú)
 
 on:
   schedule:
@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -39,9 +39,10 @@ jobs:
             echo "La rama data aún no existe; se parte de los datos de main."
           fi
 
-      - name: Actualizar Top 5 artículos científicos por observatorio (OpenAlex)
+      - name: Actualizar Top 5 artículos científicos Global + Perú por observatorio (OpenAlex + Crossref)
         env:
           OPENALEX_EMAIL: ${{ secrets.OPENALEX_EMAIL }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/actualizar_top_papers_observatorios.py
 
       - name: Publicar en la rama data (sin borrar otros archivos)
