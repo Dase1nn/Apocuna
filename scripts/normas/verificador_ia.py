@@ -30,6 +30,17 @@ PALABRAS_PROHIBIDAS_JUICIO = {
     "constitucional",
 }
 
+# Términos técnico-jurídicos que pueden aparecer literalmente en la norma oficial
+# (p. ej. "minería ilegal", "marco legal", "orden constitucional") y solo se
+# permiten cuando existen de forma explícita en el texto fuente.
+TERMINOS_DESCRIPTIVOS_SI_EN_FUENTE = {
+    "ilegal",
+    "ilegalidad",
+    "legal",
+    "legalidad",
+    "constitucional",
+}
+
 MARCADORES_CONDICIONAL = re.compile(
     r"\b(?:\w*(?:aria|eria|iria|arian|erian|irian)|podria|podrian|deberia|deberian|"
     r"tendria|tendrian|habria|supondria|implicaria|permitiria|permitirian|"
@@ -126,14 +137,21 @@ def _contiene_referencia_articulo(articulo: str, corpus_normalizado: str) -> boo
     return False
 
 
-def _detectar_juicios_prohibidos(texto: str) -> List[str]:
+def _detectar_juicios_prohibidos(texto: str, corpus_norm: str = "") -> List[str]:
     """Devuelve la lista de palabras de juicio político/jurídico detectadas."""
     norm = _normalizar_para_busqueda(texto)
     tokens = set(norm.split())
-    return sorted(tokens.intersection(PALABRAS_PROHIBIDAS_JUICIO))
+    halladas = tokens.intersection(PALABRAS_PROHIBIDAS_JUICIO)
+    if corpus_norm and halladas:
+        tokens_corpus = set(corpus_norm.split())
+        halladas = {
+            w for w in halladas
+            if not (w in TERMINOS_DESCRIPTIVOS_SI_EN_FUENTE and w in tokens_corpus)
+        }
+    return sorted(halladas)
 
 
-def _validar_que_dispone(que_dispone: Any, errores: List[str]) -> None:
+def _validar_que_dispone(que_dispone: Any, corpus_norm: str, errores: List[str]) -> None:
     if que_dispone is None:
         return
     if not isinstance(que_dispone, str):
@@ -141,7 +159,7 @@ def _validar_que_dispone(que_dispone: Any, errores: List[str]) -> None:
         return
     if contar_palabras(que_dispone) > 120:
         errores.append(f"'que_dispone' excede 120 palabras ({contar_palabras(que_dispone)}).")
-    juicios = _detectar_juicios_prohibidos(que_dispone)
+    juicios = _detectar_juicios_prohibidos(que_dispone, corpus_norm)
     if juicios:
         errores.append(f"'que_dispone' contiene juicios prohibidos: {', '.join(juicios)}.")
 
@@ -163,7 +181,7 @@ def _validar_repercusiones(repercusiones: Any, corpus_norm: str, errores: List[s
         efecto_norm = normalizar_texto(efecto)
         if not MARCADORES_CONDICIONAL.search(efecto_norm):
             errores.append(f"Repercusión #{idx} no está redactada en modo condicional.")
-        juicios = _detectar_juicios_prohibidos(efecto)
+        juicios = _detectar_juicios_prohibidos(efecto, corpus_norm)
         if juicios:
             errores.append(f"Repercusión #{idx} incluye juicios prohibidos: {', '.join(juicios)}.")
         if contar_palabras(cita) == 0 or contar_palabras(cita) > 25:
@@ -221,7 +239,7 @@ def _validar_normas_citadas(normas_citadas: Any, corpus_norm: str, errores: List
             errores.append(f"Norma citada #{idx}: número '{numero}' no hallado en texto fuente.")
 
 
-def _validar_preguntas(preguntas: Any, errores: List[str]) -> None:
+def _validar_preguntas(preguntas: Any, corpus_norm: str, errores: List[str]) -> None:
     if not isinstance(preguntas, list) or len(preguntas) > 3:
         errores.append("'preguntas_a_verificar' debe ser una lista de 0 a 3 elementos.")
         return
@@ -229,7 +247,7 @@ def _validar_preguntas(preguntas: Any, errores: List[str]) -> None:
         if not isinstance(preg, str) or not preg.strip():
             errores.append(f"Pregunta #{idx} vacía o no textual.")
             continue
-        juicios = _detectar_juicios_prohibidos(preg)
+        juicios = _detectar_juicios_prohibidos(preg, corpus_norm)
         if juicios:
             errores.append(f"Pregunta #{idx} contiene juicios prohibidos: {', '.join(juicios)}.")
 
@@ -260,11 +278,11 @@ def verificar_salida_ia_contra_texto(
     corpus_norm = _normalizar_para_busqueda(f"{sumilla}\n{texto_origen}")
     ids_catalogo = {p["id"] for p in catalogo_politicas if p.get("id")}
 
-    _validar_que_dispone(salida_ia.get("que_dispone"), errores)
+    _validar_que_dispone(salida_ia.get("que_dispone"), corpus_norm, errores)
     _validar_repercusiones(salida_ia.get("repercusiones_esperadas"), corpus_norm, errores)
     _validar_politicas(salida_ia.get("politica_nacional"), ids_catalogo, corpus_norm, errores)
     _validar_normas_citadas(salida_ia.get("normas_citadas"), corpus_norm, errores)
-    _validar_preguntas(salida_ia.get("preguntas_a_verificar"), errores)
+    _validar_preguntas(salida_ia.get("preguntas_a_verificar"), corpus_norm, errores)
 
     return len(errores) == 0, errores
 
