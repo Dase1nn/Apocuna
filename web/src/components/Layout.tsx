@@ -224,8 +224,8 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
     badge: "Clave",
     subItems: [
       { to: "/fen?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
-      { to: "/fen?tab=catalogo", label: "Impacto PP 0068", matchTab: "catalogo" },
-      { to: "/fen?tab=radar", label: "Catálogo de Datos FEN", matchTab: "radar" },
+      { to: "/fen?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/fen?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
     ],
   },
   {
@@ -295,8 +295,8 @@ const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
     badge: "Clave",
     subItems: [
       { to: "/fen?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
-      { to: "/fen?tab=catalogo", label: "Impacto PP 0068", matchTab: "catalogo" },
-      { to: "/fen?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+      { to: "/fen?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/fen?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
     ],
   },
   seguridad: {
@@ -307,9 +307,9 @@ const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
     prefixes: ["/observatorio/seguridad"],
     badge: "Clave",
     subItems: [
-      { to: "/observatorio/seguridad?tab=visores", label: "Visores y Comunidad", matchTab: "visores", isDefault: true },
-      { to: "/observatorio/seguridad?tab=herramientas", label: "Herramientas y PP 0030", matchTab: "herramientas" },
-      { to: "/observatorio/seguridad?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+      { to: "/observatorio/seguridad?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/seguridad?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/seguridad?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
     ],
   },
   salud: {
@@ -320,9 +320,9 @@ const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
     prefixes: ["/observatorio/salud"],
     badge: "Clave",
     subItems: [
-      { to: "/observatorio/salud?tab=visores", label: "Visores y Comunidad", matchTab: "visores", isDefault: true },
-      { to: "/observatorio/salud?tab=herramientas", label: "Herramientas y Sanidad", matchTab: "herramientas" },
-      { to: "/observatorio/salud?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+      { to: "/observatorio/salud?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/salud?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/salud?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
     ],
   },
   conflictividad: {
@@ -333,9 +333,9 @@ const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
     prefixes: ["/observatorio/conflictividad"],
     badge: "Clave",
     subItems: [
-      { to: "/observatorio/conflictividad?tab=visores", label: "Zonas Calientes y Visores", matchTab: "visores", isDefault: true },
-      { to: "/observatorio/conflictividad?tab=herramientas", label: "Infraestructura y Macro", matchTab: "herramientas" },
-      { to: "/observatorio/conflictividad?tab=radar", label: "Radar y Top 5 Papers", matchTab: "radar" },
+      { to: "/observatorio/conflictividad?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/conflictividad?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/conflictividad?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
     ],
   },
 };

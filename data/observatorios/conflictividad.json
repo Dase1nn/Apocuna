@@ -6,7 +6,7 @@
   "enfoque_experto": "La conflictividad socioambiental peruana no estalla en el vacío: suele incubarse allí donde se superponen derechos extractivos (concesiones mineras, lotes energéticos), megaproyectos de infraestructura (corredores logísticos, APP, OxI, ANIN), fragilidad fiscal subnacional y shocks de precios de commodities. Este observatorio articula visores catastrales, certificación ambiental, fiscalización, datos globales de protesta, ciencia ciudadana y periodismo de investigación con el marco macroeconómico del MEF y la cartera nacional de infraestructura.",
   "pilar_analitico": {
     "titulo": "Zonas calientes: cruzar Planes de Infraestructura + Marco Macroeconómico para anticipar conflictividad",
-    "resumen": "Propuesta analítica de vanguardia que cruza la localización de megaproyectos (PNISC, cartera APP/OxI, ANIN y cartera minera MINEM) con las proyecciones fiscales y de commodities del Marco Macroeconómico Multianual (MMM) y las transferencias de canon/regalías. Permite detectar brechas entre expectativas de renta, presión territorial y capacidad de ejecución estatal antes de que las tensiones escalen a crisis.",
+    "resumen": "Enfoque analítico actualizado que cruza la localización de megaproyectos (PNISC, cartera APP/OxI, ANIN y cartera minera MINEM) con las proyecciones fiscales y de commodities del Marco Macroeconómico Multianual (MMM) y las transferencias de canon/regalías. Permite detectar brechas entre expectativas de renta, presión territorial y capacidad de ejecución estatal antes de que las tensiones escalen a crisis.",
     "pasos_rastreo": [
       "1. Superposición espacial: cruza concesiones (GEOCATMIN) y proyectos de energía/transporte (GISEM, VERTIX GIS, PNISC) con áreas sensibles, cuencas y comunidades (GeoSenace, RAISG, MapBiomas Perú).",
       "2. Señal macro-fiscal: contrasta los supuestos de precios de cobre/oro y PBI minero del MMM vigente y el Pink Sheet del Banco Mundial con los flujos reales de canon y regalías (Transferencias MEF y BCRPData).",
@@ -388,7 +388,7 @@
       "url": "https://www.maapprogram.org/",
       "btn": "Abrir MAAP ↗",
       "guia_leyenda": {
-        "que_es": "Proyecto de monitoreo satelital de vanguardia nacido en la Amazonía peruana que publica reportes visuales basados en evidencia sobre los motores reales de pérdida de bosque y economías ilegales.",
+        "que_es": "Proyecto de monitoreo satelital actualizado nacido en la Amazonía peruana que publica reportes visuales basados en evidencia sobre los motores reales de pérdida de bosque y economías ilegales.",
         "leyenda_secciones": [
           { "elemento": "Reportes numerados MAAP", "descripcion": "Análisis breves con comparaciones antes/después en alta resolución (Planet, Sentinel, radar) y cuantificación de hectáreas afectadas." },
           { "elemento": "Focos de minería ilegal", "descripcion": "Series temporales sobre Madre de Dios (La Pampa, Pariamanu), ríos de Loreto (Nanay, Pintuyacu), Amazonas y Ucayali." },

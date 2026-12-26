@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ExternalLink, FileText, LayoutGrid, List, RotateCcw } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, LayoutGrid, List, RotateCcw } from "lucide-react";
 import type { ApocunaBundle, FenImpactCard } from "../types/apocuna";
 import { resolveFichaForItem } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
-import { formatEntityName, formatHumanDate } from "../lib/formatters";
+import { cleanNewsSummary, formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
 import { BookmarkButton } from "../components/BookmarkButton";
 import { ObservatorioTopPapersSection } from "./ObservatorioPage";
@@ -121,7 +121,9 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
 
-  const tab = (searchParams.get("tab") as "visores" | "radar" | "catalogo") || "visores";
+  const tabRaw = searchParams.get("tab");
+  const tab: "visores" | "radar" | "catalogo" =
+    tabRaw === "radar" || tabRaw === "catalogo" ? tabRaw : "visores";
   const q = searchParams.get("q") || "";
   const rawCats = searchParams.get("cats") || "";
   const selectedCats = useMemo(() => rawCats.split("|").filter(Boolean), [rawCats]);
@@ -180,9 +182,15 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
   return (
     <div>
       <header className="page-header">
+        <div className="obs-breadcrumb">
+          <Link to="/observatorios" className="btn-quiet obs-back-link">
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Observatorios</span>
+          </Link>
+        </div>
         <h1 className="page-title">Monitoreo El Niño</h1>
         <p className="page-lead">
-          Visores oficiales en vivo y seguimiento presupuestal PP 0068.
+          Visores oficiales en vivo, alertas ENFEN/SENAMHI y seguimiento presupuestal PP 0068.
         </p>
       </header>
 
@@ -224,7 +232,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
       </div>
 
       {tab === "visores" && (
-        <>
+        <div className="obs-tab-stack">
           <div className="grid-2">
             {HERO_VISORS.map((v, idx) => (
               <article key={v.titulo} className="apoc-card apoc-card--interactive accent-blue">
@@ -290,7 +298,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
             ))}
           </div>
 
-          <article className="panel panel-framed accent-gold" style={{ marginTop: "1.25rem" }}>
+          <article className="panel panel-framed accent-gold">
             <div className="panel-body grid-2" style={{ alignItems: "center" }}>
               <div className="preview-frame">
                 <img
@@ -345,7 +353,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
               </div>
             </div>
           </article>
-        </>
+        </div>
       )}
 
       {tab === "radar" && (
@@ -427,7 +435,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                 </p>
               </div>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+              <div className="obs-radar-list">
                 {radarItems.oficiales.map((n) => (
                   <article key={n.id} className="apoc-card apoc-card--interactive">
                     <div className="card-meta-row">
@@ -446,6 +454,15 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                       <Link to={`/norma/${n.id}`} className="btn-secondary">
                         Analizar ficha
                       </Link>
+                      <BookmarkButton
+                        compact
+                        item={{
+                          itemId: n.id,
+                          itemType: "norma",
+                          title: `${n.tipo || "Norma"} ${n.numero_raw || n.numero || ""}`.trim(),
+                          url: `/norma/${n.id}`,
+                        }}
+                      />
                     </div>
                   </article>
                 ))}
@@ -455,7 +472,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
 
           <section>
             <h2 className="section-heading">
-              Prensa Climática y Emergencias ({radarItems.prensa.length})
+              Prensa y Alertas Afines ({radarItems.prensa.length})
             </h2>
             {radarItems.prensa.length === 0 ? (
               <div className="panel panel-body">
@@ -465,29 +482,33 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                 </p>
               </div>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
-                {radarItems.prensa.map((item) => (
-                  <article key={item.id} className="apoc-card apoc-card--interactive">
-                    <div className="card-meta-row">
-                      <span className="badge">{item.fuente || "Prensa"}</span>
-                      {item.fecha_iso && (
-                        <span className="badge badge-mono">{formatHumanDate(item.fecha_iso)}</span>
-                      )}
-                    </div>
-                    <h3 className="card-title">{item.titulo}</h3>
-                    <div className="card-actions">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-quiet"
-                      >
-                        Leer reporte
-                        <ExternalLink size={14} aria-hidden="true" />
-                      </a>
-                    </div>
-                  </article>
-                ))}
+              <div className="obs-radar-list">
+                {radarItems.prensa.map((item) => {
+                  const summary = cleanNewsSummary(item.titulo, item.resumen);
+                  return (
+                    <article key={item.id} className="apoc-card apoc-card--interactive">
+                      <div className="card-meta-row">
+                        <span className="badge">{item.fuente || "Prensa"}</span>
+                        {item.fecha_iso && (
+                          <span className="badge badge-mono">{formatHumanDate(item.fecha_iso)}</span>
+                        )}
+                      </div>
+                      <h3 className="card-title">{item.titulo}</h3>
+                      {summary && <p className="card-desc">{summary}</p>}
+                      <div className="card-actions">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-quiet"
+                        >
+                          Leer reporte
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             )}
           </section>
@@ -496,12 +517,12 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
       )}
 
       {tab === "catalogo" && (
-        <>
+        <div className="obs-tab-stack">
           <section aria-labelledby="pp0068-heading">
             <h2 id="pp0068-heading" className="section-heading">
               Presupuesto PP 0068 e Impacto Sectorial
             </h2>
-            <div className="grid-2" style={{ marginBottom: "2rem" }}>
+            <div className="grid-2">
               {impactCards.map((c) => {
                 const ficha = resolveFichaForItem(fichas, c.id, c.url);
                 return (
@@ -528,7 +549,7 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                         rel="noopener noreferrer"
                         className="btn-secondary"
                       >
-                        {c.btn_label || "Abrir plataforma"}
+                        {(c.btn_label || "Abrir plataforma").replace(/\s*↗\s*$/, "")}
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>
                       <BookmarkButton
@@ -697,32 +718,42 @@ export const FenPage: React.FC<Props> = ({ bundle }) => {
                       <th scope="col">Categoría</th>
                       <th scope="col">Frecuencia</th>
                       <th scope="col">Utilidad</th>
-                      <th scope="col">Enlace</th>
+                      <th scope="col">Acciones</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredTools.map((tool) => (
-                      <tr key={tool.id}>
-                        <td>
-                          <strong>{tool.nombre}</strong>
-                        </td>
-                        <td>{tool.institucion}</td>
-                        <td>{tool.categoria}</td>
-                        <td>{tool.frecuencia}</td>
-                        <td>{tool.utilidad}</td>
-                        <td>
-                          <a href={tool.url} target="_blank" rel="noopener noreferrer">
-                            Abrir
-                          </a>
-                        </td>
-                      </tr>
-                    ))}
+                    {filteredTools.map((tool) => {
+                      const ficha = resolveFichaForItem(fichas, tool.id, tool.url);
+                      return (
+                        <tr key={tool.id}>
+                          <td>
+                            <strong>{tool.nombre}</strong>
+                          </td>
+                          <td>{tool.institucion}</td>
+                          <td>{tool.categoria}</td>
+                          <td>{tool.frecuencia}</td>
+                          <td>{tool.utilidad}</td>
+                          <td>
+                            <div className="obs-table-actions">
+                              {ficha && (
+                                <Link to={`/ficha/${ficha.id}?origen=fen`} className="btn-quiet">
+                                  Ficha
+                                </Link>
+                              )}
+                              <a href={tool.url} target="_blank" rel="noopener noreferrer">
+                                Abrir
+                              </a>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
             )}
           </section>
-        </>
+        </div>
       )}
     </div>
   );

@@ -521,18 +521,18 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                           <span>Visores ({item.obs?.visores_principales?.length || 0})</span>
                         </Link>
                         <Link
-                          to={`/observatorio/${item.slug}?tab=herramientas`}
-                          className="obs-shortcut-chip"
-                        >
-                          <Wrench size={13} aria-hidden="true" />
-                          <span>Herramientas ({item.toolsCount})</span>
-                        </Link>
-                        <Link
                           to={`/observatorio/${item.slug}?tab=radar`}
                           className="obs-shortcut-chip"
                         >
                           <BookOpen size={13} aria-hidden="true" />
-                          <span>Radar y Top 5 Papers</span>
+                          <span>Radar y Papers</span>
+                        </Link>
+                        <Link
+                          to={`/observatorio/${item.slug}?tab=catalogo`}
+                          className="obs-shortcut-chip"
+                        >
+                          <Wrench size={13} aria-hidden="true" />
+                          <span>Presupuesto y Catálogo ({item.toolsCount})</span>
                         </Link>
                       </div>
 

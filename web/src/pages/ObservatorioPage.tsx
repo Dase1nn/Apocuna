@@ -12,12 +12,9 @@ import {
   Landmark,
   LayoutGrid,
   List,
-  Newspaper,
   RotateCcw,
-  Scale,
   Sparkles,
   Users,
-  Wrench,
 } from "lucide-react";
 import type {
   ApocunaBundle,
@@ -42,7 +39,7 @@ interface Props {
   bundle: ApocunaBundle;
 }
 
-type ObsTab = "visores" | "herramientas" | "radar";
+type ObsTab = "visores" | "radar" | "catalogo";
 type AmbitoFilter = "todos" | "peru" | "global" | "comunidad";
 
 function classifyAmbito(raw?: string): "peru" | "global" | "comunidad" {
@@ -50,7 +47,12 @@ function classifyAmbito(raw?: string): "peru" | "global" | "comunidad" {
   if (norm.includes("comunid") || norm.includes("ciudadan") || norm.includes("sociedad")) {
     return "comunidad";
   }
-  if (norm.includes("global") || norm.includes("region") || norm.includes("internac") || norm.includes("latam")) {
+  if (
+    norm.includes("global") ||
+    norm.includes("region") ||
+    norm.includes("internac") ||
+    norm.includes("latam")
+  ) {
     return "global";
   }
   return "peru";
@@ -161,7 +163,10 @@ export const ObservatorioTopPapersSection: React.FC<{
       ) : (
         <div className="obs-papers-list">
           {papers.slice(0, 5).map((paper, idx) => (
-            <article key={paper.id || `${observatorioSlug}-p-${idx}`} className="apoc-card apoc-card--interactive obs-paper-card">
+            <article
+              key={paper.id || `${observatorioSlug}-p-${idx}`}
+              className="apoc-card apoc-card--interactive obs-paper-card"
+            >
               <div className="obs-paper-rank-col" aria-hidden="true">
                 <span className="obs-paper-rank">#{idx + 1}</span>
                 {typeof paper.cited_by_count === "number" && (
@@ -177,9 +182,7 @@ export const ObservatorioTopPapersSection: React.FC<{
                   {paper.anio && <span className="badge badge-mono">{paper.anio}</span>}
                   {paper.revista && <span className="badge badge-blue">{paper.revista}</span>}
                   {paper.tema_disciplina && <span className="badge">{paper.tema_disciplina}</span>}
-                  {paper.open_access && (
-                    <span className="badge badge-green">Open Access</span>
-                  )}
+                  {paper.open_access && <span className="badge badge-green">Open Access</span>}
                   {typeof paper.cited_by_count === "number" && (
                     <span className="badge badge-gold obs-paper-cites-mobile">
                       {paper.cited_by_count.toLocaleString("es-PE")} citas
@@ -232,9 +235,14 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
     [bundle.catalog?.observatorios, slug]
   );
 
+  // Retrocompatibilidad: ?tab=herramientas mapea a ?tab=catalogo (contrato unificado FEN)
   const tabRaw = searchParams.get("tab");
   const tab: ObsTab =
-    tabRaw === "herramientas" || tabRaw === "radar" ? tabRaw : "visores";
+    tabRaw === "radar"
+      ? "radar"
+      : tabRaw === "catalogo" || tabRaw === "herramientas"
+        ? "catalogo"
+        : "visores";
   const q = searchParams.get("q") || "";
   const ambitoParam = (searchParams.get("ambito") as AmbitoFilter) || "todos";
   const rawCats = searchParams.get("cats") || "";
@@ -399,62 +407,19 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
 
   return (
     <div className="obs-page">
+      {/* Header homogéneo al patrón limpio de Monitoreo El Niño */}
       <header className="page-header">
         <div className="obs-breadcrumb">
           <Link to="/observatorios" className="btn-quiet obs-back-link">
             <ArrowLeft size={14} aria-hidden="true" />
             <span>Observatorios</span>
           </Link>
-          <span className="badge badge-blue">{observatorio.nombre_corto}</span>
         </div>
-
         <h1 className="page-title">{observatorio.nombre}</h1>
         <p className="page-lead">{observatorio.subtitulo}</p>
-
-        <div className="metric-strip" aria-label="Resumen del observatorio">
-          <button
-            type="button"
-            className="metric-inline-link obs-metric-btn"
-            onClick={() => updateParam("tab", "visores")}
-          >
-            <strong>{allVisores.length}</strong>
-            <span>visores principales</span>
-          </button>
-          <button
-            type="button"
-            className="metric-inline-link obs-metric-btn"
-            onClick={() => updateParam("tab", "visores")}
-          >
-            <strong>{proyectosComunidad.length}</strong>
-            <span>proyectos comunidad Perú</span>
-          </button>
-          <button
-            type="button"
-            className="metric-inline-link obs-metric-btn"
-            onClick={() => updateParam("tab", "herramientas")}
-          >
-            <strong>{allTools.length}</strong>
-            <span>herramientas</span>
-          </button>
-          <button
-            type="button"
-            className="metric-inline-link obs-metric-btn"
-            onClick={() => updateParam("tab", "radar")}
-          >
-            <strong>{radarData.oficiales.length + radarData.prensa.length}</strong>
-            <span>en radar legal/prensa</span>
-          </button>
-          <button
-            type="button"
-            className="metric-inline-link obs-metric-btn"
-            onClick={() => updateParam("tab", "radar")}
-          >
-            <strong>{topPapers.length}</strong>
-            <span>Top papers</span>
-          </button>
-        </div>
       </header>
 
+      {/* Orden y etiquetas unificados con FenPage.tsx */}
       <div className="tabs-toolbar">
         <div className="tabs-bar" role="tablist" aria-label={`Secciones de ${observatorio.nombre}`}>
           <button
@@ -464,18 +429,8 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
             className={`tab-btn ${tab === "visores" ? "active" : ""}`}
             onClick={() => updateParam("tab", "visores")}
           >
-            <span>Visores y Comunidad</span>
+            <span>Visores en Vivo</span>
             <span className="tab-count">{allVisores.length + proyectosComunidad.length}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "herramientas"}
-            className={`tab-btn ${tab === "herramientas" ? "active" : ""}`}
-            onClick={() => updateParam("tab", "herramientas")}
-          >
-            <span>Caja de Herramientas y Gestión</span>
-            <span className="tab-count">{allTools.length + documentosGestion.length}</span>
           </button>
           <button
             type="button"
@@ -484,107 +439,38 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
             className={`tab-btn ${tab === "radar" ? "active" : ""}`}
             onClick={() => updateParam("tab", "radar")}
           >
-            <span>Radar Legal y Top 5 Papers</span>
+            <span>Radar Legal y Papers</span>
             <span className="tab-count">
               {radarData.oficiales.length + radarData.prensa.length + topPapers.length}
             </span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "catalogo"}
+            className={`tab-btn ${tab === "catalogo" ? "active" : ""}`}
+            onClick={() => updateParam("tab", "catalogo")}
+          >
+            <span>Presupuesto y Catálogo</span>
+            <span className="tab-count">{allTools.length}</span>
           </button>
         </div>
       </div>
 
       {/* ============================================================
-          TAB 1: VISORES Y COMUNIDAD
+          TAB 1: VISORES EN VIVO (mismo ritmo visual que FEN)
+          1. Grid-2 de visores principales above-the-fold
+          2. Franja destacada (Pilar analítico + Ensayo, análogo a SIGRID)
+          3. Proyectos de la Comunidad Peruana
          ============================================================ */}
       {tab === "visores" && (
         <div className="obs-tab-stack">
-          {(observatorio.enfoque_experto || pilar) && (
-            <section className="panel panel-framed obs-pilar-panel accent-gold" aria-labelledby="obs-pilar-heading">
-              <div className="kene-strip" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="panel-body obs-pilar-grid">
-                <div className="obs-pilar-main">
-                  <div className="badge-group" style={{ marginBottom: "0.45rem" }}>
-                    <span className="badge badge-gold">
-                      <Sparkles size={12} aria-hidden="true" />
-                      Enfoque de vanguardia
-                    </span>
-                    <span className="badge badge-blue">Pilar analítico</span>
-                  </div>
-                  <h2 id="obs-pilar-heading" className="card-title card-title-editorial">
-                    {pilar?.titulo || `Marco analítico: ${observatorio.nombre_corto}`}
-                  </h2>
-                  {observatorio.enfoque_experto && (
-                    <p className="obs-pilar-lead">{observatorio.enfoque_experto}</p>
-                  )}
-                  {pilar?.resumen && pilar.resumen !== observatorio.enfoque_experto && (
-                    <p className="card-desc">{pilar.resumen}</p>
-                  )}
-
-                  {pilar?.pasos_rastreo && pilar.pasos_rastreo.length > 0 && (
-                    <div className="obs-rastreo-box">
-                      <h3 className="obs-rastreo-title">Hoja de ruta analítica</h3>
-                      <ol className="obs-rastreo-steps">
-                        {pilar.pasos_rastreo.map((paso, idx) => (
-                          <li key={idx}>
-                            <span className="obs-rastreo-num">0{idx + 1}</span>
-                            <span>{paso.replace(/^\d+[.)]\s*/, "")}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  )}
-                </div>
-
-                {ensayo && (
-                  <aside className="obs-ensayo-card" aria-label="Ensayo destacado del observatorio">
-                    <div className="badge-group" style={{ marginBottom: "0.4rem" }}>
-                      {linkedNota ? (
-                        <span className="badge badge-green">Ensayo publicado</span>
-                      ) : (
-                        <span className="badge badge-gold">
-                          Ensayo en preparación · Listo para enlazar
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="obs-ensayo-title">{ensayo.titulo}</h3>
-                    <p className="obs-ensayo-desc">{ensayo.resumen}</p>
-                    <div className="card-actions" style={{ marginTop: "auto" }}>
-                      {linkedNota ? (
-                        <Link to={`/nota/${linkedNota.id}`} className="btn-primary">
-                          <BookOpen size={14} aria-hidden="true" />
-                          Leer ensayo completo
-                          <ArrowRight size={14} aria-hidden="true" />
-                        </Link>
-                      ) : (
-                        <Link to="/biblioteca?tab=notas" className="btn-secondary">
-                          <BookOpen size={14} aria-hidden="true" />
-                          Ver notas y ensayos de Apocuna
-                        </Link>
-                      )}
-                    </div>
-                  </aside>
-                )}
-              </div>
-            </section>
-          )}
-
           <section aria-labelledby="obs-visores-heading">
-            <div className="section-head-bar">
-              <div>
+            {hasBothVisorAmbitos && (
+              <div className="section-head-bar">
                 <h2 id="obs-visores-heading" className="section-heading">
-                  Visores Principales (Perú · Global) ({filteredVisores.length})
+                  Visores Principales ({filteredVisores.length})
                 </h2>
-                <p className="section-sub" style={{ marginBottom: 0 }}>
-                  Plataformas oficiales e internacionales verificadas. Abre{" "}
-                  <strong>Ficha y leyenda</strong> para inspeccionar variables, capas y llaves de
-                  cruce.
-                </p>
-              </div>
-              {hasBothVisorAmbitos && (
                 <div className="filter-chips-row" role="group" aria-label="Filtrar visores por ámbito">
                   {(
                     [
@@ -604,8 +490,8 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                     </button>
                   ))}
                 </div>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="grid-2">
               {filteredVisores.map((v, idx) => (
@@ -622,7 +508,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                     eager={idx < 2}
                   />
 
-                  <h3 className="card-title">{v.titulo}</h3>
+                  <h2 className="card-title">{v.titulo}</h2>
                   <p className="card-desc">{v.descripcion}</p>
 
                   {v.metricas && v.metricas.length > 0 && (
@@ -640,14 +526,14 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                       href={v.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary"
+                      className="btn-secondary"
                     >
-                      {v.btn || "Abrir visor"}
+                      {(v.btn || "Abrir visor").replace(/\s*↗\s*$/, "")}
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>
                     <button
                       type="button"
-                      className="btn-secondary"
+                      className="btn-quiet"
                       onClick={() => setModalItem(visorToModalItem(v))}
                     >
                       <Info size={14} aria-hidden="true" />
@@ -680,25 +566,91 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
             </div>
           </section>
 
-          {proyectosComunidad.length > 0 && (
-            <section aria-labelledby="obs-comunidad-heading" className="obs-comunidad-section">
-              <div className="section-head-bar">
-                <div>
+          {(observatorio.enfoque_experto || pilar) && (
+            <article className="panel panel-framed accent-gold" aria-labelledby="obs-pilar-heading">
+              <div className="panel-body obs-pilar-grid">
+                <div className="obs-pilar-main">
                   <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
                     <span className="badge badge-gold">
-                      <Users size={12} aria-hidden="true" />
-                      Iniciativas abiertas · Sociedad Civil y Periodismo de Datos
+                      <Sparkles size={12} aria-hidden="true" />
+                      Enfoque analítico
                     </span>
+                    <span className="badge badge-blue">{observatorio.nombre_corto}</span>
                   </div>
+                  <h2 id="obs-pilar-heading" className="card-title card-title-editorial">
+                    {pilar?.titulo || `Marco analítico: ${observatorio.nombre_corto}`}
+                  </h2>
+                  {observatorio.enfoque_experto && (
+                    <p className="obs-pilar-lead">{observatorio.enfoque_experto}</p>
+                  )}
+                  {pilar?.resumen && pilar.resumen !== observatorio.enfoque_experto && (
+                    <p className="card-desc">{pilar.resumen}</p>
+                  )}
+
+                  {pilar?.pasos_rastreo && pilar.pasos_rastreo.length > 0 && (
+                    <div className="obs-rastreo-box">
+                      <h3 className="obs-rastreo-title">Hoja de ruta analítica</h3>
+                      <ol className="obs-rastreo-steps">
+                        {pilar.pasos_rastreo.map((paso, idx) => (
+                          <li key={idx}>
+                            <span className="obs-rastreo-num">0{idx + 1}</span>
+                            <span>{paso.replace(/^\d+[.)]\s*/, "")}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                </div>
+
+                {ensayo && (
+                  <aside className="obs-ensayo-card" aria-label="Ensayo destacado del observatorio">
+                    <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
+                      {linkedNota ? (
+                        <span className="badge badge-green">Ensayo publicado</span>
+                      ) : (
+                        <span className="badge badge-gold">
+                          Ensayo en preparación · Listo para enlazar
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="obs-ensayo-title">{ensayo.titulo}</h3>
+                    <p className="obs-ensayo-desc">{ensayo.resumen}</p>
+                    <div className="card-actions" style={{ marginTop: "auto" }}>
+                      {linkedNota ? (
+                        <Link to={`/nota/${linkedNota.id}`} className="btn-primary">
+                          <BookOpen size={14} aria-hidden="true" />
+                          Leer ensayo completo
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                      ) : (
+                        <Link to="/biblioteca?tab=notas" className="btn-secondary">
+                          <BookOpen size={14} aria-hidden="true" />
+                          Ver notas y ensayos
+                        </Link>
+                      )}
+                    </div>
+                  </aside>
+                )}
+              </div>
+            </article>
+          )}
+
+          {proyectosComunidad.length > 0 && (
+            <section aria-labelledby="obs-comunidad-heading">
+              <div className="section-head-bar">
+                <div>
                   <h2 id="obs-comunidad-heading" className="section-heading">
                     Proyectos de la Comunidad Peruana ({proyectosComunidad.length})
                   </h2>
                   <p className="section-sub" style={{ marginBottom: 0 }}>
-                    Mapas ciudadanos, bases de datos abiertas y especiales de periodismo de
-                    investigación creados en el Perú para auditar lo que los registros oficiales no
-                    siempre visibilizan.
+                    Iniciativas ciudadanas, datos abiertos y periodismo de investigación creados en
+                    el Perú.
                   </p>
                 </div>
+                <span className="badge badge-gold">
+                  <Users size={12} aria-hidden="true" />
+                  Sociedad Civil y Periodismo
+                </span>
               </div>
 
               <div className="grid-2">
@@ -708,7 +660,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                   return (
                     <article
                       key={proj.id}
-                      className="apoc-card apoc-card--interactive accent-gold obs-community-card"
+                      className="apoc-card apoc-card--interactive accent-gold"
                     >
                       <div className="card-meta-row">
                         <span className="badge badge-gold">Comunidad Perú</span>
@@ -739,14 +691,14 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                           href={proj.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-primary"
+                          className="btn-secondary"
                         >
-                          {proj.btn || "Abrir proyecto"}
+                          {(proj.btn || "Abrir proyecto").replace(/\s*↗\s*$/, "")}
                           <ExternalLink size={14} aria-hidden="true" />
                         </a>
                         <button
                           type="button"
-                          className="btn-secondary"
+                          className="btn-quiet"
                           onClick={() => setModalItem(comunidadToModalItem(proj))}
                         >
                           <Info size={14} aria-hidden="true" />
@@ -784,23 +736,213 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
       )}
 
       {/* ============================================================
-          TAB 2: CAJA DE HERRAMIENTAS Y GESTIÓN
+          TAB 2: RADAR LEGAL Y PAPERS (idéntico a FenPage.tsx)
          ============================================================ */}
-      {tab === "herramientas" && (
+      {tab === "radar" && (
         <div className="obs-tab-stack">
+          <ObservatorioTopPapersSection
+            papers={topPapers}
+            observatorioNombre={observatorio.nombre_corto}
+            observatorioSlug={observatorio.slug}
+            actualizadoUtc={
+              topPapersPayload?.generated_at_utc || topPapersPayload?.actualizado_utc
+            }
+            criterio={
+              topPapersPayload?.criterio ||
+              (topPapersPayload?.ventana_desde && topPapersPayload?.ventana_hasta
+                ? `Top 5 artículos más citados en Ciencia Política, Políticas Públicas y Gestión Pública (${topPapersPayload.ventana_desde} a ${topPapersPayload.ventana_hasta} · ${topPapersPayload.fuente || "OpenAlex / Crossref"}).`
+                : undefined)
+            }
+          />
+
+          <div className="grid-2">
+            <section aria-labelledby="obs-radar-normas-heading">
+              <div className="section-head-bar">
+                <h2 id="obs-radar-normas-heading" className="section-heading">
+                  Normas y Canales Oficiales ({radarData.oficiales.length})
+                </h2>
+                <Link to="/normas" className="btn-quiet">
+                  Ver todas
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+
+              {radarData.oficiales.length === 0 ? (
+                <div className="panel panel-body">
+                  <p className="card-desc" style={{ marginBottom: 0 }}>
+                    No se detectaron normas específicas de este observatorio en el corte actual de
+                    El Peruano. Revisa el módulo completo en{" "}
+                    <Link to="/normas">Rastrea la Norma</Link>.
+                  </p>
+                </div>
+              ) : (
+                <div className="obs-radar-list">
+                  {radarData.oficiales.slice(0, 12).map((n) => (
+                    <article key={n.id} className="apoc-card apoc-card--interactive">
+                      <div className="card-meta-row">
+                        <span className="badge badge-blue">{formatEntityName(n.entidad)}</span>
+                        {n.eje && <span className="badge">{n.eje}</span>}
+                        {n.fecha_publicacion && (
+                          <span className="badge badge-mono">
+                            {formatHumanDate(n.fecha_publicacion)}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="card-title">
+                        {n.tipo} {n.numero_raw || n.numero}
+                      </h3>
+                      <p className="card-desc">{n.sumilla}</p>
+                      <div className="card-actions">
+                        <Link to={`/norma/${n.id}`} className="btn-secondary">
+                          Analizar ficha
+                        </Link>
+                        <BookmarkButton
+                          compact
+                          item={{
+                            itemId: n.id,
+                            itemType: "norma",
+                            title: `${n.tipo || "Norma"} ${n.numero_raw || n.numero || ""}`.trim(),
+                            url: `/norma/${n.id}`,
+                          }}
+                        />
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <section aria-labelledby="obs-radar-prensa-heading">
+              <div className="section-head-bar">
+                <h2 id="obs-radar-prensa-heading" className="section-heading">
+                  Prensa y Alertas Afines ({radarData.prensa.length})
+                </h2>
+              </div>
+
+              {radarData.prensa.length === 0 ? (
+                <div className="panel panel-body">
+                  <p className="card-desc" style={{ marginBottom: 0 }}>
+                    Sin notas o alertas de coyuntura coincidentes en el corte actual. Explora los
+                    visores en vivo para seguimiento diario.
+                  </p>
+                </div>
+              ) : (
+                <div className="obs-radar-list">
+                  {radarData.prensa.slice(0, 12).map((item) => {
+                    const summary = cleanNewsSummary(item.titulo, item.resumen);
+                    return (
+                      <article key={item.id} className="apoc-card apoc-card--interactive">
+                        <div className="card-meta-row">
+                          <span className="badge">{item.fuente || item.entidad || "Prensa"}</span>
+                          {item.fecha_iso && (
+                            <span className="badge badge-mono">
+                              {formatHumanDate(item.fecha_iso)}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="card-title">{item.titulo}</h3>
+                        {summary && <p className="card-desc">{summary}</p>}
+                        <div className="card-actions">
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-quiet"
+                          >
+                            Leer reporte
+                            <ExternalLink size={14} aria-hidden="true" />
+                          </a>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================
+          TAB 3: PRESUPUESTO Y CATÁLOGO (orden idéntico a FenPage.tsx)
+          1. Presupuesto e Impacto Sectorial (grid-2 accent-gold)
+          2. Catálogo de Herramientas (filtros + cards limpias / tabla)
+          3. Documentos de Gestión y Referencias cruzadas
+         ============================================================ */}
+      {tab === "catalogo" && (
+        <div className="obs-tab-stack">
+          {impactCards.length > 0 && (
+            <section aria-labelledby="obs-impact-heading">
+              <h2 id="obs-impact-heading" className="section-heading">
+                Presupuesto e Impacto Sectorial
+              </h2>
+              <div className="grid-2">
+                {impactCards.map((c) => {
+                  const ficha = c.ficha_ref_id
+                    ? fichas.find((f) => f.id === c.ficha_ref_id)
+                    : resolveFichaForItem(fichas, c.id, c.url);
+                  return (
+                    <article
+                      key={c.id}
+                      className="apoc-card apoc-card--interactive accent-gold"
+                    >
+                      <div className="card-meta-row">
+                        <span className="badge badge-gold">{c.eje}</span>
+                        <span className="badge">{c.institucion}</span>
+                      </div>
+                      <h3 className="card-title">{c.titulo}</h3>
+                      <p className="card-desc">{c.descripcion}</p>
+                      {c.indicadores && c.indicadores.length > 0 && (
+                        <div className="badge-group">
+                          {c.indicadores.map((ind) => (
+                            <span key={ind} className="badge">
+                              {ind}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <div className="card-actions">
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary"
+                        >
+                          {(c.btn_label || "Abrir plataforma").replace(/\s*↗\s*$/, "")}
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                        <BookmarkButton
+                          compact
+                          item={{
+                            itemId: `obs_${observatorio.slug}_impact_${c.id}`,
+                            itemType: "fuente",
+                            title: c.titulo,
+                            url: c.url,
+                          }}
+                        />
+                        {ficha && (
+                          <Link
+                            to={`/ficha/${ficha.id}?origen=${observatorio.slug}`}
+                            className="btn-quiet"
+                          >
+                            <FileText size={14} aria-hidden="true" />
+                            Ficha técnica
+                          </Link>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
           <section aria-labelledby="obs-tools-heading">
             <div className="section-head-bar">
-              <div>
-                <h2 id="obs-tools-heading" className="section-heading">
-                  <Wrench size={18} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: "0.4rem" }} />
-                  Caja de Herramientas ({filteredTools.length})
-                </h2>
-                <p className="section-sub" style={{ marginBottom: 0 }}>
-                  Portales, APIs, registros y repositorios curados sin duplicar el catálogo general
-                  de Políticas y Datos.
-                </p>
-              </div>
-              <div className="view-switcher" role="group" aria-label="Formato de caja de herramientas">
+              <h2 id="obs-tools-heading" className="section-heading">
+                Catálogo de Herramientas ({filteredTools.length})
+              </h2>
+              <div className="view-switcher" role="group" aria-label="Formato del catálogo">
                 <button
                   type="button"
                   className={`view-switch-btn ${viewMode === "cards" ? "active" : ""}`}
@@ -826,7 +968,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
               <div className="filter-controls-row">
                 <div className="field-group">
                   <label htmlFor="obs-tool-search" className="field-label">
-                    Buscar herramienta, entidad o indicador
+                    Buscar herramienta o institución
                   </label>
                   <input
                     id="obs-tool-search"
@@ -842,9 +984,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                     <button
                       type="button"
                       className="btn-secondary"
-                      onClick={() =>
-                        setSearchParams({ tab: "herramientas" }, { replace: true })
-                      }
+                      onClick={() => setSearchParams({ tab: "catalogo" }, { replace: true })}
                     >
                       <RotateCcw size={14} aria-hidden="true" />
                       Limpiar filtros
@@ -868,9 +1008,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                     type="button"
                     className={`filter-chip ${ambitoParam === opt.id ? "selected" : ""}`}
                     aria-pressed={ambitoParam === opt.id}
-                    onClick={() =>
-                      updateParam("ambito", opt.id === "todos" ? "" : opt.id)
-                    }
+                    onClick={() => updateParam("ambito", opt.id === "todos" ? "" : opt.id)}
                   >
                     {opt.label}
                   </button>
@@ -901,7 +1039,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
             {filteredTools.length === 0 ? (
               <EmptyFilterState
                 title="No hay herramientas con esos filtros"
-                onReset={() => setSearchParams({ tab: "herramientas" }, { replace: true })}
+                onReset={() => setSearchParams({ tab: "catalogo" }, { replace: true })}
               />
             ) : viewMode === "cards" ? (
               <div className="grid-cards">
@@ -916,21 +1054,9 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                         <span className="badge">{getAmbitoLabel(tool.ambito)}</span>
                         {tool.frecuencia && <span className="badge">{tool.frecuencia}</span>}
                       </div>
-
-                      {tool.previewBase && (
-                        <div className="obs-tool-thumb">
-                          <ObservatorioPreviewPicture
-                            previewBase={tool.previewBase}
-                            alt={tool.nombre}
-                            sizes="(max-width: 640px) 92vw, 360px"
-                          />
-                        </div>
-                      )}
-
                       <div className="card-inst">{tool.institucion}</div>
                       <h3 className="card-title">{tool.nombre}</h3>
                       <p className="card-desc">{tool.utilidad}</p>
-
                       <div className="card-actions">
                         <button
                           type="button"
@@ -946,7 +1072,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                           rel="noopener noreferrer"
                           className="btn-quiet"
                         >
-                          Abrir
+                          Abrir plataforma
                           <ExternalLink size={14} aria-hidden="true" />
                         </a>
                         {ficha && (
@@ -977,10 +1103,10 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                 <table className="data-table">
                   <thead>
                     <tr>
-                      <th scope="col">Herramienta</th>
+                      <th scope="col">Herramienta / Plataforma</th>
                       <th scope="col">Institución</th>
-                      <th scope="col">Ámbito</th>
                       <th scope="col">Categoría</th>
+                      <th scope="col">Frecuencia</th>
                       <th scope="col">Utilidad</th>
                       <th scope="col">Acciones</th>
                     </tr>
@@ -992,8 +1118,8 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                           <strong>{tool.nombre}</strong>
                         </td>
                         <td>{tool.institucion}</td>
-                        <td>{getAmbitoLabel(tool.ambito)}</td>
                         <td>{tool.categoria}</td>
+                        <td>{tool.frecuencia || getAmbitoLabel(tool.ambito)}</td>
                         <td>{tool.utilidad}</td>
                         <td>
                           <div className="obs-table-actions">
@@ -1017,113 +1143,49 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
             )}
           </section>
 
-          {(impactCards.length > 0 || documentosGestion.length > 0) && (
+          {documentosGestion.length > 0 && (
             <section aria-labelledby="obs-gestion-heading">
               <h2 id="obs-gestion-heading" className="section-heading">
-                Documentos de Gestión y Presupuesto
+                Documentos de Gestión ({documentosGestion.length})
               </h2>
-
-              {impactCards.length > 0 && (
-                <div className="grid-2" style={{ marginBottom: "1.25rem" }}>
-                  {impactCards.map((c) => {
-                    const ficha = c.ficha_ref_id
-                      ? fichas.find((f) => f.id === c.ficha_ref_id)
-                      : resolveFichaForItem(fichas, c.id, c.url);
-                    return (
-                      <article
-                        key={c.id}
-                        className="apoc-card apoc-card--interactive accent-gold"
-                      >
-                        <div className="card-meta-row">
-                          <span className="badge badge-gold">{c.eje}</span>
-                          <span className="badge">{c.institucion}</span>
-                        </div>
-                        <h3 className="card-title">{c.titulo}</h3>
-                        <p className="card-desc">{c.descripcion}</p>
-                        {c.indicadores && c.indicadores.length > 0 && (
-                          <div className="badge-group">
-                            {c.indicadores.map((ind) => (
-                              <span key={ind} className="badge">
-                                {ind}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                        <div className="card-actions">
-                          <a
-                            href={c.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-secondary"
-                          >
-                            {c.btn_label || "Abrir plataforma"}
-                            <ExternalLink size={14} aria-hidden="true" />
-                          </a>
-                          {ficha && (
-                            <Link
-                              to={`/ficha/${ficha.id}?origen=${observatorio.slug}`}
-                              className="btn-quiet"
-                            >
-                              <FileText size={14} aria-hidden="true" />
-                              Ficha técnica
-                            </Link>
-                          )}
-                          <BookmarkButton
-                            compact
-                            item={{
-                              itemId: `obs_${observatorio.slug}_impact_${c.id}`,
-                              itemType: "fuente",
-                              title: c.titulo,
-                              url: c.url,
-                            }}
-                          />
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-
-              {documentosGestion.length > 0 && (
-                <div className="grid-cards">
-                  {documentosGestion.map((doc) => (
-                    <article key={doc.id} className="apoc-card apoc-card--interactive">
-                      <div className="card-meta-row">
-                        <span className="badge badge-blue">{doc.tipo || "Documento"}</span>
-                        {doc.anio && <span className="badge badge-mono">{doc.anio}</span>}
-                        {doc.norma_o_codigo && (
-                          <span className="badge badge-mono">{doc.norma_o_codigo}</span>
-                        )}
-                      </div>
-                      <div className="card-inst">{doc.institucion}</div>
-                      <h3 className="card-title">{doc.titulo}</h3>
-                      {(doc.descripcion || doc.resumen) && (
-                        <p className="card-desc">{doc.descripcion || doc.resumen}</p>
+              <div className="grid-cards">
+                {documentosGestion.map((doc) => (
+                  <article key={doc.id} className="apoc-card apoc-card--interactive">
+                    <div className="card-meta-row">
+                      <span className="badge badge-blue">{doc.tipo || "Documento"}</span>
+                      {doc.anio && <span className="badge badge-mono">{doc.anio}</span>}
+                      {doc.norma_o_codigo && (
+                        <span className="badge badge-mono">{doc.norma_o_codigo}</span>
                       )}
-                      <div className="card-actions">
-                        <a
-                          href={doc.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-secondary"
-                        >
-                          Consultar documento
-                          <ExternalLink size={14} aria-hidden="true" />
-                        </a>
-                        <BookmarkButton
-                          compact
-                          item={{
-                            itemId: `obs_${observatorio.slug}_doc_${doc.id}`,
-                            itemType: "fuente",
-                            title: doc.titulo,
-                            url: doc.url,
-                          }}
-                        />
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
+                    </div>
+                    <div className="card-inst">{doc.institucion}</div>
+                    <h3 className="card-title">{doc.titulo}</h3>
+                    {(doc.descripcion || doc.resumen) && (
+                      <p className="card-desc">{doc.descripcion || doc.resumen}</p>
+                    )}
+                    <div className="card-actions">
+                      <a
+                        href={doc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                      >
+                        Consultar documento
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                      <BookmarkButton
+                        compact
+                        item={{
+                          itemId: `obs_${observatorio.slug}_doc_${doc.id}`,
+                          itemType: "fuente",
+                          title: doc.titulo,
+                          url: doc.url,
+                        }}
+                      />
+                    </div>
+                  </article>
+                ))}
+              </div>
             </section>
           )}
 
@@ -1143,7 +1205,7 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                 </h2>
                 <p className="section-sub">
                   Fichas de microdatos, Políticas Nacionales CEPLAN y Sistemas Administrativos LOPE
-                  que se articulan directamente con este observatorio.
+                  articulados con este observatorio.
                 </p>
 
                 <div className="obs-crossrefs-grid">
@@ -1213,136 +1275,6 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
               </div>
             </section>
           )}
-        </div>
-      )}
-
-      {/* ============================================================
-          TAB 3: RADAR LEGAL Y TOP 5 PAPERS
-         ============================================================ */}
-      {tab === "radar" && (
-        <div className="obs-tab-stack">
-          <ObservatorioTopPapersSection
-            papers={topPapers}
-            observatorioNombre={observatorio.nombre_corto}
-            observatorioSlug={observatorio.slug}
-            actualizadoUtc={
-              topPapersPayload?.generated_at_utc || topPapersPayload?.actualizado_utc
-            }
-            criterio={
-              topPapersPayload?.criterio ||
-              (topPapersPayload?.ventana_desde && topPapersPayload?.ventana_hasta
-                ? `Top 5 artículos más citados en Ciencia Política, Políticas Públicas y Gestión Pública (${topPapersPayload.ventana_desde} a ${topPapersPayload.ventana_hasta} · ${topPapersPayload.fuente || "OpenAlex / Crossref"}).`
-                : undefined)
-            }
-          />
-
-          <div className="grid-2">
-            <section aria-labelledby="obs-radar-normas-heading">
-              <div className="section-head-bar">
-                <h2 id="obs-radar-normas-heading" className="section-heading">
-                  <Scale size={17} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: "0.4rem" }} />
-                  Radar Legal · El Peruano ({radarData.oficiales.length})
-                </h2>
-                <Link to="/normas" className="btn-quiet">
-                  Ver todas
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-
-              {radarData.oficiales.length === 0 ? (
-                <div className="panel panel-body">
-                  <p className="card-desc" style={{ marginBottom: 0 }}>
-                    No se detectaron normas específicas de este observatorio en el corte actual de
-                    El Peruano. Revisa el módulo completo en{" "}
-                    <Link to="/normas">Rastrea la Norma</Link>.
-                  </p>
-                </div>
-              ) : (
-                <div className="obs-radar-list">
-                  {radarData.oficiales.slice(0, 12).map((n) => (
-                    <article key={n.id} className="apoc-card apoc-card--interactive">
-                      <div className="card-meta-row">
-                        <span className="badge badge-blue">{formatEntityName(n.entidad)}</span>
-                        {n.eje && <span className="badge">{n.eje}</span>}
-                        {n.fecha_publicacion && (
-                          <span className="badge badge-mono">
-                            {formatHumanDate(n.fecha_publicacion)}
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="card-title">
-                        {n.tipo} {n.numero_raw || n.numero}
-                      </h3>
-                      <p className="card-desc">{n.sumilla}</p>
-                      <div className="card-actions">
-                        <Link to={`/norma/${n.id}`} className="btn-secondary">
-                          Analizar ficha
-                        </Link>
-                        <BookmarkButton
-                          compact
-                          item={{
-                            itemId: n.id,
-                            itemType: "norma",
-                            title: `${n.tipo || "Norma"} ${n.numero_raw || n.numero || ""}`.trim(),
-                            url: `/norma/${n.id}`,
-                          }}
-                        />
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </section>
-
-            <section aria-labelledby="obs-radar-prensa-heading">
-              <div className="section-head-bar">
-                <h2 id="obs-radar-prensa-heading" className="section-heading">
-                  <Newspaper size={17} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: "0.4rem" }} />
-                  Prensa y Alertas Afines ({radarData.prensa.length})
-                </h2>
-              </div>
-
-              {radarData.prensa.length === 0 ? (
-                <div className="panel panel-body">
-                  <p className="card-desc" style={{ marginBottom: 0 }}>
-                    Sin notas o alertas de coyuntura coincidentes en el corte actual. Explora los
-                    visores en vivo para seguimiento diario.
-                  </p>
-                </div>
-              ) : (
-                <div className="obs-radar-list">
-                  {radarData.prensa.slice(0, 12).map((item) => {
-                    const summary = cleanNewsSummary(item.titulo, item.resumen);
-                    return (
-                      <article key={item.id} className="apoc-card apoc-card--interactive">
-                        <div className="card-meta-row">
-                          <span className="badge">{item.fuente || item.entidad || "Prensa"}</span>
-                          {item.fecha_iso && (
-                            <span className="badge badge-mono">
-                              {formatHumanDate(item.fecha_iso)}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="card-title">{item.titulo}</h3>
-                        {summary && <p className="card-desc">{summary}</p>}
-                        <div className="card-actions">
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-quiet"
-                          >
-                            Leer reporte
-                            <ExternalLink size={14} aria-hidden="true" />
-                          </a>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          </div>
         </div>
       )}
 

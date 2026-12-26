@@ -199,7 +199,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
         radarCount,
         papersCount: (topPapersMap[slug] || []).length,
         visoresTabUrl: `/observatorio/${slug}?tab=visores`,
-        herramientasTabUrl: `/observatorio/${slug}?tab=herramientas`,
+        herramientasTabUrl: `/observatorio/${slug}?tab=catalogo`,
         radarTabUrl: `/observatorio/${slug}?tab=radar`,
       };
     };
@@ -234,7 +234,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
           ),
           papersCount: (topPapersMap[extra.slug] || []).length,
           visoresTabUrl: `/observatorio/${extra.slug}?tab=visores`,
-          herramientasTabUrl: `/observatorio/${extra.slug}?tab=herramientas`,
+          herramientasTabUrl: `/observatorio/${extra.slug}?tab=catalogo`,
           radarTabUrl: `/observatorio/${extra.slug}?tab=radar`,
         });
       }
@@ -258,45 +258,12 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
   return (
     <div className="obs-hub-page">
       <header className="page-header">
-        <div className="kene-strip" aria-hidden="true" style={{ marginBottom: "1rem" }}>
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="badge-group" style={{ marginBottom: "0.45rem" }}>
-          <span className="badge badge-blue">Observatorios Especializados · Perú y Global</span>
-          <span className="badge badge-green">Cero duplicidad · Fuentes verificadas</span>
-        </div>
         <h1 className="page-title">Observatorios Temáticos</h1>
         <p className="page-lead">
-          Cuatro salas de vigilancia e investigación aplicada que reúnen visores oficiales,
-          iniciativas abiertas de la comunidad peruana, caja de herramientas, radar normativo y
-          literatura científica más citada.
+          {cards.length} salas especializadas ({totals.visores} visores, {totals.herramientas}{" "}
+          herramientas, {totals.comunidad} proyectos comunitarios y {totals.papers} papers Top 5)
+          con la misma estructura editorial que Monitoreo El Niño.
         </p>
-
-        <div className="metric-strip" aria-label="Totales de los observatorios">
-          <div className="metric-inline-link">
-            <strong>{cards.length}</strong>
-            <span>observatorios activos</span>
-          </div>
-          <div className="metric-inline-link">
-            <strong>{totals.visores}</strong>
-            <span>visores principales</span>
-          </div>
-          <div className="metric-inline-link">
-            <strong>{totals.comunidad}</strong>
-            <span>proyectos comunidad Perú</span>
-          </div>
-          <div className="metric-inline-link">
-            <strong>{totals.herramientas}</strong>
-            <span>herramientas curadas</span>
-          </div>
-          <div className="metric-inline-link">
-            <strong>{totals.papers}</strong>
-            <span>papers Top 5 indexados</span>
-          </div>
-        </div>
       </header>
 
       <section className="obs-hub-grid" aria-label="Catálogo de observatorios">
@@ -308,8 +275,10 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
             <div className="obs-hub-card-top">
               <div className="card-meta-row" style={{ marginBottom: 0 }}>
                 <span className="badge badge-blue">{card.badge}</span>
-                {card.papersCount > 0 && (
-                  <span className="badge badge-gold">Top {card.papersCount} Papers</span>
+                {card.comunidadCount > 0 && (
+                  <span className="badge badge-green">
+                    {card.comunidadCount} comunidad Perú
+                  </span>
                 )}
               </div>
               <span className="obs-hub-icon" aria-hidden="true">
@@ -318,8 +287,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
             </div>
 
             <h2 className="card-title card-title-editorial">{card.nombre}</h2>
-            <p className="card-desc">{card.subtitulo}</p>
-            <p className="obs-hub-enfoque">{card.enfoque}</p>
+            <p className="card-desc obs-hub-sub">{card.subtitulo}</p>
 
             <div className="obs-hub-counters" aria-label={`Métricas de ${card.nombre}`}>
               <div className="obs-hub-counter">
@@ -327,16 +295,12 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
                 <span>Visores</span>
               </div>
               <div className="obs-hub-counter">
-                <strong>{card.comunidadCount}</strong>
-                <span>Comunidad</span>
+                <strong>{card.radarCount}</strong>
+                <span>En radar</span>
               </div>
               <div className="obs-hub-counter">
                 <strong>{card.herramientasCount}</strong>
                 <span>Herramientas</span>
-              </div>
-              <div className="obs-hub-counter">
-                <strong>{card.radarCount}</strong>
-                <span>En radar</span>
               </div>
               <div className="obs-hub-counter">
                 <strong>{card.papersCount}</strong>
@@ -349,18 +313,18 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
                 <Users size={13} aria-hidden="true" />
                 <span>Visores</span>
               </Link>
-              <Link to={card.herramientasTabUrl} className="obs-shortcut-chip">
-                <Wrench size={13} aria-hidden="true" />
-                <span>Herramientas</span>
-              </Link>
               <Link to={card.radarTabUrl} className="obs-shortcut-chip">
                 <BookOpen size={13} aria-hidden="true" />
                 <span>Radar y Papers</span>
               </Link>
+              <Link to={card.herramientasTabUrl} className="obs-shortcut-chip">
+                <Wrench size={13} aria-hidden="true" />
+                <span>Presupuesto y Catálogo</span>
+              </Link>
             </div>
 
             <div className="card-actions" style={{ marginTop: "auto" }}>
-              <Link to={card.to} className="btn-primary">
+              <Link to={card.to} className="btn-secondary">
                 Abrir observatorio
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
