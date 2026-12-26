@@ -188,7 +188,7 @@ def generar_y_verificar_ia(
     for intento in range(1, gestor.max_reintentos + 1):
         if gestor.llamadas_realizadas >= gestor.tope_llamadas:
             raise ErrorVerificacionIA("Tope máximo de llamadas a IA agotado durante reintento.")
-        modelo_intento = candidatos_modelo[min(intento - 1, len(candidatos_modelo) - 1)]
+        modelo_intento = candidatos_modelo[(intento - 1) % len(candidatos_modelo)]
         prompt_intento = contenido_usuario
         if errores_ultimos:
             prompt_intento = (
@@ -217,10 +217,14 @@ def generar_y_verificar_ia(
                 msg = re.sub(r"AIza[0-9A-Za-z_-]+", "[REDACTED]", msg)[:140]
             detalle = " ".join(str(x) for x in (cod, est, msg) if x)
             etiq = f"{type(exc).__name__} {detalle}".strip()
-            errores_ultimos = [f"Intento {intento} ({modelo_intento}): error de respuesta o JSON ({etiq})."]
+            detalle_err = f"Intento {intento} ({modelo_intento}): error de respuesta o JSON ({etiq})."
+            errores_ultimos = (errores_ultimos + [detalle_err])[-4:]
             if intento < gestor.max_reintentos:
-                es_transitorio = cod in (429, 500, 502, 503, 504) or "UNAVAILABLE" in est or "RESOURCE_EXHAUSTED" in est if isinstance(est, str) else cod in (429, 500, 502, 503, 504)
-                time.sleep(min(2.5 * intento, 8.0) if es_transitorio else 2.5)
+                es_transitorio = (
+                    cod in (429, 500, 502, 503, 504)
+                    or (isinstance(est, str) and ("UNAVAILABLE" in est or "RESOURCE_EXHAUSTED" in est))
+                )
+                time.sleep(min(3.0 * intento, 10.0) if es_transitorio else 2.5)
             continue
 
         es_valida, errs = verificar_salida_ia_contra_texto(
