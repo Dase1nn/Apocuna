@@ -1,0 +1,67 @@
+{
+  "fuentes": {
+    "noticias": {
+      "last_success": "2026-12-26T21:28:36.934383Z",
+      "items": 30,
+      "errores": []
+    },
+    "normas": {
+      "last_success": "2026-12-26T21:28:37.436160Z",
+      "items": 10,
+      "errores": []
+    },
+    "ckan": {
+      "items": 0,
+      "portales": {
+        "PCM": {
+          "codigo": "deshabilitado",
+          "causa": "deshabilitado: el portal bloquea clientes automáticos (HTTP 418 de un WAF, verificado 2026-10-02)"
+        },
+        "MINSA": {
+          "codigo": "sin conexión",
+          "causa": "sin conexión: portal deshabilitado en config.py (no disponible, verificado 2026-10-02)"
+        }
+      },
+      "errores_recientes": [
+        "PCM: deshabilitado: el portal bloquea clientes automáticos (HTTP 418 de un WAF, verificado 2026-10-02)",
+        "MINSA: sin conexión: portal deshabilitado en config.py (no disponible, verificado 2026-10-02)"
+      ]
+    },
+    "academico": {
+      "last_success": "2026-12-26T17:26:29.408354Z",
+      "items": 22,
+      "errores": [
+        "CLACSO: HTTP 520"
+      ]
+    },
+    "polity": {
+      "last_success": "2026-12-26T17:26:31.778149Z",
+      "items": 20,
+      "errores": []
+    },
+    "eventos": {
+      "last_success": "2026-12-26T17:26:33.185166Z",
+      "items": 6,
+      "errores": []
+    },
+    "normas_diario": {
+      "last_success": "2026-12-26T16:59:31Z",
+      "ultimo_intento": "2026-12-26T19:30:36Z",
+      "ultimo_estado": "error",
+      "publicado": false,
+      "fecha_objetivo": "2026-12-26",
+      "ia": {
+        "habilitada": true,
+        "normas_ia_procesadas": 0,
+        "llamadas_ia_realizadas": 3,
+        "tokens_entrada": 9665,
+        "tokens_salida": 1454
+      },
+      "duracion_seg": 44.07,
+      "errores": [
+        "ErrorVerificacionIA: Ninguna ficha superó la verificación IA: ordenanza-011-2026-gra-cr-2026-gobierno-regional-de-ayacucho: Verificación automática de salida IA fallida tras reintentos: Intento 3 (gemini-3.8-flash): error de respuesta o JSON (ServerError 503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.)."
+      ]
+    }
+  },
+  "last_run": "2026-12-26T21:28:37.436375Z"
+}
