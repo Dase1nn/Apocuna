@@ -1272,18 +1272,34 @@ export const Layout: React.FC<LayoutProps> = ({
               {/* Filtro SVG sutil para borde de tinta mojada en la capa decorativa */}
               <svg width="0" height="0" aria-hidden="true" className="novedades-svg-defs">
                 <defs>
-                  <filter id="apoc-ink-bleed" x="-8%" y="-8%" width="116%" height="116%">
+                  <filter id="apoc-ink-bleed" x="-12%" y="-12%" width="124%" height="124%">
                     <feTurbulence
                       type="fractalNoise"
-                      baseFrequency="0.045 0.08"
-                      numOctaves="2"
+                      baseFrequency="0.035 0.055"
+                      numOctaves="3"
                       seed="7"
                       result="noise"
                     />
                     <feDisplacementMap
                       in="SourceGraphic"
                       in2="noise"
-                      scale="2.4"
+                      scale="14"
+                      xChannelSelector="R"
+                      yChannelSelector="G"
+                    />
+                  </filter>
+                  <filter id="apoc-ink-bleed-soft" x="-8%" y="-8%" width="116%" height="116%">
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.045 0.08"
+                      numOctaves="2"
+                      seed="11"
+                      result="noise"
+                    />
+                    <feDisplacementMap
+                      in="SourceGraphic"
+                      in2="noise"
+                      scale="2.6"
                       xChannelSelector="R"
                       yChannelSelector="G"
                     />
@@ -1306,7 +1322,9 @@ export const Layout: React.FC<LayoutProps> = ({
                 <span className="novedades-trigger-content">
                   <span className="novedades-trigger-row">
                     <span className="novedades-trigger-title">Novedades</span>
-                    {!novedadesSeen && <span className="novedades-new-pill">Nuevo</span>}
+                    {(!novedadesSeen || novedadesJustSeen) && (
+                      <span className="novedades-new-pill">Nuevo</span>
+                    )}
                   </span>
                   <span className="novedades-trigger-sub">
                     {novedadesSeen
@@ -1314,6 +1332,8 @@ export const Layout: React.FC<LayoutProps> = ({
                       : `Qué hay de nuevo · ${novedades.titulo_edicion || novedades.version_id}`}
                   </span>
                 </span>
+                <span className="novedades-ink-bw" aria-hidden="true" />
+                <span className="novedades-ink-front" aria-hidden="true" />
               </button>
             </>
           )}
