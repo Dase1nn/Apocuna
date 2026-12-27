@@ -1,8 +1,22 @@
 {
-  "version_id": "2026-12-v3.4.2",
+  "version_id": "2026-12-v3.5",
   "fecha_publicacion": "2026-12-27",
-  "titulo_edicion": "Edición v3.4",
+  "titulo_edicion": "Edición v3.5",
   "slides": [
+    {
+      "id": "exportar-guardados-apa7",
+      "etiqueta": "Biblioteca personal",
+      "titulo": "Exportar Mis Guardados en MD, TXT y PDF",
+      "descripcion": "Descarga tus fuentes en formato APA 7 con enlaces, notas personales, ficha técnica y BibTeX.",
+      "fecha": "27 dic 2026",
+      "motivo_kene": "tejido",
+      "paleta_acento": "gold",
+      "imagen_light": "/assets/novedades/slide_8_exportar_guardados_light.webp",
+      "imagen_dark": "/assets/novedades/slide_8_exportar_guardados_dark.webp",
+      "imagen_alt": "Modal Exportar mis guardados con opciones MD, TXT, PDF, atajo Solo fuentes APA 7 y ficha técnica",
+      "cta_label": "Abrir mis guardados",
+      "cta_ruta": "/guardados"
+    },
     {
       "id": "mapa-conflictividad-cifra-negra",
       "etiqueta": "Mapa interactivo",
