@@ -254,7 +254,7 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
         </section>
       )}
 
-      <article className="panel panel-body">
+      <article className="panel panel-body nota-article">
         <div
           className="markdown-prose"
           dangerouslySetInnerHTML={{ __html: htmlBody }}
