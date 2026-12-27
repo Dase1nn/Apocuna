@@ -96,7 +96,6 @@ export function resolveBookmarkRoute(bookmark: Pick<BookmarkRecord, "itemType" |
       const parsed = new URL(url);
       if (
         parsed.hostname === "apocuna.web.app" ||
-        parsed.hostname === "apocuna-hub.web.app" ||
         (typeof window !== "undefined" && parsed.origin === window.location.origin)
       ) {
         return {

@@ -14,6 +14,6 @@
   "vars": {
     "FIREBASE_PROJECT_ID": "apocuna-hub",
     "DAILY_LIMIT": "15",
-    "ALLOWED_ORIGINS": "https://apocuna.web.app,https://apocuna-hub.web.app,http://localhost:5173"
+    "ALLOWED_ORIGINS": "https://apocuna.web.app,http://localhost:5173"
   }
 }
