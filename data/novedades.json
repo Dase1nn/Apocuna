@@ -1,8 +1,36 @@
 {
-  "version_id": "2026-12-v3.3",
-  "fecha_publicacion": "2026-12-26",
-  "titulo_edicion": "Edición v3.3",
+  "version_id": "2026-12-v3.4",
+  "fecha_publicacion": "2026-12-27",
+  "titulo_edicion": "Edición v3.4",
   "slides": [
+    {
+      "id": "mapa-conflictividad-cifra-negra",
+      "etiqueta": "Mapa interactivo",
+      "titulo": "Conflictividad territorial, extractivas y cifra negra",
+      "descripcion": "Cruza Defensoría (RCS N.° 270), Cartera Minera MINEM, EITI y estimaciones de combustible e IQBF.",
+      "fecha": "27 dic 2026",
+      "motivo_kene": "rio",
+      "paleta_acento": "pink",
+      "imagen_light": "/assets/novedades/slide_6_conflictividad_light.webp",
+      "imagen_dark": "/assets/novedades/slide_6_conflictividad_dark.webp",
+      "imagen_alt": "Mapa interactivo de conflictividad territorial, extractivas y cifra negra en Biblioteca → Notas y Ensayos",
+      "cta_label": "Explorar mapa de conflictividad",
+      "cta_ruta": "/nota/zonas_calientes_conflictividad_infraestructura_macro"
+    },
+    {
+      "id": "mapa-infraestructura-pgg-mmm",
+      "etiqueta": "Mapa interactivo",
+      "titulo": "Infraestructura, Plan de Gobierno y MMM en el Perú",
+      "descripcion": "Corredores logísticos, 13 megaproyectos, cuellos de botella y cruce Plan de Gobierno × MMM × PNI.",
+      "fecha": "26 dic 2026",
+      "motivo_kene": "caminos",
+      "paleta_acento": "blue",
+      "imagen_light": "/assets/novedades/slide_7_infraestructura_light.webp",
+      "imagen_dark": "/assets/novedades/slide_7_infraestructura_dark.webp",
+      "imagen_alt": "Mapa interactivo de infraestructura con la tríada Plan de Gobierno, MMM y PNI 2026–2031",
+      "cta_label": "Explorar mapa de infraestructura",
+      "cta_ruta": "/nota/infraestructura_corredores_plan_gobierno_mmm"
+    },
     {
       "id": "suite-12-observatorios",
       "etiqueta": "Observatorios",

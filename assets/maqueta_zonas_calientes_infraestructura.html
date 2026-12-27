@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mapa Interactivo — Plan de Gobierno, MMM, Infraestructura y Zonas Calientes | Apocuna Hub</title>
+<style>
+  :root,
+  :root[data-theme="paper"] {
+    --bg: #FAF7E9;
+    --surface: #F2EFE0;
+    --card: #FFFFFF;
+    --hover: #ECE7D4;
+    --ink: #171B18;
+    --body: #262C28;
+    --muted: #4E5752;
+    --border: #D5D2C3;
+    --border-strong: #171B18;
+    --blue: #1D6494;
+    --green: #146B53;
+    --pink: #C94D77;
+    --gold: #C48A14;
+    --red: #C43B2B;
+    --dept-fill: #EFEBD9;
+    --dept-stroke: #8A8E84;
+    --hot-critico: rgba(201, 77, 119, 0.44);
+    --hot-alto: rgba(240, 187, 56, 0.45);
+    --hot-medio: rgba(29, 100, 148, 0.22);
+    --shadow: 0 3px 12px rgba(23, 27, 24, 0.08);
+    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+
+  :root[data-theme="obsidian"] {
+    --bg: #121614;
+    --surface: #171C19;
+    --card: #1C221F;
+    --hover: #252D29;
+    --ink: #FAF7E9;
+    --body: #DCE0DB;
+    --muted: #A3B0A8;
+    --border: #2F3934;
+    --border-strong: #A3B0A8;
+    --blue: #63B8EE;
+    --green: #4CD4AA;
+    --pink: #F08CB0;
+    --gold: #F0BB38;
+    --red: #F07368;
+    --dept-fill: #1F2622;
+    --dept-stroke: #4B5751;
+    --hot-critico: rgba(240, 140, 176, 0.34);
+    --hot-alto: rgba(240, 187, 56, 0.3);
+    --hot-medio: rgba(99, 184, 238, 0.22);
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .kene-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 4px;
+    width: 100%;
+  }
+  .kene-bar span:nth-child(1) { background: #2775AA; }
+  .kene-bar span:nth-child(2) { background: #DF6A90; }
+  .kene-bar span:nth-child(3) { background: #F0BB38; }
+  .kene-bar span:nth-child(4) { background: #1B8668; }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bg);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    padding: 0.7rem 0.95rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .layer-group, .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+  }
+
+  .layer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.36rem 0.64rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--card);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 120ms ease;
+  }
+  .layer-btn:hover { background: var(--hover); color: var(--ink); }
+  .layer-btn:active { transform: scale(0.97); }
+  .layer-btn[aria-pressed="true"] {
+    border-color: var(--border-strong);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .layer-btn:focus-visible, .filter-select:focus-visible, .reset-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .filter-select, .reset-btn {
+    padding: 0.35rem 0.56rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .reset-btn:hover { background: var(--hover); border-color: var(--border-strong); }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) 390px;
+    flex: 1 1 auto;
+    min-height: 670px;
+  }
+
+  .map-pane {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem 0.6rem;
+    border-right: 1px solid var(--border);
+    background: var(--bg);
+    min-width: 0;
+  }
+
+  .map-header-inline {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.25rem;
+  }
+  .map-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .map-hint {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .svg-wrap {
+    width: 100%;
+    max-width: 515px;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  svg#peru-map {
+    width: 100%;
+    height: auto;
+    max-height: 590px;
+    display: block;
+    overflow: visible;
+  }
+
+  .dept-shape {
+    fill: var(--dept-fill);
+    stroke: var(--dept-stroke);
+    stroke-width: 0.85;
+    vector-effect: non-scaling-stroke;
+    transition: fill 240ms ease, stroke 180ms ease;
+    cursor: pointer;
+  }
+  .dept-shape:hover { stroke: var(--ink); stroke-width: 1.3; }
+  .dept-shape.is-selected { stroke: var(--ink); stroke-width: 1.8; }
+  .dept-shape.hot-critico { fill: var(--hot-critico); }
+  .dept-shape.hot-alto { fill: var(--hot-alto); }
+  .dept-shape.hot-medio { fill: var(--hot-medio); }
+
+  .dept-label {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    fill: var(--muted);
+    pointer-events: none;
+    text-anchor: middle;
+    opacity: 0.8;
+  }
+
+  .corridor-line {
+    fill: none;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.85;
+    cursor: pointer;
+    transition: stroke-width 180ms ease, opacity 180ms ease;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 0;
+    animation: drawLine 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .corridor-line:hover, .corridor-line.is-selected {
+    stroke-width: 5.5;
+    opacity: 1;
+  }
+
+  .bottleneck-line {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2.2;
+    stroke-dasharray: 5 4;
+    opacity: 0.9;
+    cursor: pointer;
+    transition: stroke-width 180ms ease;
+  }
+  .bottleneck-line:hover, .bottleneck-line.is-selected {
+    stroke-width: 3.6;
+  }
+
+  .project-node {
+    cursor: pointer;
+    transition: transform 160ms ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .project-node:hover { transform: scale(1.18); }
+  .project-node.is-selected .node-ring {
+    stroke: var(--ink);
+    stroke-width: 2.6;
+  }
+  .node-circle {
+    stroke: var(--bg);
+    stroke-width: 1.8;
+  }
+  .node-ring {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 2;
+  }
+
+  .legend-bar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+  .legend-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1px solid var(--border-strong);
+  }
+
+  .detail-pane {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    padding: 0.9rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-width: 0;
+    max-height: 730px;
+  }
+
+  .dossier-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.46rem;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--blue); color: #FAF7E9; border-color: var(--blue); }
+  .badge-green { background: var(--green); color: #FAF7E9; border-color: var(--green); }
+  .badge-pink { background: var(--pink); color: #FAF7E9; border-color: var(--pink); }
+  .badge-gold { background: #F0BB38; color: #171B18; border-color: #D4A125; }
+  .badge-red { background: var(--red); color: #FAF7E9; border-color: var(--red); }
+  :root[data-theme="obsidian"] .badge-blue,
+  :root[data-theme="obsidian"] .badge-green,
+  :root[data-theme="obsidian"] .badge-pink { color: #121614; }
+
+  .dossier-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.24;
+    color: var(--ink);
+  }
+  .dossier-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--body);
+    line-height: 1.48;
+  }
+
+  .kpi-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.6rem 0.72rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .kpi-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .kpi-value {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .kpi-sub {
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+
+  .triada-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding: 0.68rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: 2px;
+  }
+  .triada-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .triada-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding-top: 0.34rem;
+    border-top: 1px dashed var(--border);
+  }
+  .triada-row:first-of-type {
+    padding-top: 0.15rem;
+    border-top: none;
+  }
+  .triada-k {
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+  .triada-k.k-pgg { color: var(--pink); }
+  .triada-k.k-mmm { color: var(--blue); }
+  .triada-k.k-pni { color: var(--green); }
+  .triada-v {
+    font-size: 0.77rem;
+    color: var(--body);
+    line-height: 1.42;
+  }
+
+  .section-mini-title {
+    margin: 0 0 0.28rem 0;
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .bullet-list {
+    margin: 0;
+    padding-left: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.26rem;
+    font-size: 0.79rem;
+    color: var(--body);
+  }
+
+  .link-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--border);
+  }
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.34rem 0.58rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .action-link:hover { background: var(--hover); }
+  .action-link.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FAF7E9;
+  }
+  :root[data-theme="obsidian"] .action-link.primary { color: #121614; }
+
+  .quick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    margin-top: 0.15rem;
+  }
+  .quick-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.42rem 0.58rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+  .quick-item:hover { background: var(--hover); border-color: var(--border-strong); }
+  .quick-item-val {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .map-tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+    max-width: 245px;
+    padding: 0.4rem 0.6rem;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 2px;
+    font-size: 0.73rem;
+    line-height: 1.35;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translate(-50%, -115%);
+    transition: opacity 120ms ease;
+  }
+  .map-tooltip.visible { opacity: 1; }
+
+  @keyframes drawLine {
+    from { stroke-dashoffset: 900; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    .map-pane {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-pane {
+      max-height: none;
+    }
+    svg#peru-map {
+      max-height: 430px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .corridor-line { animation: none !important; stroke-dasharray: none; }
+    .project-node, .layer-btn, .dept-shape { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="kene-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <div class="toolbar" role="region" aria-label="Controles de capas y filtros">
+    <div class="layer-group" role="group" aria-label="Capas cartográficas">
+      <button type="button" class="layer-btn" data-layer="corridors" aria-pressed="true">
+        <span class="dot" style="background:#2775AA"></span>Corredores
+      </button>
+      <button type="button" class="layer-btn" data-layer="projects" aria-pressed="true">
+        <span class="dot" style="background:#1B8668"></span>Inversión
+      </button>
+      <button type="button" class="layer-btn" data-layer="bottlenecks" aria-pressed="true">
+        <span class="dot" style="background:#C43B2B"></span>Cuellos de botella
+      </button>
+      <button type="button" class="layer-btn" data-layer="hotspots" aria-pressed="true">
+        <span class="dot" style="background:#DF6A90"></span>Zonas calientes
+      </button>
+    </div>
+
+    <div class="filter-group">
+      <select id="filter-tipo" class="filter-select" aria-label="Filtrar proyectos por tipo">
+        <option value="todos">Tipo: Todos</option>
+        <option value="puerto">Puerto</option>
+        <option value="vial">Vial</option>
+        <option value="ferroviario">Ferroviario</option>
+        <option value="aeropuerto">Aeropuerto</option>
+        <option value="hidrico">Hídrico</option>
+        <option value="minero-energetico">Minero-Energético</option>
+      </select>
+      <select id="filter-estado" class="filter-select" aria-label="Filtrar proyectos por estado">
+        <option value="todos">Estado: Todos</option>
+        <option value="en_ejecucion">En ejecución</option>
+        <option value="cartera">En cartera</option>
+        <option value="paralizado">Entrampado / retraso</option>
+      </select>
+      <select id="filter-cruce" class="filter-select" aria-label="Filtrar por cruce Plan de Gobierno, MMM y PNI">
+        <option value="todos">Cruce PGG×MMM×PNI: Todos</option>
+        <option value="alineado">Alineado (cartera + financiamiento)</option>
+        <option value="tension_fiscal">Tensión fiscal (MMM / techo)</option>
+        <option value="brecha_plan_obra">Brecha Plan vs. Obra / territorio</option>
+      </select>
+      <button type="button" id="btn-reset" class="reset-btn">Restablecer</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="map-pane" id="map-pane">
+      <div class="map-header-inline">
+        <h1 class="map-title">Plan de Gobierno × MMM × Infraestructura y Zonas Calientes</h1>
+        <span class="map-hint">Haz clic en cualquier proyecto, corredor o región</span>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="peru-map" viewBox="0 0 560 720" role="img" aria-label="Mapa interactivo de infraestructura, marco macroeconómico, planes de gobierno y zonas calientes del Perú">
+          <g id="layer-depts"></g>
+          <g id="layer-corridors"></g>
+          <g id="layer-bottlenecks"></g>
+          <g id="layer-projects"></g>
+          <g id="layer-labels"></g>
+        </svg>
+      </div>
+
+      <div id="map-tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
+
+      <div class="legend-bar" aria-label="Leyenda del mapa">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--hot-critico)"></span>Presión crítica</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--hot-alto)"></span>Presión alta</span>
+        <span class="legend-item"><span class="dot" style="background:#1B8668"></span>En ejecución</span>
+        <span class="legend-item"><span class="dot" style="background:#2775AA"></span>En cartera</span>
+        <span class="legend-item"><span class="dot" style="background:#C43B2B"></span>Entrampado</span>
+      </div>
+    </div>
+
+    <aside class="detail-pane" id="detail-pane" aria-label="Ficha de detalle"></aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DATA = {"departments":[{"name":"AMAZONAS","d":"M180.3,278.6L171.7,278.9L166.8,262.7L159.6,256.3L153.0,246.1L150.4,246.3L146.0,237.3L147.0,232.8L153.1,223.6L146.1,213.5L149.3,207.0L148.4,205.6L150.0,198.7L148.4,197.4L148.7,194.5L146.2,193.3L147.9,191.9L148.2,182.6L152.2,173.2L151.3,170.3L156.8,162.9L157.2,160.9L156.4,159.2L160.2,148.4L162.8,148.7L163.9,152.6L166.3,151.6L165.5,146.8L173.4,137.3L174.1,135.3L175.6,134.4L178.5,133.5L179.6,140.9L179.7,149.0L180.3,150.8L185.5,157.2L185.5,159.8L184.2,162.4L187.2,165.9L188.2,168.4L188.3,171.6L186.6,187.8L179.1,198.3L180.3,205.2L178.0,208.1L178.1,210.0L179.8,210.5L182.6,213.0L181.0,214.7L182.7,216.7L183.1,219.3L182.6,222.0L180.9,221.8L180.0,223.0L180.2,236.9L183.3,238.3L184.2,241.1L183.6,242.7L186.3,243.8L188.4,245.8L190.4,243.5L192.0,245.7L193.4,244.9L195.2,247.6L197.5,248.6L199.6,248.8L200.5,251.9L202.9,254.5L201.5,257.4L197.3,255.5L195.6,262.5L193.5,265.4L192.0,265.5L193.9,268.9L188.1,268.2L185.6,265.8L182.7,268.2L180.8,267.7L181.6,276.1L180.3,278.6Z","cx":174.4,"cy":206.2},{"name":"ANCASH","d":"M196.2,335.8L203.7,351.8L215.3,357.9L217.3,360.5L217.5,362.3L216.4,366.1L214.4,364.8L213.3,362.4L210.0,367.4L209.4,370.0L209.9,372.1L207.8,374.9L205.9,376.5L208.2,380.2L208.7,378.8L211.2,381.0L214.6,392.5L210.7,393.7L211.0,399.4L205.1,401.7L200.8,409.5L198.6,409.3L196.5,410.1L193.4,413.5L192.7,416.0L189.8,416.6L186.9,416.0L186.6,413.0L186.9,410.7L184.6,411.1L184.5,408.6L181.1,409.9L183.0,405.1L186.1,403.2L182.7,401.1L180.6,401.1L179.9,410.2L177.7,410.1L175.8,411.7L165.8,394.7L163.5,381.9L158.5,375.5L158.0,369.1L153.3,363.1L154.1,360.3L153.4,359.5L151.1,359.2L148.4,351.8L150.4,350.9L150.5,347.7L151.3,345.3L164.7,338.3L163.8,336.7L167.5,327.7L171.0,324.6L174.1,323.6L175.3,319.2L184.4,318.3L193.3,334.0L196.2,335.8Z","cx":182.9,"cy":367.5},{"name":"APURIMAC","d":"M370.7,559.4L359.3,559.0L357.9,560.9L357.2,563.0L351.4,558.5L341.6,562.0L339.1,561.0L337.6,561.4L337.1,563.2L334.2,566.0L331.3,563.6L331.1,560.4L333.3,559.0L331.2,552.0L333.3,545.1L324.8,526.7L327.6,525.6L324.9,522.7L323.2,522.2L322.4,517.4L321.2,513.3L323.0,506.1L324.5,505.0L325.6,508.6L334.4,514.5L343.3,516.2L344.1,514.1L348.0,515.2L355.5,513.0L382.8,527.4L384.9,531.9L385.7,532.7L384.8,542.7L378.7,550.0L369.6,555.4L371.1,557.4L370.7,559.4Z","cx":353.4,"cy":535.5},{"name":"AREQUIPA","d":"M277.0,587.9L281.9,579.3L288.2,575.3L301.3,578.4L301.7,580.9L301.0,583.0L304.5,584.9L303.9,586.0L304.9,589.2L308.7,589.7L310.2,587.4L312.3,586.1L314.4,588.4L312.6,593.3L313.2,594.7L317.6,589.7L320.4,587.3L320.2,584.7L320.7,583.7L327.1,587.7L335.8,584.8L337.6,586.3L341.1,586.1L341.4,582.5L342.8,582.2L345.4,582.9L351.6,574.1L351.6,565.0L353.8,563.2L357.2,563.0L357.9,560.9L359.3,559.0L370.7,559.4L370.2,561.3L370.8,563.5L373.1,565.5L382.5,563.7L383.1,565.6L386.0,567.2L386.5,564.9L386.2,560.6L388.1,558.4L393.0,567.7L395.0,568.0L396.9,569.6L396.1,572.1L394.8,574.2L402.6,576.3L403.2,574.0L405.3,574.7L406.2,573.9L405.5,570.9L412.4,576.1L414.4,574.6L416.3,574.4L418.6,576.2L416.5,580.7L417.8,582.3L418.3,585.0L417.4,587.2L421.1,588.2L422.3,586.5L423.9,588.4L423.2,589.6L423.4,592.3L426.7,595.2L427.3,597.7L426.0,600.4L430.5,610.2L428.9,610.3L428.2,611.7L429.0,617.1L425.3,619.5L424.2,619.5L424.6,623.3L425.4,625.1L424.0,626.3L414.9,625.3L413.3,634.7L408.4,635.3L407.7,637.6L407.9,639.8L409.9,645.5L411.5,645.5L412.8,648.1L407.8,653.9L406.1,655.1L392.8,650.5L377.3,640.2L371.6,633.9L368.2,633.0L362.2,632.1L359.9,631.2L354.7,627.2L340.7,622.1L340.4,620.6L326.5,616.3L314.5,608.9L313.7,606.6L301.5,602.0L299.9,600.7L299.0,598.3L277.0,587.9Z","cx":353.8,"cy":606.8},{"name":"AYACUCHO","d":"M303.2,468.7L311.3,474.5L312.2,472.7L316.4,471.2L322.9,484.7L324.8,486.3L325.6,485.7L332.8,495.1L332.9,498.5L339.2,509.7L341.4,512.4L344.1,514.1L343.3,516.2L334.4,514.5L325.6,508.6L324.5,505.0L323.0,506.1L322.1,509.2L322.6,509.9L321.2,513.3L322.4,517.4L323.2,522.2L324.9,522.7L327.6,525.6L324.8,526.7L333.3,545.1L331.2,552.0L333.3,559.0L331.1,560.4L331.3,563.6L334.2,566.0L337.1,563.2L337.6,561.4L339.1,561.0L341.6,562.0L351.4,558.5L357.2,563.0L353.8,563.2L351.6,565.0L351.6,574.1L345.4,582.9L342.8,582.2L341.4,582.5L341.1,586.1L337.6,586.3L335.8,584.8L327.1,587.7L320.7,583.7L320.2,584.7L320.4,587.3L317.6,589.7L313.2,594.7L312.6,593.3L314.4,588.4L312.3,586.1L310.2,587.4L308.7,589.7L304.9,589.2L303.9,586.0L304.5,584.9L301.0,583.0L301.7,580.9L301.3,578.4L288.2,575.3L291.8,573.4L291.8,568.4L290.7,565.9L288.8,566.1L288.5,563.4L286.8,562.7L285.2,561.1L285.0,557.6L283.5,555.2L281.2,557.4L277.5,558.0L274.7,550.4L276.3,546.7L278.2,545.4L276.4,543.1L277.6,540.0L278.6,537.9L288.0,538.6L287.9,520.9L283.2,515.8L283.4,513.2L290.5,512.1L292.5,508.8L295.1,505.5L300.6,504.6L301.0,501.3L301.8,499.9L303.2,499.8L304.5,501.0L306.0,499.7L305.0,496.4L303.9,496.2L305.3,490.0L303.1,488.3L300.5,478.6L297.6,478.7L294.8,474.5L295.8,472.8L301.8,472.1L301.7,469.4L303.2,468.7Z","cx":315.9,"cy":531.7},{"name":"CAJAMARCA","d":"M124.0,280.9L125.0,279.9L124.4,276.3L126.2,274.8L131.3,271.8L130.6,269.1L125.0,268.1L119.3,257.9L120.4,254.8L126.6,251.7L125.8,248.8L127.6,245.5L126.1,243.6L120.6,242.4L123.6,239.6L121.6,235.8L121.2,234.3L122.1,229.1L121.3,226.6L125.8,225.9L122.0,213.9L128.1,205.7L133.0,205.9L135.2,207.5L136.6,203.2L139.4,203.0L139.5,200.0L138.8,199.4L139.9,196.6L141.4,194.4L142.8,193.8L146.2,193.3L148.7,194.5L148.4,197.4L150.0,198.7L148.4,205.6L149.3,207.0L146.1,213.5L153.1,223.6L147.0,232.8L146.0,237.3L150.4,246.3L153.0,246.1L159.6,256.3L166.8,262.7L171.7,278.9L181.0,297.0L171.7,304.7L168.7,305.3L167.5,303.8L163.6,307.6L157.9,302.9L158.8,300.9L158.7,298.2L149.2,299.9L148.3,299.2L149.0,296.2L147.8,295.0L144.3,294.6L141.4,295.9L139.7,297.6L135.9,304.0L134.2,301.8L133.3,297.2L123.1,292.2L125.5,290.0L126.0,287.0L124.7,285.3L124.0,280.9Z","cx":150.2,"cy":250.5},{"name":"CALLAO","d":"M200.9,456.1L203.1,455.8L204.4,458.7L203.7,465.2L202.2,464.8L202.9,461.5L202.0,457.7L200.9,456.1Z","cx":202.7,"cy":460.5},{"name":"CUSCO","d":"M370.7,559.4L371.1,557.4L369.6,555.4L378.7,550.0L384.8,542.7L385.7,532.7L384.9,531.9L382.8,527.4L355.5,513.0L348.0,515.2L344.1,514.1L341.4,512.4L332.9,498.5L332.8,495.1L325.6,485.7L324.8,486.3L322.9,484.7L321.9,481.7L319.8,477.1L316.9,474.6L316.4,471.2L322.8,470.4L330.4,476.1L331.0,472.4L338.7,467.3L335.8,460.3L334.0,457.9L330.9,456.4L331.0,452.6L329.8,449.9L331.6,447.4L335.5,445.3L334.4,443.0L336.6,439.9L339.8,437.2L350.8,435.5L352.1,433.1L353.4,437.9L355.4,438.9L359.1,439.9L361.1,438.5L362.3,439.8L365.7,441.5L368.4,441.7L376.6,437.1L379.1,438.4L376.4,447.6L372.3,451.7L374.4,454.5L373.6,456.0L375.8,457.1L375.2,458.4L375.6,461.2L377.5,461.5L378.4,462.6L378.0,464.3L381.5,464.5L384.3,465.4L384.6,467.5L383.9,471.0L386.5,472.0L388.7,474.0L388.6,476.9L385.5,478.4L385.2,481.0L386.6,481.5L388.4,483.5L389.3,486.2L388.5,487.3L396.8,491.4L403.8,488.2L407.5,492.4L408.8,495.0L417.5,498.2L417.7,502.2L419.3,507.3L422.2,508.6L429.4,501.3L438.6,502.6L445.7,505.8L445.3,512.4L440.2,519.8L434.0,523.0L433.8,529.1L432.1,528.5L429.8,530.1L429.7,533.0L428.7,536.2L431.1,537.9L430.6,539.8L424.2,550.1L423.7,556.2L419.6,559.6L421.8,562.8L423.3,562.3L424.6,563.2L423.6,570.7L425.4,582.3L421.1,588.2L417.4,587.2L418.3,585.0L417.8,582.3L416.5,580.7L418.6,576.2L416.3,574.4L414.4,574.6L412.4,576.1L405.5,570.9L406.2,573.9L405.3,574.7L403.2,574.0L402.6,576.3L400.8,576.8L399.7,575.1L394.8,574.2L396.1,572.1L396.9,569.6L395.0,568.0L393.0,567.7L388.1,558.4L386.2,560.6L386.5,564.9L386.0,567.2L383.1,565.6L382.5,563.7L373.1,565.5L370.8,563.5L370.2,561.3L370.7,559.4Z","cx":381.0,"cy":510.7},{"name":"HUANCAVELICA","d":"M277.6,540.0L275.8,536.5L273.7,537.9L270.4,536.9L271.3,535.5L267.7,535.9L264.1,532.1L260.0,531.3L262.9,514.6L261.6,512.2L254.9,514.8L254.0,514.0L250.7,513.5L251.2,511.3L254.2,509.3L253.8,502.8L254.7,501.5L257.1,500.9L257.6,494.0L260.6,492.3L261.4,490.7L258.9,488.4L259.8,487.2L258.8,485.7L264.6,485.3L266.6,482.0L269.7,479.4L271.9,479.2L271.9,476.7L274.6,474.8L277.1,470.9L278.0,462.8L282.2,463.2L285.5,464.9L288.7,463.8L289.9,464.5L292.0,462.2L293.2,461.8L299.3,463.6L300.6,465.8L303.0,467.7L301.8,472.1L295.8,472.8L294.8,474.5L297.6,478.7L300.5,478.6L303.1,488.3L305.3,490.0L303.9,496.2L305.0,496.4L306.0,499.7L304.5,501.0L303.2,499.8L301.8,499.9L301.0,501.3L300.6,504.6L295.1,505.5L292.5,508.8L290.5,512.1L283.4,513.2L283.2,515.8L287.9,520.9L288.0,538.6L278.6,537.9L277.6,540.0Z","cx":278.4,"cy":500.9},{"name":"HUANUCO","d":"M196.2,335.8L198.2,333.5L200.3,334.1L202.8,332.5L205.9,336.6L224.1,335.0L226.9,337.2L227.7,334.2L228.7,332.6L231.7,332.1L235.4,345.5L237.7,344.0L239.5,340.4L239.0,333.5L240.5,328.7L244.2,328.2L245.6,331.0L244.4,339.6L248.1,353.7L255.5,367.4L259.4,367.5L261.9,366.7L263.4,363.7L267.8,363.7L269.5,364.2L270.2,362.8L272.1,361.3L272.1,358.7L271.1,356.8L273.2,355.8L274.2,354.3L274.5,351.9L276.3,350.1L278.0,349.4L280.4,351.1L282.1,350.3L285.2,340.5L287.0,339.5L293.4,336.4L296.0,337.7L296.8,343.8L296.5,344.7L293.8,346.3L291.3,356.3L294.5,364.0L289.5,370.0L286.7,379.5L281.7,380.7L279.7,383.5L268.8,381.5L269.8,383.9L269.3,384.6L266.4,384.7L265.4,386.2L262.6,388.4L259.9,388.8L258.4,387.6L257.8,390.2L255.4,391.1L254.4,394.2L254.3,396.9L251.4,398.6L249.4,398.8L244.5,406.9L235.6,403.0L233.9,402.9L232.5,404.2L231.6,399.8L217.6,407.1L211.0,399.4L210.7,393.7L214.6,392.5L213.9,389.0L214.4,388.0L211.4,382.6L211.2,381.0L208.7,378.8L208.2,380.2L205.9,376.5L207.8,374.9L209.9,372.1L209.4,370.0L210.0,367.4L213.3,362.4L214.4,364.8L216.4,366.1L217.5,362.3L217.3,360.5L203.7,351.8L196.2,335.8Z","cx":246.5,"cy":367.6},{"name":"ICA","d":"M288.2,575.3L281.9,579.3L277.0,587.9L276.7,587.2L273.0,585.2L271.9,580.2L269.8,577.9L266.4,576.9L261.6,568.8L246.7,559.3L244.7,552.4L238.9,548.2L239.7,546.0L238.5,543.6L235.4,540.7L233.2,541.2L234.1,535.8L233.5,532.3L231.8,532.6L229.4,532.0L230.3,528.3L233.0,527.8L232.8,529.4L234.3,530.4L236.6,522.2L236.9,519.4L236.8,514.3L234.9,510.6L245.9,498.5L250.8,501.0L257.6,497.5L257.1,500.9L254.7,501.5L253.8,502.8L254.2,509.3L251.2,511.3L250.7,513.5L254.0,514.0L254.9,514.8L261.6,512.2L262.9,514.6L260.0,531.3L264.1,532.1L267.7,535.9L271.3,535.5L270.4,536.9L273.7,537.9L275.8,536.5L278.2,545.4L276.3,546.7L274.7,550.4L277.5,558.0L281.2,557.4L283.5,555.2L285.0,557.6L285.2,561.1L291.8,568.4L291.8,573.4L288.2,575.3Z","cx":260.6,"cy":542.7},{"name":"JUNIN","d":"M295.1,422.7L302.2,427.9L315.5,425.6L316.5,428.4L316.5,430.3L320.7,431.2L320.5,427.2L320.9,424.2L324.4,416.2L331.5,420.8L331.1,424.3L332.2,427.6L334.3,428.2L335.5,434.1L335.1,436.9L334.3,437.5L336.6,439.9L334.4,443.0L335.5,445.3L331.6,447.4L329.8,449.9L331.0,452.6L330.9,456.4L334.0,457.9L335.8,460.3L338.7,467.3L335.6,468.2L334.8,470.4L331.0,472.4L330.4,476.1L328.8,476.1L322.8,470.4L316.4,471.2L312.2,472.7L311.3,474.5L308.9,473.8L306.0,471.1L304.1,470.7L299.3,463.6L293.2,461.8L292.0,462.2L289.9,464.5L288.7,463.8L285.5,464.9L282.2,463.2L278.0,462.8L277.1,470.9L274.6,474.8L271.9,476.7L271.9,479.2L269.7,479.4L266.6,482.0L264.6,485.3L258.8,485.7L259.1,482.9L260.4,481.2L259.6,479.0L259.4,474.6L255.8,469.4L256.7,466.5L254.7,463.9L252.1,464.5L241.8,460.4L236.4,452.4L236.3,449.9L236.9,447.5L235.6,446.4L233.3,447.4L230.3,444.3L225.0,430.1L226.0,429.1L229.4,428.6L234.2,431.3L234.3,423.0L239.6,429.8L242.6,429.0L243.2,427.5L241.1,425.0L239.3,424.5L243.9,419.3L249.5,421.7L251.4,419.5L253.3,418.9L254.7,419.8L258.5,419.0L259.0,416.6L262.0,417.0L262.9,422.2L265.1,420.6L268.3,420.9L272.8,415.5L275.4,416.0L277.0,413.7L295.1,422.7Z","cx":281.9,"cy":449.7},{"name":"LA LIBERTAD","d":"M148.4,351.8L148.2,349.8L144.2,344.6L143.6,337.2L138.0,332.3L139.4,330.2L137.2,327.1L136.1,324.2L124.6,313.7L118.9,305.9L120.0,305.2L119.5,303.5L110.8,286.4L117.8,278.9L119.3,278.0L121.2,278.4L124.0,280.9L124.7,285.3L126.0,287.0L125.5,290.0L123.1,292.2L133.3,297.2L134.2,301.8L135.9,304.0L141.4,295.9L144.3,294.6L147.8,295.0L149.2,299.9L158.7,298.2L158.8,300.9L157.9,302.9L163.6,307.6L167.5,303.8L168.7,305.3L171.7,304.7L181.0,297.0L171.7,278.9L180.3,278.6L182.0,283.9L184.5,285.4L185.9,287.9L184.4,288.7L185.0,291.6L184.8,293.0L185.7,295.8L188.7,298.4L188.3,301.2L190.2,305.5L188.7,307.6L194.1,313.1L193.0,316.1L193.8,318.4L197.1,318.6L199.1,316.9L207.0,318.3L208.1,320.5L211.0,322.6L210.8,328.3L208.5,330.9L198.2,333.5L196.2,335.8L193.3,334.0L184.4,318.3L175.3,319.2L174.1,323.6L171.0,324.6L167.5,327.7L163.8,336.7L164.7,338.3L151.3,345.3L150.5,347.7L150.4,350.9L148.4,351.8Z","cx":160.9,"cy":314.9},{"name":"LAMBAYEQUE","d":"M77.1,257.0L86.1,243.7L87.8,241.5L92.5,239.6L94.9,239.4L99.8,234.4L103.1,224.9L105.7,230.5L107.3,230.6L109.8,234.0L109.1,237.5L111.1,237.9L112.9,237.2L113.1,239.4L114.0,241.3L117.7,240.4L127.6,245.5L125.8,248.8L126.6,251.7L120.4,254.8L119.3,257.9L125.0,268.1L130.6,269.1L131.3,271.8L126.2,274.8L124.4,276.3L125.0,279.9L124.0,280.9L121.2,278.4L119.3,278.0L117.8,278.9L110.8,286.4L111.0,284.5L109.0,282.0L102.1,275.3L101.8,273.6L100.1,270.7L77.1,257.0Z","cx":104.2,"cy":255.6},{"name":"LIMA","d":"M211.0,399.4L217.6,407.1L222.8,421.0L223.3,424.6L222.8,426.2L224.5,427.2L226.0,429.1L226.5,436.6L230.3,444.3L233.3,447.4L235.6,446.4L236.9,447.5L236.3,449.9L236.4,452.4L243.2,461.8L254.7,463.9L256.7,466.5L255.8,469.4L259.4,474.6L259.6,479.0L260.4,481.2L258.9,488.4L261.4,490.7L260.6,492.3L257.6,494.0L256.8,495.8L257.6,497.5L250.8,501.0L245.9,498.5L234.9,510.6L228.0,502.1L226.0,500.0L224.6,493.0L214.9,480.9L215.8,478.3L215.7,476.7L206.3,469.8L206.6,467.2L203.7,465.2L204.4,458.7L203.1,455.8L200.9,456.1L201.6,452.8L196.7,444.5L184.5,437.0L184.6,433.7L186.3,432.5L184.0,423.9L175.8,411.7L177.7,410.1L179.9,410.2L180.6,401.1L182.7,401.1L186.1,403.2L183.0,405.1L181.1,409.9L184.5,408.6L184.6,411.1L186.9,410.7L186.6,413.0L186.9,416.0L189.8,416.6L192.7,416.0L193.4,413.5L196.5,410.1L198.6,409.3L200.8,409.5L205.1,401.7L211.0,399.4Z","cx":218.6,"cy":455.0},{"name":"LORETO","d":"M316.3,299.4L309.2,293.0L306.4,292.5L304.3,292.8L299.0,290.8L297.6,289.6L292.5,298.2L297.1,308.3L295.2,309.7L293.1,314.2L283.4,319.4L280.3,315.3L278.5,314.6L274.6,315.6L270.9,322.1L269.3,321.0L266.1,321.5L264.2,322.5L261.5,329.1L264.0,330.8L263.8,332.4L254.2,332.4L253.9,334.2L251.6,334.4L251.6,336.4L249.7,340.2L247.6,340.5L245.6,342.5L244.2,328.2L246.0,327.8L246.8,325.7L245.8,323.2L245.5,320.0L246.7,319.0L249.3,318.6L249.8,315.5L248.7,313.5L244.9,315.0L242.1,308.8L240.0,306.3L240.4,300.4L237.7,298.0L236.0,294.7L236.6,292.1L236.0,291.3L243.3,282.8L241.8,273.0L245.0,272.2L249.3,272.5L252.0,274.6L254.6,275.1L261.3,272.1L259.9,256.1L262.0,253.2L262.1,250.9L259.1,243.6L253.9,248.5L242.5,247.1L239.1,249.9L235.6,249.5L228.8,241.7L223.9,244.3L220.6,243.6L216.8,243.6L213.6,234.2L199.3,228.7L191.0,228.3L189.0,224.0L187.6,222.5L186.7,223.8L183.5,221.9L182.6,222.0L183.1,219.3L182.7,216.7L181.0,214.7L182.6,213.0L179.8,210.5L178.1,210.0L178.0,208.1L180.3,205.2L179.1,198.3L186.6,187.8L188.3,171.6L188.2,168.4L187.2,165.9L184.2,162.4L185.5,159.8L185.5,157.2L180.3,150.8L179.7,149.0L179.6,140.9L178.5,133.5L202.0,125.6L220.9,119.1L242.1,102.2L258.8,81.0L265.8,58.5L268.1,60.1L271.9,60.0L271.7,56.2L269.9,51.4L271.2,48.2L271.5,44.7L265.7,40.4L260.6,31.2L257.7,31.6L257.7,28.7L268.7,30.3L270.3,29.3L273.1,26.0L282.1,32.5L285.2,33.1L286.4,31.6L289.4,37.0L300.5,43.0L306.0,55.5L305.7,57.4L306.1,60.4L318.8,65.4L320.8,69.5L327.2,69.8L329.4,70.6L334.5,80.1L333.7,83.7L332.4,86.2L336.4,89.9L344.4,88.9L346.2,92.4L347.6,92.9L347.4,98.1L348.3,99.1L347.0,104.2L345.6,105.7L349.3,110.5L353.0,110.1L353.3,111.8L355.7,113.4L366.3,110.9L374.5,115.4L386.0,109.8L387.4,111.0L389.1,110.6L397.1,102.7L398.2,105.8L399.8,104.9L402.0,106.0L407.0,107.4L410.4,111.8L415.4,109.9L416.9,111.4L418.9,107.9L421.8,107.4L423.7,105.1L426.3,106.8L428.1,105.6L429.6,108.2L435.8,110.5L437.2,112.0L436.7,114.5L438.2,115.2L442.6,114.1L444.0,116.6L446.8,115.4L447.7,118.6L449.9,117.5L451.4,118.5L451.8,121.0L456.0,121.5L457.4,122.5L457.6,125.2L434.1,162.9L441.9,166.0L447.3,163.2L449.8,164.6L461.3,178.1L461.5,180.7L460.7,182.6L459.1,183.4L454.0,180.6L454.2,182.1L453.2,183.5L449.1,176.3L444.1,175.3L442.9,176.9L440.8,175.5L439.6,176.7L437.5,177.6L436.5,175.1L434.7,177.3L432.8,176.4L430.3,177.7L425.6,184.2L416.1,184.2L408.6,187.5L406.5,186.4L401.5,189.8L397.1,188.1L392.6,189.7L369.0,204.5L364.1,209.3L361.5,209.0L360.3,210.4L355.7,213.0L356.6,215.5L356.5,217.6L353.2,223.9L353.2,230.9L349.6,236.0L346.2,238.6L342.7,248.3L346.1,255.4L347.7,259.8L346.3,262.2L344.5,264.2L333.0,268.1L326.1,274.1L323.0,284.1L325.9,288.2L326.7,290.8L320.7,294.1L318.4,293.2L317.8,294.3L318.9,297.3L317.8,299.4L316.3,299.4Z","cx":319.8,"cy":184.2},{"name":"MADRE DE DIOS","d":"M445.7,505.8L438.6,502.6L429.4,501.3L422.2,508.6L419.3,507.3L417.7,502.2L417.5,498.2L408.8,495.0L407.5,492.4L403.8,488.2L396.8,491.4L388.5,487.3L389.3,486.2L388.4,483.5L386.6,481.5L385.2,481.0L385.5,478.4L388.6,476.9L388.7,474.0L386.5,472.0L383.9,471.0L384.6,467.5L384.3,465.4L381.5,464.5L378.0,464.3L378.4,462.6L377.5,461.5L375.6,461.2L375.2,458.4L375.8,457.1L373.6,456.0L374.4,454.5L372.3,451.7L376.4,447.6L377.2,441.7L383.3,429.8L381.1,428.3L381.2,426.2L410.9,424.1L415.8,417.1L415.5,414.5L416.7,410.5L419.1,407.8L422.8,406.8L424.9,403.3L425.0,401.8L434.3,395.2L437.6,386.3L437.6,407.6L437.6,425.9L440.7,423.5L443.3,425.7L444.5,427.3L448.7,428.4L461.4,423.2L475.5,424.6L508.2,480.5L505.0,488.8L500.4,494.6L500.4,499.0L484.6,505.9L472.4,511.3L445.2,503.0L445.7,505.8Z","cx":440.2,"cy":448.8},{"name":"MOQUEGUA","d":"M418.7,674.7L416.3,672.8L410.3,669.6L411.4,668.0L409.5,658.9L406.1,655.1L407.8,653.9L412.8,648.1L411.5,645.5L409.9,645.5L407.9,639.8L407.7,637.6L408.4,635.3L413.3,634.7L414.9,625.3L424.0,626.3L425.4,625.1L424.6,623.3L424.2,619.5L425.3,619.5L429.0,617.1L428.2,611.7L428.9,610.3L430.5,610.2L430.2,607.5L432.1,608.9L434.3,609.4L436.6,607.9L439.6,607.8L440.8,609.2L445.0,611.0L447.5,620.0L446.0,622.3L453.7,630.5L459.7,632.2L459.9,634.9L454.5,642.5L450.8,643.0L450.4,641.1L452.3,637.7L448.7,636.4L443.8,638.9L443.0,642.7L443.5,647.7L442.0,648.1L440.7,650.9L437.8,652.5L435.1,652.9L426.9,669.8L424.0,669.5L420.0,672.3L418.7,674.7Z","cx":433.0,"cy":641.1},{"name":"PASCO","d":"M233.6,423.1L235.0,428.1L234.2,431.3L232.6,430.7L232.2,429.2L229.4,428.6L226.0,429.1L224.5,427.2L222.8,426.2L223.3,424.6L222.8,421.0L217.6,407.1L218.6,405.5L231.6,399.8L232.5,404.2L233.9,402.9L235.6,403.0L244.5,406.9L249.4,398.8L251.4,398.6L254.3,396.9L254.4,394.2L255.4,391.1L257.8,390.2L258.4,387.6L259.9,388.8L262.6,388.4L265.4,386.2L266.4,384.7L269.3,384.6L269.8,383.9L268.8,381.5L279.7,383.5L281.7,380.7L286.7,379.5L291.3,368.5L294.6,371.0L295.0,373.7L297.8,374.5L301.3,391.9L307.4,396.1L307.6,399.6L305.7,403.0L310.9,411.4L305.6,414.0L301.8,419.0L293.6,422.4L277.0,413.7L275.4,416.0L272.8,415.5L268.3,420.9L265.1,420.6L262.9,422.2L262.4,420.4L263.1,418.0L262.0,417.0L259.0,416.6L258.5,419.0L254.7,419.8L253.3,418.9L251.4,419.5L249.5,421.7L243.9,419.3L239.3,424.5L233.6,423.1Z","cx":264.2,"cy":399.9},{"name":"PIURA","d":"M128.1,205.7L122.0,213.9L125.8,225.9L121.3,226.6L122.1,229.1L121.2,234.3L121.6,235.8L123.6,239.6L120.6,242.4L117.7,240.4L114.0,241.3L113.1,239.4L112.9,237.2L111.1,237.9L109.1,237.5L109.8,234.0L107.3,230.6L105.7,230.5L103.1,224.9L99.8,234.4L94.9,239.4L92.5,239.6L87.8,241.5L86.1,243.7L77.1,257.0L60.3,246.5L58.3,242.8L58.3,239.4L60.1,237.6L61.2,235.6L62.8,237.3L65.7,237.8L67.5,236.5L68.6,234.3L68.9,230.2L67.3,225.6L65.1,222.4L56.6,214.7L58.8,209.5L60.4,210.0L61.5,208.4L51.8,195.4L55.1,179.6L62.1,173.7L64.7,175.1L65.3,176.8L77.2,179.0L82.1,173.5L83.5,175.1L84.0,177.7L86.3,177.7L87.8,178.6L83.3,184.6L83.8,187.2L85.6,188.2L95.9,181.1L107.1,188.5L113.0,186.5L115.4,189.3L117.7,189.5L121.5,200.8L124.1,202.9L126.2,205.8L128.1,205.7Z","cx":89.9,"cy":215.2},{"name":"PUNO","d":"M498.7,623.0L498.7,616.8L502.4,619.9L502.4,620.9L498.7,623.0Z M472.6,655.2L470.8,654.7L469.4,655.5L458.3,649.4L454.5,642.5L459.9,634.9L459.7,632.2L453.7,630.5L446.0,622.3L447.5,620.0L445.0,611.0L440.8,609.2L439.6,607.8L432.1,608.9L426.0,600.4L427.3,597.7L426.7,595.2L423.4,592.3L423.2,589.6L423.9,588.4L422.3,586.5L423.3,584.3L425.4,582.3L423.6,570.7L424.6,563.2L423.3,562.3L421.8,562.8L419.6,559.6L423.7,556.2L424.2,550.1L430.6,539.8L431.1,537.9L428.7,536.2L429.7,533.0L429.8,530.1L432.1,528.5L433.8,529.1L434.0,523.0L440.2,519.8L445.3,512.4L445.2,503.0L472.4,511.3L484.6,505.9L500.4,499.0L501.3,507.8L498.7,516.6L496.0,522.5L493.5,522.8L493.4,523.9L498.7,528.5L497.5,530.9L496.4,531.4L496.5,534.5L498.0,536.2L499.5,536.8L500.9,541.2L501.9,543.3L497.1,543.3L495.2,546.8L496.3,549.0L490.7,554.0L490.3,556.5L487.8,556.5L487.5,559.2L486.5,560.2L487.6,562.3L484.9,563.2L483.0,564.5L483.4,567.5L482.7,569.9L491.0,580.3L483.8,591.4L474.3,585.2L470.6,580.3L469.5,580.5L467.9,583.0L466.3,582.3L463.5,582.5L462.5,588.4L468.7,598.4L467.2,598.2L465.3,596.8L465.3,595.1L463.6,593.4L458.5,598.1L458.9,600.5L461.1,602.8L463.9,604.2L466.1,600.4L468.1,602.1L468.0,604.4L470.0,605.2L471.6,606.7L475.5,606.8L479.5,608.0L480.5,610.0L477.6,613.7L477.9,615.8L480.4,614.8L482.8,617.4L487.1,618.1L490.5,617.5L493.8,615.4L496.6,617.6L493.9,618.6L495.0,620.3L494.9,623.0L492.7,625.1L495.9,632.2L494.1,633.4L489.6,634.8L481.5,645.6L482.3,647.4L475.7,650.5L472.6,655.2Z","cx":461.0,"cy":577.2},{"name":"SAN MARTIN","d":"M244.2,328.2L240.5,328.7L239.0,333.5L239.5,340.4L237.7,344.0L235.4,345.5L231.7,332.1L228.7,332.6L227.7,334.2L226.9,337.2L224.1,335.0L205.9,336.6L202.8,332.5L204.6,331.2L208.5,330.9L210.8,328.3L211.0,322.6L208.1,320.5L207.0,318.3L203.4,317.3L193.8,318.4L193.0,316.1L194.1,313.1L188.7,307.6L190.2,305.5L188.3,301.2L188.7,298.4L185.7,295.8L184.8,293.0L185.0,291.6L184.4,288.7L185.9,287.9L184.5,285.4L182.0,283.9L180.3,278.6L181.6,276.1L180.8,267.7L182.7,268.2L185.6,265.8L188.1,268.2L193.9,268.9L192.0,265.5L193.5,265.4L195.6,262.5L197.3,255.5L201.5,257.4L202.9,254.5L200.5,251.9L199.6,248.8L197.5,248.6L195.2,247.6L193.4,244.9L192.0,245.7L190.4,243.5L188.4,245.8L186.3,243.8L183.6,242.7L184.2,241.1L183.3,238.3L180.2,236.9L180.9,221.8L186.7,223.8L187.6,222.5L189.0,224.0L191.0,228.3L199.3,228.7L213.6,234.2L216.8,243.6L220.6,243.6L223.9,244.3L228.8,241.7L235.6,249.5L239.1,249.9L242.5,247.1L244.9,246.9L246.2,248.4L249.6,248.5L250.3,247.1L253.9,248.5L259.1,243.6L262.1,250.9L262.0,253.2L259.9,256.1L261.3,272.1L254.6,275.1L252.0,274.6L249.3,272.5L245.0,272.2L241.8,273.0L243.3,282.8L236.0,291.3L236.6,292.1L236.0,294.7L237.7,298.0L240.4,300.4L240.0,306.3L242.1,308.8L244.9,315.0L248.7,313.5L249.8,315.5L249.3,318.6L246.7,319.0L245.5,320.0L245.8,323.2L246.8,325.7L246.0,327.8L244.2,328.2Z","cx":221.2,"cy":283.6},{"name":"TACNA","d":"M472.6,655.2L475.0,655.4L478.9,658.3L478.9,663.1L471.8,668.8L467.1,668.3L468.7,680.7L461.2,690.8L446.2,694.0L418.7,674.7L420.0,672.3L424.0,669.5L426.9,669.8L435.1,652.9L437.8,652.5L440.7,650.9L442.0,648.1L443.5,647.7L443.0,642.7L443.8,638.9L448.7,636.4L452.3,637.7L450.4,641.1L450.8,643.0L454.5,642.5L458.3,649.4L469.4,655.5L470.8,654.7L472.6,655.2Z","cx":448.8,"cy":665.2},{"name":"TUMBES","d":"M82.1,173.5L77.2,179.0L65.3,176.8L64.7,175.1L62.1,173.7L69.6,166.0L71.0,161.8L72.5,160.2L78.6,157.2L80.0,155.5L81.5,152.6L84.0,151.9L85.9,152.0L89.1,148.9L91.7,150.2L94.6,167.3L91.0,168.9L88.9,171.1L86.6,169.9L84.1,170.1L82.1,173.5Z","cx":78.3,"cy":163.9},{"name":"UCAYALI","d":"M437.6,386.3L434.3,395.2L425.0,401.8L424.9,403.3L422.8,406.8L419.1,407.8L416.7,410.5L415.5,414.5L415.8,417.1L410.9,424.1L381.2,426.2L381.1,428.3L383.3,429.8L379.1,438.4L376.6,437.1L368.4,441.7L361.1,438.5L359.1,439.9L355.4,438.9L353.4,437.9L352.1,433.1L350.8,435.5L339.8,437.2L336.6,439.9L334.3,437.5L335.1,436.9L335.5,434.1L334.3,428.2L332.2,427.6L331.1,424.3L331.5,420.8L324.4,416.2L320.9,424.2L320.5,427.2L320.7,431.2L316.5,430.3L316.5,428.4L315.5,425.6L302.2,427.9L295.1,422.7L310.9,411.4L305.7,403.0L307.6,399.6L307.4,396.1L301.3,391.9L297.8,374.5L295.0,373.7L294.6,371.0L291.3,368.5L291.4,367.3L294.5,364.0L291.3,356.3L293.8,346.3L296.5,344.7L296.8,343.8L296.0,337.7L293.4,336.4L287.0,339.5L285.2,340.5L282.1,350.3L280.4,351.1L278.0,349.4L276.3,350.1L274.5,351.9L274.2,354.3L273.2,355.8L271.1,356.8L272.1,358.7L272.1,361.3L270.2,362.8L269.5,364.2L267.8,363.7L263.4,363.7L261.9,366.7L259.4,367.5L255.5,367.4L253.3,362.8L251.1,359.8L245.6,342.5L247.6,340.5L249.7,340.2L251.6,336.4L251.6,334.4L253.9,334.2L254.2,332.4L263.8,332.4L264.0,330.8L261.5,329.1L264.2,322.5L266.1,321.5L269.3,321.0L270.9,322.1L274.6,315.6L278.5,314.6L280.3,315.3L283.4,319.4L293.1,314.2L295.2,309.7L297.1,308.3L292.5,298.2L297.6,289.6L299.0,290.8L304.3,292.8L306.4,292.5L309.2,293.0L310.7,294.4L314.3,296.3L319.3,303.2L327.4,309.1L327.3,311.2L324.1,313.1L328.6,316.7L332.8,326.4L332.2,329.1L338.3,333.6L339.8,333.8L339.3,338.4L340.2,338.7L342.7,341.6L345.7,341.9L353.6,353.9L353.9,356.3L353.0,358.1L344.5,367.9L361.9,367.9L377.6,372.7L378.4,378.9L380.0,381.3L382.3,382.0L381.2,389.4L413.0,389.1L416.8,387.2L418.0,384.7L421.9,382.7L423.8,382.7L439.5,368.6L441.2,370.9L438.2,375.0L439.9,377.3L440.7,379.4L440.4,380.8L437.7,382.3L437.6,386.3Z","cx":343.4,"cy":365.6}],"projects":[{"id":"puerto_chancay","nombre":"Terminal Portuario Multipropósito de Chancay (Etapa 1)","tipo":"puerto","tipo_label":"Puerto","regiones":"Lima (Huaral)","coord":[194.0,444.0],"inversion_usd_m":1300,"inversion_texto":"USD 1,300+ millones (Etapa 1)","fuente_corte":"APN / Cosco Shipping Ports / ProInversión (2024–2026)","estado":"en_ejecucion","estado_label":"En ejecución / Operación inicial","cruce_estado":"alineado","cruce_label":"Alineado (privado + accesos rezagados)","triada":{"plan_gobierno":"Eje recurrente de competitividad logística y hub Asia-Pacífico en la Política General de Gobierno (PGG) y agendas de partidos.","mmm":"Impulso directo a inversión privada y exportaciones en el MMM sin comprometer techo fiscal directo, pero exige gasto público conexo en vías.","infraestructura":"Articulado con el PNISC 2022–2025 y el enfoque de macrozonas del PNI 2026–2031 (D.S. 039-2026-EF) vía cartera vial y ferroviaria complementaria."},"resumen":"Hub portuario de aguas profundas orientado al comercio directo Asia-Pacífico. Su capacidad transformadora depende críticamente de resolver accesos viales, ferroviarios y de descongestión hacia Lima y la Sierra Central.","dependencias":["Requiere articulación vial con el Anillo Vial Periférico y la Nueva Carretera Central para evitar estrangulamiento en la Panamericana Norte.","Demanda conectividad ferroviaria de carga y servicios logísticos complementarios en el eje Callao–Chancay."],"lope":[{"label":"Invierte.pe (accesos públicos)","ruta":"/sistema/apunte_004"},{"label":"SINAPLAN / CEPLAN","ruta":"/sistema/apunte_003"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://piep.apn.gob.pe/","url_oficial_label":"PIEP — Estadísticas Portuarias APN","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Ficha Banco de Inversiones (CUI)","ruta":"/ficha/mef_invierte_cui_infraestructura"}]},{"id":"anillo_vial","nombre":"Anillo Vial Periférico de Lima y Callao","tipo":"vial","tipo_label":"Vial","regiones":"Lima y Callao","coord":[212.0,456.0],"inversion_usd_m":3396,"inversion_texto":"USD 3,396 millones (APP adjudicada)","fuente_corte":"ProInversión (adjudicación 2024; seguimiento 2025–2026)","estado":"en_ejecucion","estado_label":"En ejecución / Estructuración contractual","cruce_estado":"tension_fiscal","cruce_label":"Tensión fiscal / predios","triada":{"plan_gobierno":"Compromiso prioritario de descongestión metropolitana y logística en PGG y planes nacionales/municipales.","mmm":"APP cofinanciada con pagos por disponibilidad y contingencias de expropiaciones que requieren programación multianual bajo reglas del D.L. 1276.","infraestructura":"Proyecto emblemático del PNISC (D.S. 242-2022-EF) y D.L. 1569 (destrabe de interferencias), integrado al PNI 2026–2031."},"resumen":"Autopista urbana de ~34.8 km que interconecta 11 distritos de Lima y el Callao para descongestionar el acceso al puerto del Callao, el Nuevo Aeropuerto Jorge Chávez y las salidas hacia Chancay y la Carretera Central.","dependencias":["Liberación de predios e interferencias urbanas a cargo del Estado (principal cuello de botella histórico en APP viales).","Nodo conector entre el Puerto del Callao, Chancay y la Nueva Carretera Central."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"Abastecimiento / APP","ruta":"/sistema/apunte_002"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://www.investinperu.pe/gis-vertix/","url_oficial_label":"VERTIX GIS — ProInversión","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Ficha Banco de Inversiones (CUI)","ruta":"/ficha/mef_invierte_cui_infraestructura"}]},{"id":"linea2_metro","nombre":"Línea 2 del Metro de Lima y Callao (+ Ramal L4)","tipo":"ferroviario","tipo_label":"Ferroviario","regiones":"Lima y Callao","coord":[214.0,472.0],"inversion_usd_m":4531,"inversion_texto":"USD 4,531 millones (compromiso contractual sin IGV)","fuente_corte":"OSITRAN / MTC (avance acumulado >73 % al cierre 2025–2026)","estado":"en_ejecucion","estado_label":"En ejecución","cruce_estado":"tension_fiscal","cruce_label":"Tensión fiscal / plazos","triada":{"plan_gobierno":"Ha atravesado múltiples administraciones y planes de gobierno; los cambios de autoridad local/nacional generaron fricciones por licencias y desvíos.","mmm":"Fuerte compromiso de cofinanciamiento público y arbitrajes acumulados que presionan el margen fiscal multianual en el MMM.","infraestructura":"Priorizado en el PNISC (con régimen acelerado del D.L. 1569) y supervisado por OSITRAN como eje de movilidad masiva."},"resumen":"Primer metro subterráneo del Perú entre Ate y el Callao. Concentra uno de los mayores volúmenes de inversión privada supervisada por OSITRAN, aunque arrastró años de sobrecostos y demoras por liberación de interferencias.","dependencias":["Integración física y tarifaria con el Nuevo Aeropuerto Jorge Chávez (Ramal Línea 4) y el corredor de transporte masivo.","Dependencia de permisos municipales y liberación oportuna de redes de servicios."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"Presupuesto Público","ruta":"/sistema/apunte_001"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://serviciosdigitales.ositran.gob.pe:8443/PortalDatosOsitran/","url_oficial_label":"OSITRAN Data — Concesiones","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Ficha INFOBRAS","ruta":"/ficha/contraloria_infobras_infraestructura"}]},{"id":"jorge_chavez","nombre":"Nuevo Aeropuerto Internacional Jorge Chávez","tipo":"aeropuerto","tipo_label":"Aeropuerto","regiones":"Callao","coord":[198.0,463.0],"inversion_usd_m":2000,"inversion_texto":"USD ~2,000 millones (modernización integral)","fuente_corte":"OSITRAN / LAP (puesta en marcha 2025–2026)","estado":"en_ejecucion","estado_label":"En ejecución / Operación","cruce_estado":"alineado","cruce_label":"Alineado (concesión / accesos en brecha)","triada":{"plan_gobierno":"Ancla de turismo y conectividad aérea presente en las sucesivas Políticas Generales de Gobierno (PGG).","mmm":"Inversión mayoritariamente autofinanciada en la terminal (positiva para el PBI en el MMM), pero con obras estatales de acceso aún pendientes.","infraestructura":"Proyecto priorizado PNISC/OSITRAN que expone la brecha de sincronización entre concesión privada y obra pública vial."},"resumen":"Nueva terminal única de pasajeros y segunda pista de aterrizaje operadas por LAP. Representa un salto en capacidad aérea, pero evidenció la descoordinación entre infraestructura concesionada y accesos públicos externos.","dependencias":["Cuello de botella en el Puente Santa Rosa definitivo y accesos por la Av. Morales Duárez (ejecución estatal rezagada frente a la terminal privada).","Articulación futura con el Ramal de la Línea 4 del Metro."],"lope":[{"label":"Invierte.pe (accesos)","ruta":"/sistema/apunte_004"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://www.gob.pe/institucion/ositran/informes-publicaciones/8730314-anuario-estadistico-de-2025","url_oficial_label":"Anuario Estadístico OSITRAN 2025","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"}]},{"id":"nueva_carretera_central","nombre":"Nueva Carretera Central (Autopista Daniel Alcides Carrión)","tipo":"vial","tipo_label":"Vial","regiones":"Lima y Junín","coord":[237.0,452.0],"inversion_usd_m":6800,"inversion_texto":"S/ 25,500+ millones (~USD 6,800 millones, G2G Francia)","fuente_corte":"MTC / PMO Vías (estimación 2025–2026; obras previstas hacia 2027)","estado":"cartera","estado_label":"En cartera / Expediente técnico","cruce_estado":"tension_fiscal","cruce_label":"Tensión fiscal MMM (obra pública G2G)","triada":{"plan_gobierno":"Promesa estrella de integración costa–sierra central en múltiples planes de gobierno presidenciales y regionales (Junín y macrorregión centro).","mmm":"Caso crítico de choque fiscal: >S/ 25,500 M de obra pública directa G2G compiten de lleno con el techo de déficit del MMM (D.L. 1276) y la regla de deuda.","infraestructura":"Incluida en cartera estratégica nacional (PNISC / PNI 2026–2031), su viabilidad temporal depende de asegurar financiamiento plurianual sin desplazar otras brechas."},"resumen":"Autopista de alta montaña con túneles y viaductos entre Ate y La Oroya para reemplazar la saturada Carretera Central actual, vital para el abastecimiento alimentario de Lima y la carga minera del centro.","dependencias":["Presión fiscal multianual relevante dentro de las proyecciones del MMM del MEF.","Riesgo de retrasos por expropiaciones, ingeniería de túneles andinos y coordinación con el Anillo Vial Periférico."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"Presupuesto Público (MMM)","ruta":"/sistema/apunte_001"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://www.gob.pe/institucion/mef/informes-publicaciones/7626635-segundo-reporte-de-avance-del-plan-nacional-de-infraestructura-sostenible-para-la-competitividad-2022-2025","url_oficial_label":"Reporte de Avance PNISC — MEF","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Ficha Banco de Inversiones (CUI)","ruta":"/ficha/mef_invierte_cui_infraestructura"}]},{"id":"chavimochic_iii","nombre":"Proyecto Especial Chavimochic — III Etapa (Palo Redondo)","tipo":"hidrico","tipo_label":"Hídrico","regiones":"La Libertad","coord":[143.2,330.6],"inversion_usd_m":715,"inversion_texto":"USD ~715 millones (relanzamiento G2G Canadá)","fuente_corte":"MIDAGRI / ProInversión (2024–2026)","estado":"en_ejecucion","estado_label":"En reactivación (G2G)","cruce_estado":"alineado","cruce_label":"Alineado (destrabe G2G activo)","triada":{"plan_gobierno":"Prioridad transversal de reactivación agroexportadora y seguridad hídrica en la PGG y agendas electorales del norte.","mmm":"Inversión pública G2G presupuestada en horizonte multianual con alto retorno esperado en empleo formal y exportaciones no tradicionales.","infraestructura":"Incluido en el PNISC (D.S. 242-2022-EF) y esquema de destrabe tras años de paralización por arbitraje."},"resumen":"Culminación de la presa Palo Redondo y obras de cabecera para incorporar más de 63,000 hectáreas agrícolas y asegurar agua potable para Trujillo tras años de paralización contractual.","dependencias":["Requiere sincronizar las obras de cabecera (G2G) con el canal madre y la red de exportación hacia puertos del norte.","Ejemplo emblemático del costo de arbitrajes prolongados en concesiones de gran irrigación."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"Abastecimiento","ruta":"/sistema/apunte_002"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://ofi5.mef.gob.pe/ssi/","url_oficial_label":"SSI — Sistema de Seguimiento de Inversiones","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Observatorio Agro y Pesca","ruta":"/observatorio/agro_alimentaria"}]},{"id":"michiquillay","nombre":"Proyecto Minero Michiquillay (Cartera MINEM)","tipo":"minero-energetico","tipo_label":"Minero-Energético","regiones":"Cajamarca","coord":[159.4,281.0],"inversion_usd_m":2500,"inversion_texto":"USD ~2,500 millones (Cartera MINEM)","fuente_corte":"MINEM Cartera de Proyectos de Inversión Minera (2025–2026)","estado":"cartera","estado_label":"En cartera / Exploración avanzada","cruce_estado":"brecha_plan_obra","cruce_label":"Brecha Plan vs. Territorio","triada":{"plan_gobierno":"Sujeto a fuerte polarización programática en Planes de Gobierno (promoción minera vs. agenda hídrica y agraria regional).","mmm":"Pilar de las proyecciones de inversión minera y futuros ingresos fiscales/canon del MMM 2027–2030 si se concreta su construcción.","infraestructura":"Exige infraestructura habilitante de agua y carreteras en Cajamarca (región con 109–137 obras paralizadas en Contraloría) para sostener licencia social."},"resumen":"Uno de los proyectos cupríferos de mayor escala en el corredor norte (junto a La Granja), inserto en una región con alta vulnerabilidad hídrica y 109–137 obras públicas paralizadas según la Contraloría.","dependencias":["Viabilidad social estrechamente ligada a gestión hídrica compartida y cierre previo de brechas municipales de agua y vías.","Salida de concentrados dependiente de la infraestructura vial hacia los puertos del norte."],"lope":[{"label":"SINAPLAN / CEPLAN","ruta":"/sistema/apunte_003"},{"label":"Presupuesto (Canon)","ruta":"/sistema/apunte_001"}],"url_oficial":"https://www.gob.pe/institucion/minem/informes-publicaciones/8277304-cartera-de-proyectos-de-inversion-minera-2026","url_oficial_label":"Cartera de Proyectos Mineros 2026 — MINEM","apocuna_links":[{"label":"Observatorio Conflictividad","ruta":"/observatorio/conflictividad"},{"label":"Ficha Canon y Regalías","ruta":"/ficha/mef_canon_regalias_conflictividad"}]},{"id":"longitudinal_sierra_4","nombre":"Longitudinal de la Sierra — Tramo 4","tipo":"vial","tipo_label":"Vial","regiones":"Junín, Huancavelica, Ica, Ayacucho y Apurímac","coord":[294.1,504.3],"inversion_usd_m":1582,"inversion_texto":"USD 1,582 millones (APP ProInversión)","fuente_corte":"ProInversión (adjudicación/estructuración 2024–2026)","estado":"en_ejecucion","estado_label":"Adjudicada / En marcha","cruce_estado":"alineado","cruce_label":"Alineado (APP multirregional)","triada":{"plan_gobierno":"Responde a compromisos de integración vial andina y cierre de brechas territoriales presentes en la PGG y PDRC de cinco regiones.","mmm":"Estructuración APP cofinanciada que distribuye el esfuerzo fiscal a largo plazo dentro de la senda del MMM.","infraestructura":"Priorizada en PNISC y PNI 2026–2031 (enfoque de macrozonas) como columna vertebral de la sierra centro-sur."},"resumen":"Corredor andino de casi 965 km que integra cinco regiones de la sierra centro-sur, reduciendo tiempos logísticos para agroindustria, comercio interno y conectividad con el corredor minero.","dependencias":["Articula la Sierra Central con Apurímac y la costa sur (San Juan de Marcona / Ica).","Sujeta a mantenimiento preventivo frente a lluvias extremas y deslizamientos andinos."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"Abastecimiento / APP","ruta":"/sistema/apunte_002"}],"url_oficial":"https://www.investinperu.pe/dashboard-vertix/","url_oficial_label":"Dashboard VERTIX — ProInversión","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Observatorio Conflictividad","ruta":"/observatorio/conflictividad"}]},{"id":"puerto_marcona","nombre":"Terminal Portuario de San Juan de Marcona","tipo":"puerto","tipo_label":"Puerto","regiones":"Ica","coord":[273.9,584.9],"inversion_usd_m":405,"inversion_texto":"USD ~405 millones (APP adjudicada)","fuente_corte":"ProInversión / APN (adjudicado 2024; seguimiento 2025–2026)","estado":"en_ejecucion","estado_label":"Adjudicado / En desarrollo","cruce_estado":"alineado","cruce_label":"Alineado (pendiente tren sur)","triada":{"plan_gobierno":"Respaldado en agendas de diversificación portuaria y descentralización logística del sur.","mmm":"APP autofinanciada que suma inversión privada al MMM sin presionar déficit fiscal; el futuro ferrocarril asociado sí exigirá respaldo fiscal.","infraestructura":"Incluido en cartera ProInversión / PNISC–PNI 2026–2031 como nodo de salida alternativa al corredor minero del sur."},"resumen":"Terminal multipropósito clave para habilitar una salida alternativa hacia el Pacífico para la carga minera y comercial de Apurímac, Ayacucho e Ica, aliviando la dependencia exclusiva del corredor hacia Matarani.","dependencias":["Su escala operativa depende de la conectividad vial/ferroviaria hacia Apurímac (futuro Ferrocarril San Juan de Marcona–Andahuaylas)."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"SINAPLAN / CEPLAN","ruta":"/sistema/apunte_003"}],"url_oficial":"https://www.gob.pe/institucion/apn/informes-publicaciones/7694147-boletines-portuarios-2026","url_oficial_label":"Boletines Portuarios 2026 — APN","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"}]},{"id":"chinchero","nombre":"Aeropuerto Internacional de Chinchero (Cusco)","tipo":"aeropuerto","tipo_label":"Aeropuerto","regiones":"Cusco","coord":[385.9,513.0],"inversion_usd_m":500,"inversion_texto":"USD ~427–500+ millones (G2G Corea)","fuente_corte":"MTC / Contraloría (ajustes de plazo y presupuesto 2025–2026)","estado":"paralizado","estado_label":"Con retrasos / Reprogramado","cruce_estado":"brecha_plan_obra","cruce_label":"Brecha Plan vs. Obra (reprogramado)","triada":{"plan_gobierno":"Promesa emblemática de varias campañas presidenciales y regionales que aceleró decisiones políticas antes de cerrar expedientes y accesos.","mmm":"Su tránsito de APP a obra pública G2G y sucesivas adendas trasladaron el riesgo de sobrecosto al presupuesto público bajo techo del MMM.","infraestructura":"Priorizado en PNISC pero afectado por reprogramaciones, controversias contractuales y la alta paralización regional en Cusco (~370 obras)."},"resumen":"Proyecto aeroportuario emblemático del sur andino en Cusco —región que lidera el país con ~370 obras públicas paralizadas—, afectado por controversias contractuales, sobrecostos y pendientes de accesos viales.","dependencias":["Sin vías de acceso ampliadas hacia Cusco y el Valle Sagrado, el nuevo terminal enfrenta saturación inmediata.","Presión territorial sobre agua, suelo agrícola y patrimonio cultural del entorno."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"},{"label":"Abastecimiento","ruta":"/sistema/apunte_002"}],"url_oficial":"https://www.gob.pe/institucion/contraloria/informes-publicaciones/8147812-informe-de-obras-paralizadas-en-el-territorio-nacional-a-marzo-2026","url_oficial_label":"Informe de Obras Paralizadas — Contraloría 2026","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Ficha INFOBRAS","ruta":"/ficha/contraloria_infobras_infraestructura"}]},{"id":"los_chancas","nombre":"Corredor Minero del Sur: Los Chancas y eje Las Bambas","tipo":"minero-energetico","tipo_label":"Minero-Energético","regiones":"Apurímac y Cusco","coord":[347.4,542.6],"inversion_usd_m":2600,"inversion_texto":"USD ~2,600 millones (Los Chancas, cartera MINEM)","fuente_corte":"MINEM Cartera Minera 2026 / Defensoría del Pueblo (2025–2026)","estado":"cartera","estado_label":"En cartera / Alta sensibilidad social","cruce_estado":"brecha_plan_obra","cruce_label":"Brecha Plan vs. Territorio","triada":{"plan_gobierno":"Promesas electorales de ferrocarril del sur, asfaltado integral y cierre de brechas sociales chocan con ciclos cortos de gestión y baja continuidad.","mmm":"Eje clave de recaudación, canon y regalías proyectados en el MMM según el precio del cobre (BCRPData); cada bloqueo impacta el PBI minero.","infraestructura":"Depende de destrabar el saneamiento vial del Corredor Vial Sur y proyectos de cierre de brechas distritales rezagados en Invierte.pe/INFOBRAS."},"resumen":"Epicentro cuprífero del Corredor Vial del Sur (Apurímac–Cusco–Arequipa). Combina grandes expectativas de canon y regalías con bloqueos recurrentes por saneamiento de vías, polvo ambiental y brecha de servicios locales.","dependencias":["Dependencia crítica de la transitabilidad del Corredor Vial Sur hacia Matarani (o alternativa futura a Marcona).","Alta sensibilidad a la brecha entre transferencias de canon/regalías y ejecución efectiva en distritos del corredor."],"lope":[{"label":"Presupuesto (Canon/Regalías)","ruta":"/sistema/apunte_001"},{"label":"SINAPLAN / CEPLAN","ruta":"/sistema/apunte_003"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://www.defensoria.gob.pe/areas_tematicas/paz-social-y-prevencion-de-conflictos/","url_oficial_label":"Reportes de Conflictos — Defensoría del Pueblo","apocuna_links":[{"label":"Observatorio Conflictividad","ruta":"/observatorio/conflictividad"},{"label":"Ficha Canon y Regalías","ruta":"/ficha/mef_canon_regalias_conflictividad"}]},{"id":"majes_siguas_ii","nombre":"Proyecto Especial Majes Siguas II","tipo":"hidrico","tipo_label":"Hídrico","regiones":"Arequipa (y cuenca alta Cusco/Espinar)","coord":[386.0,624.0],"inversion_usd_m":654,"inversion_texto":"USD ~654–720 millones (reestructuración)","fuente_corte":"MEF / ProInversión / GORE Arequipa (2024–2026)","estado":"paralizado","estado_label":"Entrampado / En reestructuración","cruce_estado":"brecha_plan_obra","cruce_label":"Brecha Plan vs. Obra (arbitraje)","triada":{"plan_gobierno":"Prometido reiteradamente en planes de gobierno nacionales y regionales de Arequipa sin resolver previamente controversias interregionales ni adendas.","mmm":"Contingencias arbitrales y costos de reestructuración G2G/puesta a punto generan pasivos y presión fiscal sobre el marco del MEF.","infraestructura":"Presente en el PNISC pero atrapado en caducidad contractual, evidenciando que estar priorizado en el plan no blinda ante mala estructuración."},"resumen":"Megaproyecto de irrigación para habilitar 38,500 hectáreas en Arequipa, paralizado por disputas contractuales, adendas y arbitrajes tras la caducidad del esquema APP original, además de sensibilidad hídrica interregional.","dependencias":["Requiere reestructuración contractual G2G/APP, puesta a punto de la infraestructura de Majes I y acuerdos hídricos interregionales con Espinar (Cusco)."],"lope":[{"label":"Invierte.pe","ruta":"/sistema/apunte_004"},{"label":"Abastecimiento / APP","ruta":"/sistema/apunte_002"},{"label":"Control Gubernamental","ruta":"/sistema/apunte_005"}],"url_oficial":"https://infobras.contraloria.gob.pe/InfobrasWeb","url_oficial_label":"INFOBRAS — Contraloría General","apocuna_links":[{"label":"Observatorio Infraestructura","ruta":"/observatorio/infraestructura"},{"label":"Observatorio Agro y Pesca","ruta":"/observatorio/agro_alimentaria"}]},{"id":"tia_maria_zafranal","nombre":"Clúster Cuprífero Arequipa: Tía María y Zafranal","tipo":"minero-energetico","tipo_label":"Minero-Energético","regiones":"Arequipa (Islay / Castilla-Caylloma)","coord":[401.0,646.0],"inversion_usd_m":3702,"inversion_texto":"USD 1,802 M (Tía María) + USD ~1,900 M (Zafranal)","fuente_corte":"MINEM Cartera Minera / OSINERGMIN (2025–2026)","estado":"en_ejecucion","estado_label":"En avance constructivo / Ingeniería","cruce_estado":"brecha_plan_obra","cruce_label":"Brecha Plan vs. Licencia social","triada":{"plan_gobierno":"Tema divisorio en Planes de Gobierno y campañas regionales; los giros de postura entre gobiernos generan incertidumbre regulatoria y social.","mmm":"Incluido como catalizador de la inversión minera y proyección de crecimiento del PBI y recaudación en el MMM 2027–2030.","infraestructura":"Exige infraestructura hídrica complementaria verificable (represas/desalinización) y salida logística a Matarani/Ilo sin estrangular el agro."},"resumen":"Dos proyectos cupríferos centrales del sur peruano vinculados a la proyección de inversión minera del MMM. En el valle de Tambo la licencia social ha girado históricamente en torno a agua agrícola y gobernanza ambiental.","dependencias":["Requiere cumplimiento verificable de compromisos hídricos (agua desalinizada) y salida logística hacia Matarani / Ilo.","Cruce directo con precios internacionales del cobre (BCRPData / MMM) y distribución futura de canon."],"lope":[{"label":"Presupuesto (MMM y Canon)","ruta":"/sistema/apunte_001"},{"label":"SINAPLAN / CEPLAN","ruta":"/sistema/apunte_003"}],"url_oficial":"https://estadisticas.bcrp.gob.pe/estadisticas/series/","url_oficial_label":"BCRPData — Metales y PBI Minero","apocuna_links":[{"label":"Observatorio Conflictividad","ruta":"/observatorio/conflictividad"},{"label":"Ficha Precios de Metales BCRP","ruta":"/ficha/bcrp_metales_conflictividad"}]}],"corridors":[{"id":"corredor_centro","nombre":"Eje Logístico Callao–Chancay–Sierra Central","color":"#2775AA","color_dark":"#63B8EE","coords":[[194.0,444.0],[198.0,463.0],[212.0,456.0],[237.0,452.0],[247.3,444.8]],"resumen":"Núcleo portuario, aeroportuario y vial que concentra >USD 18,000 millones entre Chancay, Anillo Vial Periférico, Línea 2, Jorge Chávez y Nueva Carretera Central. Define la competitividad exportadora hacia Asia-Pacífico.","riesgo":"Cuello de botella multimodal: los puertos y la terminal aérea avanzan más rápido que los accesos viales, puentes y conexiones ferroviarias estatales.","cruce_triada":"Tensión directa entre promesas de gran obra pública (PGG / Nueva Carretera Central) y el techo fiscal del MMM (D.L. 1276), obligando a priorizar secuencia APP/G2G dentro del PNISC y PNI 2026–2031.","lope":["Invierte.pe","Abastecimiento (APP/G2G)","Control Gubernamental"],"ruta_obs":"/observatorio/infraestructura"},{"id":"corredor_sur","nombre":"Corredor Minero y Logístico del Sur","color":"#DF6A90","color_dark":"#F08CB0","coords":[[347.4,542.6],[376.2,538.6],[409.0,564.1],[386.0,624.0],[384.1,644.7],[411.5,668.1]],"resumen":"Eje estratégico Apurímac–Cusco–Arequipa–Moquegua que moviliza gran parte de la producción cuprífera nacional y concentra expectativas de canon, proyectos mineros en cartera y obras paralizadas subnacionales.","riesgo":"Zona caliente paradigmática: superposición de tránsito de carga pesada sin ferrocarril, alta conflictividad socioambiental y baja conversión de renta extractiva en servicios públicos locales.","cruce_triada":"Desacople entre la renta cuprífera proyectada por el MMM, promesas electorales de ferrocarril/cierre de brechas en Planes de Gobierno y una cartera PNISC/PNI con obras clave aún sin ejecutar o paralizadas.","lope":["Presupuesto (Canon/Regalías)","SINAPLAN","Control Gubernamental"],"ruta_obs":"/observatorio/conflictividad"},{"id":"corredor_norte","nombre":"Eje Agroindustrial y Minero Norte","color":"#1B8668","color_dark":"#4CD4AA","coords":[[59.7,210.3],[159.4,281.0],[143.2,330.6],[205.5,372.6],[194.0,444.0]],"resumen":"Articula agroexportación (Chavimochic III, Piura), minería metálica (Cajamarca y Áncash) y puertos del Pacífico norte-centro.","riesgo":"Alta exposición a eventos climáticos extremos (FEN/lluvias), estrés hídrico y acumulación de obras paralizadas en Áncash (172–181) y Cajamarca (109–137).","cruce_triada":"Choques climáticos (El Niño) activan cláusulas de gasto en el MMM y reordenan la PGG, compitiendo por recursos con proyectos de irrigación y cierre de brechas priorizados en el PNISC/PNI.","lope":["Invierte.pe","Presupuesto (PP 0068)","Control Gubernamental"],"ruta_obs":"/observatorio/infraestructura"},{"id":"corredor_amazonico","nombre":"Eje Interoceánico Sur y Frontera Amazónica","color":"#C48A14","color_dark":"#F0BB38","coords":[[285.1,213.5],[247.3,444.8],[294.1,504.3],[388.8,517.8],[488.9,483.9]],"resumen":"Conecta cuencas amazónicas y corredores interandinos (Longitudinal de la Sierra Tramo 4, Cusco–Madre de Dios y eje hidrocarburífero de Loreto) con mercados internos y salida atlántica/pacífica.","riesgo":"Presión sobre territorios indígenas, deforestación y liderazgos regionales de conflictividad socioambiental en Loreto (20–26 casos en reportes defensoriales).","cruce_triada":"Brecha severa entre los ejes de inclusión territorial en Planes de Gobierno/PGG y el peso efectivo de la Amazonía dentro de la inversión ejecutable del MMM y la cartera PNISC/PNI.","lope":["SINAPLAN / CEPLAN","Presupuesto Público","Control Gubernamental"],"ruta_obs":"/observatorio/conflictividad"}],"bottlenecks":[{"id":"bn_chancay_accesos","nombre":"Cuello de botella: Chancay ↔ Accesos Lima/Sierra","from":[194.0,444.0],"to":[212.0,456.0],"resumen":"El puerto privado de Chancay ya opera, pero la conexión de alta capacidad (Anillo Vial Periférico y Nueva Carretera Central) tomará años adicionales, generando riesgo de congestión en el acceso norte.","tipo_falla":"Desconexión temporal entre inversión privada, techo fiscal MMM y accesos públicos PNISC"},{"id":"bn_jc_puente","nombre":"Cuello de botella: Jorge Chávez ↔ Accesos / Ramal L4","from":[198.0,463.0],"to":[214.0,472.0],"resumen":"La terminal aérea se inauguró antes que el Puente Santa Rosa definitivo y la estación intermodal del Ramal de la Línea 4 del Metro.","tipo_falla":"Asimetría contractual entre concesión privada y obra pública estatal rezagada"},{"id":"bn_sur_ferrocarril","nombre":"Cuello de botella: Corredor Minero Sur ↔ Marcona / Matarani","from":[347.4,542.6],"to":[273.9,584.9],"resumen":"La ausencia de infraestructura ferroviaria hacia Marcona concentra todo el transporte mineral en carreteras comunales del sur, detonando bloqueos y conflictos recurrentes.","tipo_falla":"Promesas reiteradas en Planes de Gobierno sin cierre financiero MMM ni ejecución PNI"},{"id":"bn_chinchero_cusco","nombre":"Cuello de botella: Chinchero ↔ Red vial y obras en Cusco","from":[385.9,513.0],"to":[409.0,564.1],"resumen":"Reprogramaciones contractuales en Chinchero se superponen con la mayor concentración de obras públicas paralizadas del país en Cusco (~370 obras).","tipo_falla":"Aceleración política de compromisos de campaña con expedientes deficientes"},{"id":"bn_majes_agua","nombre":"Cuello de botella: Majes Siguas II ↔ Arbitraje y agua","from":[386.0,624.0],"to":[409.0,564.1],"resumen":"Caducidad contractual y arbitrajes mantienen detenida la ampliación agrícola mientras persisten tensiones hídricas interregionales.","tipo_falla":"Controversia contractual APP, pasivos fiscales y gobernanza de cuenca"}],"hotspots":{"CUSCO":{"nivel":"critico","obras_paralizadas":"~370 obras paralizadas (1.° lugar nacional, ~16.4 % del total)","conflictividad":"Alta: minería en Corredor Vial Sur, demarcación y pasivos ambientales","corte":"Contraloría (jun 2026) y Defensoría del Pueblo (2025–2026)","cruce_triada":"Alta oferta programática en Planes de Gobierno y fuertes ingresos de canon/gas en el MMM coexisten con el mayor volumen de obras paralizadas del país y retrasos en Chinchero.","lectura":"Combina el primer puesto nacional en obras detenidas con alta sensibilidad del corredor minero y retrasos en el Aeropuerto de Chinchero."},"PUNO":{"nivel":"critico","obras_paralizadas":"213–232 obras paralizadas (2.° lugar nacional)","conflictividad":"Muy alta: líder recurrente en casos y acciones colectivas de protesta","corte":"Contraloría (jun–sep 2026) y Defensoría del Pueblo (2025–2026)","cruce_triada":"Brecha aguda entre promesas de saneamiento/hospitales en Planes de Gobierno y PGG frente a ejecución efectiva en Invierte.pe y proyectos PNI.","lectura":"Presión acumulada por infraestructura básica inconclusa (vías, agua y salud) combinada con conflictividad socioambiental y política."},"ANCASH":{"nivel":"critico","obras_paralizadas":"172–181 obras paralizadas (Top 5 nacional)","conflictividad":"Alta: ~17+ casos socioambientales (gran minería y gestión hídrica)","corte":"Contraloría (jun–sep 2026) y Defensoría del Pueblo (2025–2026)","cruce_triada":"Paradoja entre altos flujos de canon minero reflejados en el MMM y baja articulación de planes subnacionales con la cartera de infraestructura.","lectura":"Paradoja fiscal clásica: altos flujos históricos de canon minero que coexisten con cientos de obras municipales y regionales paralizadas."},"LORETO":{"nivel":"critico","obras_paralizadas":"Alta brecha logística y de servicios amazónicos","conflictividad":"Muy alta: ~20–26 casos (líder recurrente en hidrocarburos y titulación)","corte":"Defensoría del Pueblo (2025–2026)","cruce_triada":"Pese a figurar en los ejes de cierre de brechas de la PGG, enfrenta baja asignación ejecutable en la cartera PNISC/PNI frente al peso fiscal de sus cuencas petroleras.","lectura":"Demandas persistentes por remediación ambiental, cumplimiento de planes de cierre de brechas y conectividad en cuencas petroleras (Lotes 95 y 195)."},"APURIMAC":{"nivel":"alto","obras_paralizadas":"Brecha aguda de infraestructura local frente a renta minera","conflictividad":"Alta complejidad: eje central del Corredor Minero del Sur (Las Bambas / Los Chancas)","corte":"Defensoría del Pueblo y MINEM (2025–2026)","cruce_triada":"Dependencia directa de la senda cuprífera del MMM; promesas electorales de infraestructura ferroviaria y servicios locales aún sin cierre de brecha efectivo.","lectura":"Zona donde el ciclo de precios del cobre y las transferencias de canon/regalías chocan directamente con la capacidad de ejecución distrital."},"CAJAMARCA":{"nivel":"alto","obras_paralizadas":"109–137 obras paralizadas (Top 6 nacional)","conflictividad":"Sensibilidad socioambiental e hídrica ante cartera cuprífera (Michiquillay / La Granja)","corte":"Contraloría (mar–jun 2026) y MINEM (2026)","cruce_triada":"Tensión entre la cartera minera que sostiene proyecciones de largo plazo del MMM y la brecha de infraestructura hídrica/vial prometida en sucesivos planes de gobierno.","lectura":"Carreteras y proyectos de agua inconclusos elevan la desconfianza frente a nuevos megaproyectos mineros."},"AREQUIPA":{"nivel":"alto","obras_paralizadas":"Megaproyecto hídrico Majes Siguas II entrampado","conflictividad":"Sensibilidad hídrico-minera (Tía María, Zafranal, valle de Tambo y corredor hacia Matarani)","corte":"MINEM / ProInversión / Defensoría (2025–2026)","cruce_triada":"Clave para la meta de inversión minera del MMM 2027–2030, pero con fuerte disputa programática en Planes de Gobierno y arbitraje en Majes Siguas II.","lectura":"Nodo decisivo de exportación minera y agroindustrial del sur cuya estabilidad depende de gobernanza del agua y destrabe contractual."},"LIMA":{"nivel":"medio","obras_paralizadas":"156–177 obras paralizadas (3.°–4.° lugar nacional)","conflictividad":"Presión metropolitana y congestión en accesos a Chancay, Callao y Carretera Central","corte":"Contraloría (mar–sep 2026) y OSITRAN (2025–2026)","cruce_triada":"Concentra la mayor parte de la cartera PNISC/PNI y compromisos APP/G2G del MMM, donde el cuello de botella ya no es la priorización sino predios y permisos.","lectura":"Concentra la mayor inversión APP/G2G del país, pero enfrenta cuellos de botella por interferencias urbanas y saneamiento de predios."}}};
+
+  const state = {
+    layers: { corridors: true, projects: true, bottlenecks: true, hotspots: true },
+    tipo: "todos",
+    estado: "todos",
+    cruce: "todos",
+    selected: null
+  };
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const gDepts = document.getElementById("layer-depts");
+  const gCorridors = document.getElementById("layer-corridors");
+  const gBottlenecks = document.getElementById("layer-bottlenecks");
+  const gProjects = document.getElementById("layer-projects");
+  const gLabels = document.getElementById("layer-labels");
+  const detailPane = document.getElementById("detail-pane");
+  const tooltip = document.getElementById("map-tooltip");
+  const mapPane = document.getElementById("map-pane");
+
+  function el(tag, attrs) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      node.setAttribute(k, String(v));
+    }
+    return node;
+  }
+
+  function showTip(evt, text) {
+    const rect = mapPane.getBoundingClientRect();
+    tooltip.textContent = text;
+    tooltip.style.left = (evt.clientX - rect.left) + "px";
+    tooltip.style.top = (evt.clientY - rect.top) + "px";
+    tooltip.classList.add("visible");
+  }
+  function hideTip() { tooltip.classList.remove("visible"); }
+
+  function nodeRadius(usdM) {
+    const clamped = Math.max(400, Math.min(7000, Number(usdM) || 500));
+    return Math.round((5.5 + Math.sqrt(clamped / 120)) * 10) / 10;
+  }
+
+  function estadoColor(estado) {
+    const isDark = document.documentElement.getAttribute("data-theme") === "obsidian";
+    if (estado === "paralizado") return isDark ? "#F07368" : "#C43B2B";
+    if (estado === "cartera") return isDark ? "#63B8EE" : "#2775AA";
+    return isDark ? "#4CD4AA" : "#1B8668";
+  }
+
+  function cruceBadgeClass(cruceEstado) {
+    if (cruceEstado === "alineado") return "badge-green";
+    if (cruceEstado === "tension_fiscal") return "badge-gold";
+    return "badge-pink";
+  }
+
+  function filteredProjects() {
+    return DATA.projects.filter((p) => {
+      if (state.tipo !== "todos" && p.tipo !== state.tipo) return false;
+      if (state.estado !== "todos" && p.estado !== state.estado) return false;
+      if (state.cruce !== "todos" && p.cruce_estado !== state.cruce) return false;
+      return true;
+    });
+  }
+
+  function renderMap() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "obsidian";
+
+    gDepts.innerHTML = "";
+    gLabels.innerHTML = "";
+    const KEY_LABELS = new Set(["LORETO", "PIURA", "CAJAMARCA", "ANCASH", "LIMA", "ICA", "APURIMAC", "CUSCO", "PUNO", "AREQUIPA", "MADRE DE DIOS"]);
+    for (const d of DATA.departments) {
+      const hot = DATA.hotspots[d.name];
+      const classes = ["dept-shape"];
+      if (state.layers.hotspots && hot) classes.push("hot-" + hot.nivel);
+      if (state.selected && state.selected.kind === "dept" && state.selected.id === d.name) {
+        classes.push("is-selected");
+      }
+      const path = el("path", { d: d.d, class: classes.join(" "), tabindex: hot ? "0" : "-1" });
+      path.addEventListener("mousemove", (e) => {
+        const suffix = hot ? " · " + (hot.nivel === "critico" ? "Zona caliente crítica" : "Presión territorial") : "";
+        showTip(e, d.name + suffix);
+      });
+      path.addEventListener("mouseleave", hideTip);
+      path.addEventListener("click", () => {
+        state.selected = { kind: "dept", id: d.name };
+        renderAll();
+      });
+      gDepts.appendChild(path);
+
+      if (KEY_LABELS.has(d.name)) {
+        const lbl = el("text", { x: d.cx, y: d.cy, class: "dept-label" });
+        lbl.textContent = d.name === "MADRE DE DIOS" ? "M. DE DIOS" : d.name;
+        gLabels.appendChild(lbl);
+      }
+    }
+
+    gCorridors.innerHTML = "";
+    if (state.layers.corridors) {
+      for (const c of DATA.corridors) {
+        const dPath = "M" + c.coords.map((pt) => pt[0] + "," + pt[1]).join(" L");
+        const isSel = state.selected && state.selected.kind === "corridor" && state.selected.id === c.id;
+        const line = el("path", {
+          d: dPath,
+          class: "corridor-line" + (isSel ? " is-selected" : ""),
+          stroke: isDark ? c.color_dark : c.color
+        });
+        line.addEventListener("mousemove", (e) => showTip(e, c.nombre));
+        line.addEventListener("mouseleave", hideTip);
+        line.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.selected = { kind: "corridor", id: c.id };
+          renderAll();
+        });
+        gCorridors.appendChild(line);
+      }
+    }
+
+    gBottlenecks.innerHTML = "";
+    if (state.layers.bottlenecks) {
+      for (const b of DATA.bottlenecks) {
+        const mx = (b.from[0] + b.to[0]) / 2 + 16;
+        const my = (b.from[1] + b.to[1]) / 2 - 14;
+        const dPath = `M${b.from[0]},${b.from[1]} Q${mx},${my} ${b.to[0]},${b.to[1]}`;
+        const isSel = state.selected && state.selected.kind === "bottleneck" && state.selected.id === b.id;
+        const line = el("path", {
+          d: dPath,
+          class: "bottleneck-line" + (isSel ? " is-selected" : "")
+        });
+        line.addEventListener("mousemove", (e) => showTip(e, b.nombre));
+        line.addEventListener("mouseleave", hideTip);
+        line.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.selected = { kind: "bottleneck", id: b.id };
+          renderAll();
+        });
+        gBottlenecks.appendChild(line);
+      }
+    }
+
+    gProjects.innerHTML = "";
+    if (state.layers.projects) {
+      const visible = filteredProjects();
+      for (const p of visible) {
+        const r = nodeRadius(p.inversion_usd_m);
+        const isSel = state.selected && state.selected.kind === "project" && state.selected.id === p.id;
+        const g = el("g", {
+          class: "project-node" + (isSel ? " is-selected" : ""),
+          role: "button",
+          tabindex: "0",
+          "aria-label": p.nombre + " (" + p.inversion_texto + ")"
+        });
+        const ring = el("circle", { cx: p.coord[0], cy: p.coord[1], r: r + 3.5, class: "node-ring" });
+        const circle = el("circle", {
+          cx: p.coord[0],
+          cy: p.coord[1],
+          r: r,
+          fill: estadoColor(p.estado),
+          class: "node-circle"
+        });
+        g.appendChild(ring);
+        g.appendChild(circle);
+        g.addEventListener("mousemove", (e) => showTip(e, p.nombre + " · " + p.inversion_texto));
+        g.addEventListener("mouseleave", hideTip);
+        g.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.selected = { kind: "project", id: p.id };
+          renderAll();
+        });
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            state.selected = { kind: "project", id: p.id };
+            renderAll();
+          }
+        });
+        gProjects.appendChild(g);
+      }
+    }
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderDetail() {
+    const visible = filteredProjects();
+    const totalUsd = visible.reduce((acc, p) => acc + (Number(p.inversion_usd_m) || 0), 0);
+
+    if (!state.selected) {
+      const itemsHtml = visible.slice(0, 5).map((p) => `
+        <button type="button" class="quick-item" data-pick-project="${esc(p.id)}">
+          <span>${esc(p.nombre)}</span>
+          <span class="quick-item-val">USD ${p.inversion_usd_m.toLocaleString("es-PE")}M</span>
+        </button>
+      `).join("");
+
+      detailPane.innerHTML = `
+        <div class="dossier-card">
+          <div class="badge-row">
+            <span class="badge badge-blue">Tríada analítica</span>
+            <span class="badge">${visible.length} proyectos visibles</span>
+          </div>
+          <h2 class="dossier-title">Cruce: Plan de Gobierno × MMM × Plan de Infraestructura</h2>
+          <div class="triada-box">
+            <div class="triada-row">
+              <span class="triada-k k-pgg">1. Plan de Gobierno y PGG (Ley 28094 · CEPLAN)</span>
+              <span class="triada-v">Promesas electorales ante el JNE y ejes de la Política General de Gobierno (PGG) articulados con el PEDN al 2050.</span>
+            </div>
+            <div class="triada-row">
+              <span class="triada-k k-mmm">2. Marco Macroeconómico Multianual — MMM (D.L. 1276)</span>
+              <span class="triada-v">Techo de déficit fiscal (MEF), proyecciones de PBI/cobre y transferencias de canon que condicionan cuánto se puede financiar.</span>
+            </div>
+            <div class="triada-row">
+              <span class="triada-k k-pni">3. Plan de Infraestructura — PNISC / PNI 2026–2031</span>
+              <span class="triada-v">Cartera priorizada (D.S. 242-2022-EF y D.S. 039-2026-EF) con enfoque de macrozonas; falla si se desacopla de expedientes o licencia social.</span>
+            </div>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Inversión referencial visible</span>
+            <span class="kpi-value">USD ${totalUsd.toLocaleString("es-PE")} millones</span>
+            <span class="kpi-sub">Corte 2024–2026 · 2,238–2,241 obras paralizadas a nivel nacional (Contraloría)</span>
+          </div>
+          <div>
+            <h3 class="section-mini-title">Inspeccionar proyectos en la tríada</h3>
+            <div class="quick-list">${itemsHtml || '<div class="kpi-sub">Sin proyectos con el filtro actual.</div>'}</div>
+          </div>
+          <div class="link-stack">
+            <a class="action-link primary" href="/observatorio/infraestructura" target="_top">Obs. Infraestructura</a>
+            <a class="action-link" href="/observatorio/conflictividad" target="_top">Obs. Conflictividad</a>
+            <a class="action-link" href="/observatorio/electoral" target="_top">Obs. Electoral (JNE)</a>
+            <a class="action-link" href="/datos?tab=ceplan" target="_top">Políticas CEPLAN</a>
+          </div>
+        </div>
+      `;
+      detailPane.querySelectorAll("[data-pick-project]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selected = { kind: "project", id: btn.getAttribute("data-pick-project") };
+          renderAll();
+        });
+      });
+      return;
+    }
+
+    if (state.selected.kind === "project") {
+      const p = DATA.projects.find((x) => x.id === state.selected.id);
+      if (!p) { state.selected = null; renderDetail(); return; }
+      const estadoClass = p.estado === "paralizado" ? "badge-red" : p.estado === "cartera" ? "badge-blue" : "badge-green";
+      detailPane.innerHTML = `
+        <div class="dossier-card">
+          <div class="badge-row">
+            <span class="badge badge-gold">${esc(p.tipo_label)}</span>
+            <span class="badge ${estadoClass}">${esc(p.estado_label)}</span>
+            <span class="badge">${esc(p.regiones)}</span>
+          </div>
+          <h2 class="dossier-title">${esc(p.nombre)}</h2>
+          <div class="kpi-box">
+            <span class="kpi-label">Inversión referencial verificada</span>
+            <span class="kpi-value">${esc(p.inversion_texto)}</span>
+            <span class="kpi-sub">Fuente: ${esc(p.fuente_corte)}</span>
+          </div>
+          <div class="triada-box">
+            <div class="triada-head">
+              <span class="kpi-label">Cruce Plan de Gobierno × MMM × PNI</span>
+              <span class="badge ${cruceBadgeClass(p.cruce_estado)}">${esc(p.cruce_label)}</span>
+            </div>
+            <div class="triada-row">
+              <span class="triada-k k-pgg">Plan de Gobierno / PGG</span>
+              <span class="triada-v">${esc(p.triada.plan_gobierno)}</span>
+            </div>
+            <div class="triada-row">
+              <span class="triada-k k-mmm">Marco Macroeconómico (MMM)</span>
+              <span class="triada-v">${esc(p.triada.mmm)}</span>
+            </div>
+            <div class="triada-row">
+              <span class="triada-k k-pni">Plan de Infraestructura (PNISC / PNI)</span>
+              <span class="triada-v">${esc(p.triada.infraestructura)}</span>
+            </div>
+          </div>
+          <p class="dossier-desc">${esc(p.resumen)}</p>
+          <div>
+            <h3 class="section-mini-title">Interconexiones y cuellos de botella</h3>
+            <ul class="bullet-list">${p.dependencias.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+          </div>
+          <div>
+            <h3 class="section-mini-title">Sistemas LOPE involucrados</h3>
+            <div class="badge-row">
+              ${p.lope.map((l) => `<a class="action-link" href="${esc(l.ruta)}" target="_top">${esc(l.label)}</a>`).join("")}
+            </div>
+          </div>
+          <div class="link-stack">
+            <a class="action-link primary" href="${esc(p.url_oficial)}" target="_blank" rel="noopener noreferrer">${esc(p.url_oficial_label)} ↗</a>
+            ${p.apocuna_links.map((a) => `<a class="action-link" href="${esc(a.ruta)}" target="_top">${esc(a.label)}</a>`).join("")}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (state.selected.kind === "corridor") {
+      const c = DATA.corridors.find((x) => x.id === state.selected.id);
+      if (!c) { state.selected = null; renderDetail(); return; }
+      detailPane.innerHTML = `
+        <div class="dossier-card">
+          <div class="badge-row">
+            <span class="badge badge-blue">Corredor logístico</span>
+          </div>
+          <h2 class="dossier-title">${esc(c.nombre)}</h2>
+          <p class="dossier-desc">${esc(c.resumen)}</p>
+          <div class="triada-box">
+            <span class="kpi-label">Cruce Plan de Gobierno × MMM × PNI</span>
+            <span class="triada-v">${esc(c.cruce_triada)}</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Riesgo sistémico principal</span>
+            <span class="kpi-sub" style="color:var(--ink);font-size:0.8rem;">${esc(c.riesgo)}</span>
+          </div>
+          <div>
+            <h3 class="section-mini-title">Sistemas LOPE clave</h3>
+            <div class="badge-row">${c.lope.map((l) => `<span class="badge">${esc(l)}</span>`).join("")}</div>
+          </div>
+          <div class="link-stack">
+            <a class="action-link primary" href="${esc(c.ruta_obs)}" target="_top">Abrir Observatorio vinculado</a>
+            <a class="action-link" href="/datos?tab=ceplan" target="_top">Políticas CEPLAN</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (state.selected.kind === "bottleneck") {
+      const b = DATA.bottlenecks.find((x) => x.id === state.selected.id);
+      if (!b) { state.selected = null; renderDetail(); return; }
+      detailPane.innerHTML = `
+        <div class="dossier-card">
+          <div class="badge-row">
+            <span class="badge badge-red">Cuello de botella</span>
+          </div>
+          <h2 class="dossier-title">${esc(b.nombre)}</h2>
+          <div class="kpi-box">
+            <span class="kpi-label">Tipo de falla sistémica</span>
+            <span class="kpi-sub" style="color:var(--ink);font-size:0.8rem;">${esc(b.tipo_falla)}</span>
+          </div>
+          <p class="dossier-desc">${esc(b.resumen)}</p>
+          <div class="link-stack">
+            <a class="action-link primary" href="/observatorio/infraestructura" target="_top">Observatorio Infraestructura</a>
+            <a class="action-link" href="/observatorio/conflictividad" target="_top">Observatorio Conflictividad</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (state.selected.kind === "dept") {
+      const name = state.selected.id;
+      const hot = DATA.hotspots[name];
+      const badgeCls = !hot ? "badge" : hot.nivel === "critico" ? "badge-pink" : hot.nivel === "alto" ? "badge-gold" : "badge-blue";
+      const badgeText = !hot ? "Seguimiento estándar" : hot.nivel === "critico" ? "Zona caliente crítica" : hot.nivel === "alto" ? "Presión alta" : "Presión media";
+      detailPane.innerHTML = `
+        <div class="dossier-card">
+          <div class="badge-row">
+            <span class="badge ${badgeCls}">${badgeText}</span>
+            <span class="badge">Departamento</span>
+          </div>
+          <h2 class="dossier-title">${esc(name)}</h2>
+          ${hot ? `
+            <div class="triada-box">
+              <span class="kpi-label">Cruce Plan de Gobierno × MMM × PNI</span>
+              <span class="triada-v">${esc(hot.cruce_triada)}</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Obras paralizadas (Contraloría)</span>
+              <span class="kpi-sub" style="color:var(--ink);font-size:0.8rem;">${esc(hot.obras_paralizadas)}</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Dinámica de conflictividad (Defensoría)</span>
+              <span class="kpi-sub" style="color:var(--ink);font-size:0.8rem;">${esc(hot.conflictividad)}</span>
+            </div>
+            <p class="dossier-desc">${esc(hot.lectura)}</p>
+            <div class="kpi-sub">Corte verificado: ${esc(hot.corte)}</div>
+          ` : `
+            <p class="dossier-desc">Región incluida en el monitoreo nacional de INFOBRAS, SSI del MEF y Defensoría del Pueblo. Selecciona un nodo de proyecto o corredor para ver la tríada Plan de Gobierno × MMM × PNI.</p>
+          `}
+          <div class="link-stack">
+            <a class="action-link primary" href="/observatorio/conflictividad" target="_top">Observatorio Conflictividad</a>
+            <a class="action-link" href="/ficha/contraloria_infobras_infraestructura" target="_top">Ficha INFOBRAS</a>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function renderAll() {
+    renderMap();
+    renderDetail();
+  }
+
+  document.querySelectorAll(".layer-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-layer");
+      state.layers[key] = !state.layers[key];
+      btn.setAttribute("aria-pressed", String(state.layers[key]));
+      renderAll();
+    });
+  });
+
+  document.getElementById("filter-tipo").addEventListener("change", (e) => {
+    state.tipo = e.target.value;
+    state.selected = null;
+    renderAll();
+  });
+
+  document.getElementById("filter-estado").addEventListener("change", (e) => {
+    state.estado = e.target.value;
+    state.selected = null;
+    renderAll();
+  });
+
+  document.getElementById("filter-cruce").addEventListener("change", (e) => {
+    state.cruce = e.target.value;
+    state.selected = null;
+    renderAll();
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    state.layers = { corridors: true, projects: true, bottlenecks: true, hotspots: true };
+    state.tipo = "todos";
+    state.estado = "todos";
+    state.cruce = "todos";
+    state.selected = null;
+    document.querySelectorAll(".layer-btn").forEach((b) => b.setAttribute("aria-pressed", "true"));
+    document.getElementById("filter-tipo").value = "todos";
+    document.getElementById("filter-estado").value = "todos";
+    document.getElementById("filter-cruce").value = "todos";
+    renderAll();
+  });
+
+  new MutationObserver(() => renderMap()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"]
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

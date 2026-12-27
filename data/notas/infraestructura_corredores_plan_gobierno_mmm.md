@@ -1,0 +1,49 @@
+---
+titulo: "Infraestructura, Plan de Gobierno y MMM en el Perú: corredores, cuellos de botella y zonas calientes"
+fecha: "2026-12-26"
+imagen: "assets/maqueta_infraestructura_apocunoso.png"
+tipo: "MAPA INTERACTIVO Y ENSAYO"
+autor: "Apocuna Hub"
+maqueta: "assets/maqueta_zonas_calientes_infraestructura.html"
+maqueta_altura: "820"
+---
+
+Mirar el mapa mensual de protestas cuando un corredor vial ya está bloqueado equivale a diagnosticar una fractura cuando el paciente llega a emergencia. En el Perú, la conflictividad socioambiental y la paralización de obras públicas no brotan al azar: se incuban de manera predecible allí donde se desacoplan tres instrumentos que deberían caminar juntos —el **Plan de Gobierno** (y su traducción en Política General de Gobierno), el **Marco Macroeconómico Multianual (MMM)** y el **Plan Nacional de Infraestructura (PNISC / PNI 2026–2031)**— sobre territorios con débil capacidad estatal. El mapa interactivo superior permite cruzar esas capas con datos oficiales verificables de 2024–2026.
+
+## 1. El triángulo de consistencia: Plan de Gobierno × MMM × Plan de Infraestructura
+
+En la arquitectura institucional peruana, toda promesa de inversión pública debería atravesar tres filtros sucesivos. El primero es político-programático: conforme a la **Ley N.° 28094** (Ley de Organizaciones Políticas), cada partido presenta ante el **JNE** un **Plan de Gobierno** con propuestas sociales, económicas, ambientales e institucionales; quien asume el Ejecutivo las traduce en la **Política General de Gobierno (PGG)**, que **CEPLAN** (rector del SINAPLAN) vincula con el Plan Estratégico de Desarrollo Nacional al 2050. El segundo filtro es fiscal: bajo el **Decreto Legislativo N.° 1276** (*Marco de la Responsabilidad y Transparencia Fiscal*), el Ministerio de Economía y Finanzas (MEF) fija en el **Marco Macroeconómico Multianual (MMM)** las proyecciones de PBI, precios de metales, recaudación, transferencias de canon y los **topes legales de déficit fiscal y deuda pública** (como la senda de convergencia fiscal 2026–2027 vigilada por el Consejo Fiscal). El tercer filtro es técnico-sectorial: el **PNISC 2022–2025** (D.S. N.° 242-2022-EF y régimen de destrabe del D.L. N.° 1569), evolucionado en marzo de 2026 hacia el **Plan Nacional de Infraestructura (PNI) 2026–2031** (D.S. N.° 039-2026-EF) con enfoque territorial de macrozonas, selecciona qué proyectos cierran brechas prioritarias.
+
+Las **zonas calientes** se encienden precisamente cuando estos tres vértices chocan entre sí:
+
+- **Plan de Gobierno sin ancla en el MMM:** las campañas nacionales y regionales multiplican promesas de autopistas de alta montaña, ferrocarriles, hospitales e irrigaciones sin costeo multianual ni espacio dentro del techo de déficit fiscal. Un ejemplo emblemático es la **Nueva Carretera Central** (más de S/ 25,500 millones bajo modalidad G2G con Francia), cuyo peso fiscal compite frontalmente con otras brechas dentro de las reglas del D.L. N.° 1276.
+- **Prioridad política que salta expedientes del PNISC/PNI:** cuando un compromiso de campaña acelera decisiones sin saneamiento predial ni ingeniería definitiva, aparecen sobrecostos, adendas y paralizaciones. El **Aeropuerto Internacional de Chinchero** (USD 427–500+ millones en Cusco) y **Majes Siguas II** (USD 654–720 millones en Arequipa, entrampado tras arbitrajes y caducidad contractual) demuestran que figurar en un plan nacional no blinda a un proyecto contra una mala estructuración.
+- **Ciclo de precios del MMM desacoplado de la capacidad local:** cuando el MMM proyecta precios elevados de cobre y oro —contrastables en **BCRPData**—, se aceleran proyectos de la **Cartera Minera del MINEM** (66 proyectos por más de USD 64,000 millones) y suben las expectativas de **canon y regalías** en corredores como **Los Chancas** (USD 2,600 millones), **Michiquillay** (~USD 2,500 millones), **Zafranal** (~USD 1,900 millones) y **Tía María** (USD 1,802 millones). Sin embargo, los cambios de autoridad y la fragilidad técnica subnacional impiden convertir esa renta en servicios básicos oportunos.
+
+## 2. Por qué la brecha de infraestructura no es solo falta de presupuesto
+
+Los reportes de la Contraloría General de la República confirman que el cuello de botella trasciende la escasez de dinero: entre marzo y setiembre de 2026 el país registró entre **2,238 y 2,241 obras públicas paralizadas**, con costos actualizados superiores a **S/ 67,852–73,166 millones** y más de **S/ 30,700 millones** pendientes de ejecutar. Más de la mitad se concentra en cinco departamentos: **Cusco** (~370 obras, primer lugar nacional), **Puno** (213–232), **Áncash** (172–181), **Lima** (156–177) y **Cajamarca** (109–137).
+
+A las deficiencias de expedientes y arbitrajes se suma la **desconexión entre nodos**. En el mapa interactivo, el filtro *Cruce PGG×MMM×PNI* y la capa de *Cuellos de botella* muestran que las inversiones privadas y concesionadas avanzan a una velocidad muy distinta de las obras públicas conexas. El **Terminal Portuario de Chancay** (USD 1,300+ millones en su primera etapa) y la modernización del **Nuevo Aeropuerto Jorge Chávez** (~USD 2,000 millones) entran en servicio antes de que concluyan el **Anillo Vial Periférico** (USD 3,396 millones), el puente definitivo de acceso aeroportuario o la integración total de la **Línea 2 del Metro de Lima y Callao** (USD 4,531 millones contractuales, con avance superior al 73 % al cierre de 2025).
+
+## 3. Anatomía de una zona caliente previsible
+
+Al superponer corredores, cartera priorizada, obras detenidas y reportes mensuales de la **Defensoría del Pueblo** (2025–2026), emergen tres ejes de alerta temprana:
+
+- **Corredor Minero del Sur (Apurímac–Cusco–Arequipa–Moquegua):** concentra el tránsito cuprífero hacia Matarani e Ilo sin infraestructura ferroviaria dedicada. La adjudicación del **Terminal Portuario de San Juan de Marcona** (USD 405 millones) y la **Longitudinal de la Sierra Tramo 4** (USD 1,582 millones) apuntan a aliviar esa presión, pero mientras las promesas de cierre de brechas distritales no se ejecuten en terreno, el corredor seguirá expuesto a bloqueos y disputas hídricas.
+- **Eje Andino-Norte (Áncash–Cajamarca–La Libertad):** combina la reactivación G2G de **Chavimochic III** (~USD 715 millones) con una gran cartera cuprífera, centenares de obras detenidas y alta exposición fiscal y física frente a lluvias extremas y el Fenómeno El Niño.
+- **Frontera Amazónica (Loreto y eje interoceánico):** Loreto lidera de forma recurrente la conflictividad socioambiental vinculada a hidrocarburos (20–26 casos en cortes recientes de la Defensoría), reflejando la distancia entre los compromisos de inclusión de la PGG y el peso real de la Amazonía en la cartera ejecutable del PNI.
+
+## 4. Ruta de verificación en Apocuna Hub
+
+Anticipar crisis territoriales exige leer de forma articulada cuatro sistemas de la LOPE: **SINAPLAN** (consistencia entre Plan de Gobierno, PGG y planes territoriales), **Presupuesto Público** (techo fiscal del MMM y canon), **Invierte.pe** (madurez de CUI y cartera PNI) y **Control Gubernamental** (obras paralizadas). Desde los observatorios de [Infraestructura](/observatorio/infraestructura), [Conflictividad](/observatorio/conflictividad) y [Electoral](/observatorio/electoral), junto con la matriz [CEPLAN](/datos?tab=ceplan), es posible contrastar en vivo si una promesa política cuenta con respaldo fiscal en el MMM, código CUI en el SSI del MEF y avance físico verificable en INFOBRAS.
+
+## Referencias y fuentes verificables
+
+- **Jurado Nacional de Elecciones — JNE y CEPLAN.** *Ley N.° 28094 (Ley de Organizaciones Políticas — Planes de Gobierno)* y *Política General de Gobierno / PEDN al 2050 (SINAPLAN)*. [Observatorio Electoral Apocuna](/observatorio/electoral) · [ceplan.gob.pe](https://www.gob.pe/ceplan).
+- **Ministerio de Economía y Finanzas — MEF (2022–2026).** *PNISC 2022–2025 (D.S. N.° 242-2022-EF y D.L. N.° 1569)*, *Segundo Reporte de Avance* y *Plan Nacional de Infraestructura (PNI) 2026–2031 (D.S. N.° 039-2026-EF)*. [gob.pe/mef — PNISC](https://www.gob.pe/institucion/mef/informes-publicaciones/7626635-segundo-reporte-de-avance-del-plan-nacional-de-infraestructura-sostenible-para-la-competitividad-2022-2025).
+- **Ministerio de Economía y Finanzas — MEF (2026).** *Marco Macroeconómico Multianual (MMM) 2027–2030 (D.L. N.° 1276)* y *Sistema de Seguimiento de Inversiones (SSI)*. [gob.pe/mef — MMM](https://www.gob.pe/institucion/mef/informes-publicaciones/8533022-marco-macroeconomico-multianual-2027-2030) · [SSI MEF](https://ofi5.mef.gob.pe/ssi/).
+- **Contraloría General de la República (2026).** *Informe de Obras Paralizadas en el Territorio Nacional a marzo 2026* y plataforma *INFOBRAS*. [gob.pe/contraloria](https://www.gob.pe/institucion/contraloria/informes-publicaciones/8147812-informe-de-obras-paralizadas-en-el-territorio-nacional-a-marzo-2026) · [INFOBRAS](https://infobras.contraloria.gob.pe/InfobrasWeb).
+- **Defensoría del Pueblo (2026).** *Reporte Mensual de Conflictos Sociales* (serie histórica 2025–2026). [defensoria.gob.pe](https://www.defensoria.gob.pe/areas_tematicas/paz-social-y-prevencion-de-conflictos/).
+- **Ministerio de Energía y Minas — MINEM (2026).** *Cartera de Proyectos de Inversión Minera 2026*. [gob.pe/minem](https://www.gob.pe/institucion/minem/informes-publicaciones/8277304-cartera-de-proyectos-de-inversion-minera-2026).
+- **ProInversión, OSITRAN, APN y BCRP (2024–2026).** *VERTIX GIS*, *Anuario Estadístico OSITRAN 2025*, *Boletines Portuarios 2026* y *BCRPData*. [investinperu.pe/gis-vertix](https://www.investinperu.pe/gis-vertix/) · [gob.pe/ositran](https://www.gob.pe/institucion/ositran/informes-publicaciones/8730314-anuario-estadistico-de-2025) · [estadisticas.bcrp.gob.pe](https://estadisticas.bcrp.gob.pe/estadisticas/series/).

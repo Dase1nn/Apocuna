@@ -15,9 +15,10 @@
       "Posiciona el desempeño peruano frente a pares de América Latina y la OCDE con el Logistics Performance Index (LPI), la base PPI del Banco Mundial, UNCTADstat (LSCI) e INFRALATAM."
     ],
     "ensayo_destacado": {
-      "estado": "en_preparacion",
-      "titulo": "Por qué se paralizan las obras públicas en el Perú y cómo el eje Callao–Chancay reordena la agenda logística",
-      "resumen": "Nota técnica en preparación que cruza las causales de paralización reportadas por la Contraloría con los cuellos de botella de acceso vial, ferroviario y digital necesarios para aprovechar la nueva capacidad portuaria del país."
+      "estado": "publicado",
+      "titulo": "Infraestructura, Plan de Gobierno y MMM en el Perú: corredores, cuellos de botella y zonas calientes",
+      "resumen": "Mapa interactivo por capas y ensayo que cruza el Plan de Gobierno / PGG (Ley 28094 y CEPLAN), el Marco Macroeconómico Multianual (D.L. 1276), el PNISC / PNI 2026–2031 y las 2,238–2,241 obras paralizadas reportadas por la Contraloría.",
+      "nota_slug": "infraestructura_corredores_plan_gobierno_mmm"
     }
   },
   "visores_principales": [
