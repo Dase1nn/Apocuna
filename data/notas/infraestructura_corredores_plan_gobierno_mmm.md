@@ -5,7 +5,7 @@ imagen: "assets/maqueta_infraestructura_apocunoso.png"
 tipo: "MAPA INTERACTIVO Y ENSAYO"
 autor: "Apocuna Hub"
 maqueta: "assets/maqueta_zonas_calientes_infraestructura.html"
-maqueta_altura: "880"
+maqueta_altura: "920"
 ---
 
 Mirar el mapa mensual de protestas cuando un corredor vial ya está bloqueado equivale a diagnosticar una fractura cuando el paciente llega a emergencia. En el Perú, la conflictividad socioambiental y la paralización de obras públicas no brotan al azar: se incuban de manera predecible allí donde se desacoplan tres instrumentos que deberían caminar juntos —el **Plan de Gobierno** (y su traducción en Política General de Gobierno), el **Marco Macroeconómico Multianual (MMM)** y el **Plan Nacional de Infraestructura (PNISC / PNI 2026–2031)**— sobre territorios con débil capacidad estatal. El mapa interactivo superior permite cruzar esas capas con datos oficiales verificables de 2024–2026.

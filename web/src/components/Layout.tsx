@@ -592,6 +592,7 @@ export const Layout: React.FC<LayoutProps> = ({
     }
   });
   const [novedadesJustSeen, setNovedadesJustSeen] = useState(false);
+  const pendingInkFreezeRef = useRef(false);
 
   const searchWrapRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -621,14 +622,23 @@ export const Layout: React.FC<LayoutProps> = ({
       } catch {
         // Ignorar errores de almacenamiento privado
       }
-      setNovedadesJustSeen(true);
-      setNovedadesSeen(true);
+      pendingInkFreezeRef.current = true;
     }
     setNovedadesOpen(true);
   };
 
+  const handleCloseNovedades = () => {
+    setNovedadesOpen(false);
+    if (pendingInkFreezeRef.current) {
+      pendingInkFreezeRef.current = false;
+      setNovedadesJustSeen(true);
+      setNovedadesSeen(true);
+    }
+  };
+
   const navigate = useNavigate();
   const location = useLocation();
+  const isNoteReadingMode = location.pathname.startsWith("/nota/");
   const initialPathRef = useRef(location.pathname);
   const [hasNavigated, setHasNavigated] = useState(false);
 
@@ -1071,7 +1081,11 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   return (
-    <div className={`app-shell ${revealing ? "app-shell--revealing" : ""}`}>
+    <div
+      className={`app-shell ${revealing ? "app-shell--revealing" : ""} ${
+        isNoteReadingMode ? "note-reading-mode" : ""
+      }`}
+    >
       <a href="#main-content" className="skip-link">
         Saltar al contenido principal
       </a>
@@ -1361,6 +1375,7 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={() => setDrawerOpen((v) => !v)}
             >
               <Menu size={20} aria-hidden="true" />
+              {isNoteReadingMode && <span className="note-menu-label">Menú</span>}
             </button>
 
             <Link to="/" className="mobile-brand-mark" aria-label="Apocuna Hub — Inicio">
@@ -1780,7 +1795,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <NovedadesModal
           open={novedadesOpen}
           novedades={novedades}
-          onClose={() => setNovedadesOpen(false)}
+          onClose={handleCloseNovedades}
           returnFocusRef={novedadesTriggerRef}
         />
       )}

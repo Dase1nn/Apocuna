@@ -5,7 +5,7 @@ imagen: "assets/maqueta_conflictividad_apocunoso.png"
 tipo: "MAPA INTERACTIVO Y ENSAYO"
 autor: "Apocuna Hub"
 maqueta: "assets/maqueta_conflictividad_territorial.html"
-maqueta_altura: "880"
+maqueta_altura: "920"
 ---
 
 Seguir la conflictividad social en el Perú contando únicamente protestas mensuales llega tarde por dos razones. Primero, porque las disputas más costosas se gestan años antes sobre el territorio, cuando convergen proyectos priorizados de infraestructura, derechos extractivos y expectativas fiscales que chocan con la débil capacidad ejecutora subnacional. Segundo, porque una fracción creciente de la violencia territorial ya no adopta la forma de una mesa de diálogo visible: opera bajo economías ilegales auríferas sostenidas por cadenas clandestinas de combustible, mercurio y cianuro que escapan a los registros contables oficiales. El mapa interactivo superior cruza por primera vez en Apocuna Hub los cuatro planos de ese fenómeno con cifras oficiales y estudios verificados de 2024–2026.
