@@ -60,8 +60,13 @@ export const NotaDetailPage: React.FC<Props> = ({ bundle }) => {
     return { lecturaMin, palabras };
   }, [nota]);
 
-  const maquetaSrc = nota?.maqueta ? resolveAssetSrc(nota.maqueta) : "";
-  const isExternalMaqueta = /^https?:\/\//i.test(maquetaSrc);
+  const maquetaRaw = nota?.maqueta ? resolveAssetSrc(nota.maqueta) : "";
+  const isExternalMaqueta = /^https?:\/\//i.test(maquetaRaw);
+  const maquetaVersion = encodeURIComponent(bundle.meta?.generated_at_utc || "2026-12-27-v2");
+  const maquetaSrc =
+    maquetaRaw && !isExternalMaqueta && /\.html$/i.test(maquetaRaw)
+      ? `${maquetaRaw}?v=${maquetaVersion}`
+      : maquetaRaw;
 
   const syncIframeTheme = useCallback(() => {
     if (isExternalMaqueta) return;
