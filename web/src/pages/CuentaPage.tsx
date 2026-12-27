@@ -7,7 +7,6 @@ import {
   Check,
   CheckCircle2,
   LogOut,
-  RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -267,8 +266,8 @@ export const CuentaPage: React.FC = () => {
 
             <div className="action-row" style={{ marginTop: "1rem" }}>
               <button type="button" className="btn-secondary" onClick={openOnboardingModal}>
-                <RotateCcw size={14} aria-hidden="true" />
-                Reabrir asistente guiado
+                <SlidersHorizontal size={14} aria-hidden="true" />
+                Editar preferencias
               </button>
               <button type="button" className="btn-quiet" onClick={() => void signOutUser()}>
                 <LogOut size={14} aria-hidden="true" />

@@ -230,6 +230,7 @@ textarea::placeholder {
   top: 0;
   height: 100dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 40;
 }
 
@@ -674,6 +675,7 @@ textarea::placeholder {
   right: 0;
   max-height: min(68vh, 540px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--surface-card);
   border: 1.5px solid var(--surface-border-strong);
   border-radius: var(--radius-sm);
@@ -890,6 +892,7 @@ textarea::placeholder {
 
 .glossary-scroll {
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem 1.15rem 1.25rem;
 }
 
@@ -3798,7 +3801,8 @@ textarea::placeholder {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  overflow-y: auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .auth-modal {
@@ -3824,6 +3828,7 @@ textarea::placeholder {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1.05rem 1.25rem 0.9rem;
+  flex-shrink: 0;
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--surface-border-subtle);
 }
@@ -3866,7 +3871,10 @@ textarea::placeholder {
 
 .auth-modal-body {
   padding: 1.2rem 1.25rem;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -5005,6 +5013,7 @@ textarea::placeholder {
   gap: 0.95rem;
   max-height: 360px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: 0.3rem;
 }
 
@@ -5600,6 +5609,8 @@ textarea::placeholder {
   align-items: center;
   justify-content: center;
   padding: 1rem;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .obs-modal {
@@ -5620,6 +5631,7 @@ textarea::placeholder {
   justify-content: space-between;
   gap: 0.85rem;
   padding: 1rem 1.25rem 0.85rem;
+  flex-shrink: 0;
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--surface-border-subtle);
 }
@@ -5643,7 +5655,10 @@ textarea::placeholder {
 
 .obs-modal-scroll {
   padding: 1.15rem 1.25rem;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;

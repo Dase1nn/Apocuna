@@ -137,11 +137,26 @@ export const AuthOnboardingModal: React.FC = () => {
 
   useEffect(() => {
     if (modalMode === "closed") return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyPadding = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.paddingRight = prevBodyPadding;
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [modalMode, closeModal]);
 
   const previewIntereses = useMemo(
@@ -350,7 +365,10 @@ export const AuthOnboardingModal: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="auth-modal-body onb-body">
+          <div
+            key={`onb-step-${step}`}
+            className="auth-modal-body onb-body"
+          >
             <div className="onb-stepper" role="list" aria-label="Pasos de configuración">
               {[
                 { num: 1, label: "Rol y privacidad" },
