@@ -56,11 +56,27 @@
   --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
-  /* Escala y radios */
+  /* Escala, radios, ritmos y capas z-index */
   --radius-sm: 2px;
   --radius-md: 4px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+  --dur-slow: 380ms;
+  --kene-blue-hover: #15517a;
   --measure-read: 68ch;
+
+  --z-topbar: 30;
+  --z-sidebar: 40;
+  --z-dropdown: 60;
+  --z-backdrop: 70;
+  --z-drawer: 80;
+  --z-glossary: 90;
+  --z-modal: 120;
+  --z-novedades: 130;
+  --z-splash: 150;
+  --z-skip: 200;
 }
 
 :root[data-resolved-theme="dark"] {
@@ -86,6 +102,7 @@
 
   --overlay-scrim: rgba(5, 8, 6, 0.74);
   --focus-ring: #F0BB38;
+  --kene-blue-hover: #2472a6;
 
   --shadow-interactive: 0 4px 14px rgba(0, 0, 0, 0.34);
   --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.55);
@@ -181,7 +198,7 @@ textarea::placeholder {
   position: fixed;
   top: -100px;
   left: 1rem;
-  z-index: 200;
+  z-index: var(--z-skip);
   background: var(--kene-ink);
   color: var(--kene-paper);
   padding: 0.65rem 1rem;
@@ -231,7 +248,7 @@ textarea::placeholder {
   height: 100dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  z-index: 40;
+  z-index: var(--z-sidebar);
 }
 
 .sidebar-head-row {
@@ -518,7 +535,7 @@ textarea::placeholder {
 .topbar-sticky {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: var(--z-topbar);
   background: var(--surface-bg);
   border-bottom: 1px solid var(--surface-border-subtle);
   padding: 0.65rem 1.75rem;
@@ -680,7 +697,7 @@ textarea::placeholder {
   border: 1.5px solid var(--surface-border-strong);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-overlay);
-  z-index: 60;
+  z-index: var(--z-dropdown);
 }
 
 .search-suggestions-panel {
@@ -845,7 +862,7 @@ textarea::placeholder {
 .glossary-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: var(--z-glossary);
   background: var(--overlay-scrim);
   display: flex;
   align-items: flex-start;
@@ -1406,13 +1423,14 @@ textarea::placeholder {
   font-size: 0.875rem;
   text-decoration: none;
   cursor: pointer;
-  transition: filter 0.15s var(--ease-out), transform 0.12s var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .btn-primary:hover {
-  filter: brightness(1.08);
+  background-color: var(--kene-blue-hover);
+  border-color: var(--kene-blue-hover);
 }
 .btn-primary:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.985);
 }
 
 .btn-secondary {
@@ -1431,11 +1449,14 @@ textarea::placeholder {
   font-size: 0.875rem;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .btn-secondary:hover {
   background: var(--surface-hover);
   border-color: var(--surface-border-strong);
+}
+.btn-secondary:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 .btn-quiet {
@@ -1453,11 +1474,14 @@ textarea::placeholder {
   font-size: 0.875rem;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.14s var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .btn-quiet:hover {
   background: var(--surface-hover);
   text-decoration: underline;
+}
+.btn-quiet:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 .copy-btn {
@@ -2021,8 +2045,8 @@ textarea::placeholder {
   min-width: 0;
   transform: translateX(-105%);
   visibility: hidden;
-  transition: transform 0.24s var(--ease-out), visibility 0.24s var(--ease-out);
-  z-index: 80;
+  transition: transform var(--dur-med) var(--ease-out), visibility var(--dur-med) var(--ease-out);
+  z-index: var(--z-drawer);
   box-shadow: var(--shadow-overlay);
 }
 .app-shell.note-reading-mode .app-sidebar.open {
@@ -2034,7 +2058,7 @@ textarea::placeholder {
   position: fixed;
   inset: 0;
   background: var(--overlay-scrim);
-  z-index: 70;
+  z-index: var(--z-backdrop);
 }
 .app-shell.note-reading-mode .page-container {
   max-width: 1380px;
@@ -2446,8 +2470,8 @@ textarea::placeholder {
     min-width: 0;
     transform: translateX(-105%);
     visibility: hidden;
-    transition: transform 0.2s var(--ease-out), visibility 0.2s var(--ease-out);
-    z-index: 80;
+    transition: transform var(--dur-med) var(--ease-out), visibility var(--dur-med) var(--ease-out);
+    z-index: var(--z-drawer);
     box-shadow: var(--shadow-overlay);
   }
   .app-sidebar.open {
@@ -2459,7 +2483,7 @@ textarea::placeholder {
     position: fixed;
     inset: 0;
     background: var(--overlay-scrim);
-    z-index: 70;
+    z-index: var(--z-backdrop);
   }
   .topbar-sticky {
     padding: 0.55rem 1rem;
@@ -2605,13 +2629,20 @@ textarea::placeholder {
   .apoc-card,
   .task-link-row,
   .btn-primary,
+  .btn-secondary,
+  .btn-quiet,
   .skip-link {
     transition: none;
   }
   .apoc-card--interactive:hover,
   .task-link-row:hover,
-  .btn-primary:active {
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-quiet:active {
     transform: none;
+  }
+  .asist-page .spin {
+    animation: none;
   }
 }
 
@@ -3879,7 +3910,7 @@ textarea::placeholder {
 .auth-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: var(--z-modal);
   background: var(--overlay-scrim);
   display: flex;
   align-items: center;
@@ -5831,7 +5862,7 @@ textarea::placeholder {
 .obs-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: var(--z-modal);
   background: var(--overlay-scrim);
   display: flex;
   align-items: center;
@@ -6360,6 +6391,11 @@ textarea::placeholder {
   outline-offset: 2px;
 }
 
+.novedades-trigger.is-seen:focus-visible {
+  outline: 2px solid var(--surface-border-strong);
+  outline-offset: 3px;
+}
+
 .novedades-kene-ribbon {
   position: relative;
   z-index: 2;
@@ -6705,7 +6741,7 @@ textarea::placeholder {
 .novedades-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 130;
+  z-index: var(--z-novedades);
   background: var(--overlay-scrim);
   display: flex;
   align-items: center;

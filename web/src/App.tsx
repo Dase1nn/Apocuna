@@ -212,11 +212,13 @@ export const App: React.FC = () => {
       )}
 
       {splashPhase !== "done" && (
-        <ApocunaCubeLoader
-          fullScreen
-          exiting={splashPhase === "exiting"}
-          message="Cargando evidencia, normativa y datos públicos…"
-        />
+        <div aria-hidden={splashPhase === "exiting"}>
+          <ApocunaCubeLoader
+            fullScreen
+            exiting={splashPhase === "exiting"}
+            message="Cargando evidencia, normativa y datos públicos…"
+          />
+        </div>
       )}
     </>
   );

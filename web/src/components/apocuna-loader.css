@@ -8,7 +8,7 @@
 .apoc-splash {
   position: fixed;
   inset: 0;
-  z-index: 150;
+  z-index: var(--z-splash, 150);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -72,7 +72,7 @@
   width: 96px;
   height: 112px;
   will-change: transform;
-  animation: apocTetrominoCycle 6s ease-out infinite;
+  animation: apocTetrominoCycle 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .apoc-tetromino-svg {
