@@ -138,11 +138,9 @@ export const AuthOnboardingModal: React.FC = () => {
   useEffect(() => {
     if (modalMode === "closed") return;
     const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyPadding = document.body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
     if (scrollbarWidth > 0) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
@@ -153,7 +151,6 @@ export const AuthOnboardingModal: React.FC = () => {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.paddingRight = prevBodyPadding;
       document.removeEventListener("keydown", onKeyDown);
     };

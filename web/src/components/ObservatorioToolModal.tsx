@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
   AlertTriangle,
@@ -76,11 +77,9 @@ export const ObservatorioToolModal: React.FC<ObservatorioToolModalProps> = ({
   useEffect(() => {
     if (!item) return;
     const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyPadding = document.body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
     if (scrollbarWidth > 0) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
@@ -93,7 +92,6 @@ export const ObservatorioToolModal: React.FC<ObservatorioToolModalProps> = ({
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.paddingRight = prevBodyPadding;
       document.removeEventListener("keydown", handleKeyDown);
     };
@@ -110,7 +108,7 @@ export const ObservatorioToolModal: React.FC<ObservatorioToolModalProps> = ({
         ? "Visor Principal"
         : "Caja de Herramientas";
 
-  return (
+  return createPortal(
     <div
       className="obs-modal-backdrop"
       role="presentation"
@@ -311,6 +309,7 @@ export const ObservatorioToolModal: React.FC<ObservatorioToolModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

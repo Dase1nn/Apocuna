@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -61,9 +62,7 @@ export const GuardadosPage: React.FC<Props> = ({ bundle }) => {
 
   useEffect(() => {
     if (!exportOpen) return;
-    const prevHtml = document.documentElement.style.overflow;
     const prevBody = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -73,7 +72,6 @@ export const GuardadosPage: React.FC<Props> = ({ bundle }) => {
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.documentElement.style.overflow = prevHtml;
       document.body.style.overflow = prevBody;
       window.removeEventListener("keydown", onKey);
     };
@@ -511,7 +509,7 @@ export const GuardadosPage: React.FC<Props> = ({ bundle }) => {
         </div>
       )}
 
-      {exportOpen && (
+      {exportOpen && createPortal(
         <div
           className="glossary-backdrop"
           role="presentation"
@@ -768,7 +766,8 @@ export const GuardadosPage: React.FC<Props> = ({ bundle }) => {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
