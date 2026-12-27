@@ -27,3 +27,11 @@ web/*.tsbuildinfo
 *credentials*.json
 *.pem
 *.key
+
+# Archivos locales, temporales y entregables fuera del código fuente
+.vscode/
+_temp_skills/
+docs/entregables/
+scratch/
+data/generated/normas_oficiales/2026-12.json
+data/generated/reporte_auditoria_fuentes.json
