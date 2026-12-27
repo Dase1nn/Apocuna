@@ -993,7 +993,7 @@
       ],
       "url": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable",
       "btn_label": "Abrir Consulta Amigable MEF ↗",
-      "ficha_ref_id": "mef_consulta_amigable"
+      "ficha_ref_id": "mef_pp0030_seguridad"
     },
     {
       "id": "seg_impact_enapres",
@@ -1009,7 +1009,7 @@
       ],
       "url": "https://proyectos.inei.gob.pe/microdatos/",
       "btn_label": "Abrir Microdatos INEI ↗",
-      "ficha_ref_id": "inei_microdatos_enaho_endes"
+      "ficha_ref_id": "inei_enapres_seguridad"
     },
     {
       "id": "seg_impact_control",
@@ -1025,7 +1025,7 @@
       ],
       "url": "https://www.gob.pe/contraloria",
       "btn_label": "Abrir Portal Contraloría ↗",
-      "ficha_ref_id": "contraloria_control"
+      "ficha_ref_id": "contraloria_compras_seguridad"
     }
   ],
   "referencias_apocuna": {

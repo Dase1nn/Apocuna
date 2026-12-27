@@ -103,7 +103,13 @@ export interface FichaTecnica {
   acceso?: string;
   url_oficial?: string;
   resumen_ejecutivo?: string;
+  /** ID de la ficha técnica general/matriz de uso (p. ej. mef_consulta_amigable). */
+  ficha_base_id?: string;
+  /** Slug del observatorio temático propietario (p. ej. "educacion", "salud"). */
+  observatorio_slug?: string;
   guia_acceso?: string[];
+  /** Guía práctica para interpretar cifras, ratios y brechas propias de esta temática. */
+  interpretacion_indicadores?: string[];
   capturas_acceso?: FichaCaptura[];
   contenido_variables?: {
     descripcion?: string;

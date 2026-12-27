@@ -1139,7 +1139,7 @@
       ],
       "url": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable",
       "btn_label": "Abrir Consulta Amigable MEF ↗",
-      "ficha_ref_id": "mef_consulta_amigable"
+      "ficha_ref_id": "mef_pp_salud"
     },
     {
       "id": "salud_impact_vigilancia",

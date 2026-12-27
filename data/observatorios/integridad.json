@@ -1057,7 +1057,7 @@
       ],
       "url": "https://www.gob.pe/institucion/mef/colecciones/66745-normas-expedidas-en-el-marco-de-la-ley-n-32069",
       "btn_label": "Abrir compendio Ley 32069",
-      "ficha_ref_id": "mef_consulta_amigable"
+      "ficha_ref_id": "mef_contrataciones_integridad"
     },
     {
       "id": "int_impact_control",
@@ -1073,7 +1073,7 @@
       ],
       "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/5597650-corrupcion-etica-e-inconducta-funcional",
       "btn_label": "Abrir estudio CGR",
-      "ficha_ref_id": "contraloria_control"
+      "ficha_ref_id": "contraloria_inconducta_integridad"
     },
     {
       "id": "int_impact_datos_abiertos",
@@ -1089,7 +1089,7 @@
       ],
       "url": "https://catalogo.datosabiertos.gob.pe/dataset/?q=integridad",
       "btn_label": "Abrir Datos Abiertos Integridad",
-      "ficha_ref_id": "pcm_datos_abiertos"
+      "ficha_ref_id": "pnda_integridad_datos"
     }
   ],
   "referencias_apocuna": {

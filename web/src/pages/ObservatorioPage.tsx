@@ -972,6 +972,9 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                   const ficha = c.ficha_ref_id
                     ? fichas.find((f) => f.id === c.ficha_ref_id)
                     : resolveFichaForItem(fichas, c.id, c.url);
+                  const fichaBase = ficha?.ficha_base_id
+                    ? fichas.find((f) => f.id === ficha.ficha_base_id)
+                    : undefined;
                   return (
                     <article
                       key={c.id}
@@ -1017,7 +1020,16 @@ export const ObservatorioPage: React.FC<Props> = ({ bundle }) => {
                             className="btn-quiet"
                           >
                             <FileText size={14} aria-hidden="true" />
-                            Ficha técnica
+                            {fichaBase ? "Ficha temática" : "Ficha técnica"}
+                          </Link>
+                        )}
+                        {fichaBase && (
+                          <Link
+                            to={`/ficha/${fichaBase.id}?origen=${observatorio.slug}`}
+                            className="btn-quiet"
+                          >
+                            <FileText size={14} aria-hidden="true" />
+                            Guía general
                           </Link>
                         )}
                       </div>

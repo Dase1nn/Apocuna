@@ -1029,7 +1029,7 @@
       ],
       "url": "https://www.datosabiertos.gob.pe/group/ministerio-de-desarrollo-agrario-y-riego-midagri",
       "btn_label": "Abrir Datos Abiertos MIDAGRI",
-      "ficha_ref_id": "mef_consulta_amigable"
+      "ficha_ref_id": "mef_midagri_datos_agro"
     },
     {
       "id": "agro_impact_inei_agropecuario",
@@ -1045,7 +1045,7 @@
       ],
       "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/agricultural-and-livestock/",
       "btn_label": "Abrir Índice Agropecuario INEI",
-      "ficha_ref_id": "inei_microdatos_enaho_endes"
+      "ficha_ref_id": "inei_agropecuario_agro"
     },
     {
       "id": "agro_impact_imarpe_boletin",
@@ -1061,7 +1061,7 @@
       ],
       "url": "https://revistas.imarpe.gob.pe/index.php/boletin/es",
       "btn_label": "Abrir Boletín IMARPE",
-      "ficha_ref_id": "enfen_imarpe"
+      "ficha_ref_id": "imarpe_boletin_agro"
     }
   ],
   "referencias_apocuna": {

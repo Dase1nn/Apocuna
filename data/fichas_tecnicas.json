@@ -2401,5 +2401,1732 @@
         "url": "https://votoinformado.jne.gob.pe/candidatos"
       }
     ]
+  },
+  {
+    "id": "mef_pp0090_educacion",
+    "ficha_base_id": "mef_consulta_amigable",
+    "observatorio_slug": "educacion",
+    "nombre": "PP 0090 Logros de Aprendizaje de Estudiantes de la Educación Básica Regular (EBR)",
+    "institucion": "Ministerio de Economía y Finanzas (MEF) / Ministerio de Educación (MINEDU)",
+    "categoria": "PRESUPUESTO POR RESULTADOS Y EDUCACIÓN",
+    "tipo_insumo": "Consultor SIAF-RP en tiempo real (.CSV / .XLSX) y seguimiento de inversiones (CUI)",
+    "frecuencia": "Diaria",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://apps5.mineco.gob.pe/bingos/seguimiento_pi/Navegador/default.aspx",
+    "resumen_ejecutivo": "Desglose operativo y financiero del Programa Presupuestal 0090 (PP 0090), principal vehículo de Presupuesto por Resultados del Perú para financiar condiciones escolares, contratación docente, materiales educativos, formación en servicio y evaluación de aprendizajes en Educación Básica Regular (inicial, primaria y secundaria pública).",
+    "guia_acceso": [
+      "Distingue primero los dos módulos del MEF: el enlace oficial de esta ficha (bingos/seguimiento_pi/Navegador/default.aspx) abre el Navegador de Seguimiento de Proyectos de Inversión (orientado a obras e infraestructura educativa por CUI). Para auditar actividades corrientes, planillas y productos del PP 0090, abre en paralelo Consulta Amigable de Gasto (https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx).",
+      "En Consulta Amigable de Gasto, selecciona el 'Año' fiscal en la parte superior derecha y marca 'Actividades/Proyectos' (si solo marcas 'Proyectos', ocultarás el gasto corriente de docentes y materiales).",
+      "Haz clic en el botón 'Categoría Presupuestal', ubica y marca la fila 0090: LOGROS DE APRENDIZAJE DE ESTUDIANTES DE LA EDUCACIÓN BÁSICA REGULAR.",
+      "Con la categoría seleccionada, pulsa 'Producto/Proyecto' para separar el gasto corriente por producto: 3000385 (Instituciones educativas con condiciones para el cumplimiento de horas lectivas normadas), 3000386 (Docentes preparados implementan el currículo), 3000387 (Materiales educativos), 3000388 (Evaluación de aprendizajes), 3000743 (Buen desempeño directivo y docente) y 3000001 (Acciones comunes).",
+      "Para bajar a nivel territorial o de gestión, pulsa 'Nivel de Gobierno' (Nacional vs. Gobiernos Regionales) y luego 'Pliego' / 'Unidad Ejecutora' para aislar DRE, GRE y UGEL específicas, o entra a 'Actividad/Acción de Inversión/Obra' para revisar ítems como 5005628 (pago docente) o 5005642 (dotación de material EBR).",
+      "Usa el botón 'Exportar' (icono de Excel, arriba a la izquierda) para descargar la tabla; si requieres verificar obras escolares (PRONIED o GORE), repite el filtro de Categoría 0090 dentro de seguimiento_pi y desagrega por 'Función' (22: EDUCACIÓN) y código CUI."
+    ],
+    "interpretacion_indicadores": [
+      "Cadena de gasto SIAF: el PIA es el presupuesto aprobado al inicio del año, el PIM incorpora transferencias y créditos suplementarios (clave en marzo–setiembre para contratos docentes o mantenimiento escolar), el Certificado acredita reserva presupuestal, el Devengado refleja el reconocimiento de la obligación tras entrega o avance valorizado, y el Girado registra el pago efectivo.",
+      "Asimetría estructural entre gasto corriente e inversión: en el PP 0090, la mayor parte del devengado corresponde a planilla docente (3000385), que suele superar 95 % de ejecución de manera estable; por ello, evaluar el porcentaje agregado oculta rezagos en rubros pedagógicos críticos como formación en servicio (3000386) o materiales (3000387).",
+      "Sesgo de concentración en diciembre: los gastos de capacitación, adquisición de equipamiento y obras escolares tienden a concentrar su devengado en el último trimestre y diciembre; una ejecución alta al cierre no garantiza oportunidad de entrega al inicio del año escolar (marzo).",
+      "Cruce con resultados sectoriales: contrasta el gasto devengado por alumno (usando matrícula ESCALE por UGEL/región) frente a los niveles de logro satisfactorio en comprensión lectora y matemática reportados en SICRECE (ECE/ENLA), evitando inferir causalidad directa sin controlar por pobreza, ruralidad y lengua materna.",
+      "Errores frecuentes de lectura: no compares montos nominales entre años sin deflactar por IPC ni confundas ejecución financiera con impacto pedagógico; un incremento del PIM tras un crédito suplementario tardío reduce artificialmente el ratio Devengado/PIM %."
+    ],
+    "contenido_variables": {
+      "descripcion": "Estructura financiera y programática diaria del PP 0090 en los niveles Nacional (MINEDU/PRONIED), Regional (DRE/GRE/UGEL) y Local (inversiones en locales escolares).",
+      "modulos_principales": [
+        "Gasto corriente por producto (PP 0090): contratación y pago docente/administrativo (3000385), formación docente y acompañamiento (3000386), dotación de materiales EBR y EIB (3000387), y evaluaciones ECE/ENLA/PISA (3000388).",
+        "Seguimiento de Proyectos de Inversión (seguimiento_pi): obras de ampliación, mejoramiento y rehabilitación de locales escolares identificadas por Código Único de Inversiones (CUI).",
+        "Clasificador de Fuentes y Genéricas de Gasto: desagregación entre Recursos Ordinarios (RO), Recursos Determinados (canon destinado a infraestructura), personal (2.1), bienes y servicios (2.3) y activos no financieros (2.6).",
+        "Distribución institucional por Unidad Ejecutora: comparación directa del presupuesto por estudiante entre las más de 220 UGEL del país."
+      ],
+      "formatos": [
+        "Tablas dinámicas web exportables a Excel (.xlsx / .xls)",
+        "Archivos planos (.csv) para análisis en R, Python o Power BI",
+        "Series históricas cerradas del SIAF-RP"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Categoría Presupuestal (0090) / Producto / Actividad / Proyecto de Inversión (CUI) / Pliego / Unidad Ejecutora (DRE, UGEL o Municipalidad).",
+      "cobertura_geografica": "Nacional: Ministerio de Educación, 26 gobiernos regionales/direcciones regionales (incluye Callao y Lima Metropolitana/Provincias) y municipalidades que ejecutan proyectos educativos.",
+      "cobertura_temporal": "Actualización diaria del ejercicio fiscal vigente y series históricas anuales cerradas comparables desde la implementación del PpR educativo (series generales SIAF desde 1999/2012).",
+      "llaves_cruce": "Código de Programa Presupuestal (0090), código de Producto/Actividad (3000385–3000743), CUI (para cruzar con Invierte.pe/PRONIED), código de Unidad Ejecutora/UGEL y UBIGEO para cruzar con ESCALE y SICRECE."
+    },
+    "usos_aplicaciones": [
+      "Calcular el gasto público devengado por estudiante matriculado a nivel de UGEL o región y detectar inequidades territoriales en financiamiento.",
+      "Evaluar la oportunidad mensual del gasto en dotación de materiales educativos y mantenimiento preventivo antes del inicio del año escolar.",
+      "Auditar la brecha de ejecución en infraestructura educativa (seguimiento_pi) comparando municipios y gobiernos regionales con altos déficit de servicios básicos en el Censo Educativo (ESCALE)."
+    ],
+    "precauciones_metodologicas": [
+      "Para analizar Educación Básica Especial o Educación Inclusiva no basta el PP 0090: complementa la consulta con el PP 0106 (Inclusión de niños, niñas y jóvenes con discapacidad en la educación básica y técnico-productiva).",
+      "La ubicación de la Unidad Ejecutora (p. ej. sede central del MINEDU o PRONIED en Lima) puede imputar presupuestalmente al departamento de Lima compras o transferencias destinadas a regiones.",
+      "Los resultados de evaluaciones nacionales (ECE vs. ENLA) tienen cambios muestrales y metodológicos entre ciclos; no cruces directamente series presupuestales anuales con años de evaluación no comparables sin revisar las fichas técnicas de la UMC."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Programas Presupuestales de Educación: PP 0090 Logros de Aprendizaje y PP 0106 Inclusión",
+        "autores": "Ministerio de Economía y Finanzas (MEF) — Dirección General de Presupuesto Público",
+        "anio": "2024–2026",
+        "uso_especifico": "Documentación oficial de diseño lógico, anexos y evaluaciones del PP 0090 en el marco del Presupuesto por Resultados.",
+        "url": "https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=101162&lang=es-ES&view=article&id=5344"
+      },
+      {
+        "titulo": "Investigaciones en Educación y Aprendizajes (Análisis de equidad, recursos y resultados)",
+        "autores": "Grupo de Análisis para el Desarrollo (GRADE)",
+        "anio": "2022–2026",
+        "uso_especifico": "Estudios aplicados que articulan gasto educativo, condiciones de locales escolares (ESCALE) y resultados de aprendizaje.",
+        "url": "https://grade.org.pe/publicaciones/areas/educacion-y-aprendizajes/"
+      }
+    ]
+  },
+  {
+    "id": "mef_pp_salud",
+    "ficha_base_id": "mef_consulta_amigable",
+    "observatorio_slug": "salud",
+    "nombre": "Ejecución Presupuestal en Salud (PP 0001, PP 0002, PP 0017 y PP 0018)",
+    "institucion": "Ministerio de Economía y Finanzas (MEF) / Ministerio de Salud (MINSA)",
+    "categoria": "PRESUPUESTO POR RESULTADOS Y SALUD PÚBLICA",
+    "tipo_insumo": "Consultor SIAF-RP en tiempo real (.CSV / .XLSX)",
+    "frecuencia": "Diaria",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable",
+    "resumen_ejecutivo": "Guía especializada para auditar en Consulta Amigable los cuatro programas presupuestales troncales de salud pública en el Perú: Articulado Nutricional (PP 0001), Salud Materno Neonatal (PP 0002), Enfermedades Metaxénicas y Zoonosis (PP 0017, clave para dengue) y Enfermedades No Transmisibles (PP 0018).",
+    "guia_acceso": [
+      "Desde la página oficial del MEF, ingresa al enlace 'Consultar el gasto presupuestal (Consulta Amigable)' para abrir el Navegador SIAF (apps5.mineco.gob.pe/transparencia/Navegador/default.aspx).",
+      "Elige el 'Año' fiscal y selecciona 'Actividades/Proyectos' para incluir tanto atención asistencial, medicamentos y control vectorial (actividades) como construcción/equipamiento de establecimientos (proyectos).",
+      "Haz clic en el botón 'Categoría Presupuestal' y ubica los cuatro códigos clave: 0001 (Programa Articulado Nutricional), 0002 (Salud Materno Neonatal), 0017 (Enfermedades Metaxénicas y Zoonosis) y 0018 (Enfermedades No Transmisibles).",
+      "Con un programa seleccionado (p. ej. 0017), pulsa 'Producto/Proyecto' para aislar intervenciones críticas como 3043983 (Diagnóstico y tratamiento de enfermedades metaxénicas), o en 0001/0018 productos como 3033251 (cuidado infantil y prevención de anemia), 3033254 (vacuna completa) y 3000016 (hipertensión arterial).",
+      "Pulsa 'Nivel de Gobierno' y luego 'Departamento' / 'Pliego' / 'Unidad Ejecutora' para diferenciar la ejecución del MINSA/CENARES/INS, las DIRIS de Lima Metropolitana, las DIRESA/GERESA regionales y las municipalidades distritales.",
+      "Pulsa 'Genérica' para separar planilla (2.1), medicamentos, insumos médicos y fumigación (2.3 Bienes y Servicios) e infraestructura/equipos (2.6), y exporta el cuadro con el botón 'Exportar'."
+    ],
+    "interpretacion_indicadores": [
+      "Lectura de etapas presupuestales: en brotes epidémicos (como dengue en PP 0017), revisa la brecha entre PIM ampliado (por Decretos de Urgencia), Certificado (procesos iniciados) y Devengado (bienes entregados o servicios prestados); un PIM reciente con bajo devengado refleja rezago de compra o logística, no necesariamente ausencia de gestión.",
+      "Sesgo de concentración en diciembre: en salud pública, los desembolsos de mantenimiento, equipamiento biomédico y campañas de cierre se concentran en el cuarto trimestre; comparar la ejecución acumulada mensual de un año con el mismo mes del año previo evita conclusiones distorsionadas.",
+      "Cruce con resultados epidemiológicos y poblacionales: contrasta el gasto per cápita en PP 0001 y PP 0002 con prevalencia de anemia y controles prenatales en ENDES, y el gasto de PP 0017 con incidencia semanal y letalidad por dengue del CDC Perú (ajustando por población INEI).",
+      "Ejecución financiera ≠ capacidad resolutiva ni impacto sanitario: devengar el 100 % en PP 0017 o PP 0001 puede ocultar compras tardías, desabastecimiento de última milla en puestos I-1/I-2 o problemas de calidad en el servicio prestado (contrastar con REUNIS, CENARES y DIGEMID).",
+      "Valores nominales vs. reales: al analizar series multianuales de gasto en salud (2015–2026), deflacta siempre por IPC o expresa el presupuesto en soles constantes y como porcentaje del gasto público total o PBI para evitar ilusiones monetarias."
+    ],
+    "contenido_variables": {
+      "descripcion": "Ejecución diaria del presupuesto sanitario en los cuatro programas PpR prioritarios, desagregable por pliego, unidad ejecutora, producto, genérica y fuente de financiamiento.",
+      "modulos_principales": [
+        "PP 0001 (Articulado Nutricional): vacunación infantil (3033254), visitas domiciliarias y sesiones demostrativas para reducir desnutrición crónica y anemia (3033251).",
+        "PP 0002 (Salud Materno Neonatal): atención prenatal, parto institucional, atención del recién nacido y emergencias obstétricas.",
+        "PP 0017 (Enfermedades Metaxénicas y Zoonosis): control vectorial, diagnóstico y tratamiento de dengue, malaria y zoonosis (3043983).",
+        "PP 0018 (Enfermedades No Transmisibles): prevención y tratamiento de hipertensión (3000016), diabetes, salud bucal, salud ocular y metales pesados."
+      ],
+      "formatos": [
+        "Cuadros web exportables a Excel (.xlsx / .xls)",
+        "Archivos planos (.csv)",
+        "Fichas técnicas y anexos de PpR en PDF (portal MEF)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Programa Presupuestal (0001, 0002, 0017, 0018) / Producto / Actividad / Unidad Ejecutora (DIRIS, DIRESA, hospital o municipalidad).",
+      "cobertura_geografica": "Nacional: Gobierno Nacional (MINSA, CENARES, INS), 25 Gobiernos Regionales y gobiernos locales con partidas vinculadas.",
+      "cobertura_temporal": "Actualización diaria del año fiscal en curso y series anuales históricas cerradas desde la implementación del PpR en salud.",
+      "llaves_cruce": "Código PP (0001, 0002, 0017, 0018), código de Producto, UBIGEO de departamento/provincia/distrito y código de Unidad Ejecutora (complementable con RENIPRESS/IPRESS para hospitales)."
+    },
+    "usos_aplicaciones": [
+      "Monitorear la velocidad de respuesta fiscal ante brotes de dengue comparando ampliaciones de PIM por emergencia y devengado en PP 0017 por región.",
+      "Evaluar la asignación per cápita de recursos contra anemia y salud materno-infantil (PP 0001, PP 0002) frente a brechas de la ENDES.",
+      "Auditar diferencias de ejecución entre gasto en personal (2.1) y suministro de medicamentos/insumos (2.3) en unidades ejecutoras de salud."
+    ],
+    "precauciones_metodologicas": [
+      "Varios productos históricos de PP 0001 (Articulado Nutricional) coexisten o migraron parcialmente hacia PP 1001 (Productos Específicos para el Desarrollo Infantil Temprano); verifica ambos códigos al armar series largas de primera infancia y anemia.",
+      "Las compras corporativas ejecutadas por CENARES o el MINSA se contabilizan en Lima aunque abastezcan a regiones, por lo que mirar únicamente la ejecución regional subestima el gasto total en medicamentos.",
+      "El financiamiento vía Seguro Integral de Salud (SIS) se registra bajo la Fuente 'Donaciones y Transferencias' (4-13), mientras que el presupuesto base opera en Recursos Ordinarios (1-00); revisa el filtro 'Fuente' para evitar omisiones."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Programas Presupuestales del Sector Público Peruano (PP 0001, PP 0002, PP 0017 y PP 0018)",
+        "autores": "Ministerio de Economía y Finanzas (MEF) — Dirección General de Presupuesto Público",
+        "anio": "2024–2026",
+        "uso_especifico": "Acceso oficial a los diseños lógicos, estructuras programáticas y metas físicas de los programas de salud pública.",
+        "url": "https://www.mef.gob.pe/es/programas-presupuestales"
+      },
+      {
+        "titulo": "Seguimiento de la Ejecución Presupuestal del Sector Público (Consulta Amigable)",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2024–2026",
+        "uso_especifico": "Monitoreo diario oficial del devengado sanitario en pliegos nacionales, regionales y locales.",
+        "url": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable"
+      }
+    ]
+  },
+  {
+    "id": "mef_pp0030_seguridad",
+    "ficha_base_id": "mef_consulta_amigable",
+    "observatorio_slug": "seguridad",
+    "nombre": "PP 0030 Reducción de Delitos y Faltas que Afectan la Seguridad Ciudadana",
+    "institucion": "Ministerio de Economía y Finanzas (MEF) / Ministerio del Interior (MININTER)",
+    "categoria": "PRESUPUESTO POR RESULTADOS Y SEGURIDAD CIUDADANA",
+    "tipo_insumo": "Consultor SIAF-RP en tiempo real (.CSV / .XLSX)",
+    "frecuencia": "Diaria",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable",
+    "resumen_ejecutivo": "Seguimiento diario del Programa Presupuestal 0030 (PP 0030), instrumento del PpR que articula el gasto del MININTER/PNP, gobiernos regionales y municipalidades en patrullaje policial y serenazgo, prevención comunitaria, operaciones policiales e inversiones en comisarías y videovigilancia.",
+    "guia_acceso": [
+      "Desde el portal informativo del MEF, accede al módulo de Consulta Amigable de Ejecución del Gasto (apps5.mineco.gob.pe/transparencia/Navegador/default.aspx).",
+      "Selecciona el 'Año' fiscal y fija el ámbito en 'Actividades/Proyectos' para capturar tanto gasto operativo (serenazgo, combustible, mantenimiento) como inversión pública (cámaras, patrulleros, comisarías).",
+      "Haz clic en 'Categoría Presupuestal' y selecciona 0030: REDUCCIÓN DE DELITOS Y FALTAS QUE AFECTAN LA SEGURIDAD CIUDADANA.",
+      "Pulsa 'Nivel de Gobierno' para separar el Gobierno Nacional (MININTER/PNP), Gobiernos Regionales y Gobiernos Locales (municipalidades provinciales y distritales que financian serenazgo y videovigilancia).",
+      "Con un nivel seleccionado, pulsa 'Producto/Proyecto' para diferenciar los productos clave: 3000355 (Patrullaje por Sector — incluye serenazgo municipal y patrullaje integrado), 3000356 (Comunidad Organizada a Favor de la Seguridad Ciudadana) y 3000422 (Operaciones Policiales para Reducir los Delitos y Faltas), además de los proyectos de inversión (CUI) en infraestructura y equipamiento.",
+      "Para auditar distritos críticos (por ejemplo, jurisdicciones con alta incidencia de extorsión o sicariato), filtra por 'Departamento' → 'Provincia' → 'Municipalidad' y revisa 'Fuente' (Recursos Determinados, FONCOMUN o Recursos Directamente Recaudados) antes de exportar a Excel."
+    ],
+    "interpretacion_indicadores": [
+      "Distinción entre fases SIAF: el Certificado muestra si la municipalidad o unidad policial ya inició el proceso de compra de patrulleros o cámaras, mientras que el Devengado confirma recepción/avance; una brecha amplia entre PIM y Certificado en junio–setiembre alerta parálisis de gestión.",
+      "Concentración de devengado en diciembre: los contratos anuales de serenazgo son relativamente lineales, pero la adquisición de camionetas, radios, centrales de videovigilancia y obras en comisarías suele devengarse bruscamente en diciembre, elevando el riesgo de compras apresuradas o deficientes.",
+      "Cruce con resultados delictivos y cifra negra: analiza el gasto per cápita del PP 0030 junto con la tasa de victimización y percepción de inseguridad (ENAPRES), las denuncias registradas (SIDPOL/DATA-CRIM) y los homicidios con arma de fuego (SINADEF); un mayor presupuesto en zonas críticas suele reflejar reacción ante el crimen (causalidad inversa).",
+      "Ejecución ≠ seguridad ciudadana efectiva: gastar el 100 % del presupuesto en cámaras o vehículos no garantiza disuasión si los equipos permanecen inoperativos, sin mantenimiento o desarticulados de las comisarías; contrasta siempre con alertas de control concurrente de la Contraloría.",
+      "Comparabilidad intertemporal y poblacional: utiliza soles constantes (deflactados por IPC) y tasas per cápita (proyecciones INEI) para comparar municipalidades urbanas populosas frente a distritos pequeños con altos ingresos por canon."
+    ],
+    "contenido_variables": {
+      "descripcion": "Ejecución financiera diaria del PP 0030 por nivel de gobierno, entidad ejecutora, producto presupuestal, proyecto de inversión (CUI) y fuente de financiamiento.",
+      "modulos_principales": [
+        "Patrullaje por Sector (3000355): patrullaje policial, patrullaje municipal (serenazgo), mantenimiento/reposición de vehículos y patrullaje integrado.",
+        "Prevención Comunitaria (3000356): ejecución del Plan Local de Seguridad Ciudadana (PLSC), juntas vecinales y brigadas escolares.",
+        "Operaciones Policiales (3000422): despliegue operativo y táctico de unidades especializadas de la PNP.",
+        "Inversión en Seguridad Ciudadana (CUI): proyectos e IOARR de comisarías, centrales de monitoreo, cámaras de videovigilancia y equipamiento."
+      ],
+      "formatos": [
+        "Tablas dinámicas exportables a Excel (.xlsx / .xls)",
+        "Archivos planos (.csv)",
+        "Reportes de seguimiento presupuestal PDF (MEF)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Programa Presupuestal (0030) / Nivel de Gobierno / Pliego / Municipalidad distrital o provincial / Producto / Proyecto (CUI).",
+      "cobertura_geografica": "Nacional: Pliego MININTER/PNP, 25 gobiernos regionales y más de 1,890 municipalidades provinciales y distritales.",
+      "cobertura_temporal": "Actualización diaria del año fiscal vigente y series anuales cerradas comparables.",
+      "llaves_cruce": "Código PP (0030), código de Producto (3000355, 3000356, 3000422), UBIGEO distrital (cruce con DATA-CRIM, ENAPRES y SINADEF) y CUI (cruce con Invierte.pe / Contraloría)."
+    },
+    "usos_aplicaciones": [
+      "Comparar el gasto municipal per cápita en serenazgo (3000355) y videovigilancia frente a las tasas de victimización y percepción en ciudades principales (ENAPRES).",
+      "Rastrear el uso de créditos suplementarios y transferencias extraordinarias ejecutadas en distritos declarados en Estado de Emergencia.",
+      "Evaluar la proporción del gasto destinada a prevención comunitaria (3000356) frente a equipamiento y respuesta operativa."
+    ],
+    "precauciones_metodologicas": [
+      "El PP 0030 no captura la totalidad del gasto en la cadena de seguridad y justicia penal: excluye investigación fiscal (Ministerio Público), procesos judiciales (Poder Judicial) y penales (INPE), que se analizan bajo sus propias categorías o función 05: ORDEN PÚBLICO Y SEGURIDAD.",
+      "Algunas compras centralizadas del MININTER para regiones se devengan en Lima; no atribuir el total nacional a la jurisdicción metropolitana sin revisar la unidad ejecutora.",
+      "Las transferencias condicionadas por incentivos (como metas municipales de seguridad ciudadana o IP-PNP) pueden modificar el PIM a mitad de año; revisar la fecha de incorporación presupuestal."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Perú: Anuario Estadístico de la Criminalidad y Seguridad Ciudadana 2025",
+        "autores": "Instituto Nacional de Estadística e Informática (INEI)",
+        "anio": "2026",
+        "uso_especifico": "Compendio oficial de victimización, denuncias, homicidios y población penal para contrastar con la ejecución del PP 0030.",
+        "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8960234-peru-anuario-estadistico-de-la-criminalidad-y-seguridad-ciudadana-2025"
+      },
+      {
+        "titulo": "Seguimiento de la Ejecución Presupuestal del Sector Público (Consulta Amigable)",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2024–2026",
+        "uso_especifico": "Monitoreo diario oficial del devengado en el Programa Presupuestal 0030 a nivel nacional, regional y municipal.",
+        "url": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable"
+      }
+    ]
+  },
+  {
+    "id": "mef_canon_regalias_conflictividad",
+    "ficha_base_id": "mef_consulta_amigable",
+    "observatorio_slug": "conflictividad",
+    "nombre": "Transferencias de Canon, Sobrecanon, Regalías y Ejecución en Zonas de Conflicto",
+    "institucion": "Ministerio de Economía y Finanzas (MEF)",
+    "categoria": "RENTA EXTRACTIVA Y FINANZAS SUBNACIONALES",
+    "tipo_insumo": "Consultor SIAF-RP de Gasto en tiempo real (.CSV / .XLSX)",
+    "frecuencia": "Diaria",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx",
+    "resumen_ejecutivo": "Ruta técnica en Consulta Amigable para rastrear cómo los gobiernos regionales y municipalidades en corredores mineros, energéticos y petroleros administran y ejecutan el Rubro 18 (Canon y Sobrecanon, Regalías, Renta de Aduanas y Participaciones), clave para diagnosticar brechas entre renta prometida, servicios públicos y conflictividad socioambiental.",
+    "guia_acceso": [
+      "Ingresa directamente al Navegador de Consulta Amigable de Ejecución del Gasto (apps5.mineco.gob.pe/transparencia/Navegador/default.aspx).",
+      "En la parte superior derecha selecciona el 'Año' fiscal y elige 'Actividades/Proyectos' (o 'Sólo Proyectos' para evaluar exclusivamente inversión pública financiada con renta extractiva).",
+      "Haz clic en el botón 'Fuente' y selecciona 5: RECURSOS DETERMINADOS.",
+      "Con esa fuente marcada, haz clic en 'Rubro' y selecciona 18: CANON Y SOBRECANON, REGALÍAS, RENTA DE ADUANAS Y PARTICIPACIONES.",
+      "Pulsa 'Nivel de Gobierno' (Gobiernos Locales o Gobiernos Regionales) y luego 'Departamento' → 'Provincia' → 'Municipalidad' para aislar jurisdicciones de corredores extractivos (p. ej., Apurímac, Cusco, Moquegua, Tacna, Áncash, Cajamarca, Loreto).",
+      "Pulsa 'Función' (ej. 18: SANEAMIENTO, 20: SALUD, 22: EDUCACIÓN, 15: TRANSPORTE) o 'Tipo de Recurso' / 'Genérica' (2.6 inversión) para verificar en qué sectores se gasta la renta extractiva, y descarga la tabla con el botón 'Exportar'."
+    ],
+    "interpretacion_indicadores": [
+      "PIA vs. PIM y saldos de balance: en el Rubro 18, el PIM suele superar ampliamente al PIA porque incorpora saldos de balance no ejecutados de años anteriores y transferencias adicionales de canon (ajustadas en julio según declaración anual de renta minera). Un PIM muy inflado refleja acumulación histórica de caja sin ejecutar.",
+      "Devengado vs. Girado y concentración en diciembre: el pico de devengado en diciembre es particularmente agudo en obras municipales financiadas con canon; contrasta siempre con el porcentaje de ejecución al mes de junio o setiembre para detectar cuellos de botella en expedientes técnicos, licitaciones o paralizaciones por conflictos.",
+      "Ciclo de precios de commodities y expectativas: las transferencias de canon responden con rezago fiscal (usualmente del ejercicio previo) a las cotizaciones del cobre, oro y gas; cruza las series del Rubro 18 con BCRPData y el Marco Macroeconómico Multianual (MMM) para evitar confusiones en períodos de caída de precios.",
+      "Cruce con conflictividad y brechas sociales: contrasta la ejecución del Rubro 18 por habitante con el número de conflictos socioambientales activos y latentes (Defensoría del Pueblo) y con indicadores de agua/saneamiento o pobreza (INEI/ENAHO); alta renta combinada con baja ejecución y servicios precarios suele alimentar el descontento territorial.",
+      "Nominal vs. real y distorsión per cápita: deflacta las series plurianuales de canon por IPC y divide siempre entre la población censal/proyectada del distrito para comparar distritos productores pequeños con capitales provinciales."
+    ],
+    "contenido_variables": {
+      "descripcion": "Registro diario del gasto público financiado mediante el Rubro 18 (canon minero, gasífero, petrolero, hidroenergético, pesquero, forestal, regalías y participaciones) en los tres niveles de gobierno.",
+      "modulos_principales": [
+        "Fuente 5: Recursos Determinados / Rubro 18: consolidado presupuestal de canon, sobrecanon, regalías y renta de aduanas por entidad.",
+        "Desagregación por Función y División Funcional: destino del gasto en saneamiento, transporte, educación, salud, agropecuaria y planeamiento.",
+        "Cartera de Proyectos de Inversión (CUI): vinculación con obras específicas ejecutadas bajo administración directa, contrata u Obras por Impuestos (OxI).",
+        "Comparación intergubernamental: análisis paralelo entre gobiernos regionales, municipalidades provinciales, distritales productoras y no productoras."
+      ],
+      "formatos": [
+        "Tablas dinámicas exportables a Excel (.xlsx / .xls)",
+        "Archivos planos (.csv)",
+        "Series históricas cerradas del SIAF-RP"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Rubro 18 / Departamento / Provincia / Municipalidad distrital o Gobierno Regional / Función / Proyecto (CUI).",
+      "cobertura_geografica": "Nacional, con foco analítico en gobiernos subnacionales de zonas mineras, petroleras, gasíferas, aduaneras e hidroenergéticas.",
+      "cobertura_temporal": "Actualización diaria del año fiscal en curso y series históricas cerradas desde la descentralización fiscal.",
+      "llaves_cruce": "Código de Rubro (18), UBIGEO distrital/provincial (cruce con Defensoría del Pueblo, GEOCATMIN y ENAHO), código de Pliego/Ejecutora y CUI (cruce con Invierte.pe y VERTIX OxI)."
+    },
+    "usos_aplicaciones": [
+      "Identificar distritos de corredores extractivos con alta disponibilidad de canon y baja ejecución de inversión en agua, salud o carreteras.",
+      "Evaluar la relación temporal entre shocks de transferencias fiscales (bonanzas mineras o petroleras) y escalamiento de conflictos socioambientales.",
+      "Auditar la calidad y composición sectorial del gasto financiado con regalías antes y después de procesos electorales subnacionales."
+    ],
+    "precauciones_metodologicas": [
+      "El Rubro 18 agrupa canon minero junto con gasífero, petrolero, hidroenergético, pesquero, regalías y renta de aduanas; para aislar exclusivamente canon minero o regalías específicas utiliza el botón 'Tipo de Recurso' en Consulta Amigable.",
+      "La ejecución presupuestal de gasto (transparencia/Navegador) refleja uso acumulado incluyendo saldos de balance previos, no equivale exactamente a la transferencia anual recaudada de ese año fiscal.",
+      "Alta ejecución financiera en canon no equivale a cierre de brechas ni a ausencia de conflictividad: obras atomizadas, sobrevaloradas o paralizadas también generan malestar social (contrastar con INFOBRAS/Contraloría)."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Reportes Mensuales de Conflictos Sociales y Prevención",
+        "autores": "Defensoría del Pueblo — Adjuntía para la Prevención de Conflictos Sociales y la Gobernabilidad",
+        "anio": "2024–2026",
+        "uso_especifico": "Registro oficial territorial de conflictos socioambientales activos y latentes para cruzar con ejecución de canon y regalías.",
+        "url": "https://www.defensoria.gob.pe/areas_tematicas/paz-social-y-prevencion-de-conflictos/"
+      },
+      {
+        "titulo": "Marco Macroeconómico Multianual (MMM) 2027–2030",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2026",
+        "uso_especifico": "Proyecciones oficiales de precios de metales, PBI minero e ingresos fiscales que contextualizan el ciclo del Rubro 18.",
+        "url": "https://www.gob.pe/institucion/mef/informes-publicaciones/8533022-marco-macroeconomico-multianual-2027-2030"
+      }
+    ]
+  },
+  {
+    "id": "mef_dit_cti_capital_humano",
+    "ficha_base_id": "mef_consulta_amigable",
+    "observatorio_slug": "capital_humano",
+    "nombre": "Presupuesto de Desarrollo Infantil Temprano (DIT) y CTI en Consulta Amigable",
+    "institucion": "Ministerio de Economía y Finanzas (MEF) / MIDIS / CONCYTEC",
+    "categoria": "PRESUPUESTO EN CAPITAL HUMANO, PRIMERA INFANCIA E I+D",
+    "tipo_insumo": "Consultor SIAF-RP de Actualización Mensual (.CSV / .XLSX)",
+    "frecuencia": "Mensual",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://apps5.mineco.gob.pe/transparencia/Mensual/default.aspx",
+    "resumen_ejecutivo": "Seguimiento mensual del gasto público en dos extremos estratégicos de la acumulación de capital humano: la primera infancia a través del PP 1001 (Productos Específicos para el Desarrollo Infantil Temprano) y el PP 0001, y el ecosistema científico mediante el PP 0137 (Ciencia, Tecnología e Innovación Tecnológica), el Pliego 114 (CONCYTEC) y su unidad ejecutora PROCIENCIA.",
+    "guia_acceso": [
+      "Ingresa al módulo de Consulta Amigable de Actualización Mensual (apps5.mineco.gob.pe/transparencia/Mensual/default.aspx), ideal para construir series temporales de ejecución mes a mes.",
+      "Selecciona el 'Año' fiscal y deja activo 'Actividades/Proyectos' para incluir tanto subvenciones concursables, becas y visitas domiciliarias como equipamiento científico y centros infantiles.",
+      "Para rastrear Desarrollo Infantil Temprano (DIT): pulsa 'Categoría Presupuestal' y marca 1001: PRODUCTOS ESPECÍFICOS PARA EL DESARROLLO INFANTIL TEMPRANO (y revisa en paralelo 0001: PROGRAMA ARTICULADO NUTRICIONAL para comparar continuidad histórica).",
+      "Dentro del PP 1001, pulsa 'Nivel de Gobierno' → 'Pliego' / 'Departamento' para separar la ejecución del MINSA, MIDIS (p. ej. Cuna Más / gestión territorial), gobiernos regionales y municipalidades.",
+      "Para rastrear Ciencia, Tecnología e Innovación (CTI): regresa a la vista inicial, pulsa 'Categoría Presupuestal' y selecciona 0137: CIENCIA, TECNOLOGÍA E INNOVACIÓN TECNOLÓGICA, o bien pulsa 'Sector' → 01: PRESIDENCIA DEL CONSEJO DE MINISTROS → 'Pliego' → 114: CONSEJO NACIONAL DE CIENCIA, TECNOLOGÍA E INNOVACIÓN TECNOLÓGICA y desagrega en 'Ejecutora' para aislar PROCIENCIA.",
+      "En ambos frentes, pulsa 'Mes' para observar la curva mensual de devengado y utiliza 'Exportar' para descargar la matriz en Excel o CSV."
+    ],
+    "interpretacion_indicadores": [
+      "PIA, PIM y naturaleza de los fondos concursables: en CTI (PROCIENCIA / Pliego 114), las subvenciones y becas suelen comprometerse y desembolsarse por hitos de proyectos multianuales; un cambio brusco entre Certificado y Devengado suele responder a cierres de convocatorias o transferencias financieras a universidades.",
+      "Estacionalidad mensual y sesgo de diciembre: el módulo Mensual permite detectar si las regiones acumulan el gasto DIT en campañas de fin de año o si mantienen provisión continua de controles CRED, vacunación y acompañamiento familiar durante todo el año.",
+      "Cruce con resultados de DIT e I+D: contrasta el devengado regional del PP 1001 con los indicadores de Desarrollo Infantil Temprano de ENDES (peso adecuado al nacer, apego seguro, estado nutricional, comunicación verbal), y el presupuesto del PP 0137 con investigadores activos (RENACYT) y proyectos (PerúCRIS).",
+      "Gasto público ≠ gasto nacional en I+D: el presupuesto ejecutado por CONCYTEC/PROCIENCIA y el PP 0137 captura solo una fracción del esfuerzo nacional en CTI; no incluye el gasto ejecutado por universidades bajo otras categorías (PP 0066/APNOP), institutos públicos de investigación ni la inversión empresarial privada.",
+      "Nominal vs. real en series de capital humano: las reformas de clasificación presupuestal (como la creación del PP 1001 sobre productos del PP 0001) y la inflación obligan a empalmar categorías y deflactar a soles constantes antes de afirmar recortes o expansiones reales."
+    ],
+    "contenido_variables": {
+      "descripcion": "Ejecución presupuestal mensual y acumulada de los programas de primera infancia (PP 1001 / PP 0001) y de ciencia, tecnología e innovación (PP 0137, Pliego 114 CONCYTEC).",
+      "modulos_principales": [
+        "PP 1001 (DIT): paquete integrado de servicios para gestantes y menores de 36 meses/6 años (salud, nutrición, vacunación, agua y desarrollo temprano).",
+        "PP 0137 (CTI): generación, adopción y transferencia de ciencia, tecnología e innovación tecnológica.",
+        "Pliego 114 (CONCYTEC) y Unidad Ejecutora PROCIENCIA: subvenciones de investigación básica/aplicada, equipamiento científico y becas de posgrado.",
+        "Serie temporal mensual: desagregación por mes de devengado para evaluar continuidad del servicio y concentración de fin de año."
+      ],
+      "formatos": [
+        "Cuadros web mensuales exportables a Excel (.xlsx / .xls)",
+        "Archivos planos (.csv)",
+        "Reportes cerrados del módulo mensual SIAF-RP"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Programa Presupuestal (1001, 0001, 0137) / Pliego (114 CONCYTEC, MIDIS, MINSA, GORE) / Unidad Ejecutora (PROCIENCIA) / Mes.",
+      "cobertura_geografica": "Nacional (con ejecución descentralizada por región en DIT y alta concentración institucional en Lima para pliegos rectores de CTI).",
+      "cobertura_temporal": "Actualización mensual (con breve rezago respecto del módulo diario) y series históricas cerradas.",
+      "llaves_cruce": "Código PP (1001, 0001, 0137), código de Pliego (114), Unidad Ejecutora, Mes/Año y UBIGEO departamental para cruce con ENDES, RENACYT y PerúCRIS."
+    },
+    "usos_aplicaciones": [
+      "Monitorear si la asignación presupuestal de «Primero la Infancia» (PP 1001) fluye de manera regular durante el año en las regiones con mayores brechas de DIT.",
+      "Evaluar la ejecución financiera y estacionalidad de los fondos concursables de PROCIENCIA y del PP 0137 frente a las metas de la Política Nacional de CTI al 2030.",
+      "Analizar la brecha territorial entre inversión pública en I+D y densidad regional de investigadores RENACYT o patentes ante INDECOPI."
+    ],
+    "precauciones_metodologicas": [
+      "Las transferencias financieras que PROCIENCIA realiza a universidades públicas pueden aparecer doblemente si se suma el gasto del Pliego 114 sin descontar la ejecución de la entidad receptora; evita doble conteo analizando fuentes de financiamiento.",
+      "La migración de productos entre PP 0001 y PP 1001 impide comparar directamente PP 1001 con años previos a su creación sin reconstruir la equivalencia a nivel de código de producto.",
+      "En indicadores de CTI, complementa siempre el seguimiento SIAF con las encuestas nacionales de I+D (CONCYTEC) y las series comparadas de RICYT para medir el porcentaje real respecto del PBI."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Desarrollo Infantil Temprano en niños menores de 6 años de edad, ENDES 2025",
+        "autores": "Instituto Nacional de Estadística e Informática (INEI)",
+        "anio": "2026",
+        "uso_especifico": "Resultados poblacionales oficiales de DIT (nacimiento saludable, apego, nutrición, lenguaje y regulación emocional) para contrastar con el PP 1001.",
+        "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8284124-desarrollo-infantil-temprano-en-ninos-menores-de-6-anos-de-edad-endes-2025"
+      },
+      {
+        "titulo": "Política Nacional de Ciencia, Tecnología e Innovación al 2030 (D.S. N.° 093-2025-PCM)",
+        "autores": "CONCYTEC / Presidencia del Consejo de Ministros (PCM)",
+        "anio": "2025",
+        "uso_especifico": "Marco rector y metas nacionales de inversión en I+D y formación de talento científico vinculadas al PP 0137.",
+        "url": "https://www.gob.pe/institucion/concytec/informes-publicaciones/6963950-politica-nacional-de-ciencia-tecnologia-e-innovacion-al-2030"
+      }
+    ]
+  },
+  {
+    "id": "mef_contrataciones_integridad",
+    "ficha_base_id": "mef_consulta_amigable",
+    "observatorio_slug": "integridad",
+    "nombre": "Marco de Contrataciones Públicas (Ley N.° 32069) y Ejecución Presupuestal MEF",
+    "institucion": "Ministerio de Economía y Finanzas (MEF) / OECE (ex-OSCE)",
+    "categoria": "NORMATIVA DE CONTRATACIONES, INTEGRIDAD Y GASTO PÚBLICO",
+    "tipo_insumo": "Colección normativa oficial (.PDF / HTML) + Consultor SIAF-RP (.CSV / .XLSX)",
+    "frecuencia": "Continua (normativa) / Diaria (ejecución SIAF)",
+    "acceso": "Acceso abierto gratuito",
+    "url_oficial": "https://www.gob.pe/institucion/mef/colecciones/66745-normas-expedidas-en-el-marco-de-la-ley-n-32069",
+    "resumen_ejecutivo": "Articulación entre el compendio oficial de normas reglamentarias de la nueva Ley General de Contrataciones Públicas (Ley N.° 32069, D.S. N.° 009-2025-EF vigente desde el 22 de abril de 2025 y transición del OSCE al OECE) y el seguimiento financiero del gasto contratable en Consulta Amigable del MEF para analizar valor por dinero, adjudicaciones y banderas rojas.",
+    "guia_acceso": [
+      "En el enlace oficial de esta ficha (colecciones/66745), revisa y descarga el D.S. N.° 009-2025-EF (Reglamento de la Ley N.° 32069), resoluciones directorales y directivas vigentes del OECE (Organismo Especializado para las Contrataciones Públicas Eficientes) para fijar los umbrales y tipos de procedimiento aplicables al periodo analizado.",
+      "Para rastrear el volumen financiero sujeto a contratación en el SIAF, abre Consulta Amigable de Gasto (apps5.mineco.gob.pe/transparencia/Navegador/default.aspx), elige el 'Año' fiscal y marca 'Actividades/Proyectos'.",
+      "Haz clic en 'Genérica' y prioriza las dos genéricas concentradoras de compras públicas: 2.3: BIENES Y SERVICIOS (consultorías, alquileres, vigilancia, medicamentos, mantenimiento) y 2.6: ADQUISICIÓN DE ACTIVOS NO FINANCIEROS (obras, infraestructura, maquinaria y equipos).",
+      "Desagrega por 'Nivel de Gobierno' → 'Pliego' / 'Unidad Ejecutora' o 'Departamento' → 'Municipalidad' y revisa 'Específica' / 'Específica Detalle' para distinguir gasto corriente regular de servicios contratables o expedientes técnicos.",
+      "Exporta la tabla a Excel/CSV y cruza por RUC de entidad compradora, año fiscal y código CUI (en obras) con los datos transaccionales de adjudicaciones en OECE Contrataciones Abiertas (OCDS), CONOSCE y el Buscador Público SEACE 3.0."
+    ],
+    "interpretacion_indicadores": [
+      "Brecha entre Adjudicado (SEACE/OCDS) y Devengado (SIAF): el monto adjudicado refleja el compromiso contractual inicial en el momento de la buena pro, mientras que el Certificado, Compromiso Anual y Devengado del SIAF muestran la cobertura presupuestal y los pagos efectivamente reconocidos; contratos multianuales o adicionales de obra explican divergencias legítimas.",
+      "Presión de gasto en diciembre y fraccionamiento: el pico abrupto de devengado en la genérica 2.3 o 2.6 durante noviembre y diciembre suele asociarse a compras aceleradas de fin de año o adendas; debe analizarse junto con la frecuencia de contrataciones directas y compras menores sin competencia en el SEACE.",
+      "Cambio de régimen normativo (Ley N.° 30225 vs. Ley N.° 32069): al comparar series de compras públicas antes y después del 22 de abril de 2025, verifica qué régimen rige cada convocatoria; los cambios en topes, modalidades y el enfoque de valor por dinero pueden generar quiebres de serie en los tipos de procedimiento.",
+      "Banderas rojas estadísticas ≠ prueba de corrupción: una alta concentración presupuestal en pocos proveedores, postor único o un elevado porcentaje de ejecución en genérica 2.3 son señales proxy de riesgo para priorizar auditoría, no evidencia legal ni sentencia (triangular con FUP, TCE, RNSSC e INCO de la Contraloría).",
+      "Nominal vs. real: al evaluar la evolución del mercado estatal de bienes, servicios y obras a lo largo de varios años, deflacta los montos por IPC o por índice de precios de materiales de construcción y expresa los hallazgos como porcentaje del PIM contratable de cada entidad."
+    ],
+    "contenido_variables": {
+      "descripcion": "Repositorio normativo oficial de la Ley N.° 32069 (vigente desde abril de 2025) articulado con la estructura de gasto contratable del SIAF-RP (2.3 y 2.6).",
+      "modulos_principales": [
+        "Compendio normativo Ley N.° 32069: ley general, reglamento (D.S. N.° 009-2025-EF), directivas del OECE y lineamientos de valor por dinero.",
+        "Gasto contratable SIAF (2.3 Bienes y Servicios): compras operativas, locación de servicios, consultorías e insumos sectoriales.",
+        "Inversión pública (2.6 Activos no Financieros): contratos de ejecución de obra, supervisión, equipamiento y expedientes técnicos vinculados a CUI.",
+        "Transición institucional OSCE → OECE: disposiciones sobre transparencia, integridad, plataforma Pladicop y publicación bajo estándar OCDS."
+      ],
+      "formatos": [
+        "Resoluciones y compendios normativos (PDF / HTML)",
+        "Tablas presupuestales SIAF exportables a Excel / CSV"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Dispositivo normativo (en la colección MEF) y Pliego / Unidad Ejecutora / Genérica-Específica de Gasto / Proyecto CUI (en Consulta Amigable).",
+      "cobertura_geografica": "Nacional: todas las entidades contratantes sujetas al régimen general de compras públicas en los tres niveles de gobierno.",
+      "cobertura_temporal": "Marco normativo Ley N.° 32069 y reglamento vigentes desde el 22 de abril de 2025 (con antecedentes de Ley N.° 30225); ejecución SIAF diaria.",
+      "llaves_cruce": "RUC de entidad contratante, código de Unidad Ejecutora, CUI (obras), número de norma/directiva, nomenclatura SEACE e identificador OCID (OCDS)."
+    },
+    "usos_aplicaciones": [
+      "Determinar qué proporción del presupuesto modificado (PIM) de un ministerio, gobierno regional o municipalidad se ejecuta mediante compras (2.3) y obras (2.6).",
+      "Contextualizar investigaciones de banderas rojas (postor único, contrataciones directas en emergencia) con la regla normativa vigente tras la entrada en vigor de la Ley N.° 32069.",
+      "Triangular brechas entre presupuesto asignado, adjudicaciones en CONOSCE/OCDS y hallazgos de riesgo en el INCO de la Contraloría."
+    ],
+    "precauciones_metodologicas": [
+      "Consulta Amigable (SIAF) no publica la razón social ni el RUC del proveedor ganador; para identificar proveedores, postores y socios debes cruzar siempre con OECE Contrataciones Abiertas (OCDS), SEACE 3.0 o la Ficha Única del Proveedor (FUP).",
+      "Algunas compras menores (iguales o inferiores al umbral vigente) o regímenes especiales pueden tener trazabilidad incompleta en los paquetes OCDS en comparación con el total devengado en la genérica 2.3 del SIAF.",
+      "Los procesos convocados antes del 22 de abril de 2025 continuaron rigiéndose por la normativa anterior (Ley N.° 30225); verifica la fecha de convocatoria antes de evaluar legalidad procedimental."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Reglamento de la Ley N.° 32069, Ley General de Contrataciones Públicas (D.S. N.° 009-2025-EF)",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2025",
+        "uso_especifico": "Norma reglamentaria base sobre procedimientos de selección, contratos, transparencia y supervisión bajo el OECE.",
+        "url": "https://www.gob.pe/institucion/mef/normas-legales/6401561-009-2025-ef"
+      },
+      {
+        "titulo": "Índice de Riesgos de la Corrupción e Inconducta Funcional — INCO 2024",
+        "autores": "Contraloría General de la República (CGR)",
+        "anio": "2024",
+        "uso_especifico": "Referente empírico que integra datos de SIAF, SEACE y SERVIR para estimar riesgos de integridad en entidades públicas.",
+        "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/5686160-indice-de-riesgos-de-la-corrupcion-e-inconducta-funcional-inco-2024"
+      }
+    ]
+  },
+  {
+    "id": "mef_midagri_datos_agro",
+    "ficha_base_id": "mef_consulta_amigable",
+    "observatorio_slug": "agro_alimentaria",
+    "nombre": "Datos Abiertos del MIDAGRI y Seguimiento Presupuestal Agrario (PP 0121, PP 0042 y PP 0068)",
+    "institucion": "MIDAGRI / Secretaría de Gobierno y Transformación Digital (PCM) / MEF",
+    "categoria": "DATOS ABIERTOS AGRARIOS Y PRESUPUESTO POR RESULTADOS",
+    "tipo_insumo": "Datasets CKAN (.CSV) + API CKAN + Consultor SIAF-RP (.CSV / .XLSX)",
+    "frecuencia": "Periódica (CKAN) / Diaria (SIAF)",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://www.datosabiertos.gob.pe/group/ministerio-de-desarrollo-agrario-y-riego-midagri",
+    "resumen_ejecutivo": "Integración del catálogo oficial de datos abiertos del MIDAGRI en la PNDA (VBP agropecuario, Seguro Agrícola Catastrófico, cobertizos ganaderos, cadenas de valor café/cacao y presupuesto del Sector 13) con el monitoreo diario en Consulta Amigable de los tres programas presupuestales clave del agro: PP 0121 (articulación comercial), PP 0042 (recursos hídricos para uso agrario) y PP 0068 (emergencias climáticas PREVAED).",
+    "guia_acceso": [
+      "En el enlace oficial de esta ficha (grupo MIDAGRI en la Plataforma Nacional de Datos Abiertos), usa el buscador interno o las etiquetas laterales para localizar datasets clave en CSV: 'VBP Agropecuario', 'Seguro Agrícola Catastrófico (SAC)', 'Cobertizos' (Agro Rural), 'Cadenas de Valor' (café, cacao), 'Estudios de Suelos' y 'Presupuesto del Sector Agrario y de Riego (Sector 13)'.",
+      "En cada ficha de dataset, descarga tanto el archivo CSV como el diccionario de datos y verifica la fecha de última actualización; si automatizas la descarga, emplea los endpoints CKAN (package_search / datastore_search).",
+      "Para seguir la ejecución presupuestal diaria del sector, abre en paralelo Consulta Amigable de Gasto (apps5.mineco.gob.pe/transparencia/Navegador/default.aspx), elige el 'Año' fiscal y activa 'Actividades/Proyectos'.",
+      "Pulsa 'Categoría Presupuestal' y filtra los tres programas agrarios críticos: 0121 (Mejora de la Articulación de los Pequeños Productores Agropecuarios a los Mercados), 0042 (Aprovechamiento de los Recursos Hídricos para Uso Agrario) y 0068 (Reducción de la Vulnerabilidad y Atención de Emergencias por Desastres — PREVAED).",
+      "Para aislar el pliego ministerial y sus organismos adscritos (ANA, Agro Rural, PSI, SENASA, INIA), pulsa 'Nivel de Gobierno' → 'Gobierno Nacional' → 'Sector' → 13: AGRARIO Y DE RIEGO, o explora 'Gobiernos Regionales' y 'Gobiernos Locales' para medir inversión municipal en riego y prevención.",
+      "Exporta la matriz presupuestal desde el botón 'Exportar' y crúzala por UBIGEO regional/distrital y año con los datasets CSV del MIDAGRI y los precios mayoristas del SISAP."
+    ],
+    "interpretacion_indicadores": [
+      "Cadena de gasto en riego y emergencias: en PP 0042 (infraestructura hidráulica) y PP 0068 (descolmatación, defensas ribereñas, kits veterinarios/agrícolas), distingue entre PIM ampliado por decretos de urgencia, Certificado y Devengado; un devengado bajo antes de la temporada de lluvias (noviembre–marzo) alerta exposición de cultivos.",
+      "Estacionalidad agrícola vs. concentración en diciembre: el año fiscal (enero–diciembre) no coincide con la campaña agrícola peruana (agosto–julio); evalúa el devengado de asistencia técnica (PP 0121) y entrega de insumos/cobertizos frente a los picos de siembra, heladas o friajes, no únicamente frente al cierre presupuestal de diciembre.",
+      "Cruce con oferta y vulnerabilidad alimentaria: contrasta la ejecución territorial de PP 0121, PP 0042 y cobertura del Seguro Agrícola Catastrófico (SAC) con las variaciones de producción y VBP (SIEA), precios mayoristas (SISAP) y gasto alimentario rural (ENAHO).",
+      "Ejecución ≠ resiliencia ni ingreso rural: pagar primas del SAC o ejecutar obras de riego no garantiza por sí solo mayores rendimientos agrícolas ni acceso efectivo a mercados si persisten cuellos de botella en sanidad (SENASA), caminos rurales o estrés hídrico (ENFEN/SENAMHI).",
+      "Nominal vs. real en valor de producción y presupuesto: al comparar series multianuales del VBP agropecuario o presupuestos del Sector 13, verifica si los montos están expresados a precios corrientes o constantes (año base) y deflacta series presupuestales con el IPC."
+    ],
+    "contenido_variables": {
+      "descripcion": "Conjunto integrado de datasets abiertos sectoriales (PNDA/CKAN) y partidas diarias de ejecución presupuestal (PP 0121, PP 0042, PP 0068 y Sector 13).",
+      "modulos_principales": [
+        "Datasets productivos y de riesgo (PNDA MIDAGRI): Valor Bruto de la Producción (VBP), Seguro Agrícola Catastrófico (primas, montos y cultivos asegurados), cobertizos ganaderos (Agro Rural) y estudios de suelos.",
+        "PP 0121 (Pequeños Productores): servicios de asistencia técnica, capacitación, información agraria y articulación comercial para la agricultura familiar.",
+        "PP 0042 (Recursos Hídricos para Uso Agrario): infraestructura de riego tecnificado, canales y fortalecimiento de organizaciones de usuarios de agua.",
+        "PP 0068 (PREVAED agrario): reducción de riesgos y atención de emergencias por sequías, heladas, friajes e inundaciones en el agro."
+      ],
+      "formatos": [
+        "CSV abiertos y diccionarios de datos (PNDA / CKAN API)",
+        "Tablas presupuestales SIAF exportables a Excel (.xlsx / .xls) y CSV"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Variable según insumo: registro de campaña/cultivo/beneficiario/póliza SAC en CKAN; Programa Presupuestal (0121, 0042, 0068), Unidad Ejecutora (Sector 13) y proyecto CUI en SIAF.",
+      "cobertura_geografica": "Nacional (24 departamentos y Callao, con granularidad distrital en datasets con UBIGEO y en gobiernos locales en SIAF).",
+      "cobertura_temporal": "Variable según dataset en PNDA (cortes anuales/por campaña) y actualización diaria en Consulta Amigable.",
+      "llaves_cruce": "UBIGEO (6 dígitos INEI, aplicar zfill(6) si el CSV pierde ceros iniciales), código PP (0121, 0042, 0068), campaña agrícola (agosto–julio), año fiscal y CUI."
+    },
+    "usos_aplicaciones": [
+      "Cruzar la ejecución regional del PP 0042 y PP 0068 con la pérdida de cultivos y cobertura del Seguro Agrícola Catastrófico (SAC) ante anomalías de El Niño o heladas.",
+      "Evaluar la relación entre el gasto en articulación comercial (PP 0121) y la evolución del Valor Bruto de la Producción (VBP) o cadenas de café y cacao por región.",
+      "Auditar diferencias de ejecución presupuestal entre las unidades ejecutoras del Sector 13 (Agro Rural, PSI, INIA, SENASA, ANA) y los gobiernos regionales."
+    ],
+    "precauciones_metodologicas": [
+      "En datasets CKAN descargados de la PNDA, revisa la codificación de caracteres (UTF-8 vs. Latin-1), los separadores de columna y la presencia de ceros iniciales omitidos en el campo UBIGEO antes de cruzar con SIAF o INEI.",
+      "El PP 0068 es multisectorial: no atribuir el total nacional de PP 0068 al agro sin filtrar primero por Sector 13 (Agrario y de Riego) o por pliegos/actividades agropecuarias específicas.",
+      "Los conjuntos de datos abiertos del MIDAGRI presentan frecuencias heterogéneas según la dirección emisora (DGESEP, Agro Rural, DGDAA); comprueba siempre la fecha de corte de cada archivo antes de empalmar series."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Catálogo de Datos Abiertos del Ministerio de Desarrollo Agrario y Riego (MIDAGRI)",
+        "autores": "MIDAGRI / Secretaría de Gobierno y Transformación Digital (PCM)",
+        "anio": "2024–2026",
+        "uso_especifico": "Publicación oficial de datasets CSV sobre VBP agropecuario, Seguro Agrícola Catastrófico, cobertizos ganaderos, cadenas productivas y presupuesto Sector 13.",
+        "url": "https://www.datosabiertos.gob.pe/group/ministerio-de-desarrollo-agrario-y-riego-midagri"
+      },
+      {
+        "titulo": "Seguimiento de la Ejecución Presupuestal del Sector Público (Consulta Amigable)",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2024–2026",
+        "uso_especifico": "Monitoreo diario oficial del devengado en PP 0121, PP 0042, PP 0068 y Sector 13 (Agrario y de Riego).",
+        "url": "https://www.mef.gob.pe/es/seguimiento-de-la-ejecucion-presupuestal-consulta-amigable"
+      }
+    ]
+  },
+  {
+    "id": "inei_enaho_educacion",
+    "ficha_base_id": "inei_microdatos_enaho_endes",
+    "observatorio_slug": "educacion",
+    "nombre": "Indicadores de Educación del INEI y Microdatos ENAHO (Módulo 300)",
+    "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
+    "categoria": "HOGARES Y BRECHAS EDUCATIVAS",
+    "tipo_insumo": "Tabulados del Índice Temático (.XLSX) + Microdatos ENAHO Módulo 300 (.SAV, .DTA, .CSV)",
+    "frecuencia": "Anual (con cortes trimestrales en microdatos)",
+    "acceso": "Acceso abierto gratuito (descarga directa sin registro)",
+    "url_oficial": "https://www.inei.gob.pe/estadisticas/indice-tematico/education/",
+    "resumen_ejecutivo": "Reúne los tabulados oficiales de educación del INEI y enlaza con el Módulo 300 de la ENAHO para medir asistencia escolar, años promedio de escolaridad, retraso, analfabetismo y gasto educativo de los hogares desde la demanda, complementando los registros censales de oferta del MINEDU (ESCALE).",
+    "guia_acceso": [
+      "Abre el enlace oficial al Índice Temático de Educación del INEI (inei.gob.pe/estadisticas/indice-tematico/education/) para consultar directamente cuadros agregados en Excel sobre asistencia, nivel educativo alcanzado, analfabetismo y gasto familiar.",
+      "Para trabajar a nivel de individuo u hogar, ingresa al Portal de Microdatos (proyectos.inei.gob.pe/microdatos/), entra a la pestaña «Consulta por Encuestas» y selecciona «ENAHO Metodología Actualizada» → «Condiciones de Vida y Pobreza - ENAHO».",
+      "Elige el año y periodo («Anual» para series oficiales definitivas o «Trimestral» para seguimiento coyuntural) y descarga el Módulo 03 Educación (ENAHO01A-[Año]-300, aplicado a personas de 3 años y más).",
+      "Descarga también el Módulo 02 Miembros del Hogar (para filtrar residentes habituales con p204, p205, p206) y el Módulo 34 Sumaria (para cruzar asistencia y gasto educativo con pobreza monetaria, gashog2d y quintiles de gasto).",
+      "Baja el archivo PDF de «Documentación» (diccionario de variables, cuestionario y diseño muestral) y une los módulos usando las llaves CONGLOME + VIVIENDA + HOGAR + CODPERSO antes de declarar el diseño muestral complejo."
+    ],
+    "interpretacion_indicadores": [
+      "Distingue entre Tasa Neta de Asistencia (TNA) y Tasa Bruta de Asistencia (TBA): la TNA mide únicamente a personas en edad normativa que asisten al nivel correspondiente (máximo 100%); la TBA incluye alumnos con sobreedad o ingreso adelantado, por lo que puede superar 100%.",
+      "Aplica obligatoriamente el diseño muestral complejo en microdatos: declara conglome como unidad primaria de muestreo, estrato como estratificación y factor07 como peso probabilístico (svyset en Stata o paquete survey en R); sin ponderación las tasas quedan sesgadas hacia la muestra.",
+      "Interpreta el gasto educativo del hogar separando componente monetario y no monetario, y ajustando por inflación (IPC) al comparar series plurianuales; un mayor gasto familiar no equivale a mejor calidad educativa sino que puede reflejar migración hacia colegios privados o compra de insumos faltantes.",
+      "Contrasta la asistencia reportada por el hogar en ENAHO con la matrícula administrativa registrada en ESCALE/SIAGIE: la encuesta capta también no matriculados y asistencia efectiva, mientras el censo escolar refleja inscripciones oficiales a inicio o cierre de año.",
+      "Evita inferir resultados a nivel distrital o de institución educativa a partir de ENAHO; su diseño garantiza representatividad nacional, urbana/rural, por dominio geográfico y departamental."
+    ],
+    "contenido_variables": {
+      "descripcion": "Cubre características educativas de la población de 3 años y más en hogares particulares, permitiendo analizar cobertura, progresión, brechas socioeconómicas y financiamiento privado familiar.",
+      "modulos_principales": [
+        "Módulo 300 (Educación): asistencia escolar actual, nivel y grado alcanzado, gestión de la institución (pública/privada), lengua materna, alfabetización y razones de no asistencia.",
+        "Tabulados del Índice Temático de Educación: series anuales listas para análisis sobre tasas de asistencia neta y bruta, escolaridad promedio y cobertura por departamento y área urbana/rural.",
+        "Módulo 34 (Sumaria) y Módulo 200 (Miembros): llaves para cruzar desempeño educativo con condición de pobreza monetaria, gasto total del hogar y residencia habitual."
+      ],
+      "formatos": [
+        "Excel (.xlsx / .xls) en tabulados del Índice Temático",
+        "SPSS (.sav), Stata (.dta) y CSV (.csv) en microdatos ENAHO",
+        "Diccionarios de variables y cuestionarios (PDF)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Persona de 3 años y más residente habitual en vivienda particular (Módulo 300) y hogar (gasto agregado / Sumaria).",
+      "cobertura_geografica": "Nacional, área urbana/rural, 24 departamentos + Callao y 8 dominios geográficos (sin representatividad distrital directa).",
+      "cobertura_temporal": "Series anuales y trimestrales continuas (ENAHO metodología actualizada desde 2004 al presente).",
+      "llaves_cruce": "CONGLOME + VIVIENDA + HOGAR + CODPERSO (cruce inter-módulos ENAHO); UBIGEO (agregación departamental para contraste con ESCALE y SICRECE)."
+    },
+    "usos_aplicaciones": [
+      "Medición de brechas de acceso, atraso escolar y años de educación por quintil de gasto, sexo, lengua materna y área urbana/rural.",
+      "Estimación del gasto de bolsillo educativo de las familias y su relación con la transición entre escuela pública y privada.",
+      "Construcción de variables de capital educativo del hogar en modelos econométricos de retornos laborales, pobreza y movilidad intergeneracional."
+    ],
+    "precauciones_metodologicas": [
+      "En 2020–2021 la recolección telefónica parcial por pandemia modificó las tasas de respuesta y algunos patrones de medición; documentar ese quiebre en series longitudinales.",
+      "Para comparar ENAHO con evaluaciones censales o muestrales de aprendizaje (ECE/ENLA), recordar que la encuesta mide acceso y asistencia declarada, no logros cognitivos.",
+      "Verificar el filtro de residentes habituales (p204, p205, p206) antes de calcular totales poblacionales expandidos con factor07."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Investigaciones en Educación y Aprendizajes (uso de ENAHO, ESCALE y ECE/ENLA)",
+        "autores": "Grupo de Análisis para el Desarrollo (GRADE)",
+        "anio": "2022–2026",
+        "uso_especifico": "Análisis empírico de brechas urbano-rurales, segregación socioeconómica y trayectorias educativas con microdatos de hogares.",
+        "url": "https://grade.org.pe/publicaciones/areas/educacion-y-aprendizajes/"
+      },
+      {
+        "titulo": "Tableros e Indicadores de la Educación Peruana (ESCALE)",
+        "autores": "Unidad de Estadística Educativa (UEE - MINEDU)",
+        "anio": "2024–2026",
+        "uso_especifico": "Contraste entre matrícula y oferta censal de escuelas frente a la asistencia declarada en ENAHO.",
+        "url": "https://escale.minedu.gob.pe/"
+      }
+    ]
+  },
+  {
+    "id": "inei_enapres_seguridad",
+    "ficha_base_id": "inei_microdatos_enaho_endes",
+    "observatorio_slug": "seguridad",
+    "nombre": "Microdatos ENAPRES: Victimización, Percepción de Inseguridad y Confianza",
+    "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
+    "categoria": "VICTIMIZACIÓN Y SEGURIDAD CIUDADANA",
+    "tipo_insumo": "Microdatos anonimizados ENAPRES (.SAV, .DTA, .CSV) + Diccionarios",
+    "frecuencia": "Semestral (móvil 12 meses) / Anual",
+    "acceso": "Acceso abierto gratuito (descarga directa sin registro)",
+    "url_oficial": "https://proyectos.inei.gob.pe/microdatos/",
+    "resumen_ejecutivo": "Fuente oficial de encuestas de victimización en el Perú dentro de la ENAPRES. Permite estimar hechos delictivos efectivamente ocurridos (incluyendo los no denunciados), percepción de inseguridad, motivos de no denuncia y confianza en la PNP, serenazgo y sistema de justicia.",
+    "guia_acceso": [
+      "Ingresa al Portal de Microdatos INEI (proyectos.inei.gob.pe/microdatos/) y haz clic en la pestaña «Consulta por Encuestas».",
+      "En el selector «Encuesta», elige «Encuesta Nacional de Programas Presupuestales - ENAPRES».",
+      "Selecciona el año y el periodo disponible (corte anual o semestral según la serie que requieras reconstruir).",
+      "En la tabla inferior de módulos, ubica y descarga el Capítulo 600 de Seguridad Ciudadana (que concentra victimización individual, denuncias, percepción y confianza institucional) y los capítulos de Vivienda/Hogar (Cap. 100/200) para características del hogar y robos a la vivienda.",
+      "Descarga obligatoriamente el archivo PDF de «Documentación» (cuestionario, diseño muestral y diccionario de variables) para verificar el nombre exacto del factor de expansión del capítulo (varía por año de edición) y las variables de conglomerado y estrato."
+    ],
+    "interpretacion_indicadores": [
+      "Distingue entre victimización real y denuncias policiales (SIDPOL): ENAPRES capta tanto los delitos denunciados como los no denunciados; la brecha entre ambos define la cifra negra (% de víctimas que no interpone denuncia), que suele ser mayor en hurtos, estafas o robos menores por desconfianza o percepción de inutilidad del trámite.",
+      "No confundas percepción de inseguridad con victimización efectiva: la primera mide la expectativa subjetiva de sufrir un delito en los próximos 12 meses o la sensación al caminar solo de noche, y responde tanto al entorno local como a la exposición mediática.",
+      "Revisa la ventana de referencia temporal: los reportes oficiales de victimización de ENAPRES suelen expresarse como semestres móviles que acumulan los últimos 12 meses previos a la entrevista, por lo que no coinciden mecánicamente con cortes de año calendario cerrado.",
+      "Filtra correctamente la población objetivo y aplica ponderación compleja: aunque el cuestionario puede relevar desde los 14 años, los indicadores oficiales de seguridad ciudadana (INEI/ONSC-MININTER) se calculan para población urbana de 15 años y más, ponderando con el factor de expansión del módulo junto con conglomerado y estrato.",
+      "Evalúa las series de confianza en PNP, serenazgo, Fiscalía y Poder Judicial revisando cómo se agrupan las categorías Likert («mucha»/«suficiente» vs. «poca»/«nada») para evitar comparaciones inconsistentes entre publicaciones."
+    ],
+    "contenido_variables": {
+      "descripcion": "Agrupa las preguntas de victimización personal y del hogar, características del delito, denuncia policial y evaluación ciudadana del desempeño de instituciones de seguridad y justicia.",
+      "modulos_principales": [
+        "Capítulo 600 (Seguridad Ciudadana): victimización por robo de dinero/cartera/celular, vehículos, estafas, delitos informáticos, agresiones o amenazas; uso de arma de fuego; realización y motivo de no denuncia.",
+        "Percepción y Medidas de Protección: expectativa de victimización futura (12 meses), sensación de seguridad en el barrio y adopción de medidas preventivas en el hogar o comunidad.",
+        "Confianza Institucional y Vigilancia: calificación de la confianza y presencia percibida de Policía Nacional (PNP), serenazgo municipal, Ministerio Público y Poder Judicial.",
+        "Capítulos 100/200 (Vivienda y Hogar): variables sociodemográficas, área urbana/rural y robos o intentos de robo dirigidos a la vivienda."
+      ],
+      "formatos": [
+        "SPSS (.sav) y Stata (.dta)",
+        "CSV (.csv)",
+        "Diccionarios de variables, cuestionarios y Diseño Muestral (PDF)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Persona de 15 años y más (criterio oficial de reporte urbano; cuestionario desde 14 años) y hogar particular.",
+      "cobertura_geografica": "Nacional urbana (ciudades de 20 000 a más habitantes en series PNMSC 2030), 24 departamentos + Callao y principales ciudades.",
+      "cobertura_temporal": "Series anuales y semestrales móviles continuas desde 2010 hasta el último corte publicado.",
+      "llaves_cruce": "Identificadores de vivienda/hogar/persona según diccionario del año; UBIGEO departamental para contraste con DATA-CRIM, ONSC y denuncias SIDPOL."
+    },
+    "usos_aplicaciones": [
+      "Estimación de la cifra negra del delito por tipo de hecho delictivo y departamento, aislando cambios en propensión a denunciar frente a cambios en criminalidad real.",
+      "Monitoreo de metas e indicadores de la Política Nacional Multisectorial de Seguridad Ciudadana (PNMSC al 2030) y del PP 0030.",
+      "Evaluación econométrica de los determinantes de victimización, confianza en la PNP y eficacia percibida del patrullaje integrado municipal."
+    ],
+    "precauciones_metodologicas": [
+      "La ENAPRES subcaptura delitos de alta letalidad (homicidios) y fenómenos complejos de gobernanza criminal (como extorsión sistemática a gremios); triangular siempre con SINADEF y boletines del MPFN.",
+      "El nombre exacto del factor de expansión específico de seguridad ciudadana cambia entre ediciones anuales; verificar siempre el diccionario y no aplicar el factor del módulo de vivienda a estimaciones individuales.",
+      "Las estimaciones por ciudad mediana o modalidad poco frecuente pueden presentar coeficientes de variación elevados; reportar intervalos de confianza o agrupar dominios."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Panel de Indicadores del Observatorio Nacional de Seguridad Ciudadana (ONSC)",
+        "autores": "Ministerio del Interior (MININTER)",
+        "anio": "2024–2026",
+        "uso_especifico": "Seguimiento oficial de victimización, percepción de inseguridad, cifra negra y confianza en la PNP basados en ENAPRES.",
+        "url": "https://observatorio.mininter.gob.pe/content/indicadores"
+      },
+      {
+        "titulo": "DATA-CRIM — Sistema Integrado de Estadísticas de la Criminalidad y Seguridad Ciudadana",
+        "autores": "INEI",
+        "anio": "2024–2026",
+        "uso_especifico": "Cruce territorial de resultados de victimización ENAPRES con registros administrativos policiales (SIDPOL) y fiscales.",
+        "url": "https://datacrim.inei.gob.pe/"
+      }
+    ]
+  },
+  {
+    "id": "inei_endes_dit_capital_humano",
+    "ficha_base_id": "inei_microdatos_enaho_endes",
+    "observatorio_slug": "capital_humano",
+    "nombre": "Desarrollo Infantil Temprano (DIT) en Menores de 6 Años (ENDES 2025)",
+    "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
+    "categoria": "PRIMERA INFANCIA Y CAPITAL HUMANO",
+    "tipo_insumo": "Informe oficial (.PDF / cuadros) + Microdatos ENDES módulo DIT (.SAV, .DTA, .CSV)",
+    "frecuencia": "Anual",
+    "acceso": "Acceso abierto gratuito (descarga directa sin registro)",
+    "url_oficial": "https://www.gob.pe/institucion/inei/informes-publicaciones/8284124-desarrollo-infantil-temprano-en-ninos-menores-de-6-anos-de-edad-endes-2025",
+    "resumen_ejecutivo": "Informe técnico anual del INEI basado en la ENDES que mide los resultados clave del Desarrollo Infantil Temprano (DIT) en niñas y niños menores de 6 años (9 a 71 meses), insumo central para evaluar la estrategia «Primero la Infancia» y la acumulación temprana de capital humano.",
+    "guia_acceso": [
+      "En el enlace oficial de gob.pe descarga el informe completo «Desarrollo Infantil Temprano en niños menores de 6 años de edad — ENDES 2025» para revisar definiciones operativas, fichas de indicadores y cuadros departamentales/nacionales.",
+      "Para análisis propios a nivel de niña o niño, ingresa al Portal de Microdatos INEI (proyectos.inei.gob.pe/microdatos/) → «Consulta por Encuestas» → «ENDES (Encuesta Demográfica y de Salud Familiar)» y selecciona el año 2025 (o años previos para serie histórica).",
+      "Descarga los módulos del Cuestionario Individual y el módulo específico de Desarrollo Infantil Temprano (DIT), además de los módulos de Salud/Antropometría y Hogar para variables de entorno (agua clorada, saneamiento, programas sociales).",
+      "Descarga la documentación metodológica, el cuestionario en PDF y el diccionario de variables del año correspondiente; une los registros infantiles con los atributos maternos y del hogar usando las llaves CASEID / HHID y el identificador de orden del niño.",
+      "Declara el diseño muestral complejo antes de estimar porcentajes o intervalos de confianza utilizando el peso muestral correspondiente del cuestionario (p. ej. v005/1000000 o hv005/1000000, verificando el factor específico del módulo DIT en el diccionario), el conglomerado (v001/hv001) y el estrato (v022/hv022)."
+    ],
+    "interpretacion_indicadores": [
+      "Lee los resultados según los tramos etarios específicos de cada hito DIT (de 9 a 71 meses): cada resultado evalúa un subconjunto de meses distinto (por ejemplo, apego seguro, caminar solo, comunicación verbal efectiva, regulación de emociones y función simbólica), por lo que no comparten el mismo denominador.",
+      "Reconoce la naturaleza de medición de la ENDES: varios ítems de interacción, lenguaje y regulación emocional se basan en reporte materno o del cuidador principal (preguntas Sí/No o frecuencia), no en pruebas clínicas observacionales; contrástalos con indicadores biométricos objetivos como antropometría y hemoglobina (anemia y desnutrición crónica).",
+      "Distingue entre resultados DIT poblacionales (ENDES) y cobertura de paquetes de servicios administrativos (MIDIS «Primero la Infancia» / MINSA CRED): una alta cobertura de controles registrados no garantiza por sí sola la mejora proporcional en los logros de desarrollo infantil.",
+      "Aplica y revisa los factores de expansión reescalados (en ENDES los pesos v005/hv005 vienen multiplicados por 1 000 000) y evalúa el error estándar al desagregar por departamento o quintil de riqueza, ya que los subgrupos por meses de edad reducen el tamaño muestral efectivo.",
+      "Interpreta los avances anuales en el contexto de brechas estructurales: separa las diferencias entre ámbito urbano y rural, lengua materna de la madre y acceso a agua segura y saneamiento en el hogar."
+    ],
+    "contenido_variables": {
+      "descripcion": "Registra los hitos evolutivos, prácticas de crianza, nutrición y condiciones del entorno familiar alineados con los lineamientos de Desarrollo Infantil Temprano del Estado peruano.",
+      "modulos_principales": [
+        "Resultados DIT (reporte materno/cuidador): apego seguro, caminar solo, comunicación verbal efectiva, regulación de emociones y comportamientos, y función simbólica (juego representativo).",
+        "Nutrición y Salud Infantil: peso adecuado al nacer, antropometría (talla/edad para desnutrición crónica), hemoglobina (anemia), control CRED, suplementación con hierro y vacunación.",
+        "Entorno del Hogar y Protección: disponibilidad de materiales de juego y lectura, disciplina sin castigo físico, acceso a agua segura/saneamiento y participación en programas como Cuna Más o Juntos."
+      ],
+      "formatos": [
+        "Informe técnico y cuadros estadísticos (PDF)",
+        "Microdatos ENDES (.sav, .dta, .csv)",
+        "Diccionarios de variables y cuestionarios metodológicos (PDF)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Niñas y niños menores de 6 años (de 9 a 71 meses según indicador específico DIT) y madre/cuidador en hogar particular.",
+      "cobertura_geografica": "Nacional, área urbana/rural, región natural (Costa, Sierra, Selva) y 24 departamentos + Callao.",
+      "cobertura_temporal": "Edición 2025 del informe y series anuales continuas del módulo DIT en ENDES (comparables según ajustes de cuestionario).",
+      "llaves_cruce": "CASEID / HHID y número de línea del niño (cruce interno ENDES); UBIGEO departamental para contraste con indicadores «Primero la Infancia» del MIDIS y ejecución presupuestal MEF."
+    },
+    "usos_aplicaciones": [
+      "Monitoreo anual de metas del Programa Presupuestal Orientado a Resultados de Desarrollo Infantil Temprano (PPoR DIT) y de la estrategia «Primero la Infancia».",
+      "Análisis de determinantes socioeconómicos y ambientales (anemia, agua segura, nivel educativo materno) sobre el desarrollo cognitivo, motor y socioemocional temprano.",
+      "Línea base y contraste poblacional frente a estudios longitudinales de infancia y juventud (como Niños del Milenio de GRADE) e índices internacionales de capital humano."
+    ],
+    "precauciones_metodologicas": [
+      "Los cambios puntuales de edad objetivo o redacción entre rondas de la ENDES pueden afectar la comparabilidad estricta de un resultado DIT; revisar siempre la nota metodológica del informe 2025.",
+      "En departamentos pequeños, los subindicadores DIT filtrados por rangos estrechos de meses muestran márgenes de error amplios; evitar concluir tendencias reales ante variaciones menores dentro del intervalo de confianza.",
+      "Las preguntas de crianza y afecto pueden presentar sesgo de deseabilidad social en el autorreporte materno."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Productos e Indicadores de la Estrategia «Primero la Infancia»",
+        "autores": "Ministerio de Desarrollo e Inclusión Social (MIDIS)",
+        "anio": "2024–2026",
+        "uso_especifico": "Definición oficial del paquete integrado de servicios y de los 7 resultados DIT monitoreados junto con la ENDES.",
+        "url": "https://www.gob.pe/49962-ministerio-de-desarrollo-e-inclusion-social-productos-e-indicadores"
+      },
+      {
+        "titulo": "Niños del Milenio (Young Lives Perú) — Estudio Longitudinal de Infancia y Juventud",
+        "autores": "GRADE — Grupo de Análisis para el Desarrollo",
+        "anio": "2002–2026",
+        "uso_especifico": "Evidencia longitudinal sobre cómo nutrición, estimulación y brechas tempranas predicen aprendizajes y trayectorias laborales.",
+        "url": "https://grade.org.pe/proyectos/ninos-del-milenio/"
+      }
+    ]
+  },
+  {
+    "id": "inei_ocupacion_trabajo",
+    "ficha_base_id": "inei_microdatos_enaho_endes",
+    "observatorio_slug": "trabajo",
+    "nombre": "Indicadores de Ocupación, Fuerza de Trabajo, Informalidad y Vivienda (INEI)",
+    "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
+    "categoria": "MERCADO LABORAL E INFORMALIDAD",
+    "tipo_insumo": "Tabulados temáticos (.XLSX) + Microdatos ENAHO Módulo 500 (.SAV, .DTA, .CSV)",
+    "frecuencia": "Trimestral / Anual (contraste mensual Lima en EPEN)",
+    "acceso": "Acceso abierto gratuito (descarga directa sin registro)",
+    "url_oficial": "https://www.inei.gob.pe/estadisticas/indice-tematico/ocupacion-y-vivienda/",
+    "resumen_ejecutivo": "Articula los cuadros oficiales del Índice Temático de Ocupación y Vivienda del INEI con el Módulo 500 de la ENAHO (Empleo e Ingresos), permitiendo medir población ocupada, desempleo, subempleo, ingresos reales e informalidad laboral y productiva por región, sexo y categoría ocupacional.",
+    "guia_acceso": [
+      "Abre el enlace al Índice Temático de Ocupación y Vivienda (inei.gob.pe/estadisticas/indice-tematico/ocupacion-y-vivienda/) para descargar cuadros consolidados en Excel sobre fuerza laboral, tasas de actividad, ocupación, desempleo, subempleo y características de la vivienda.",
+      "Para desagregar por rama CIIU, grupo etario o informalidad, ingresa al Portal de Microdatos INEI (proyectos.inei.gob.pe/microdatos/) → «Consulta por Encuestas» → «ENAHO Metodología Actualizada».",
+      "Elige el año y periodo («Anual» para resultados consolidados definitivos) y descarga el Módulo 05 Empleo e Ingresos (enaho01a-[Año]-500), junto con la Sumaria (Módulo 34) si necesitas vincular empleo con pobreza del hogar.",
+      "Descarga el diccionario de variables del Módulo 500 y filtra residentes habituales (p204, p205, p206) siguiendo el criterio oficial del INEI antes de tabular la variable de informalidad (ocupinf).",
+      "Aplica obligatoriamente el factor de expansión específico del Módulo 500 (fac500a en cortes anuales) y declara conglomerado (conglome) y estrato (estrato) para obtener totales de PEA ocupada, tasas de informalidad e ingresos con errores estándar correctos."
+    ],
+    "interpretacion_indicadores": [
+      "Diferencia entre sector informal y empleo informal (criterio OIT/INEI): el sector informal refiere a unidades productivas no constituidas en sociedad y sin registro contable o tributario formal (enfoque de empresa); el empleo informal abarca a los trabajadores en ese sector más los asalariados en empresas formales que carecen de beneficios sociales, seguro de salud o aportes previsionales pagados por el empleador (variable ocupinf en ENAHO).",
+      "No confundas desempleo abierto bajo con un mercado laboral saludable: en economías con alta informalidad como la peruana, el ajuste ante choques económicos suele expresarse mediante aumento del subempleo por ingresos/horas y autoempleo precario, no solo en la tasa de desocupación.",
+      "Mantén consistencia entre ENAHO y EPEN: la ENAHO anual ofrece profundidad estructural (pobreza, informalidad detallada, ingresos no laborales y vivienda), mientras la Encuesta Permanente de Empleo Nacional (EPEN) entrega coyuntura trimestral (nacional y 28 ciudades) y mensual de trimestre móvil en Lima Metropolitana; no empalmes series crudas sin revisar definiciones y periodo.",
+      "Controla la estacionalidad al leer cifras trimestrales o móviles comparando siempre trimestres homólogos (p. ej., III trimestre frente al III trimestre del año previo), especialmente en agricultura, comercio y construcción.",
+      "Contrasta la ocupación medida en encuestas de hogares con la Planilla Electrónica del MTPE (T-Registro/PLAME): la planilla mide puestos formales declarados (una persona puede ocupar dos puestos) y excluye todo el empleo informal y el autoempleo no registrado."
+    ],
+    "contenido_variables": {
+      "descripcion": "Comprende la caracterización completa de la Población en Edad de Trabajar (PET), la fuerza laboral (PEA y PEI), la calidad del empleo, los ingresos laborales y las condiciones habitacionales vinculadas.",
+      "modulos_principales": [
+        "Tabulados de Ocupación y Fuerza de Trabajo: series sobre PET, tasa de actividad, ocupación adecuada, subempleo (por horas e ingresos), desempleo abierto y composición por rama de actividad.",
+        "Módulo 500 ENAHO (ocu500, ocupinf, fac500a): condición de actividad, empleo principal y secundario, tamaño de empresa, tipo de contrato, afiliación a pensiones/salud, horas trabajadas e ingresos monetarios y en especie.",
+        "Indicadores de Vivienda y Servicios: tenencia, materiales predominantes, hacinamiento y acceso a agua, desagüe, energía e internet en hogares de trabajadores."
+      ],
+      "formatos": [
+        "Excel (.xlsx / .xls) en el Índice Temático INEI",
+        "SPSS (.sav), Stata (.dta) y CSV (.csv) en microdatos ENAHO",
+        "Diccionarios de variables y notas metodológicas (PDF)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Persona de 14 años y más residente habitual (PET / fuerza laboral) y vivienda/hogar particular.",
+      "cobertura_geografica": "Nacional, ámbito urbano/rural, 24 departamentos + Callao y 8 dominios geográficos (EPEN agrega 28 principales ciudades).",
+      "cobertura_temporal": "Series anuales y trimestrales continuas (ENAHO desde 2004 al presente; EPEN trimestral en informes recientes).",
+      "llaves_cruce": "CONGLOME + VIVIENDA + HOGAR + CODPERSO (cruce inter-módulos ENAHO); UBIGEO departamental y código CIIU Rev. 4 para contraste con Planilla Electrónica (MTPE), PRODUCEmpresarial y BCRPData."
+    },
+    "usos_aplicaciones": [
+      "Cálculo reproducible de la tasa de empleo informal, subempleo, brechas salariales de género y proporción de jóvenes «nini» por región.",
+      "Evaluación empírica del impacto de reformas laborales, variaciones de la remuneración mínima vital y cobertura previsional (SNP/SPP).",
+      "Diagnóstico estructural de productividad regional y segmentación entre microempresas informales y sector formal registrado."
+    ],
+    "precauciones_metodologicas": [
+      "El factor de expansión del Módulo 500 (fac500a) difiere de los factores de vivienda/hogar (factor07); usar el peso incorrecto distorsiona el total expandido de la PEA ocupada.",
+      "Los ingresos reportados en encuestas de hogares suelen subestimar los tramos más altos de distribución y presentan valores perdidos o imputaciones documentadas en las variables deflactadas del INEI.",
+      "Para empleo en microempresas o agricultura familiar, verificar si la persona trabaja como trabajador familiar no remunerado (categoría que forma parte de la PEA ocupada informal)."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Perú: Comportamiento de los Indicadores del Mercado Laboral a Nivel Nacional y en 28 Ciudades (EPEN)",
+        "autores": "INEI",
+        "anio": "2026",
+        "uso_especifico": "Seguimiento trimestral oficial de ocupación, desempleo, subempleo e ingresos laborales con la Encuesta Permanente de Empleo Nacional.",
+        "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8827883-peru-comportamiento-de-los-indicadores-del-mercado-laboral-a-nivel-nacional-y-en-28-ciudades-iii-trimestre-2026"
+      },
+      {
+        "titulo": "Estudios sobre Empleo, Productividad e Innovación en el Perú",
+        "autores": "Grupo de Análisis para el Desarrollo (GRADE)",
+        "anio": "2022–2026",
+        "uso_especifico": "Investigaciones econométricas con microdatos ENAHO sobre informalidad laboral, salario mínimo y contratación temporal.",
+        "url": "https://grade.org.pe/areas-de-investigacion/empleo-productividad-e-innovacion/"
+      }
+    ]
+  },
+  {
+    "id": "inei_agropecuario_agro",
+    "ficha_base_id": "inei_microdatos_enaho_endes",
+    "observatorio_slug": "agro_alimentaria",
+    "nombre": "Índice Temático Agropecuario del INEI y Cruces con ENAHO",
+    "institucion": "Instituto Nacional de Estadística e Informática (INEI)",
+    "categoria": "ESTADÍSTICA AGROPECUARIA Y SEGURIDAD ALIMENTARIA",
+    "tipo_insumo": "Tabulados agropecuarios (.XLSX) + Microdatos ENAHO Sumaria/Alimentos (.SAV, .DTA, .CSV)",
+    "frecuencia": "Mensual (series productivas) / Anual (ENAHO y ENA)",
+    "acceso": "Acceso abierto gratuito (descarga directa sin registro)",
+    "url_oficial": "https://www.inei.gob.pe/estadisticas/indice-tematico/agricultural-and-livestock/",
+    "resumen_ejecutivo": "Consolida los tabulados mensuales del INEI sobre producción agrícola y pecuaria, superficie sembrada y cosechada, oferta de fertilizantes y precios en chacra, permitiendo cruzarlos con microdatos ENAHO (Módulo 34 Sumaria) para analizar gasto alimentario, autoconsumo e ingresos rurales de los hogares.",
+    "guia_acceso": [
+      "Abre el enlace al Índice Temático Agropecuario (inei.gob.pe/estadisticas/indice-tematico/agricultural-and-livestock/) para descargar cuadros en Excel sobre índice y volumen de producción agrícola/pecuaria, superficie sembrada y cosechada, oferta de fertilizantes, ingreso a mercados mayoristas de Lima y precios promedio en chacra.",
+      "Para vincular shocks productivos con el bienestar de las familias rurales, ingresa al Portal de Microdatos (proyectos.inei.gob.pe/microdatos/) → «Consulta por Encuestas» → «ENAHO Metodología Actualizada».",
+      "Descarga el Módulo 34 Sumaria (sumaria-[Año]) para extraer gasto anual en alimentos dentro del hogar (gru11hd), gasto total (gashog2d), ingreso neto total (inghog2d) y tamaño del hogar (mieperho).",
+      "Si necesitas desagregar por producto alimenticio, autoconsumo o actividades agropecuarias independientes del hogar, descarga también el módulo de Alimentos y Bebidas (Cap. 601) y el módulo de Ingresos del Productor / Empleo (Módulo 500).",
+      "Cruza las bases ENAHO por CONGLOME + VIVIENDA + HOGAR ponderando con factor07, y contrasta las series departamentales con los tabulados del IV CENAGRO 2012 (estructura distrital) y los reportes mensuales de campaña del SIEA/MIDAGRI."
+    ],
+    "interpretacion_indicadores": [
+      "Distingue entre superficie sembrada, superficie cosechada, volumen producido (TM) y rendimiento (TM/ha): en episodios climáticos adversos (sequías, heladas o Fenómeno El Niño) la caída puede manifestarse como área perdida no cosechada o como menor rendimiento por hectárea en la campaña agrícola (agosto–julio).",
+      "Separa los eslabones de precios al analizar inflación alimentaria: los precios promedio en chacra (INEI Agropecuario) reflejan el ingreso al productor; los precios mayoristas (SISAP-MIDAGRI) incorporan transporte y acopio; y el IPC minorista mide el costo final al consumidor urbano.",
+      "Interpreta gru11hd en la Sumaria de ENAHO considerando que incluye tanto compras monetarias como valorización del autoconsumo, autosuministro, pago en especie y donaciones alimentarias; la proporción gru11hd / gashog2d es un indicador clave de vulnerabilidad del hogar frente al alza de alimentos.",
+      "Convierte correctamente las variables monetarias anuales (gashog2d, inghog2d, gru11hd) a métricas mensuales per cápita dividiéndolas entre 12 y entre el número de miembros del hogar (mieperho), ponderando con factor07 y declarando el diseño muestral complejo.",
+      "Combina fuentes según granularidad territorial y vigencia: usa el IV CENAGRO 2012 solo como línea base estructural distrital (tenencia, riego y minifundio), y actualiza tendencias productivas o de fertilización con la Encuesta Nacional Agropecuaria (ENA) anual y las series mensuales del Índice Agropecuario / SIEA."
+    ],
+    "contenido_variables": {
+      "descripcion": "Integra indicadores mensuales de oferta e insumos del sector agropecuario con variables anuales de consumo alimentario e ingresos rurales en los hogares peruanos.",
+      "modulos_principales": [
+        "Producción y Superficie (Índice Temático Agropecuario): índice y variación porcentual agrícola/pecuaria, volumen mensual por principales cultivos, superficie sembrada por campaña agrícola y superficie cosechada.",
+        "Insumos, Mercados y Precios en Chacra: oferta total de fertilizantes según origen, ingreso de productos agrícolas y frutas al mercado mayorista de Lima Metropolitana y precios promedio en chacra.",
+        "ENAHO Sumaria (Módulo 34) y Módulo 601: gasto en alimentos y bebidas dentro del hogar (gru11hd), gasto total (gashog2d), ingreso neto del hogar (inghog2d) y descomposición entre compra monetaria y autoconsumo rural."
+      ],
+      "formatos": [
+        "Excel (.xlsx / .xls) en tabulados del Índice Temático",
+        "SPSS (.sav), Stata (.dta) y CSV (.csv) en microdatos ENAHO",
+        "Diccionarios de variables y notas técnicas (PDF)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Agregados sectoriales/cultivo/mes (Índice Agropecuario) y hogar particular rural o urbano (ENAHO Sumaria).",
+      "cobertura_geografica": "Nacional y departamental (con cuadros específicos para unidades agrarias departamentales y mercados mayoristas de Lima Metropolitana).",
+      "cobertura_temporal": "Series mensuales de corto plazo e históricas anuales (ENAHO continua desde 2004 al presente; CENAGRO como línea base 2012).",
+      "llaves_cruce": "UBIGEO departamental, campaña agrícola (agosto–julio), año/mes y producto/cultivo; CONGLOME + VIVIENDA + HOGAR entre módulos ENAHO."
+    },
+    "usos_aplicaciones": [
+      "Evaluación del impacto de shocks climáticos y de fertilizantes sobre la oferta agrícola regional y el ingreso en chacra.",
+      "Medición de la proporción del gasto familiar destinada a alimentos y del peso del autoconsumo como amortiguador en hogares rurales en pobreza.",
+      "Triangulación entre disponibilidad agregada de alimentos (INEI/MIDAGRI) y acceso económico efectivo en los hogares (ENAHO)."
+    ],
+    "precauciones_metodologicas": [
+      "Las cifras mensuales recientes de producción y siembra pueden ser preliminares y revisarse en los cierres anuales de campaña agrícola.",
+      "No utilizar los tabulados del IV CENAGRO 2012 como medición actual de producción o superficie sin contrastarlos con ENA y SIEA.",
+      "El consumo alimentario en ENAHO mide gasto y valorización económica de los alimentos adquiridos o autoconsumidos, no suficiencia nutricional ni ingesta calórica clínica individual."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "IV Censo Nacional Agropecuario 2012 (Tabulados Definitivos)",
+        "autores": "INEI",
+        "anio": "2012 (línea base estructural)",
+        "uso_especifico": "Caracterización distrital de unidades agropecuarias, acceso a riego, tenencia de la tierra y perfil del productor rural.",
+        "url": "https://censos.inei.gob.pe/cenagro/tabulados/"
+      },
+      {
+        "titulo": "SIEA — Sistema Integrado de Estadística Agraria",
+        "autores": "Ministerio de Desarrollo Agrario y Riego (MIDAGRI — DGESEP)",
+        "anio": "2024–2026",
+        "uso_especifico": "Contraste operativo de siembras, cosechas, rendimientos y boletines de campaña agrícola frente al índice del INEI.",
+        "url": "https://siea.midagri.gob.pe/"
+      }
+    ]
+  },
+  {
+    "id": "contraloria_infobras_infraestructura",
+    "ficha_base_id": "contraloria_control",
+    "observatorio_slug": "infraestructura",
+    "nombre": "INFOBRAS: Seguimiento Ciudadano de Obras Públicas y Control Social",
+    "institucion": "Contraloría General de la República (CGR)",
+    "categoria": "OBRAS PÚBLICAS Y CONTROL SOCIAL",
+    "tipo_insumo": "Plataforma ciudadana interactiva, fichas de obra, mapas y reportes de avance",
+    "frecuencia": "Continua (reporte mensual obligatorio por entidad ejecutora)",
+    "acceso": "Acceso abierto gratuito (sin cuenta ni registro)",
+    "url_oficial": "https://apps.contraloria.gob.pe/ciudadano/",
+    "resumen_ejecutivo": "Puerta de entrada ciudadana de la Contraloría General hacia INFOBRAS y herramientas de control social. Permite localizar obras públicas en los tres niveles de gobierno, verificar su avance físico y financiero, identificar obras paralizadas, revisar contratistas, adicionales y acceder a informes de control vinculados.",
+    "guia_acceso": [
+      "Ingresa al Portal Ciudadano (apps.contraloria.gob.pe/ciudadano/) o accede directamente al visor de INFOBRAS (infobras.contraloria.gob.pe/InfobrasWeb), ambos de acceso abierto sin inicio de sesión.",
+      "Para rastrear un proyecto específico sin ambigüedad de nombre, introduce su Código Único de Inversiones (CUI de 7 dígitos, obtenido en el SSI del MEF) o su código INFOBRAS en la barra de búsqueda.",
+      "Para análisis territorial o sectorial, aplica los filtros combinados de Ubicación Geográfica (Departamento, Provincia y Distrito), Nivel de Gobierno (Nacional, Regional o Local), Entidad Ejecutora y Modalidad de Ejecución (administración directa, contrata, Obras por Impuestos o APP).",
+      "En el filtro «Estado de la Obra», selecciona «Paralizada» (o «En ejecución» / «Finalizada» / «Sin ejecución») para aislar los proyectos detenidos y revisar las causales registradas por la entidad.",
+      "Abre la ficha pública de cada obra para inspeccionar el porcentaje de avance físico frente al avance financiero, cronograma, ampliaciones de plazo, adicionales, registro fotográfico y enlaces a informes de control emitidos por la CGR."
+    ],
+    "interpretacion_indicadores": [
+      "Contrasta siempre avance físico vs. avance financiero: un avance financiero (devengado) sustancialmente mayor al avance físico declarado alerta sobre adelantos no amortizados, adicionales, controversias de valorización o posibles irregularidades; verifica además ambos datos frente al SIAF en el SSI del MEF.",
+      "Distingue entre obra «Paralizada» y obra «En ejecución» con retraso: INFOBRAS y los reportes de la Contraloría suelen catalogar como paralizada a la obra sin ejecución física prolongada (por ejemplo, más de 6 meses) o con contrato resuelto/nulo por arbitraje, abandono o falta de liquidez.",
+      "Evalúa la brecha entre monto contractual inicial y costo actualizado junto con las ampliaciones de plazo: incrementos reiterados suelen revelar expedientes técnicos deficientes, interferencias no saneadas o adendas en ejecución.",
+      "Interpreta la ausencia o desfase en la actualización mensual como una señal de riesgo de gestión: la información depende del registro obligatorio de la propia entidad ejecutora, por lo que obras sin reportes recientes requieren contraste en el Buscador de Informes de Control.",
+      "No equipares «Finalizada» con «Servicio operando»: una infraestructura con 100% de avance físico puede permanecer inoperativa por falta de liquidación, equipamiento pendiente, permisos o mantenimiento."
+    ],
+    "contenido_variables": {
+      "descripcion": "Registra información situacional, contractual, física, financiera y geográfica de las obras públicas ejecutadas por entidades del Estado peruano en los tres niveles de gobierno.",
+      "modulos_principales": [
+        "Buscador y Mapa Nacional de Obras: filtros por CUI, código INFOBRAS, UBIGEO (departamento/provincia/distrito), entidad ejecutora, modalidad y estado de la obra.",
+        "Ficha Técnica de la Obra: contratista, supervisor, monto inicial y actualizado, ampliaciones de plazo, adicionales de obra y porcentaje de avance físico y financiero reportado.",
+        "Evidencias y Control Vinculado: fotografías periódicas, bitácora/resúmenes de avance, causales de paralización y enlaces directos a servicios de control concurrente o posterior."
+      ],
+      "formatos": [
+        "Visor web y fichas públicas interactivas HTML",
+        "Cartografía web georreferenciada de obras",
+        "Documentos y evidencias fotográficas / PDFs de informes de control vinculados"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Obra pública individual (identificada por código INFOBRAS y vinculada a un CUI de inversión).",
+      "cobertura_geografica": "Nacional (Gobierno Nacional, Gobiernos Regionales y Municipalidades Provinciales y Distritales).",
+      "cobertura_temporal": "Seguimiento continuo de cartera activa e histórica, con obligación de actualización mensual por las entidades ejecutoras.",
+      "llaves_cruce": "Código Único de Inversiones (CUI), código INFOBRAS, RUC de entidad ejecutora/contratista y UBIGEO distrital."
+    },
+    "usos_aplicaciones": [
+      "Mapeo territorial de obras paralizadas y cuantificación del saldo de inversión necesario para su reactivación por departamento o sector.",
+      "Triangulación entre el devengado presupuestal reportado en el SIAF (MEF) y el avance físico verificado en campo por auditores y veedores ciudadanos.",
+      "Veeduría social, periodismo de datos y evaluación académica de los determinantes de paralización y sobrecostos en la inversión pública."
+    ],
+    "precauciones_metodologicas": [
+      "El registro primario en INFOBRAS lo realiza la propia entidad ejecutora; pueden existir rezagos de reporte o inconsistencias que deben contrastarse con visitas de control e informes de auditoría.",
+      "Un solo proyecto de inversión (CUI) puede comprender múltiples componentes u obras físicas registradas por separado; evitar duplicar montos de inversión al agregar registros.",
+      "Las causales de paralización declaradas por la entidad (p. ej., falta presupuestal vs. controversia arbitral) deben verificarse en los reportes técnicos de la CGR."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "INFOBRAS — Sistema de Información de Obras Públicas",
+        "autores": "Contraloría General de la República del Perú",
+        "anio": "2024–2026",
+        "uso_especifico": "Consulta directa de fichas de obra, georreferencia, estado situacional y avances físicos y financieros por CUI.",
+        "url": "https://infobras.contraloria.gob.pe/InfobrasWeb"
+      },
+      {
+        "titulo": "SSI — Sistema de Seguimiento de Inversiones (Invierte.pe)",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2024–2026",
+        "uso_especifico": "Contraste por CUI de costo viable, costo actualizado, devengado SIAF y vínculos contractuales SEACE.",
+        "url": "https://ofi5.mef.gob.pe/ssi/"
+      }
+    ]
+  },
+  {
+    "id": "contraloria_inconducta_integridad",
+    "ficha_base_id": "contraloria_control",
+    "observatorio_slug": "integridad",
+    "nombre": "Estudio de Corrupción, Ética e Inconducta Funcional (Contraloría General)",
+    "institucion": "Contraloría General de la República (CGR)",
+    "categoria": "INTEGRIDAD, RIESGOS INCO Y PERJUICIO ECONÓMICO",
+    "tipo_insumo": "Publicación técnica institucional (.PDF) + estimaciones INCO y perjuicio económico extrapolado",
+    "frecuencia": "Anual / Ediciones de estudio institucional",
+    "acceso": "Acceso abierto gratuito (descarga directa en gob.pe)",
+    "url_oficial": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/5597650-corrupcion-etica-e-inconducta-funcional",
+    "resumen_ejecutivo": "Publicación de referencia de la Contraloría que sistematiza el marco conceptual, la evidencia empírica y la metodología oficial para estimar la incidencia de la corrupción y la inconducta funcional en el Estado peruano, articulando los resultados de control posterior con el Índice de Riesgos de Corrupción e Inconducta Funcional (INCO).",
+    "guia_acceso": [
+      "Ingresa a la ficha oficial del documento en gob.pe (.../5597650-corrupcion-etica-e-inconducta-funcional) y descarga el informe técnico completo en PDF.",
+      "Revisa los capítulos metodológicos y anexos sobre estimación del perjuicio económico extrapolado, desagregado por nivel de gobierno (Nacional, Regional y Local), función/sector, departamento y genérica de gasto (inversión, bienes y servicios, personal).",
+      "Para verificar los casos concretos que alimentan los hallazgos, abre el Buscador Avanzado de Informes de Control (buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/Avanzado.html).",
+      "En el buscador, filtra por «Tipo de Servicio de Control» (seleccionando «Control Posterior»: Auditoría de Cumplimiento o Servicio de Control Específico), «Departamento», «Entidad» y rango de fechas.",
+      "Cruza las entidades con mayor riesgo o hallazgos con sus puntajes preventivos en el Índice de Capacidad Preventiva (ICP-PCM) y su desempeño de compras públicas en OECE/CONOSCE."
+    ],
+    "interpretacion_indicadores": [
+      "Comprende la metodología de extrapolación del perjuicio económico: la CGR no suma únicamente los montos auditados de forma directa, sino que estima tasas de presunto perjuicio respecto al gasto auditado en informes de control posterior y las proyecta (extrapola) al universo total del presupuesto ejecutado por nivel de gobierno, región y genérica de gasto (p. ej., estimaciones superiores a S/ 23 000 millones en 2019 y S/ 24 268 millones —12.7% del presupuesto ejecutado— para el ejercicio 2023).",
+      "Distingue entre corrupción e inconducta funcional: el daño patrimonial estimado mezcla tanto presuntos actos deliberados de corrupción (beneficio indebido, colusión, peculado) como fallas de inconducta funcional (negligencia, incumplimiento normativo o deficiente gestión técnica).",
+      "Separa el dato porcentual del monto nominal: un aumento nominal del perjuicio extrapolado entre años puede obedecer al crecimiento del presupuesto público total aun cuando la tasa de incidencia porcentual se reduzca ligeramente.",
+      "Evita confundir riesgo estructural (INCO) con condena firme: los hallazgos de control posterior establecen «presunta» responsabilidad administrativa, civil o penal que debe resolverse posteriormente en las vías sancionadoras, arbitrales o judiciales competentes.",
+      "Considera el sesgo de detección al comparar entidades o regiones: un mayor número de informes de control emitidos eleva la probabilidad de detectar irregularidades y perjuicio sin implicar necesariamente un deterioro súbito en la integridad de esa institución."
+    ],
+    "contenido_variables": {
+      "descripcion": "Expone la magnitud estimada, la distribución territorial/sectorial y los factores institucionales asociados a la corrupción y la inconducta funcional en la ejecución del gasto público peruano.",
+      "modulos_principales": [
+        "Estimación del Perjuicio Económico Extrapolado: incidencia porcentual y montos proyectados por nivel de gobierno, departamento, sector y genérica de gasto (obras, bienes y servicios, recursos humanos).",
+        "Marco de Ética e Inconducta Funcional: tipología de fallas de gestión, incumplimiento de deberes funcionales y vulnerabilidades en contrataciones y ejecución de inversiones.",
+        "Vínculo con Servicios de Control e INCO: articulación entre hallazgos de auditorías de cumplimiento/control específico y medición preventiva de riesgos institucionales por entidad."
+      ],
+      "formatos": [
+        "Informe técnico / presentación institucional descargable (PDF)",
+        "Tablas y gráficos agregados integrados en la publicación",
+        "Informes de respaldo consultables en PDF vía Buscador CGR"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Gasto público ejecutado por nivel de gobierno / sector / departamento / entidad sujeta al Sistema Nacional de Control.",
+      "cobertura_geografica": "Nacional (Gobierno Nacional, Gobiernos Regionales, Gobiernos Locales y empresas/organismos públicos).",
+      "cobertura_temporal": "Cortes anuales y series comparativas plurianuales según las ediciones de estimación publicadas por la CGR.",
+      "llaves_cruce": "Código/RUC de entidad pública, nivel de gobierno, departamento, función presupuestal y año fiscal (para cruce con SIAF-MEF, ICP-PCM y OECE)."
+    },
+    "usos_aplicaciones": [
+      "Dimensionamiento macroeconómico y subnacional del costo fiscal estimado de la corrupción y la inconducta funcional para investigación y agenda pública.",
+      "Priorización de sectores críticos (p. ej., inversión pública y compras de bienes/servicios) para focalizar auditorías y políticas de prevención.",
+      "Triangulación entre mediciones objetivas basadas en control gubernamental (CGR), índices de capacidad preventiva (ICP-PCM) y encuestas de percepción (CPI, Proética)."
+    ],
+    "precauciones_metodologicas": [
+      "El monto extrapolado es una estimación estadística basada en muestras no aleatorias de auditorías de control (frecuentemente focalizadas en entidades de mayor riesgo); no constituye un arqueo contable exacto de pérdidas definitivas.",
+      "Los resultados de los estudios CGR no deben compararse directamente con índices de percepción ciudadana o experta (como el CPI de Transparency International), pues miden fenómenos y fuentes distintas.",
+      "Verificar el año de ejercicio fiscal evaluado y el año de publicación del informe para evitar desfasar cortes presupuestales."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Buscador Avanzado de Informes de Servicios de Control (CGR)",
+        "autores": "Contraloría General de la República del Perú",
+        "anio": "2024–2026",
+        "uso_especifico": "Acceso directo a los informes de Control Posterior y Control Simultáneo que sustentan hallazgos y presuntos perjuicios económicos.",
+        "url": "https://buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/Avanzado.html"
+      },
+      {
+        "titulo": "Corrupción, ética e inconducta funcional — Publicación oficial CGR",
+        "autores": "Contraloría General de la República del Perú",
+        "anio": "2024",
+        "uso_especifico": "Documento técnico oficial de referencia sobre ética pública, riesgos de inconducta y costo estimado del fenómeno en el Perú.",
+        "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/5597650-corrupcion-etica-e-inconducta-funcional"
+      }
+    ]
+  },
+  {
+    "id": "contraloria_compras_seguridad",
+    "ficha_base_id": "contraloria_control",
+    "observatorio_slug": "seguridad",
+    "nombre": "Fiscalización de Compras Policiales, Patrulleros y Videovigilancia (CGR)",
+    "institucion": "Contraloría General de la República (CGR)",
+    "categoria": "CONTROL DE COMPRAS Y EQUIPAMIENTO DE SEGURIDAD",
+    "tipo_insumo": "Informes de Control Concurrente, Visitas de Control y Control Posterior (.PDF) + Alertas oficiales",
+    "frecuencia": "Diaria / Permanente (según emisión de informes)",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://www.gob.pe/contraloria",
+    "resumen_ejecutivo": "Reúne la ruta de acceso a los informes de control de la Contraloría sobre adquisiciones y obras del sector seguridad ciudadana: compra y mantenimiento de patrulleros, centrales de videovigilancia y cámaras municipales, comisarías, penales y contrataciones directas en declaratorias de emergencia.",
+    "guia_acceso": [
+      "Desde el portal institucional (gob.pe/contraloria), revisa la sección de «Noticias» o «Informes y publicaciones» para identificar alertas recientes de operativos nacionales sobre seguridad ciudadana, comisarías o equipamiento municipal.",
+      "Para una búsqueda exhaustiva, ingresa al Buscador Avanzado de Informes de Control (buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/Avanzado.html).",
+      "Filtra por «Departamento» y «Entidad» (p. ej., Ministerio del Interior, Policía Nacional del Perú, INPE, gobiernos regionales o municipalidades provinciales/distritales).",
+      "En «Tipo de Servicio de Control», alterna entre «Control Simultáneo» (Control Concurrente, Visita de Control y Orientación de Oficio) y «Control Posterior» (Auditoría de Cumplimiento y Servicio de Control Específico).",
+      "Combina el rango de fechas con palabras clave en el asunto o número de CUI (p. ej., «patrullero», «videovigilancia», «cámaras», «comisaría», «serenazgo», «penal» o «emergencia»), y descarga los PDFs completos con hallazgos, situaciones adversas y montos auditados."
+    ],
+    "interpretacion_indicadores": [
+      "Distingue entre «situación adversa» (Control Simultáneo) y «presunta responsabilidad» (Control Posterior): los informes de Control Concurrente y Visitas de Control advierten riesgos preventivos que la entidad aún puede corregir en ejecución; los informes de Control Específico o Auditoría de Cumplimiento determinan hechos consumados con presunta responsabilidad administrativa, civil o penal.",
+      "Presta especial atención a las contrataciones directas en estados de emergencia: la flexibilización de procedimientos reduce tiempos de adquisición pero incrementa riesgos de postor único, especificaciones dirigidas, incumplimiento de plazos o sobreprecios.",
+      "Contrasta la ejecución presupuestal del PP 0030 (SIAF-MEF) con la operatividad real en campo documentada por la CGR: un alto devengado en seguridad ciudadana puede coexistir con patrulleros inoperativos, cámaras de videovigilancia fuera de servicio o software sin interoperabilidad con la PNP.",
+      "Verifica el estado de implementación de recomendaciones: emitir un informe de control no corrige automáticamente la falla; revisa informes de seguimiento posteriores para confirmar si la entidad levantó las observaciones.",
+      "Cruza las observaciones técnicas del informe (proveedor, monto adjudicado, penalidades) con el expediente contractual en SEACE/OCDS y la Ficha Única del Proveedor (OECE) para detectar patrones recurrentes entre distintos municipios o unidades ejecutoras."
+    ],
+    "contenido_variables": {
+      "descripcion": "Documenta hallazgos técnicos, contractuales y operativos en la compra de equipamiento, servicios tecnológicos e infraestructura de seguridad ciudadana y penitenciaria.",
+      "modulos_principales": [
+        "Control Simultáneo (Concurrente, Visita de Control y Orientación de Oficio): alertas tempranas sobre recepción de patrulleros, instalación de cámaras, obras de comisarías y mantenimiento de flotas.",
+        "Control Posterior (Auditoría de Cumplimiento y Control Específico): determinación de irregularidades en licitaciones, contrataciones directas de emergencia, valorizaciones y pagos.",
+        "Alertas y Notas Oficiales de Operativos: síntesis de hallazgos transversales a nivel nacional o regional sobre seguridad ciudadana y sistema penitenciario."
+      ],
+      "formatos": [
+        "Informes completos de Servicios de Control (PDF)",
+        "Buscador web filtrado por entidad, CUI y modalidad de control",
+        "Notas oficiales de prensa y alertas de control (HTML)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Informe de servicio de control / procedimiento de contratación / obra o intervención de seguridad (CUI).",
+      "cobertura_geografica": "Nacional (MININTER, PNP, INPE, gobiernos regionales y municipalidades provinciales y distritales).",
+      "cobertura_temporal": "Publicación diaria permanente con archivo histórico consultable en el Buscador de Informes CGR.",
+      "llaves_cruce": "RUC de entidad/proveedor, nomenclatura SEACE, Código Único de Inversiones (CUI), UBIGEO distrital y Programa Presupuestal 0030 (PP 0030)."
+    },
+    "usos_aplicaciones": [
+      "Auditar la eficiencia del gasto municipal y ministerial del PP 0030 en patrullaje, cámaras de videovigilancia y comisarías frente a los resultados de victimización (ENAPRES).",
+      "Detectar patrones de riesgo en contrataciones directas aprobadas bajo declaratorias de estado de emergencia por inseguridad ciudadana.",
+      "Documentar cuellos de botella en ejecución de infraestructura penitenciaria (INPE) y comisarías en investigaciones de política criminal y control ciudadano."
+    ],
+    "precauciones_metodologicas": [
+      "Los informes de control no representan una muestra aleatoria del gasto en seguridad, sino intervenciones priorizadas por materialidad y riesgo; no extrapolar directamente la proporción de informes con hallazgos a todo el universo de compras.",
+      "Un informe de Control Concurrente con situaciones adversas no equivale a sanción firme ni delito probado; mantener precisión jurídica en citas y análisis.",
+      "Las condiciones operativas de patrulleros o cámaras descritas en una visita de control reflejan el corte exacto de la inspección y pueden haber sido subsanadas posteriormente."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Buscador de Informes de Servicios de Control (CGR)",
+        "autores": "Contraloría General de la República del Perú",
+        "anio": "2024–2026",
+        "uso_especifico": "Consulta avanzada de informes de control concurrente, específico y auditorías de cumplimiento sobre compras y obras de seguridad.",
+        "url": "https://buscadorinformes.contraloria.gob.pe/BuscadorCGR/Informes/inicio.html"
+      },
+      {
+        "titulo": "Alertas de Control y Noticias Oficiales de la Contraloría General",
+        "autores": "Contraloría General de la República del Perú",
+        "anio": "2024–2026",
+        "uso_especifico": "Seguimiento diario de operativos de supervisión a comisarías, patrulleros, cámaras municipales y penales.",
+        "url": "https://www.gob.pe/institucion/contraloria/noticias"
+      }
+    ]
+  },
+  {
+    "id": "bcrp_metales_conflictividad",
+    "ficha_base_id": "bcrp_series",
+    "observatorio_slug": "conflictividad",
+    "nombre": "Precios de Metales, Términos de Intercambio y PBI Minero (BCRPData)",
+    "institucion": "Banco Central de Reserva del Perú (BCRP)",
+    "categoria": "MACROECONOMÍA DE COMMODITIES Y RENTA EXTRACTIVA",
+    "tipo_insumo": "Series temporales macroeconómicas y sectoriales (CSV, XLSX) + API REST pública",
+    "frecuencia": "Mensual / Trimestral / Anual",
+    "acceso": "Acceso abierto gratuito (descarga directa y API pública sin clave)",
+    "url_oficial": "https://estadisticas.bcrp.gob.pe/estadisticas/series/",
+    "resumen_ejecutivo": "Conjunto especializado de series de BCRPData sobre cotizaciones internacionales de metales (cobre, oro, plata, zinc y plomo), índice de términos de intercambio, exportaciones mineras, PBI de minería metálica e inversión minera para contextualizar el ciclo fiscal y las expectativas de renta que inciden en la conflictividad socioambiental peruana.",
+    "guia_acceso": [
+      "Ingresa al directorio principal de categorías de BCRPData (estadisticas.bcrp.gob.pe/estadisticas/series/), que agrupa más de 17,000 series oficiales.",
+      "Para cotizaciones y comercio exterior, entra en el bloque de Balanza Comercial / Términos de Intercambio y selecciona los índices de precios de exportación e importación, además de la subcategoría de precios internacionales de metales básicos y preciosos (cobre, oro, plata, zinc y plomo).",
+      "Para actividad e inversión extractiva, abre el bloque 'PBI y Mercado Laboral → PBI por sectores' (marca minería metálica e hidrocarburos) y el bloque de inversión privada/minera según periodicidad mensual o trimestral.",
+      "Define el rango temporal (p. ej. 2004–presente para alinear con la serie histórica de la Defensoría del Pueblo) y pulsa 'Ver cuadros' o descarga directa en Excel (.xlsx) o CSV (.csv).",
+      "Para flujos reproducibles en Python o R, copia el código único de cada serie (formato PN... / PM...) y consúltalo mediante el enlace 'API para Desarrolladores' del menú izquierdo (JSON/XML sin clave de API) o mediante el Add-In oficial para Excel."
+    ],
+    "interpretacion_indicadores": [
+      "Precios nominales vs. reales y términos de intercambio: las cotizaciones de metales suelen reportarse en dólares corrientes (nominales) por libra u onza troy; para evaluar poder adquisitivo real de las exportaciones frente a insumos importados (combustibles, maquinaria, alimentos), prioriza el índice de términos de intercambio (base oficial BCRP) o deflacta las series nominales.",
+      "Rezago fiscal entre cotización minera y canon/regalías: un pico en el precio spot del cobre u oro en el año t eleva utilidades empresariales y el Impuesto a la Renta de tercera categoría, pero su traslado efectivo a canon minero hacia gobiernos regionales y municipios ocurre recién a partir del ejercicio fiscal t+1; no asumas impacto presupuestal contemporáneo.",
+      "PBI minero real (volumen) frente a valor exportado (precio × volumen): una caída del PBI minero refleja menor extracción física (paradas técnicas, menor ley de mineral o bloqueos de corredores), mientras que el valor de exportaciones puede subir simultáneamente por precios internacionales elevados.",
+      "Lectura de la brecha expectativa–ejecución en zonas de conflicto: los auges de precios amplifican las expectativas locales de renta y presión sobre nuevos proyectos o ampliaciones, pero las tensiones suelen escalar cuando los precios caen o cuando los mayores ingresos rezagados no se traducen en cierre de brechas y ejecución física.",
+      "Revisiones y cambios de año base: las cifras recientes de PBI sectorial, exportaciones e inversión privada tienen carácter preliminar y se revisan en cierres trimestrales posteriores; verifica siempre la nota metodológica y el año base antes de empalmar series largas."
+    ],
+    "contenido_variables": {
+      "descripcion": "Agrupa las series clave del BCRP para vincular shocks externos de materias primas con producción extractiva, inversión privada y espacio fiscal nacional y subnacional.",
+      "modulos_principales": [
+        "Cotizaciones internacionales de metales: cobre (¢US$/lb), oro (US$/oz troy), plata (US$/oz troy), zinc y plomo (¢US$/lb).",
+        "Términos de intercambio y sector externo: índice de términos de intercambio, volumen y valor FOB de exportaciones tradicionales mineras y de hidrocarburos.",
+        "Actividad económica sectorial: PBI real y variaciones interanuales de minería metálica, hidrocarburos y sectores no primarios.",
+        "Inversión y demanda interna: indicadores de inversión privada minera y no minera (complementables con proyecciones del Marco Macroeconómico Multianual)."
+      ],
+      "formatos": [
+        "CSV (.csv)",
+        "Excel (.xlsx) y Add-In Excel BCRP",
+        "API REST pública (JSON/XML)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Serie temporal macroeconómica o sectorial agregada a nivel nacional.",
+      "cobertura_geografica": "Nacional (con precios de referencia de mercados internacionales de materias primas).",
+      "cobertura_temporal": "Series mensuales, trimestrales y anuales de largo plazo (varias disponibles desde décadas previas hasta el último periodo publicado).",
+      "llaves_cruce": "CODIGO_SERIE_BCRP + PERIODO (YYYY-MM o YYYY-Q#), utilizable para empalmar con los reportes mensuales de la Defensoría del Pueblo (RCS), transferencias de canon (MEF) y proyecciones del MMM."
+    },
+    "usos_aplicaciones": [
+      "Contextualizar econométricamente el ciclo de precios de commodities y los rezagos del canon minero en estudios de conflictividad socioambiental departamental.",
+      "Contrastar los supuestos de precios de cobre, oro y zinc del Marco Macroeconómico Multianual (MMM) del MEF contra la trayectoria observada en tiempo real.",
+      "Aislar efectos de volumen físico (PBI minero afectado por paralizaciones o bloqueos viales) frente a efectos de precio internacional en la balanza comercial.",
+      "Automatizar tableros de alerta macro-fiscal en Python o R consumiendo la API REST pública de BCRPData."
+    ],
+    "precauciones_metodologicas": [
+      "Al cruzar series de BCRPData (nivel nacional) con conflictos o transferencias distritales (Defensoría / MEF), evita la falacia ecológica: el precio internacional es común a todo el país, mientras que el efecto local depende del portafolio mineral y de la fórmula de distribución del canon.",
+      "Verifica los códigos de serie al distinguir promedios mensuales de acumulados anuales o variaciones porcentuales interanuales, evitando mezclar tasas y niveles.",
+      "Para análisis de largo plazo en moneda constante, confirma el año base vigente de las series reales de PBI y términos de intercambio antes de concatenar empalmes históricos."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Marco Macroeconómico Multianual (MMM) 2027-2030",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2026",
+        "uso_especifico": "Contraste oficial de proyecciones fiscales, PBI minero e inversión privada con supuestos de precios de cobre, oro y zinc.",
+        "url": "https://www.gob.pe/institucion/mef/informes-publicaciones/8533022-marco-macroeconomico-multianual-2027-2030"
+      },
+      {
+        "titulo": "Cartera de Proyectos de Inversión Minera 2026",
+        "autores": "Ministerio de Energía y Minas (MINEM — DGPMS)",
+        "anio": "2026",
+        "uso_especifico": "Articulación de los ciclos de precios de metales con los montos estimados, regiones y etapas de permisología de proyectos mineros.",
+        "url": "https://www.gob.pe/institucion/minem/informes-publicaciones/8277304-cartera-de-proyectos-de-inversion-minera-2026"
+      }
+    ]
+  },
+  {
+    "id": "mtpe_planilla_trabajo",
+    "ficha_base_id": "bcrp_series",
+    "observatorio_slug": "trabajo",
+    "nombre": "Boletín de Planilla Electrónica (MTPE) y Contraste Macroeconómico (BCRP)",
+    "institucion": "Ministerio de Trabajo y Promoción del Empleo (MTPE) / Banco Central de Reserva del Perú (BCRP)",
+    "categoria": "EMPLEO FORMAL, REMUNERACIONES Y CICLO MACROECONÓMICO",
+    "tipo_insumo": "Boletín estadístico sectorial (PDF/anexos) + series macroeconómicas BCRPData (CSV/XLSX/API)",
+    "frecuencia": "Semestral (boletín MTPE) / Mensual–Trimestral (series BCRPData)",
+    "acceso": "Acceso abierto gratuito (descarga directa sin registro)",
+    "url_oficial": "https://www.gob.pe/institucion/mtpe/informes-publicaciones/8754218-boletin-estadistico-sectorial-i-semestre-2026",
+    "resumen_ejecutivo": "Integración analítica del Boletín Estadístico Sectorial del I Semestre 2026 del MTPE —construido sobre la Planilla Electrónica (T-Registro y PLAME)— con las series macroeconómicas de empleo, PBI sectorial e inflación (IPC) de BCRPData, permitiendo diagnosticar empleo formal privado y salarios reales en relación con el ciclo económico.",
+    "guia_acceso": [
+      "Abre la ficha oficial del Boletín Estadístico Sectorial I Semestre 2026 en gob.pe (gob.pe/institucion/mtpe/informes-publicaciones/8754218-boletin-estadistico-sectorial-i-semestre-2026).",
+      "En el bloque de archivos descargables, baja el PDF principal del boletín semestral y revisa si incluye anexos estadísticos en hojas de cálculo; para desagregaciones históricas más amplias, complementa con el Anuario Estadístico Sectorial 2025 del MTPE.",
+      "Ubica los cuadros de puestos de trabajo en el sector privado formal, remuneración promedio, rama de actividad económica (CIIU), tamaño de empresa, modalidad contractual y departamento.",
+      "En paralelo, ingresa a BCRPData (estadisticas.bcrp.gob.pe/estadisticas/series/), abre los bloques de 'PBI y Mercado Laboral' y 'Precios (IPC)', marca las series de empleo formal, PBI por sectores y el índice de precios al consumidor (Lima y Nacional) del mismo periodo semestral o mensual.",
+      "Descarga las series de BCRPData en Excel/CSV (o vía API pública JSON/XML) y alinea las fechas con los cortes mensuales/semestrales del boletín del MTPE para calcular salarios reales y elasticidad empleo–producto."
+    ],
+    "interpretacion_indicadores": [
+      "Puestos de trabajo registrados vs. empleo total: la Planilla Electrónica (T-Registro y PLAME) contabiliza exclusivamente puestos de trabajo formales declarados por empleadores; no captura empleo informal ni autoempleo no registrado, y puede sobreestimar personas ocupadas cuando un trabajador mantiene dos empleos formales simultáneos (multi-empleo). Contrasta siempre con la EPEN o ENAHO del INEI.",
+      "Remuneración nominal vs. real: los promedios salariales publicados en el boletín suelen expresarse en soles corrientes (nominales); para evaluar evolución real del poder adquisitivo, deflacta con el IPC de BCRPData/INEI del periodo equivalente y evita comparar semestres sin ajuste de inflación.",
+      "Efecto composición en el salario promedio: una caída o estancamiento de la remuneración promedio formal no implica necesariamente recortes salariales individuales; durante fases de rápida creación de empleo formal en comercio, servicios o agroexportación, la entrada de nuevos puestos de menor salario inicial reduce mecánicamente la media.",
+      "Crecimiento del empleo formal vs. tasa de informalidad: los puestos en planilla pueden crecer en términos absolutos a un ritmo positivo sin reducir la tasa de informalidad si la Población Económicamente Activa (PEA) o el empleo informal crecen al mismo tiempo o más rápido.",
+      "Estacionalidad y ciclo sectorial: compara siempre periodos homólogos (p. ej. I semestre 2026 vs. I semestre 2025 o mismos meses) para evitar distorsiones por campañas agrícolas, comercio de fin de año o regímenes temporales, vinculando cada rama CIIU con su PBI sectorial en BCRPData."
+    ],
+    "contenido_variables": {
+      "descripcion": "Combina registros administrativos del empleo formal privado y relaciones laborales (MTPE) con variables macroeconómicas de actividad, precios e ingresos (BCRPData).",
+      "modulos_principales": [
+        "Empleo formal privado (Planilla Electrónica — MTPE): puestos de trabajo registrados por departamento, sexo, grupo etario, rama económica (CIIU), tamaño de empresa y tipo de contrato o régimen laboral.",
+        "Remuneraciones y dinámica laboral: promedios salariales nominales, estructura de contratos y seguimiento de indicadores complementarios de relaciones laborales.",
+        "Ciclo macroeconómico e inflación (BCRPData): PBI real por sectores productivos, IPC Lima Metropolitana/Nacional para deflactación y series coyunturales de empleo formal y salarios."
+      ],
+      "formatos": [
+        "PDF (Boletín Estadístico Sectorial MTPE)",
+        "CSV / XLSX (Series de BCRPData y anexos MTPE)",
+        "API REST JSON/XML (BCRPData)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Puesto de trabajo declarado en Planilla Electrónica y agregados por rama económica/tamaño de empresa (MTPE); serie macroeconómica agregada nacional (BCRPData).",
+      "cobertura_geografica": "Nacional y desagregación departamental en cuadros seleccionados de Planilla Electrónica.",
+      "cobertura_temporal": "Corte semestral I Semestre 2026 (MTPE), articulable con series anuales del Anuario MTPE y series mensuales/trimestrales históricas de BCRPData.",
+      "llaves_cruce": "Periodo (YYYY-MM / semestre), rama de actividad económica (CIIU), departamento y código de serie BCRP (CODIGO_SERIE_BCRP)."
+    },
+    "usos_aplicaciones": [
+      "Evaluar la sensibilidad del empleo formal privado y los salarios reales frente a fases de expansión o desaceleración del PBI sectorial.",
+      "Dimensionar la brecha entre la creación de puestos formales en Planilla Electrónica y la evolución de la población ocupada total estimada en EPEN/ENAHO.",
+      "Analizar la composición del empleo formal por tamaño de empresa (micro, pequeña, mediana y gran empresa) y modalidad contractual en regiones específicas.",
+      "Construir reportes coyunturales reproducibles combinando cortes semestrales del MTPE con actualizaciones mensuales de BCRPData."
+    ],
+    "precauciones_metodologicas": [
+      "No mezcles ni restes directamente conteos de puestos de Planilla Electrónica respecto de personas ocupadas de la EPEN/ENAHO sin advertir las diferencias de unidad de observación (puesto vs. persona), periodo de referencia y cobertura del sector público o independiente.",
+      "Verifica si los indicadores salariales reportan promedios aritméticos o medianas; las medias son muy sensibles a remuneraciones extremas en sectores como minería o finanzas.",
+      "En el boletín semestral, los últimos meses declarados en PLAME pueden recibir rectificaciones posteriores antes del cierre del Anuario Estadístico Sectorial."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Anuario Estadístico Sectorial 2025 del MTPE (Planilla Electrónica y Mercado Laboral)",
+        "autores": "Ministerio de Trabajo y Promoción del Empleo — OGETIC",
+        "anio": "2026",
+        "uso_especifico": "Series anuales históricas y anexos descargables de puestos de trabajo, remuneraciones, regímenes y sindicalización para contextualizar el corte semestral 2026.",
+        "url": "https://www.gob.pe/institucion/mtpe/informes-publicaciones/8420738-anuario-estadistico-sectorial-2025"
+      },
+      {
+        "titulo": "Series Estadísticas Macroeconómicas y de Mercado Laboral — BCRPData",
+        "autores": "Banco Central de Reserva del Perú (BCRP)",
+        "anio": "2026",
+        "uso_especifico": "Deflactación de remuneraciones mediante IPC oficial y contraste del empleo formal con el PBI por sectores productivos.",
+        "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/"
+      }
+    ]
+  },
+  {
+    "id": "defensoria_informes_democracia",
+    "ficha_base_id": "defensoria_conflictos",
+    "observatorio_slug": "democracia",
+    "nombre": "Observatorio de Informes Defensoriales (Garantías y Derechos)",
+    "institucion": "Defensoría del Pueblo del Perú",
+    "categoria": "DERECHOS FUNDAMENTALES, GARANTÍAS CONSTITUCIONALES Y SUPERVISIÓN ESTATAL",
+    "tipo_insumo": "Informes defensoriales sistematizados, diagnósticos jurídicos y seguimiento de recomendaciones (PDF/web)",
+    "frecuencia": "Continua (según publicación de nuevos informes)",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://www.defensoria.gob.pe/observatorio-informes-defensoriales/",
+    "resumen_ejecutivo": "Plataforma especializada de la Defensoría del Pueblo que sistematiza informes defensoriales sobre vigencia de derechos fundamentales, garantías constitucionales, estados de excepción, acceso a la información, libertad de expresión y cumplimiento de recomendaciones por las entidades públicas supervisadas.",
+    "guia_acceso": [
+      "Ingresa al Observatorio de Informes Defensoriales en defensoria.gob.pe/observatorio-informes-defensoriales/.",
+      "Utiliza los filtros temáticos y el buscador de la interfaz para acotar los informes por derecho o eje de supervisión (p. ej. asuntos constitucionales, acceso a la información, derechos humanos, administración estatal o servicios públicos).",
+      "Revisa la ficha de cada informe para identificar su número correlativo oficial, año de emisión, adjuntía responsable, entidades públicas destinatarias y síntesis ejecutiva.",
+      "Descarga el documento íntegro en formato PDF para acceder al análisis normativo, evidencia empírica recopilada en supervisiones y listado numerado de recomendaciones.",
+      "Cuando evalúes seguimiento institucional, contrasta las recomendaciones emitidas con el último Informe Anual al Congreso de la República y con la jurisprudencia constitucional vinculante del Tribunal Constitucional."
+    ],
+    "interpretacion_indicadores": [
+      "Recomendaciones no vinculantes vs. sentencias coercitivas: las conclusiones y recomendaciones defensoriales expresan una magistratura de persuasión constitucional; no poseen fuerza ejecutiva obligatoria por sí mismas ni sustituyen sentencias del Tribunal Constitucional o del Poder Judicial.",
+      "Informes sistémicos vs. quejas individuales y conflictos mensuales: un Informe Defensorial analiza patrones estructurales o políticas públicas mediante supervisiones planificadas; no debe confundirse con el volumen de atenciones ciudadanas ni con el conteo mensual del Reporte de Conflictos Sociales (RCS).",
+      "Estado de cumplimiento de recomendaciones: los reportes de seguimiento que clasifican recomendaciones como 'implementadas', 'en proceso' o 'pendientes' miden capacidad de respuesta formal y voluntad administrativa de las entidades supervisadas, pero no garantizan automáticamente la mejora sustantiva del derecho afectado.",
+      "Volumen de informes como reflejo de agenda institucional: un mayor número de informes en un eje temático (p. ej. estados de emergencia o protesta social) no prueba necesariamente un deterioro proporcional respecto de otros años; también responde a priorización técnica, recursos de cada adjuntía y coyuntura normativa.",
+      "Triangulación con control constitucional: para evaluar restricciones a libertades civiles o medidas de excepción, cruza el diagnóstico defensorial con procesos de inconstitucionalidad, amparo o hábeas data resueltos en el Tribunal Constitucional."
+    ],
+    "contenido_variables": {
+      "descripcion": "Reúne informes técnicos y constitucionales elaborados por las distintas adjuntías defensoriales, con evidencia de supervisiones de campo, solicitudes de información a entidades y matriz de recomendaciones.",
+      "modulos_principales": [
+        "Garantías constitucionales y estados de excepción: análisis sobre límites a la restricción de derechos, control parlamentario y actuación estatal en crisis.",
+        "Derechos fundamentales y grupos en situación de vulnerabilidad: evaluaciones sobre protesta social, libertad de expresión, personas defensoras y protección de derechos humanos.",
+        "Supervisión de la administración estatal y transparencia: diagnósticos sobre acceso a la información pública, servicios públicos esenciales y debida diligencia administrativa.",
+        "Seguimiento de recomendaciones: trazabilidad de respuestas institucionales y nivel de acatamiento por parte de ministerios, gobiernos regionales y municipalidades."
+      ],
+      "formatos": [
+        "Informes Defensoriales en PDF",
+        "Fichas web resumidas y filtros en línea"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Informe defensorial temático (identificado por número correlativo y año) y recomendación individual dirigida a una entidad pública específica.",
+      "cobertura_geografica": "Nacional (con supervisiones territoriales desarrolladas a través de oficinas y módulos defensoriales en todo el Perú).",
+      "cobertura_temporal": "Colección histórica acumulada de informes defensoriales y publicaciones vigentes actualizadas de manera continua.",
+      "llaves_cruce": "Número de Informe Defensorial, año de publicación, norma legal o decreto supremo evaluado y nombre de la entidad pública supervisada."
+    },
+    "usos_aplicaciones": [
+      "Auditar el sustento constitucional y la proporcionalidad de medidas de excepción, reformas legales o restricciones al espacio cívico.",
+      "Construir indicadores de receptividad estatal midiendo tasas de cumplimiento de recomendaciones defensoriales por sector o nivel de gobierno.",
+      "Complementar estudios de calidad democrática e índices globales (Freedom House, CIVICUS Monitor, IDEA Democracy Tracker) con evidencia institucional primaria producida en el Perú."
+    ],
+    "precauciones_metodologicas": [
+      "Verifica la fecha de emisión y el periodo de trabajo de campo de cada informe: normas modificadas posteriormente o cambios de gestión pueden alterar el diagnóstico vigente.",
+      "Al citar recomendaciones dirigidas a entidades públicas, verifica si existe un oficio de respuesta posterior o un informe de seguimiento actualizado antes de calificarlas como incumplidas.",
+      "Diferencia explícitamente entre hallazgos empíricos levantados mediante supervisión directa en campo y opiniones jurídicas interpretativas sobre proyectos de ley."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Informe Anual 2025 al Congreso de la República",
+        "autores": "Defensoría del Pueblo del Perú",
+        "anio": "2026",
+        "uso_especifico": "Balance constitucional anual que consolida la supervisión de derechos fundamentales, acceso a la información pública y seguimiento general de recomendaciones defensoriales.",
+        "url": "https://www.defensoria.gob.pe/wp-content/uploads/2026/05/InformeAnualFinal2025.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lapop_cgd_democracia",
+    "ficha_base_id": "iep_opinion_repositorio",
+    "observatorio_slug": "democracia",
+    "nombre": "Publicaciones Comparadas y Confianza Democrática (Vanderbilt CGD / LAPOP)",
+    "institucion": "Center for Global Democracy (LAPOP Lab) — Vanderbilt University / IEP",
+    "categoria": "OPINIÓN PÚBLICA COMPARADA Y CULTURA POLÍTICA",
+    "tipo_insumo": "Informes comparados, briefs metodológicos y reportes país (PDF) vinculados al Barómetro de las Américas",
+    "frecuencia": "Bienal (rondas de encuesta) / Continua (publicaciones y notas técnicas)",
+    "acceso": "Acceso abierto gratuito para publicaciones (microdatos completos sujetos a registro académico gratuito en LAPOP)",
+    "url_oficial": "https://www.vanderbilt.edu/cgd/publications/",
+    "resumen_ejecutivo": "Repositorio de publicaciones, informes hemisféricos y estudios metodológicos del Center for Global Democracy (LAPOP Lab) de la Universidad de Vanderbilt, base analítica del Barómetro de las Américas para evaluar apoyo al sistema democrático, confianza en instituciones y tolerancia política en Perú y las Américas.",
+    "guia_acceso": [
+      "Ingresa a la página oficial de publicaciones del Center for Global Democracy (vanderbilt.edu/cgd/publications/).",
+      "Utiliza los filtros por tipo de publicación (reportes de país, informes regionales, Perspectives/Insights series o notas metodológicas), año o país ('Peru' / América Latina).",
+      "Abre el informe de interés y descarga el documento PDF junto con los cuadros o gráficos comparativos hemisféricos y su ficha técnica muestral.",
+      "Para consultar información sobre el diseño de cuestionarios, rondas comparadas desde 2004/2006 y rutas de acceso a microdatos, navega también a la sección principal del Barómetro de las Américas (vanderbilt.edu/cgd/americasbarometer/).",
+      "Contrasta las tendencias estructurales bienales de LAPOP con las encuestas mensuales peruanas publicadas en el portal de Estudios de Opinión del IEP (estudiosdeopinion.iep.org.pe/informes/)."
+    ],
+    "interpretacion_indicadores": [
+      "Diseño muestral y márgenes de error: las rondas nacionales del Barómetro de las Américas suelen entrevistar alrededor de 1,500 adultos por país (margen de error teórico aproximado de ±2.5 a ±3.0 puntos porcentuales al 95% de confianza bajo diseño complejo); los cruces por región, sexo o grupo etario tienen errores mucho mayores y deben reportarse con intervalos de confianza.",
+      "Apoyo difuso vs. satisfacción específica con la democracia: no confundas el apoyo abstracto al régimen democrático (escala 1–7 recodificada a 'apoyo a la democracia' como mejor sistema) con la satisfacción con el desempeño actual de la democracia (muy sensible a la coyuntura económica y al gobierno de turno).",
+      "Efecto de modo de recolección (telefónica vs. presencial): las entrevistas telefónicas aplicadas en 2021 frente a las rondas presenciales previas y posteriores generan diferencias en cobertura socioeconómica, deseabilidad social y tasas de no respuesta; lee siempre las notas metodológicas de LAPOP antes de interpretar saltos abruptos 2019–2021–2023.",
+      "Benchmarking regional frente a variación local: compara la trayectoria de Perú con el promedio de América Latina y países pares (Chile, Colombia, Ecuador) en la misma ola para distinguir retrocesos específicos del país frente a tendencias continentales de desafección institucional.",
+      "Escala estructural bienal vs. coyuntura mensual: LAPOP captura cambios lentos de cultura política y legitimidad institucional; para rastrear reacciones inmediatas ante crisis ministeriales o protestas, contrástalo con las series mensuales del IEP."
+    ],
+    "contenido_variables": {
+      "descripcion": "Compendio de análisis académicos y reportes divulgativos elaborados sobre baterías estandarizadas de opinión pública en las Américas, con documentación explícita de ponderación y redacción de ítems.",
+      "modulos_principales": [
+        "Legitimidad y apoyo democrático: apoyo al sistema político, preferencia por democracia frente a alternativas autoritarias y satisfacción con el funcionamiento democrático.",
+        "Confianza institucional y corrupción: confianza en Congreso, Poder Judicial, Ejecutivo, fuerzas del orden y percepción/victimización por corrupción.",
+        "Tolerancia política y normas ciudadanas: apoyo a libertades civiles, tolerancia a críticos del régimen, actitudes hacia protestas y polarización.",
+        "Publicaciones metodológicas: guías sobre diseño de muestras probabilísticas, ponderación y comparabilidad entre rondas."
+      ],
+      "formatos": [
+        "Informes y policy briefs en PDF",
+        "Gráficos y anexos técnicos en línea"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Población adulta en edad de votar en cada país participante (muestras nacionales probabilísticas representativas).",
+      "cobertura_geografica": "Hemisférica (más de 20 países de América Latina, el Caribe y Norteamérica, incluido el Perú).",
+      "cobertura_temporal": "Rondas comparadas bienales desde 2004/2006 hasta las publicaciones más recientes del CGD.",
+      "llaves_cruce": "Código de país (PER), ola/año de encuesta, código estandarizado de variable de cuestionario y estrato territorial/sociodemográfico."
+    },
+    "usos_aplicaciones": [
+      "Contextualizar longitudinalmente la erosión de la confianza en el Congreso, la justicia y el sistema político peruano frente a promedios hemisféricos.",
+      "Respaldar marcos empíricos de tesis y reportes de políticas públicas con baterías validadas de cultura política y tolerancia democrática.",
+      "Evaluar la consistencia entre indicadores de percepción ciudadana (LAPOP/IEP) e índices expertos comparados (Freedom House, IDEA GSoD, V-Dem)."
+    ],
+    "precauciones_metodologicas": [
+      "Al citar porcentajes derivados de escalas de 1 a 7 puntos, documenta exactamente el punto de corte utilizado para recodificar respuestas positivas (usualmente valores 5–7 en la convención estándar de LAPOP).",
+      "Verifica si una pregunta núcleo fue modificada en redacción o aplicada solo a una submuestra aleatoria (split ballot) antes de compararla con rondas anteriores.",
+      "Evita realizar inferencias causales directas a partir de encuestas transversales repetidas (no constituyen un panel que entrevista a las mismas personas en el tiempo)."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Barómetro de las Américas (AmericasBarometer) — Portal Metodológico y Rondas",
+        "autores": "LAPOP Lab — Vanderbilt Center for Global Democracy",
+        "anio": "2004–2026",
+        "uso_especifico": "Referencia técnica sobre muestras, cuestionarios armonizados y cobertura hemisférica de las series de cultura política.",
+        "url": "https://www.vanderbilt.edu/cgd/americasbarometer/"
+      },
+      {
+        "titulo": "Informes de Opinión Pública IEP — Serie Mensual y Estudios Barómetro de las Américas",
+        "autores": "Instituto de Estudios Peruanos (IEP)",
+        "anio": "2022–2026",
+        "uso_especifico": "Contraparte nacional en el Perú para contrastar las tendencias bienales de LAPOP con coyuntura política mensual y desagregaciones por macrozona.",
+        "url": "https://estudiosdeopinion.iep.org.pe/informes/"
+      }
+    ]
+  },
+  {
+    "id": "latinobarometro_electoral",
+    "ficha_base_id": "iep_opinion_repositorio",
+    "observatorio_slug": "electoral",
+    "nombre": "Opinión Pública, Cultura Electoral y Preferencias Ciudadanas (Latinobarómetro)",
+    "institucion": "Corporación Latinobarómetro / IEP (contraste nacional)",
+    "categoria": "OPINIÓN PÚBLICA REGIONAL Y CULTURA ELECTORAL",
+    "tipo_insumo": "Informes regionales anuales, banco de datos en línea y series comparadas (PDF / descargas de datos)",
+    "frecuencia": "Anual (según calendario de levantamiento de olas)",
+    "acceso": "Acceso abierto gratuito (informes y consulta en línea; descargas de microdatos en el portal sujeto a términos de uso)",
+    "url_oficial": "https://www.latinobarometro.org/",
+    "resumen_ejecutivo": "Estudio regional anual de opinión pública en 18 países de América Latina (incluido el Perú) desde 1995 que permite analizar desafección partidaria, autoubicación ideológica, apoyo a la democracia, confianza en autoridades electorales y contexto de volatilidad del voto en perspectiva comparada.",
+    "guia_acceso": [
+      "Ingresa al portal oficial de Latinobarómetro (latinobarometro.org/).",
+      "Para análisis rápidos de indicadores agregados, navega a la sección de informes anuales ('Informe Latinobarómetro') y descarga el PDF del año más reciente, donde se presentan rankings por país incluyendo Perú.",
+      "Para consultar series históricas por pregunta y país, entra a la sección de 'Opinión Pública / Análisis en línea' o 'Banco de datos', selecciona la ola/año, marca 'Perú' junto con los países comparadores de la región y elige la variable de interés (identificación partidaria, escala izquierda–derecha, confianza en instituciones electorales o apoyo a la democracia).",
+      "Revisa la ficha técnica de cada ola (fecha exacta de trabajo de campo, tipo de muestra, tamaño muestral y margen de error) antes de exportar resultados o construir tablas.",
+      "Complementa las actitudes regionales anuales con los informes mensuales de coyuntura electoral del IEP (estudiosdeopinion.iep.org.pe/informes/) y con resultados oficiales agregados de ONPE/Infogob."
+    ],
+    "interpretacion_indicadores": [
+      "Muestras nacionales y márgenes de error: cada ola típica en Perú entrevista aproximadamente a 1,200 personas (margen de error nacional cercano a ±2.8 puntos porcentuales al 95% de confianza); las variaciones pequeñas de 1 a 3 puntos entre olas consecutivas suelen ubicarse dentro del margen de error y no prueban cambios reales de tendencia.",
+      "Actitudes electorales vs. comportamiento efectivo en urnas: las preguntas sobre cercanía partidaria, intención de participación o preferencia democrática miden disposiciones declaradas, no resultados electorales reales; bajo voto obligatorio en el Perú, la participación oficial (ONPE) suele superar ampliamente la disposición voluntaria declarada en encuestas.",
+      "Tasa de 'No sabe / No responde' (NS/NR) como dato sustantivo: en contextos de alta fragmentación y crisis de representación peruana, una proporción elevada de NS/NR en autoubicación ideológica o identificación partidaria no es simple 'ruido' estadístico, sino indicador relevante de desconexión política y voto volátil.",
+      "Escala izquierda–derecha (0–10 o 1–10): mide autoidentificación simbólica y distancia relativa percibida en el electorado; no debe interpretarse automáticamente como coherencia programática sobre políticas económicas o institucionales.",
+      "Sensibilidad al calendario electoral y coyuntura: verifica siempre el mes de trabajo de campo de cada país, pues levantar la encuesta inmediatamente después de un escándalo político o en vísperas electorales altera la satisfacción democrática y la confianza en órganos electorales."
+    ],
+    "contenido_variables": {
+      "descripcion": "Encuestas de opinión pública armonizadas regionalmente con series continuas desde 1995 sobre cultura política, evaluación institucional, actitudes electorales e ideología.",
+      "modulos_principales": [
+        "Democracia y representación: apoyo a la democracia, satisfacción con su funcionamiento, confianza en el Congreso, gobierno, partidos políticos e instituciones electorales.",
+        "Identificación y alineamiento político: cercanía con partidos políticos, escala ideológica izquierda–derecha y percepción de que el voto produce cambios.",
+        "Coyuntura social y agenda ciudadana: principal problema percibido del país, evaluación económica retrospectiva y prospectiva, y actitudes hacia protesta o estabilidad."
+      ],
+      "formatos": [
+        "Informes anuales regionales en PDF",
+        "Tablas y consultas en línea por ola/país",
+        "Paquetes de datos descargables según términos del portal (CSV/SAV/DTA según ola)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Población adulta (18 años a más) residente en cada país latinoamericano cubierto por la muestra nacional.",
+      "cobertura_geografica": "América Latina (18 países, incluido Perú).",
+      "cobertura_temporal": "Serie histórica multianual desde 1995 hasta la ola más reciente publicada.",
+      "llaves_cruce": "País (Perú / código de país ISO), año de ola, identificador de pregunta armonizada y variables sociodemográficas (edad, sexo, educación)."
+    },
+    "usos_aplicaciones": [
+      "Ubicar el grado de desafección hacia partidos políticos y confianza electoral del Perú dentro de la tendencia regional latinoamericana.",
+      "Analizar ciclos históricos largos (desde 1995) de apoyo a la democracia frente a volatilidad electoral y cambios en resultados oficiales de Infogob.",
+      "Documentar niveles de polarización percibida y proporción de electorado sin ubicación ideológica antes de procesos electorales generales o subnacionales."
+    ],
+    "precauciones_metodologicas": [
+      "Las preguntas incluidas en cada ola pueden variar ligeramente entre años o rotar módulos; verifica la redacción exacta en el cuestionario antes de construir series interanuales.",
+      "Los porcentajes calculados sobre el total muestral (incluyendo NS/NR) difieren de los porcentajes sobre respuestas válidas; declara siempre el denominador empleado.",
+      "No desagregues una muestra nacional de ~1,200 casos a nivel de departamentos individuales en el Perú, pues el tamaño muestral regional carece de precisión estadística."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Informes de Opinión Pública IEP — Serie Mensual de Coyuntura Política y Electoral",
+        "autores": "Instituto de Estudios Peruanos (IEP)",
+        "anio": "2022–2026",
+        "uso_especifico": "Contraste mensual de aprobación de autoridades, identificación partidaria y polarización territorial (Lima vs. macrozonas) frente a las olas anuales de Latinobarómetro.",
+        "url": "https://estudiosdeopinion.iep.org.pe/informes/"
+      }
+    ]
+  },
+  {
+    "id": "imarpe_boletin_agro",
+    "ficha_base_id": "enfen_imarpe",
+    "observatorio_slug": "agro_alimentaria",
+    "nombre": "Boletín Científico del IMARPE y Seguimiento Oceanográfico Pesquero",
+    "institucion": "Instituto del Mar del Perú (IMARPE)",
+    "categoria": "CIENCIA MARINA, BIOMASA PESQUERA Y VARIABILIDAD OCEANOGRÁFICA",
+    "tipo_insumo": "Revista científica revisada por pares (artículos PDF de acceso abierto) + series/boletines ENFEN",
+    "frecuencia": "Semestral / Continua (según números del Boletín) + Quincenal/Mensual (comunicados ENFEN)",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://revistas.imarpe.gob.pe/index.php/boletin/es",
+    "resumen_ejecutivo": "Publicación científica oficial arbitrada del Instituto del Mar del Perú (IMARPE) que documenta investigaciones biológico-pesqueras, dinámica de poblaciones (anchoveta, merluza, pota, pelágicos costeros), cruceros acústicos y respuestas oceanográficas del mar peruano frente a eventos El Niño y La Niña, articulada con los comunicados operativos del ENFEN.",
+    "guia_acceso": [
+      "Ingresa directamente a la edición en español del Boletín Científico del IMARPE (revistas.imarpe.gob.pe/index.php/boletin/es).",
+      "Explora el 'Número actual' o abre la pestaña 'Archivos' para navegar por volumen y año histórico de publicación.",
+      "Utiliza el buscador del portal (OJS) filtrando por especie clave ('anchoveta', 'pota', 'merluza', 'jurel', 'caballa'), proceso físico ('El Niño', 'afloramiento', 'TSM', 'ondas Kelvin') o autor.",
+      "Abre el registro del artículo para revisar el resumen metodológico, periodo de muestreo, coordenadas de cruceros y botón de descarga directa en PDF.",
+      "Para vincular la evidencia científica de fondo con la coyuntura actual, contrasta los hallazgos del boletín con el último comunicado oficial e índice ICEN en el portal ENFEN (enfen.imarpe.gob.pe/) y con los reportes de desembarques de IMARPE/PRODUCE."
+    ],
+    "interpretacion_indicadores": [
+      "Biomasa estimada vs. desembarques efectivos: la biomasa acústica medida en cruceros científicos cuantifica la abundancia del stock disponible en el mar, mientras que los desembarques comerciales (TM) dependen además de cuotas de captura, vedas reproductivas o de juveniles y esfuerzo de flota; no interpretes una baja captura durante veda como colapso biológico.",
+      "TSM superficial frente a estructura subsuperficial: las anomalías de Temperatura Superficial del Mar (TSM, base del índice ICEN en Niño 1+2) capturan calentamiento en la capa superior, pero la distribución y desove de recursos pelágicos también responden a la profundidad de la termoclina, la oxiclina y la intensidad del afloramiento costero.",
+      "Redistribución espacial y accesibilidad de la flota: ante anomalías cálidas (ondas Kelvin cálidas o El Niño Costero), la anchoveta tiende a profundizarse, replegarse hacia el sur o acercarse a focos de agua fría costera, alterando la disponibilidad por puerto y afectando de forma diferenciada a la pesca industrial y artesanal.",
+      "Desembarque total vs. seguridad alimentaria (CHI vs. CHD): los picos y caídas de desembarque en el ecosistema de Humboldt están dominados por anchoveta destinada a consumo humano indirecto (harina y aceite); para evaluar disponibilidad local de proteína marina, analiza por separado especies de consumo humano directo (jurel, caballa, bonito, pota, merluza).",
+      "Investigación revisada por pares frente a vigilancia operativa: los artículos del Boletín publican análisis cerrados con rezago editorial de validación científica; no reemplazan los avisos de corto plazo de actividad pesquera ni los comunicados mensuales del ENFEN."
+    ],
+    "contenido_variables": {
+      "descripcion": "Artículos científicos originales, notas técnicas y reportes de cruceros de evaluación hidroacústica, oceanografía física/química y dinámica poblacional en el ecosistema de la corriente de Humboldt.",
+      "modulos_principales": [
+        "Evaluación biológico-pesquera: estimaciones de biomasa, estructura de tallas, proporción de juveniles, índices reproductivos (gonadosomático) y distribución espacial de stocks.",
+        "Oceanografía física y variabilidad climática: series y análisis de anomalías térmicas (TSM), salinidad, nivel del mar, ondas Kelvin, afloramiento y zonas de mínimo de oxígeno.",
+        "Ecosistema y pesquerías continentales/artesanales: estudios sobre recursos bentónicos, invertebrados (pota, concha de abanico), aves/mamíferos marinos y cuerpos de agua continentales."
+      ],
+      "formatos": [
+        "Artículos científicos en PDF (acceso abierto)",
+        "Resúmenes HTML y metadatos bibliográficos OJS (DOI/citas)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Crucero científico, estación oceanográfica, especie/stock pesquero o estudio regional de pesquería.",
+      "cobertura_geografica": "Mar peruano (ecosistema de afloramiento de Humboldt), áreas oceánicas adyacentes del Pacífico oriental y cuencas continentales estudiadas.",
+      "cobertura_temporal": "Archivo histórico plurianual de investigaciones del IMARPE hasta volúmenes contemporáneos publicados en acceso abierto.",
+      "llaves_cruce": "Año-mes de muestreo/crucero, especie o código biológico, puerto/región litoral e índice ICEN/ENFEN para empalmar con desembarques de PRODUCE."
+    },
+    "usos_aplicaciones": [
+      "Sustentar científicamente el vínculo entre anomalías oceanográficas (El Niño/La Niña Costera) y fluctuaciones de stocks y precios pesqueros en análisis agroalimentarios.",
+      "Contextualizar debates regulatorios sobre establecimiento de cuotas, temporadas de pesca, vedas de juveniles y pesca para consumo humano directo.",
+      "Reconstruir líneas base ecológicas y pesqueras a partir de cruceros históricos del ecosistema marino peruano."
+    ],
+    "precauciones_metodologicas": [
+      "Verifica siempre el periodo exacto de muestreo y campaña de cada artículo (los trabajos suelen publicarse tiempo después del levantamiento en mar).",
+      "Los resultados de cruceros focalizados o áreas experimentales locales no deben generalizarse automáticamente al conjunto del litoral peruano sin revisar el alcance espacial del diseño.",
+      "Para análisis estadísticos continuos de desembarque mensual o valor económico, complementa los artículos del Boletín con el tablero de Pesca de PRODUCE y las series ENFEN."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Comunicados Oficiales ENFEN y Serie Histórica del Índice Costero El Niño (ICEN)",
+        "autores": "Comisión Multisectorial ENFEN (IMARPE, SENAMHI, IGP, DHN, ANA, INDECI)",
+        "anio": "2012–2026",
+        "uso_especifico": "Seguimiento operativo oficial de anomalías térmicas en Niño 1+2 e impactos bio-oceanográficos sobre recursos pelágicos.",
+        "url": "https://enfen.imarpe.gob.pe/"
+      },
+      {
+        "titulo": "Reporte Diario y Mensual de la Actividad Pesquera — IMARPE",
+        "autores": "Instituto del Mar del Perú (IMARPE)",
+        "anio": "2024–2026",
+        "uso_especifico": "Datos operativos recientes de desembarques de pelágicos, demersales, invertebrados y recursos continentales para contrastar con hallazgos del Boletín.",
+        "url": "https://www.gob.pe/12280-consultar-el-reporte-de-la-actividad-pesquera"
+      }
+    ]
+  },
+  {
+    "id": "antaip_saip_democracia",
+    "ficha_base_id": "pcm_gestion_publica",
+    "observatorio_slug": "democracia",
+    "nombre": "Supervisión de Acceso a la Información Pública y PTE (ANTAIP)",
+    "institucion": "Autoridad Nacional de Transparencia y Acceso a la Información Pública (ANTAIP — MINJUSDH)",
+    "categoria": "TRANSPARENCIA ACTIVA, ACCESO A LA INFORMACIÓN Y RENDICIÓN DE CUENTAS",
+    "tipo_insumo": "Informes anuales de supervisión, opiniones consultivas y lineamientos normativos (PDF/gob.pe)",
+    "frecuencia": "Anual (informes de supervisión) / Continua (opiniones consultivas y lineamientos)",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://www.gob.pe/institucion/antaip/informes-publicaciones",
+    "resumen_ejecutivo": "Repositorio oficial de informes de supervisión de la ANTAIP sobre el cumplimiento del TUO de la Ley N° 27806 en dos frentes críticos: atención oportuna de Solicitudes de Acceso a la Información Pública (SAIP) y actualización obligatoria de los Portales de Transparencia Estándar (PTE) en las entidades del Estado peruano.",
+    "guia_acceso": [
+      "Ingresa directamente al catálogo de 'Informes y publicaciones' de la ANTAIP en gob.pe (gob.pe/institucion/antaip/informes-publicaciones).",
+      "Usa el buscador o los filtros de tipo de publicación y año para localizar los 'Informes de Supervisión' (SAIP y Portal de Transparencia Estándar — PTE) o las 'Opiniones Consultivas' / criterios interpretativos.",
+      "Abre la ficha del informe anual de tu interés y descarga el documento PDF completo junto con los anexos o matrices de resultados por entidad supervisada cuando estén disponibles.",
+      "Para conocer el marco institucional, normativa vigente de transparencia y trámites ciudadanos relacionados, revisa también la portada oficial gob.pe/antaip.",
+      "Articula estos hallazgos de cumplimiento normativo con los lineamientos de modernización, simplificación y calidad regulatoria de la Secretaría de Gestión Pública de la PCM (gob.pe/institucion/pcm/tema/gestion-publica)."
+    ],
+    "interpretacion_indicadores": [
+      "Cumplimiento formal SAIP vs. calidad sustantiva de la entrega: un porcentaje alto de solicitudes 'atendidas dentro de plazo' refleja respuesta administrativa oportuna bajo los plazos del TUO de la Ley N° 27806, pero no garantiza completitud, legibilidad ni utilidad de los documentos entregados (p. ej. PDFs escaneados no buscables o respuestas parciales).",
+      "Puntaje de carga PTE vs. datos abiertos reutilizables: la supervisión del Portal de Transparencia Estándar evalúa la existencia y actualización periódica de rubros obligatorios (presupuesto, contrataciones, personal, proyectos), mas no certifica exactitud contable ni disponibilidad en formatos abiertos estructurados (CSV/API).",
+      "Universo supervisado frente al total de entidades obligadas: los informes anuales evalúan muestras focalizadas o grupos específicos de entidades (ministerios, gobiernos regionales, municipalidades, universidades); no extrapoles mecánicamente el resultado de un nivel de gobierno al resto del aparato público.",
+      "Incumplimiento por opacidad deliberada vs. restricción operativa: tasas bajas de cumplimiento en municipalidades rurales o pequeñas pueden reflejar falta de personal capacitado y carencia de infraestructura digital, a diferencia de denegatorias reiteradas mediante uso extensivo de excepciones de información 'reservada' o 'confidencial'.",
+      "Opiniones consultivas (ANTAIP) vs. resoluciones vinculantes (TTAIP): las opiniones consultivas de la ANTAIP fijan criterios interpretativos de alcance general sobre la Ley N° 27806, mientras que los recursos de apelación sobre casos concretos de denegatoria corresponden al Tribunal de Transparencia y Acceso a la Información Pública (TTAIP)."
+    ],
+    "contenido_variables": {
+      "descripcion": "Compila evaluaciones sistemáticas de transparencia pasiva (SAIP) y transparencia activa (PTE), así como doctrina administrativa oficial sobre excepciones, protección de datos y gobierno abierto.",
+      "modulos_principales": [
+        "Supervisión de Solicitudes de Acceso a la Información Pública (SAIP): indicadores de recepción, registro, plazos legales de respuesta, prórrogas y causales de denegatoria.",
+        "Supervisión de Portales de Transparencia Estándar (PTE): verificación periódica de publicación y vigencia de información presupuestal, personal, contrataciones y normas en entidades públicas.",
+        "Opiniones consultivas y lineamientos interpretativos: criterios técnicos oficiales sobre reserva, confidencialidad, información secreta, formatos de entrega y costos de reproducción."
+      ],
+      "formatos": [
+        "Informes y reportes PDF",
+        "Fichas y documentos normativos en gob.pe"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Entidad pública sujeta al TUO de la Ley N° 27806 (ministerios, organismos públicos, gobiernos regionales, municipalidades y otras entidades supervisadas) u opinión consultiva individual.",
+      "cobertura_geografica": "Nacional (sujeta al alcance de entidades supervisadas en cada campaña anual).",
+      "cobertura_temporal": "Reportes anuales sucesivos de supervisión y acervo continuo de criterios interpretativos vigentes.",
+      "llaves_cruce": "Nombre o código de entidad pública (cruzable con pliegos MEF / ICP-PCM), año de supervisión y número de informe u opinión consultiva."
+    },
+    "usos_aplicaciones": [
+      "Auditar brechas de cumplimiento de la Ley N° 27806 entre poderes del Estado, ministerios y gobiernos subnacionales.",
+      "Sustentar jurídicamente solicitudes de acceso a información pública y detectar prácticas indebidas de reserva o dilación.",
+      "Cruzar el desempeño en transparencia activa (PTE) y pasiva (SAIP) con el Índice de Capacidad Preventiva (ICP-PCM) y compromisos del Perú ante la Alianza para el Gobierno Abierto (OGP)."
+    ],
+    "precauciones_metodologicas": [
+      "Al comparar puntajes PTE o SAIP entre ediciones anuales, verifica si la metodología de calificación o la composición de la muestra de entidades supervisadas sufrió modificaciones.",
+      "Distingue siempre entre incumplimientos atribuibles a falta de actualización web y aquellos derivados de omisión de entrega frente a solicitudes ciudadanas concretas.",
+      "Complementa las estadísticas agregadas de cumplimiento con pruebas empíricas directas o auditorías ciudadanas de calidad documental."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Portal Institucional ANTAIP — Lineamientos, Criterios y Supervisión",
+        "autores": "MINJUSDH — Autoridad Nacional de Transparencia y Acceso a la Información Pública",
+        "anio": "2024–2026",
+        "uso_especifico": "Acceso centralizado a trámites ciudadanos, criterios sobre clasificación de información y marco normativo del TUO de la Ley N° 27806.",
+        "url": "https://www.gob.pe/antaip"
+      },
+      {
+        "titulo": "Portal Temático de Gestión Pública — Secretaría de Gestión Pública",
+        "autores": "Presidencia del Consejo de Ministros (PCM)",
+        "anio": "2022–2026",
+        "uso_especifico": "Articulación de la supervisión de transparencia con la Política Nacional de Modernización de la Gestión Pública al 2030.",
+        "url": "https://www.gob.pe/institucion/pcm/tema/gestion-publica"
+      }
+    ]
+  },
+  {
+    "id": "mef_invierte_cui_infraestructura",
+    "ficha_base_id": "mef_datos_abiertos",
+    "observatorio_slug": "infraestructura",
+    "nombre": "Banco de Inversiones y Seguimiento por CUI (Invierte.pe)",
+    "institucion": "Ministerio de Economía y Finanzas (MEF) — Dirección General de Programación Multianual de Inversiones",
+    "categoria": "INVERSIÓN PÚBLICA, CICLO DE PROYECTOS Y SEGUIMIENTO POR CUI",
+    "tipo_insumo": "Consultor público web por CUI/SNIP, fichas técnicas de inversión y datasets masivos complementarios (CSV)",
+    "frecuencia": "Diaria / Continua (sincronización operativa con SIAF y registro de entidades)",
+    "acceso": "Acceso abierto gratuito (sin registro)",
+    "url_oficial": "https://ofi5.mef.gob.pe/invierte/consultapublica/consultainversiones",
+    "resumen_ejecutivo": "Consultor oficial del Banco de Inversiones de Invierte.pe que permite auditar proyecto por proyecto (e IOARR) mediante su Código Único de Inversiones (CUI): desde la formulación y declaratoria de viabilidad hasta el expediente técnico, modificaciones de costo, devengado SIAF y estado de cierre físico.",
+    "guia_acceso": [
+      "Ingresa directamente a la Consulta Pública de Inversiones (ofi5.mef.gob.pe/invierte/consultapublica/consultainversiones).",
+      "Busca un proyecto específico digitando su Código Único de Inversiones (CUI, 7 dígitos), código SNIP histórico o palabras clave del nombre de la obra; alternativamente filtra por Nivel de Gobierno, Sector/Entidad, Departamento, Provincia, Distrito, Función (p. ej. Transporte o Saneamiento) o Estado de la inversión.",
+      "En la tabla de resultados, abre la ficha individual del proyecto (Formatos 07-A/C y registro de modificaciones en fase de ejecución) para revisar fecha de viabilidad, monto viable original, costo actualizado, unidad ejecutora (UEI) y situación de cierre.",
+      "Para contrastar en una sola vista ejecución SIAF, hitos del Formato 12-B, contratos SEACE y estado físico en INFOBRAS, ingresa el mismo CUI en el Sistema de Seguimiento de Inversiones (ofi5.mef.gob.pe/ssi/) y en el resumen de Formato 12-B (ofi5.mef.gob.pe/inviertews/Repseguim/ResumF12B).",
+      "Si necesitas análisis masivo de carteras completas sin consultar proyecto por proyecto, descarga los datasets CSV anuales de Invierte.pe desde el Portal de Datos Abiertos del MEF (datosabiertos.mef.gob.pe/dataset)."
+    ],
+    "interpretacion_indicadores": [
+      "Fases del ciclo de inversión y diferencia entre proyecto e IOARR: Invierte.pe distingue Programación Multianual, Formulación y Evaluación (viabilidad), Ejecución (expediente técnico/documento equivalente + obra) y Funcionamiento; las IOARR (optimización, ampliación marginal, rehabilitación y reposición) son intervenciones puntuales sin perfil de proyecto integral y no deben mezclarse sin etiquetar con proyectos de infraestructura mayor.",
+      "Brecha entre costo actualizado y costo viable (desviación de costo): mide el encarecimiento acumulado respecto al presupuesto aprobado originalmente por modificaciones de diseño, adicionales de obra, actualización de precios o deficiencias del expediente técnico; exige revisar la justificación técnica del Formato 08-A/B/C.",
+      "Brecha entre devengado acumulado y costo actualizado (saldo por ejecutar): refleja cuánto financiamiento falta comprometer y pagar para culminar la inversión; un alto ratio devengado/costo actualizado no garantiza que la infraestructura esté terminada u operando si existen arbitrajes, adicionales pendientes o falta de liquidación.",
+      "Ejecución anual (Devengado / PIM) vs. avance físico: el PIM varía a lo largo del año con transferencias y créditos suplementarios; evalúa el avance físico registrado en el Formato 12-B y en INFOBRAS antes de interpretar un bajo porcentaje financiero como paralización o un alto devengado como entrega efectiva de servicio.",
+      "Estado 'culminado' vs. 'cerrado' (liquidado): una obra físicamente terminada puede permanecer abierta en el Banco de Inversiones durante años por falta de liquidación técnica/financiera o controversias pendientes; el cierre formal (Formato 09) es indispensable para reflejar la conclusión administrativa del CUI."
+    ],
+    "contenido_variables": {
+      "descripcion": "Registra el ciclo técnico, institucional y financiero de todas las inversiones públicas del país identificadas mediante CUI (y equivalencia SNIP para cartera heredada).",
+      "modulos_principales": [
+        "Identificación y articulación institucional: CUI, código SNIP, tipo de inversión (proyecto / IOARR), Unidad Formuladora (UF), Unidad Ejecutora de Inversiones (UEI), cadena funcional y ubicación geográfica (UBIGEO).",
+        "Formulación y viabilidad: fecha y estado de viabilidad, monto de inversión viable original, brecha priorizada e indicador de servicio asociado.",
+        "Seguimiento en ejecución y modificaciones: costo actualizado vigente, expediente técnico, devengado acumulado histórico, PIM y devengado del año fiscal (cruce SIAF/SSI).",
+        "Cierre y estado situacional: estado de ejecución, situación de cierre (abierto/cerrado/desactivado) y enlaces a registros de seguimiento físico (Formato 12-B)."
+      ],
+      "formatos": [
+        "Consulta web interactiva y fichas técnicas imprimibles/PDF",
+        "Exportación de resultados de consulta y datasets CSV masivos vía Datos Abiertos MEF"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Inversión pública individual (proyecto de inversión o IOARR) identificada por Código Único de Inversiones (CUI).",
+      "cobertura_geografica": "Nacional (Gobierno Nacional, 26 Gobiernos Regionales y más de 1,890 municipalidades provinciales y distritales).",
+      "cobertura_temporal": "Cartera histórica heredada del SNIP y totalidad de inversiones registradas bajo Invierte.pe hasta la fecha actual.",
+      "llaves_cruce": "Código Único de Inversiones (CUI, 7 dígitos), código SNIP, UBIGEO distrital (6 dígitos INEI), SEC_EJEC / COD_PLIEGO (SIAF) y código INFOBRAS."
+    },
+    "usos_aplicaciones": [
+      "Auditar sobrecostos (costo actualizado vs. viable) y saldos pendientes por ejecutar en corredores de transporte, saneamiento, salud y educación.",
+      "Triangular el avance financiero reportado por el MEF con la verificación física y las obras paralizadas registradas en INFOBRAS y reportes de la Contraloría.",
+      "Construir bases reproducibles a nivel distrital cruzando cartera de inversión pública (CSV de Datos Abiertos MEF) con brechas sociales de INEI/ESCALE mediante UBIGEO."
+    ],
+    "precauciones_metodologicas": [
+      "Los montos registrados en Invierte.pe se expresan en soles corrientes (nominales) del momento de aprobación o actualización; para analizar series multianuales reales deflacta con índices de precios oficiales (BCRP/INEI).",
+      "Una misma entidad ejecutora o un programa de gran escala puede fraccionar intervenciones en múltiples CUI; revisa duplicidades de nombre o ubicación antes de agregar carteras.",
+      "La ausencia de actualización del Formato 12-B o de cierre formal en un CUI refleja debilidad de registro en la propia UEI, por lo que debe verificarse con fuentes de control externo (Contraloría/INFOBRAS)."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Sistema de Seguimiento de Inversiones (SSI) y Resumen de Formato 12-B — MEF",
+        "autores": "Ministerio de Economía y Finanzas (MEF — Invierte.pe)",
+        "anio": "2024–2026",
+        "uso_especifico": "Integración operativa por CUI de información de Invierte.pe, ejecución SIAF, contratos SEACE e hitos físicos de obra.",
+        "url": "https://ofi5.mef.gob.pe/ssi/"
+      },
+      {
+        "titulo": "Portal de Datos Abiertos del MEF — Conjuntos de Datos de Inversión Pública",
+        "autores": "Ministerio de Economía y Finanzas (MEF)",
+        "anio": "2024–2026",
+        "uso_especifico": "Descarga masiva de archivos CSV planos de la cartera de inversiones para procesamiento en Python, R o DuckDB.",
+        "url": "https://datosabiertos.mef.gob.pe/dataset"
+      }
+    ]
+  },
+  {
+    "id": "pnda_integridad_datos",
+    "ficha_base_id": "pcm_datos_abiertos",
+    "observatorio_slug": "integridad",
+    "nombre": "Conjuntos de Datos Abiertos de Integridad y Gobernanza (PNDA)",
+    "institucion": "Presidencia del Consejo de Ministros (PCM) — Secretaría de Gobierno y Transformación Digital",
+    "categoria": "DATOS ABIERTOS DE INTEGRIDAD, SANCIONES Y GOBERNANZA",
+    "tipo_insumo": "Datasets abiertos estructurados (CSV, XLSX, JSON) + diccionarios de datos + API CKAN",
+    "frecuencia": "Continua (variable según calendario de actualización de cada entidad publicadora)",
+    "acceso": "Acceso abierto gratuito (Licencia Open Data Perú; sin registro)",
+    "url_oficial": "https://catalogo.datosabiertos.gob.pe/dataset/?q=integridad",
+    "resumen_ejecutivo": "Vista filtrada del catálogo oficial de la Plataforma Nacional de Datos Abiertos (PNDA) dedicada a conjuntos de datos sobre integridad pública, contrataciones, sanciones, declaraciones, ética institucional y gobernanza, orientados a auditoría ciudadana y análisis reproducible.",
+    "guia_acceso": [
+      "Ingresa directamente a la búsqueda prefiltrada por 'integridad' en el catálogo CKAN de la PNDA (catalogo.datosabiertos.gob.pe/dataset/?q=integridad).",
+      "Refina el resultado usando los filtros laterales por 'Organizaciones' (entidad publicadora), 'Grupos / Categorías' (p. ej. Gobierno y gestión pública), 'Etiquetas' (integridad, sanciones, declaraciones, transparencia, contrataciones) y 'Formatos' (CSV, XLSX, JSON).",
+      "Abre la ficha de cada dataset y revisa obligatoriamente la sección de metadatos: fecha de creación, fecha de última actualización real del recurso, periodo cubierto, licencia y responsable técnico.",
+      "Descarga el archivo tabular principal junto con el 'Diccionario de datos' (usualmente PDF o XLSX) para validar codificación, unidades y significado exacto de cada columna antes de cargar los datos en Python, R o SQL.",
+      "Para explorar otros registros complementarios fuera de la palabra clave 'integridad', accede al catálogo general (datosabiertos.gob.pe/search/type/dataset) y busca términos relacionados como 'sanciones', 'inhabilitados', 'contrataciones', 'denuncias' o 'RUC'."
+    ],
+    "interpretacion_indicadores": [
+      "Cantidad de datasets publicados ≠ nivel real de integridad o transparencia: que una entidad publique muchos archivos no implica menor corrupción ni mayor apertura sustantiva; evalúa si los recursos contienen datos de alto valor (contrataciones, adendas, sanciones, beneficiarios finales) frente a listados administrativos rutinarios.",
+      "Fecha de modificación del catálogo vs. fecha de corte real de los datos: en plataformas CKAN, editar una descripción o etiqueta actualiza la fecha de modificación del metadato sin añadir filas nuevas; revisa siempre las fechas máximas dentro del propio CSV.",
+      "Sesgo de detección y reporte en registros administrativos: un aumento en registros de denuncias, procesos disciplinarios o sanciones suele reflejar mayor capacidad de fiscalización, mejores canales de denuncia o cambios normativos, no necesariamente un incremento real de actos de corrupción.",
+      "Nivel de agregación y presencia de llaves de cruce: los cuadros agregados anuales limitan la auditoría independiente; prioriza microdatos transaccionales que conserven identificadores estándar (RUC, CUI, UBIGEO, número de procedimiento) para permitir cruces con SEACE/OECE, SIAF o RNSSC.",
+      "Calidad técnica y reutilización abierta: comprueba codificación UTF-8, ausencia de filas de totales mezcladas dentro de la tabla, consistencia de tipos numéricos/fechas y la preservación de ceros iniciales en códigos UBIGEO o RUC."
+    ],
+    "contenido_variables": {
+      "descripcion": "Agrupa conjuntos de datos heterogéneos publicados por ministerios, organismos autónomos, gobiernos regionales y municipalidades en respuesta a compromisos de integridad, transparencia y datos abiertos.",
+      "modulos_principales": [
+        "Gobernanza e integridad institucional: datasets de planes de integridad, seguimiento de compromisos, gestión de riesgos y cumplimiento preventivo.",
+        "Sanciones, denuncias y control: registros abiertos vinculados a procedimientos disciplinarios, denuncias recibidas, infracciones y sanciones administrativas según cada entidad.",
+        "Transparencia y contrataciones complementarias: bases de órdenes de compra/servicio, proveedores y registros de gestión pública interoperables con SEACE/OECE y MEF."
+      ],
+      "formatos": [
+        "CSV (.csv)",
+        "Excel (.xlsx) y JSON (.json)",
+        "API CKAN (package_search, datastore_search)"
+      ]
+    },
+    "alcance_cobertura": {
+      "unidad_analisis": "Variable según dataset: registro administrativo individual (denuncia, sanción, orden de servicio, entidad evaluada) o serie institucional agregada.",
+      "cobertura_geografica": "Nacional, sectorial o subnacional dependiendo de la jurisdicción de la entidad que publica cada conjunto de datos.",
+      "cobertura_temporal": "Heterogénea: desde series históricas multianuales hasta cortes trimestrales o mensuales vigentes según el organismo publicador.",
+      "llaves_cruce": "RUC de entidad o proveedor, UBIGEO (6 dígitos INEI, con padding zfill(6)), código único de inversión (CUI) y nomenclatura de contratación cuando aplica."
+    },
+    "usos_aplicaciones": [
+      "Construir auditorías reproducibles y banderas rojas combinando registros de integridad de la PNDA con datos presupuestales del MEF y contrataciones OCDS del OECE.",
+      "Evaluar la madurez de publicación abierta (frecuencia, formato, diccionario y llaves de cruce) entre ministerios y gobiernos subnacionales.",
+      "Alimentar tableros comparativos de riesgo preventivo junto con los puntajes del Índice de Capacidad Preventiva (ICP-PCM) y el índice INCO de Contraloría."
+    ],
+    "precauciones_metodologicas": [
+      "El catálogo alberga publicaciones de cientos de entidades con estándares heterogéneos de calidad; audita valores nulos, duplicados, encabezados desplazados y ceros iniciales omitidos en UBIGEO o RUC antes de realizar cruces.",
+      "Las descargas automatizadas desde redes externas o consultas intensivas a la API CKAN pueden enfrentar restricciones de firewall/WAF; prevé descarga manual desde el navegador cuando ocurran errores de conexión.",
+      "La existencia de registros abiertos de una investigación, denuncia o alerta no equivale a responsabilidad administrativa ni penal firme; verifica siempre el estado final del expediente en los registros oficiales sancionadores."
+    ],
+    "investigaciones_referencia": [
+      {
+        "titulo": "Catálogo Nacional de Datasets — Plataforma Nacional de Datos Abiertos (PNDA)",
+        "autores": "Secretaría de Gobierno y Transformación Digital — PCM",
+        "anio": "2024–2026",
+        "uso_especifico": "Repositorio oficial unificado de datos abiertos del Estado peruano bajo estándares de interoperabilidad y licencia Open Data Perú.",
+        "url": "https://www.datosabiertos.gob.pe/search/type/dataset"
+      },
+      {
+        "titulo": "Índice de Capacidad Preventiva (ICP) — Implementación del Modelo de Integridad",
+        "autores": "Secretaría de Integridad Pública — PCM",
+        "anio": "2024–2026",
+        "uso_especifico": "Contraste entre la apertura efectiva de datos de integridad en la PNDA y la evaluación preventiva formal de las entidades públicas.",
+        "url": "https://www.gob.pe/reporteicp"
+      }
+    ]
   }
 ]

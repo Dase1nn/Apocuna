@@ -998,7 +998,7 @@
       ],
       "url": "https://ofi5.mef.gob.pe/invierte/consultapublica/consultainversiones",
       "btn_label": "Abrir Consulta de Inversiones",
-      "ficha_ref_id": "mef_datos_abiertos"
+      "ficha_ref_id": "mef_invierte_cui_infraestructura"
     },
     {
       "id": "infra_impact_contraloria_obras",
@@ -1014,7 +1014,7 @@
       ],
       "url": "https://apps.contraloria.gob.pe/ciudadano/",
       "btn_label": "Abrir Portal Ciudadano",
-      "ficha_ref_id": "contraloria_control"
+      "ficha_ref_id": "contraloria_infobras_infraestructura"
     },
     {
       "id": "infra_impact_anin_boletin",

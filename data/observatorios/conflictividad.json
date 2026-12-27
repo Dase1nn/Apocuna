@@ -29,15 +29,28 @@
       "titulo": "GEOCATMIN — Catastro Minero y Geológico Nacional",
       "descripcion": "Sistema oficial de información geológica y catastral del Perú. Muestra concesiones mineras vigentes, petitorios en trámite, zonas restringidas, áreas naturales protegidas y mapas geológicos a escala nacional.",
       "previewBase": "/assets/observatorios_previews/conflictividad/geocatmin_ingemmet",
-      "metricas": ["Concesiones mineras", "Petitorios en trámite", "Superposición territorial"],
+      "metricas": [
+        "Concesiones mineras",
+        "Petitorios en trámite",
+        "Superposición territorial"
+      ],
       "url": "https://geocatmin.ingemmet.gob.pe/geocatmin/",
       "btn": "Abrir GEOCATMIN ↗",
       "guia_leyenda": {
         "que_es": "Visor GIS oficial del Instituto Geológico, Minero y Metalúrgico (INGEMMET) que integra el Catastro Minero Nacional con cartas geológicas, peligro geológico y capas de zonificación restringida.",
         "leyenda_secciones": [
-          { "elemento": "Derechos mineros (cuadrículas)", "descripcion": "Polígonos titulados (concesiones en explotación o exploración), en trámite (petitorios) y extinguidos; los colores varían según estado legal." },
-          { "elemento": "Áreas restringidas / ANP", "descripcion": "Áreas Naturales Protegidas, zonas de amortiguamiento, zonas urbanas y sitios arqueológicos que limitan o condicionan derechos mineros." },
-          { "elemento": "Geología y peligros", "descripcion": "Capas base de fallas geológicas, metalogenia, inventario de peligros por remoción en masa y cuencas hidrográficas." }
+          {
+            "elemento": "Derechos mineros (cuadrículas)",
+            "descripcion": "Polígonos titulados (concesiones en explotación o exploración), en trámite (petitorios) y extinguidos; los colores varían según estado legal."
+          },
+          {
+            "elemento": "Áreas restringidas / ANP",
+            "descripcion": "Áreas Naturales Protegidas, zonas de amortiguamiento, zonas urbanas y sitios arqueológicos que limitan o condicionan derechos mineros."
+          },
+          {
+            "elemento": "Geología y peligros",
+            "descripcion": "Capas base de fallas geológicas, metalogenia, inventario de peligros por remoción en masa y cuencas hidrográficas."
+          }
         ],
         "como_usar": [
           "Activa la capa 'Catastro Minero' y filtra por departamento, provincia, distrito o nombre/código del derecho minero.",
@@ -60,15 +73,28 @@
       "titulo": "PIFA OEFA — Portal Interactivo de Fiscalización Ambiental",
       "descripcion": "Plataforma geoespacial del Organismo de Evaluación y Fiscalización Ambiental con unidades fiscalizables, acciones de supervisión, evaluaciones ambientales y sanciones en minería, hidrocarburos, electricidad e industria.",
       "previewBase": "/assets/observatorios_previews/conflictividad/oefa_pifa",
-      "metricas": ["Unidades fiscalizables", "Supervisiones y PAS", "Cobertura multisectorial"],
+      "metricas": [
+        "Unidades fiscalizables",
+        "Supervisiones y PAS",
+        "Cobertura multisectorial"
+      ],
       "url": "https://sistemas.oefa.gob.pe/pifa/mfe/#/",
       "btn": "Abrir PIFA OEFA ↗",
       "guia_leyenda": {
         "que_es": "Visor público del OEFA que georreferencia y tabula la fiscalización ambiental directa en los subsectores bajo su competencia (gran y mediana minería, hidrocarburos, electricidad, pesca industrial, industria manufacturera y residuos sólidos).",
         "leyenda_secciones": [
-          { "elemento": "Unidades fiscalizables", "descripcion": "Puntos que representan proyectos, plantas, lotes o unidades mineras sujetas a supervisión ambiental." },
-          { "elemento": "Evaluación y supervisión", "descripcion": "Registros de monitoreos ambientales, inspecciones in situ, medidas administrativas y cumplimiento de obligaciones." },
-          { "elemento": "Procedimientos sancionadores (PAS)", "descripcion": "Indicadores de infracciones identificadas, multas impuestas y expedientes en etapa de fiscalización o ejecución." }
+          {
+            "elemento": "Unidades fiscalizables",
+            "descripcion": "Puntos que representan proyectos, plantas, lotes o unidades mineras sujetas a supervisión ambiental."
+          },
+          {
+            "elemento": "Evaluación y supervisión",
+            "descripcion": "Registros de monitoreos ambientales, inspecciones in situ, medidas administrativas y cumplimiento de obligaciones."
+          },
+          {
+            "elemento": "Procedimientos sancionadores (PAS)",
+            "descripcion": "Indicadores de infracciones identificadas, multas impuestas y expedientes en etapa de fiscalización o ejecución."
+          }
         ],
         "como_usar": [
           "Filtra por subsector (por ejemplo, Minería o Hidrocarburos), departamento y año para mapear la presión fiscalizadora en un corredor.",
@@ -91,15 +117,28 @@
       "titulo": "GeoSenace — Visor de Certificación Ambiental y EIA-d",
       "descripcion": "Geoportal oficial para rastrear Estudios de Impacto Ambiental detallados (EIA-d), modificaciones (MEIA), informes técnicos sustentatorios y áreas de influencia de grandes inversiones públicas y privadas.",
       "previewBase": "/assets/observatorios_previews/conflictividad/geosenace_eia",
-      "metricas": ["EIA-d y MEIA", "Áreas de influencia", "Proyectos en evaluación"],
+      "metricas": [
+        "EIA-d y MEIA",
+        "Áreas de influencia",
+        "Proyectos en evaluación"
+      ],
       "url": "https://geosenace.senace.gob.pe/portal/apps/sites/#/visor",
       "btn": "Abrir GeoSenace ↗",
       "guia_leyenda": {
         "que_es": "Visor cartográfico del Servicio Nacional de Certificación Ambiental para las Inversiones Sostenibles (SENACE) que ubica espacialmente proyectos evaluados y certificados (EIA-d y modificatorias).",
         "leyenda_secciones": [
-          { "elemento": "Estado del estudio ambiental", "descripcion": "Simbología diferenciada para estudios en evaluación, aprobados (RCA), desaprobados, desistidos o no conformes." },
-          { "elemento": "Área de influencia directa/indirecta", "descripcion": "Polígonos estimados donde se prevén impactos socioambientales y donde se ejecutan mecanismos de participación ciudadana." },
-          { "elemento": "Capas sectoriales", "descripcion": "Clasificación por minería, energía, hidrocarburos, transportes, saneamiento, agricultura y residuos sólidos." }
+          {
+            "elemento": "Estado del estudio ambiental",
+            "descripcion": "Simbología diferenciada para estudios en evaluación, aprobados (RCA), desaprobados, desistidos o no conformes."
+          },
+          {
+            "elemento": "Área de influencia directa/indirecta",
+            "descripcion": "Polígonos estimados donde se prevén impactos socioambientales y donde se ejecutan mecanismos de participación ciudadana."
+          },
+          {
+            "elemento": "Capas sectoriales",
+            "descripcion": "Clasificación por minería, energía, hidrocarburos, transportes, saneamiento, agricultura y residuos sólidos."
+          }
         ],
         "como_usar": [
           "Filtra por sector y estado 'En evaluación' para detectar proyectos con potencial tensión social antes de su aprobación final.",
@@ -122,19 +161,38 @@
       "titulo": "VERTIX GIS — Mapa de Cartera APP, Proyectos en Activos y OxI",
       "descripcion": "Visor geoespacial oficial de ProInversión que geolocaliza la cartera nacional de Asociaciones Público-Privadas (APP), Proyectos en Activos (PA) y Obras por Impuestos (OxI) por sector, monto y estado.",
       "previewBase": "/assets/observatorios_previews/conflictividad/proinversion_gis_vertix",
-      "metricas": ["Cartera APP y PA", "Proyectos OxI", "Ubicación georreferenciada"],
+      "metricas": [
+        "Cartera APP y PA",
+        "Proyectos OxI",
+        "Ubicación georreferenciada"
+      ],
       "url": "https://www.investinperu.pe/gis-vertix/",
       "btn": "Abrir VERTIX GIS ↗",
       "enlaces_secundarios": [
-        { "label": "Portafolio APP", "url": "https://www.investinperu.pe/portafolio-app/" },
-        { "label": "OxI en promoción", "url": "https://www.investinperu.pe/inversiones-promocion-oxi/" }
+        {
+          "label": "Portafolio APP",
+          "url": "https://www.investinperu.pe/portafolio-app/"
+        },
+        {
+          "label": "OxI en promoción",
+          "url": "https://www.investinperu.pe/inversiones-promocion-oxi/"
+        }
       ],
       "guia_leyenda": {
         "que_es": "Módulo cartográfico de la plataforma VERTIX de ProInversión para explorar espacialmente la inversión público-privada e infraestructura promovida en todo el país.",
         "leyenda_secciones": [
-          { "elemento": "Modalidad de inversión", "descripcion": "Diferencia visualmente entre Asociaciones Público-Privadas (APP), Proyectos en Activos (PA) y Obras por Impuestos (OxI)." },
-          { "elemento": "Sector de infraestructura", "descripcion": "Transporte, energía, saneamiento, salud, educación, irrigación, telecomunicaciones y turismo." },
-          { "elemento": "Estado en el ciclo", "descripcion": "Fase de planeamiento, formulación, estructuración, transacción/convocatoria o adjudicación." }
+          {
+            "elemento": "Modalidad de inversión",
+            "descripcion": "Diferencia visualmente entre Asociaciones Público-Privadas (APP), Proyectos en Activos (PA) y Obras por Impuestos (OxI)."
+          },
+          {
+            "elemento": "Sector de infraestructura",
+            "descripcion": "Transporte, energía, saneamiento, salud, educación, irrigación, telecomunicaciones y turismo."
+          },
+          {
+            "elemento": "Estado en el ciclo",
+            "descripcion": "Fase de planeamiento, formulación, estructuración, transacción/convocatoria o adjudicación."
+          }
         ],
         "como_usar": [
           "Activa únicamente los proyectos en fase de 'Estructuración' y 'Transacción' para mapear dónde se abrirán obras de alto impacto en los próximos 2 a 4 años.",
@@ -157,18 +215,34 @@
       "titulo": "GISEM — Mapa Energético y Minero",
       "descripcion": "Visor oficial de OSINERGMIN con infraestructura de generación y transmisión eléctrica, ductos de gas e hidrocarburos, concesiones eléctricas y unidades de gran y mediana minería supervisadas.",
       "previewBase": "/assets/observatorios_previews/conflictividad/osinergmin_gisem",
-      "metricas": ["Líneas eléctricas y subestaciones", "Ductos e hidrocarburos", "Infraestructura minera"],
+      "metricas": [
+        "Líneas eléctricas y subestaciones",
+        "Ductos e hidrocarburos",
+        "Infraestructura minera"
+      ],
       "url": "https://gisem.osinergmin.gob.pe/menergetico/",
       "btn": "Abrir GISEM ↗",
       "enlaces_secundarios": [
-        { "label": "Portal DASSEM", "url": "https://dassem.osinergmin.gob.pe/" }
+        {
+          "label": "Portal DASSEM",
+          "url": "https://dassem.osinergmin.gob.pe/"
+        }
       ],
       "guia_leyenda": {
         "que_es": "Visor GIS sectorial de OSINERGMIN que cartografía la infraestructura crítica de electricidad, hidrocarburos y minería formal en el Perú.",
         "leyenda_secciones": [
-          { "elemento": "Sistema Eléctrico (SEIN)", "descripcion": "Centrales de generación (hidro, térmica, solar, eólica), líneas de transmisión por nivel de tensión y subestaciones." },
-          { "elemento": "Hidrocarburos y Gas", "descripcion": "Lotes en exploración/explotación, refinerías, oleoductos, gasoductos y plantas de almacenamiento." },
-          { "elemento": "Unidades mineras", "descripcion": "Ubicación de operaciones mineras formales y plantas de beneficio sujetas a supervisión de seguridad de infraestructura." }
+          {
+            "elemento": "Sistema Eléctrico (SEIN)",
+            "descripcion": "Centrales de generación (hidro, térmica, solar, eólica), líneas de transmisión por nivel de tensión y subestaciones."
+          },
+          {
+            "elemento": "Hidrocarburos y Gas",
+            "descripcion": "Lotes en exploración/explotación, refinerías, oleoductos, gasoductos y plantas de almacenamiento."
+          },
+          {
+            "elemento": "Unidades mineras",
+            "descripcion": "Ubicación de operaciones mineras formales y plantas de beneficio sujetas a supervisión de seguridad de infraestructura."
+          }
         ],
         "como_usar": [
           "Activa las líneas de transmisión y los ductos para identificar corredores energéticos que atraviesan varias provincias y comunidades.",
@@ -191,15 +265,28 @@
       "titulo": "EJAtlas — Atlas Global de Justicia Ambiental",
       "descripcion": "Mayor base de datos colaborativa mundial sobre conflictos socioambientales documentados (más de 4,000 casos). Permite comparar movilizaciones por minería, energía, infraestructura, agua y biomasa en Perú y América Latina.",
       "previewBase": "/assets/observatorios_previews/conflictividad/ejatlas_global",
-      "metricas": ["+4,000 conflictos globales", "Tipología de movilización", "Comparación regional"],
+      "metricas": [
+        "+4,000 conflictos globales",
+        "Tipología de movilización",
+        "Comparación regional"
+      ],
       "url": "https://ejatlas.org/",
       "btn": "Abrir EJAtlas ↗",
       "guia_leyenda": {
         "que_es": "Atlas interactivo curado por el Instituto de Ciencia y Tecnología Ambientales (ICTA-UAB) junto a investigadores y organizaciones locales en todo el mundo para documentar conflictos de distribución ecológica.",
         "leyenda_secciones": [
-          { "elemento": "Marcadores por categoría", "descripcion": "Iconos y colores por sector causante del conflicto (minería metálica, combustibles fósiles, infraestructura y ambiente construido, agua, biomasa)." },
-          { "elemento": "Intensidad del conflicto", "descripcion": "Clasificación cualitativa de intensidad (latente, baja, media, alta con violencia o fatalidades) y etapa del proyecto." },
-          { "elemento": "Ficha narrativa de caso", "descripcion": "Actores, empresas, instituciones financieras, formas de movilización, impactos reportados y resultados legales/políticos." }
+          {
+            "elemento": "Marcadores por categoría",
+            "descripcion": "Iconos y colores por sector causante del conflicto (minería metálica, combustibles fósiles, infraestructura y ambiente construido, agua, biomasa)."
+          },
+          {
+            "elemento": "Intensidad del conflicto",
+            "descripcion": "Clasificación cualitativa de intensidad (latente, baja, media, alta con violencia o fatalidades) y etapa del proyecto."
+          },
+          {
+            "elemento": "Ficha narrativa de caso",
+            "descripcion": "Actores, empresas, instituciones financieras, formas de movilización, impactos reportados y resultados legales/políticos."
+          }
         ],
         "como_usar": [
           "Filtra por país ('Peru' o región 'South America') y categoría ('Mineral Ores and Building Materials Extraction' o 'Infrastructure').",
@@ -222,15 +309,28 @@
       "titulo": "Global Forest Watch (GNW) — Cobertura Forestal y Deforestación",
       "descripcion": "Plataforma satelital del World Resources Institute (ahora integrada en Global Nature Watch) para monitorear pérdida de bosque primario, alertas semanales de deforestación, incendios y motores de cambio de uso de suelo en la Amazonía peruana.",
       "previewBase": "/assets/observatorios_previews/conflictividad/gfw_amazonia",
-      "metricas": ["Alertas satelitales semanales", "Pérdida de bosque primario", "Focos de calor / vías"],
+      "metricas": [
+        "Alertas satelitales semanales",
+        "Pérdida de bosque primario",
+        "Focos de calor / vías"
+      ],
       "url": "https://globalnaturewatch.org/map/",
       "btn": "Abrir GFW / GNW ↗",
       "guia_leyenda": {
         "que_es": "Visor satelital global de alta resolución orientado al monitoreo continuo de bosques, alertas integradas de deforestación (GLAD/RADD) y factores de presión como agricultura, tala y minería.",
         "leyenda_secciones": [
-          { "elemento": "Alertas integradas de deforestación", "descripcion": "Píxeles recientes detectados por radar y óptica (incluye cobertura bajo nubes en Amazonía) con niveles de confianza." },
-          { "elemento": "Pérdida histórica de cobertura arbórea", "descripcion": "Gradiente temporal por año (desde 2001) que evidencia frentes de expansión junto a carreteras o ríos." },
-          { "elemento": "Capas de uso y riesgo", "descripcion": "Incendios activos (VIIRS/MODIS), áreas protegidas, densidad de carbono y concesiones." }
+          {
+            "elemento": "Alertas integradas de deforestación",
+            "descripcion": "Píxeles recientes detectados por radar y óptica (incluye cobertura bajo nubes en Amazonía) con niveles de confianza."
+          },
+          {
+            "elemento": "Pérdida histórica de cobertura arbórea",
+            "descripcion": "Gradiente temporal por año (desde 2001) que evidencia frentes de expansión junto a carreteras o ríos."
+          },
+          {
+            "elemento": "Capas de uso y riesgo",
+            "descripcion": "Incendios activos (VIIRS/MODIS), áreas protegidas, densidad de carbono y concesiones."
+          }
         ],
         "como_usar": [
           "Enfoca el mapa en departamentos amazónicos críticos (Madre de Dios, Ucayali, Loreto, San Martín, Huánuco) y activa 'Alertas integradas'.",
@@ -253,15 +353,28 @@
       "titulo": "Climate Watch (WRI) — Perfil Climático, Emisiones y NDC Perú",
       "descripcion": "Dashboard abierto de datos climáticos del World Resources Institute que sintetiza las emisiones históricas de GEI de Perú por sector (energía, USCUSS/deforestación, agricultura, minería/industria), compromisos NDC y metas net-zero.",
       "previewBase": "/assets/observatorios_previews/conflictividad/climate_watch_peru",
-      "metricas": ["Emisiones GEI por sector", "Compromisos NDC", "Descarga CSV"],
+      "metricas": [
+        "Emisiones GEI por sector",
+        "Compromisos NDC",
+        "Descarga CSV"
+      ],
       "url": "https://www.climatewatchdata.org/countries/PER",
       "btn": "Abrir Climate Watch ↗",
       "guia_leyenda": {
         "que_es": "Plataforma global de seguimiento de políticas climáticas nacionales (NDC, estrategias de largo plazo) y series armonizadas de emisiones de gases de efecto invernadero (GEI) comparables entre países.",
         "leyenda_secciones": [
-          { "elemento": "Perfil de emisiones sectoriales", "descripcion": "Gráfico apilado de MtCO2e por sector (cambio de uso de suelo y bosques, energía, transporte, agricultura, residuos y procesos industriales)." },
-          { "elemento": "Metas NDC y alineación", "descripcion": "Resumen estructurado de compromisos condicionados e incondicionados presentados ante la CMNUCC." },
-          { "elemento": "Comparador regional", "descripcion": "Permite contrastar la intensidad de carbono per cápita y por PBI frente a pares latinoamericanos." }
+          {
+            "elemento": "Perfil de emisiones sectoriales",
+            "descripcion": "Gráfico apilado de MtCO2e por sector (cambio de uso de suelo y bosques, energía, transporte, agricultura, residuos y procesos industriales)."
+          },
+          {
+            "elemento": "Metas NDC y alineación",
+            "descripcion": "Resumen estructurado de compromisos condicionados e incondicionados presentados ante la CMNUCC."
+          },
+          {
+            "elemento": "Comparador regional",
+            "descripcion": "Permite contrastar la intensidad de carbono per cápita y por PBI frente a pares latinoamericanos."
+          }
         ],
         "como_usar": [
           "Revisa el peso del sector USCUSS (cambio de uso de suelo y silvicultura) en Perú para entender por qué la conflictividad amazónica impacta directamente las metas climáticas.",
@@ -284,18 +397,34 @@
       "titulo": "EITI Perú — Estándar de Transparencia en Industrias Extractivas",
       "descripcion": "Perfil oficial del Perú en la Iniciativa para la Transparencia en las Industrias Extractivas (EITI). Consolida estado de validación, pagos de empresas mineras y de hidrocarburos, ingresos fiscales e informes nacionales reconciliados.",
       "previewBase": "/assets/observatorios_previews/conflictividad/eiti_peru",
-      "metricas": ["Pagos reconciliados", "Estado de validación", "Gobernanza extractiva"],
+      "metricas": [
+        "Pagos reconciliados",
+        "Estado de validación",
+        "Gobernanza extractiva"
+      ],
       "url": "https://eiti.org/countries/peru",
       "btn": "Abrir EITI Perú ↗",
       "enlaces_secundarios": [
-        { "label": "Secretaría Técnica EITI Perú", "url": "https://eitiperu.minem.gob.pe/" }
+        {
+          "label": "Secretaría Técnica EITI Perú",
+          "url": "https://eitiperu.minem.gob.pe/"
+        }
       ],
       "guia_leyenda": {
         "que_es": "Estándar global tripartito (Estado, empresas extractivas y sociedad civil) que audita y reconcilia cuánto pagan las compañías mineras, petroleras y gasíferas y cuánto declara recibir el fisco.",
         "leyenda_secciones": [
-          { "elemento": "Estado de validación", "descripcion": "Puntaje y calificación de cumplimiento del Estándar EITI en transparencia de contratos, beneficiario final, ingresos y participación cívica." },
-          { "elemento": "Resumen de ingresos fiscales", "descripcion": "Serie histórica de impuestos, regalías, derechos de vigencia y aportes recibidos por el Estado peruano." },
-          { "elemento": "Repositorio de informes y brechas", "descripcion": "Acceso a informes de conciliación nacional y recomendaciones pendientes para reducir riesgos de opacidad." }
+          {
+            "elemento": "Estado de validación",
+            "descripcion": "Puntaje y calificación de cumplimiento del Estándar EITI en transparencia de contratos, beneficiario final, ingresos y participación cívica."
+          },
+          {
+            "elemento": "Resumen de ingresos fiscales",
+            "descripcion": "Serie histórica de impuestos, regalías, derechos de vigencia y aportes recibidos por el Estado peruano."
+          },
+          {
+            "elemento": "Repositorio de informes y brechas",
+            "descripcion": "Acceso a informes de conciliación nacional y recomendaciones pendientes para reducir riesgos de opacidad."
+          }
         ],
         "como_usar": [
           "Revisa el puntaje por componente (especialmente divulgación de contratos y beneficiario final) para evaluar fortalezas de gobernanza extractiva.",
@@ -318,18 +447,34 @@
       "titulo": "ACLED Explorer — Protestas, Bloqueos y Violencia Política",
       "descripcion": "Herramienta interactiva de Armed Conflict Location & Event Data (ACLED) para explorar tendencias subnacionales de protestas pacíficas, disturbios, bloqueos viales y violencia política en Perú y América Latina.",
       "previewBase": "/assets/observatorios_previews/conflictividad/acled_explorer",
-      "metricas": ["Eventos de protesta", "Tendencias subnacionales", "Registro comparado"],
+      "metricas": [
+        "Eventos de protesta",
+        "Tendencias subnacionales",
+        "Registro comparado"
+      ],
       "url": "https://acleddata.com/",
       "btn": "Abrir ACLED ↗",
       "enlaces_secundarios": [
-        { "label": "ACLED Explorer (requiere myACLED)", "url": "https://acleddata.com/platform/explorer" }
+        {
+          "label": "ACLED Explorer (requiere myACLED)",
+          "url": "https://acleddata.com/platform/explorer"
+        }
       ],
       "guia_leyenda": {
         "que_es": "Explorador visual de una de las bases de datos de eventos de protesta y violencia política más citadas en ciencia política comparada, con codificación estandarizada de actores, fechas y ubicaciones.",
         "leyenda_secciones": [
-          { "elemento": "Categorías de evento", "descripcion": "Distingue protestas pacíficas, disturbios, batallas, violencia contra civiles, explosiones y desarrollos estratégicos." },
-          { "elemento": "Mapa y serie temporal", "descripcion": "Frecuencia semanal/mensual de eventos y fatalidades asociadas por región y actor." },
-          { "elemento": "Filtros de actor y geografía", "descripcion": "Permite aislar Perú, países andinos, tipos de manifestantes o fuerzas del orden." }
+          {
+            "elemento": "Categorías de evento",
+            "descripcion": "Distingue protestas pacíficas, disturbios, batallas, violencia contra civiles, explosiones y desarrollos estratégicos."
+          },
+          {
+            "elemento": "Mapa y serie temporal",
+            "descripcion": "Frecuencia semanal/mensual de eventos y fatalidades asociadas por región y actor."
+          },
+          {
+            "elemento": "Filtros de actor y geografía",
+            "descripcion": "Permite aislar Perú, países andinos, tipos de manifestantes o fuerzas del orden."
+          }
         ],
         "como_usar": [
           "Filtra el país 'Peru' y selecciona el tipo 'Protests' y 'Riots' para visualizar picos de movilización social en los últimos 12 meses.",
@@ -354,15 +499,28 @@
       "titulo": "Observatorio de Conflictos Mineros en el Perú (OCM)",
       "descripcion": "Iniciativa conjunta de organizaciones peruanas de sociedad civil que sistematiza casos emblemáticos de conflictividad minera, analiza concesiones por región y publica reportes semestrales con enfoque territorial y de derechos humanos.",
       "previewBase": "/assets/observatorios_previews/conflictividad/ocm_conflictos_mineros",
-      "metricas": ["Reportes semestrales", "Casos emblemáticos", "Análisis de concesiones"],
+      "metricas": [
+        "Reportes semestrales",
+        "Casos emblemáticos",
+        "Análisis de concesiones"
+      ],
       "url": "https://conflictosmineros.org.pe/",
       "btn": "Abrir OCM Perú ↗",
       "guia_leyenda": {
         "que_es": "Plataforma peruana independiente dedicada al seguimiento especializado de la conflictividad vinculada a la minería formal, informal e ilegal en el país.",
         "leyenda_secciones": [
-          { "elemento": "Informes del OCM", "descripcion": "Reportes semestrales y coyunturales sobre tendencias nacionales, macro-regiones críticas y marcos normativos." },
-          { "elemento": "Casos de estudio", "descripcion": "Fichas de seguimiento en corredores como el Corredor Minero del Sur, Cajamarca, Áncash, Piura y la Amazonía." },
-          { "elemento": "Coyuntura y alertas", "descripcion": "Pronunciamientos y notas técnicas sobre normas de formalización (REINFO), fiscalización y consulta previa." }
+          {
+            "elemento": "Informes del OCM",
+            "descripcion": "Reportes semestrales y coyunturales sobre tendencias nacionales, macro-regiones críticas y marcos normativos."
+          },
+          {
+            "elemento": "Casos de estudio",
+            "descripcion": "Fichas de seguimiento en corredores como el Corredor Minero del Sur, Cajamarca, Áncash, Piura y la Amazonía."
+          },
+          {
+            "elemento": "Coyuntura y alertas",
+            "descripcion": "Pronunciamientos y notas técnicas sobre normas de formalización (REINFO), fiscalización y consulta previa."
+          }
         ],
         "como_usar": [
           "Descarga el último reporte del OCM para comparar tendencias de conflictividad minera frente a los reportes mensuales de la Defensoría del Pueblo.",
@@ -384,15 +542,28 @@
       "titulo": "MAAP — Monitoreo de la Amazonía Andina",
       "descripcion": "Programa técnico con sede en Perú que utiliza imágenes satelitales de alta resolución y radar en casi tiempo real para documentar minería ilegal aurífera, deforestación, vías ilegales e impactos de infraestructura en la Amazonía.",
       "previewBase": "/assets/observatorios_previews/conflictividad/maap_amazonia",
-      "metricas": ["Imágenes de alta resolución", "Minería ilegal aurífera", "Reportes técnicos numerados"],
+      "metricas": [
+        "Imágenes de alta resolución",
+        "Minería ilegal aurífera",
+        "Reportes técnicos numerados"
+      ],
       "url": "https://www.maapprogram.org/",
       "btn": "Abrir MAAP ↗",
       "guia_leyenda": {
         "que_es": "Proyecto de monitoreo satelital actualizado nacido en la Amazonía peruana que publica reportes visuales basados en evidencia sobre los motores reales de pérdida de bosque y economías ilegales.",
         "leyenda_secciones": [
-          { "elemento": "Reportes numerados MAAP", "descripcion": "Análisis breves con comparaciones antes/después en alta resolución (Planet, Sentinel, radar) y cuantificación de hectáreas afectadas." },
-          { "elemento": "Focos de minería ilegal", "descripcion": "Series temporales sobre Madre de Dios (La Pampa, Pariamanu), ríos de Loreto (Nanay, Pintuyacu), Amazonas y Ucayali." },
-          { "elemento": "Infraestructura y carreteras", "descripcion": "Mapeo de trochas forestales, vías no planificadas y colonias agrícolas que disparan disputas territoriales." }
+          {
+            "elemento": "Reportes numerados MAAP",
+            "descripcion": "Análisis breves con comparaciones antes/después en alta resolución (Planet, Sentinel, radar) y cuantificación de hectáreas afectadas."
+          },
+          {
+            "elemento": "Focos de minería ilegal",
+            "descripcion": "Series temporales sobre Madre de Dios (La Pampa, Pariamanu), ríos de Loreto (Nanay, Pintuyacu), Amazonas y Ucayali."
+          },
+          {
+            "elemento": "Infraestructura y carreteras",
+            "descripcion": "Mapeo de trochas forestales, vías no planificadas y colonias agrícolas que disparan disputas territoriales."
+          }
         ],
         "como_usar": [
           "Filtra reportes por 'Peru' o 'Mining' para obtener evidencia satelital fechada y citas geográficas precisas.",
@@ -414,18 +585,34 @@
       "titulo": "MapBiomas Alerta Perú — Validación de Deforestación y Minería",
       "descripcion": "Plataforma abierta colaborativa que valida y refina alertas satelitales de deforestación mediante imágenes de alta resolución, cruzándolas con áreas naturales protegidas, comunidades nativas, concesiones y cuencas.",
       "previewBase": "/assets/observatorios_previews/conflictividad/mapbiomas_peru",
-      "metricas": ["Alertas validadas", "Cruce con comunidades", "Informes descargables"],
+      "metricas": [
+        "Alertas validadas",
+        "Cruce con comunidades",
+        "Informes descargables"
+      ],
       "url": "https://plataforma.peru.alerta.mapbiomas.org/",
       "btn": "Abrir MapBiomas Alerta ↗",
       "enlaces_secundarios": [
-        { "label": "Web MapBiomas Perú", "url": "https://peru.mapbiomas.org/" }
+        {
+          "label": "Web MapBiomas Perú",
+          "url": "https://peru.mapbiomas.org/"
+        }
       ],
       "guia_leyenda": {
         "que_es": "Sistema colaborativo peruano de validación de alertas de deforestación (parte de la red regional MapBiomas) que genera reportes periciales con imágenes antes/después para fiscalización ciudadana y estatal.",
         "leyenda_secciones": [
-          { "elemento": "Polígonos validados", "descripcion": "Áreas de pérdida de bosque verificadas por analistas con imágenes de alta resolución para eliminar falsos positivos." },
-          { "elemento": "Cruces territoriales", "descripcion": "Indicadores de superposición con Áreas Naturales Protegidas, bosques de producción permanente, comunidades nativas y cuencas." },
-          { "elemento": "Laudo/ficha de alerta", "descripcion": "Documento descargable individual con mapa de ubicación, fecha previa/posterior y hectáreas afectadas." }
+          {
+            "elemento": "Polígonos validados",
+            "descripcion": "Áreas de pérdida de bosque verificadas por analistas con imágenes de alta resolución para eliminar falsos positivos."
+          },
+          {
+            "elemento": "Cruces territoriales",
+            "descripcion": "Indicadores de superposición con Áreas Naturales Protegidas, bosques de producción permanente, comunidades nativas y cuencas."
+          },
+          {
+            "elemento": "Laudo/ficha de alerta",
+            "descripcion": "Documento descargable individual con mapa de ubicación, fecha previa/posterior y hectáreas afectadas."
+          }
         ],
         "como_usar": [
           "Filtra por departamento, provincia, cuenca o categoría territorial (p. ej. 'Comunidad Nativa' o 'Zona de Amortiguamiento').",
@@ -447,15 +634,28 @@
       "titulo": "Los Resistentes del Perú — Mapa de Agresiones a Defensores Ambientales",
       "descripcion": "Especial interactivo y base de datos periodística que sistematiza más de una década de amenazas, hostigamiento, criminalización y asesinatos contra defensores ambientales y líderes indígenas en el Perú.",
       "previewBase": "/assets/observatorios_previews/conflictividad/convoca_los_resistentes",
-      "metricas": ["Registro de agresiones", "Filtros por amenaza", "Enfoque en economías ilegales"],
+      "metricas": [
+        "Registro de agresiones",
+        "Filtros por amenaza",
+        "Enfoque en economías ilegales"
+      ],
       "url": "https://convoca.pe/losresistentes/",
       "btn": "Abrir Los Resistentes ↗",
       "guia_leyenda": {
         "que_es": "Observatorio interactivo de periodismo de investigación creado por Convoca.pe para mapear la violencia, amenazas y criminalización contra personas defensoras del ambiente y el territorio en el Perú.",
         "leyenda_secciones": [
-          { "elemento": "Mapa por región", "descripcion": "Concentración geográfica de ataques y casos documentados entre Amazonía, Andes y costa." },
-          { "elemento": "Tipo de agresión", "descripcion": "Clasificación entre asesinatos, amenazas de muerte, agresiones físicas, hostigamiento y procesos de criminalización judicial." },
-          { "elemento": "Actividades vinculadas", "descripcion": "Vincula los hechos reportados con minería ilegal, tala ilegal, narcotráfico, tráfico de tierras o megaproyectos." }
+          {
+            "elemento": "Mapa por región",
+            "descripcion": "Concentración geográfica de ataques y casos documentados entre Amazonía, Andes y costa."
+          },
+          {
+            "elemento": "Tipo de agresión",
+            "descripcion": "Clasificación entre asesinatos, amenazas de muerte, agresiones físicas, hostigamiento y procesos de criminalización judicial."
+          },
+          {
+            "elemento": "Actividades vinculadas",
+            "descripcion": "Vincula los hechos reportados con minería ilegal, tala ilegal, narcotráfico, tráfico de tierras o megaproyectos."
+          }
         ],
         "como_usar": [
           "Filtra por departamento y actividad vinculada para evaluar riesgos humanos en corredores de tala o minería ilegal.",
@@ -478,15 +678,28 @@
       "titulo": "RAISG — Mapa Panamazónico de Presiones e Infraestructura",
       "descripcion": "Plataforma geoespacial colaborativa de la Red Amazónica de Información Socioambiental Georreferenciada (integrada en Perú por el IBC). Permite superponer carreteras, hidroeléctricas, petróleo, minería ilegal y territorios indígenas.",
       "previewBase": "/assets/observatorios_previews/conflictividad/raisg_amazonia",
-      "metricas": ["Shapefiles y WMS abiertos", "Minería ilegal y lotes", "Territorios indígenas"],
+      "metricas": [
+        "Shapefiles y WMS abiertos",
+        "Minería ilegal y lotes",
+        "Territorios indígenas"
+      ],
       "url": "https://www.raisg.org/es/mapas/",
       "btn": "Abrir Mapa RAISG ↗",
       "guia_leyenda": {
         "que_es": "Sistema regional de mapas y datos SIG descargables que integra información oficial y comunitaria de los 9 países amazónicos, incluido Perú, para analizar presiones acumuladas sobre el bioma.",
         "leyenda_secciones": [
-          { "elemento": "Presiones e infraestructura", "descripcion": "Capas de vías/carreteras, centrales hidroeléctricas, lotes petroleros, concesiones mineras y focos de minería ilegal." },
-          { "elemento": "Territorios de gobernanza", "descripcion": "Territorios indígenas (comunidades nativas tituladas o en proceso) y Áreas Naturales Protegidas." },
-          { "elemento": "Servicios GIS y descargas", "descripcion": "Acceso a capas vectoriales (Shapefile) y servicios WMS para cruzarlas en QGIS o ArcGIS." }
+          {
+            "elemento": "Presiones e infraestructura",
+            "descripcion": "Capas de vías/carreteras, centrales hidroeléctricas, lotes petroleros, concesiones mineras y focos de minería ilegal."
+          },
+          {
+            "elemento": "Territorios de gobernanza",
+            "descripcion": "Territorios indígenas (comunidades nativas tituladas o en proceso) y Áreas Naturales Protegidas."
+          },
+          {
+            "elemento": "Servicios GIS y descargas",
+            "descripcion": "Acceso a capas vectoriales (Shapefile) y servicios WMS para cruzarlas en QGIS o ArcGIS."
+          }
         ],
         "como_usar": [
           "Enciende simultáneamente 'Minería ilegal', 'Petróleo', 'Vías' y 'Territorios Indígenas' sobre la Amazonía peruana para detectar superposiciones críticas.",
@@ -515,8 +728,14 @@
       "guia_leyenda": {
         "que_es": "Tablero agregado de inteligencia de inversiones de ProInversión que complementa al visor GIS VERTIX con KPIs de monto, fase y modalidad.",
         "leyenda_secciones": [
-          { "elemento": "Indicadores por modalidad", "descripcion": "Totales de inversión y conteo de proyectos en APP, Proyectos en Activos y Obras por Impuestos." },
-          { "elemento": "Distribución sectorial y regional", "descripcion": "Barras y resúmenes que identifican en qué regiones se concentra la próxima ola de infraestructura." }
+          {
+            "elemento": "Indicadores por modalidad",
+            "descripcion": "Totales de inversión y conteo de proyectos en APP, Proyectos en Activos y Obras por Impuestos."
+          },
+          {
+            "elemento": "Distribución sectorial y regional",
+            "descripcion": "Barras y resúmenes que identifican en qué regiones se concentra la próxima ola de infraestructura."
+          }
         ],
         "como_usar": [
           "Filtra por región y sector para dimensionar la inversión comprometida en corredores con antecedentes de conflictividad.",
@@ -542,8 +761,14 @@
       "guia_leyenda": {
         "que_es": "Colección oficial en Gob.pe donde el MEF publica los informes periódicos de avance de la cartera priorizada de infraestructura sostenible (D.S. N° 242-2022-EF).",
         "leyenda_secciones": [
-          { "elemento": "Estado de ejecución por proyecto", "descripcion": "Avance físico/financiero, hitos alcanzados y cuellos de botella (predios, interferencias, permisos o conflictos)." },
-          { "elemento": "Enfoque de sostenibilidad", "descripcion": "Evaluación de resiliencia climática, inclusión social y cierre de brechas sectoriales." }
+          {
+            "elemento": "Estado de ejecución por proyecto",
+            "descripcion": "Avance físico/financiero, hitos alcanzados y cuellos de botella (predios, interferencias, permisos o conflictos)."
+          },
+          {
+            "elemento": "Enfoque de sostenibilidad",
+            "descripcion": "Evaluación de resiliencia climática, inclusión social y cierre de brechas sectoriales."
+          }
         ],
         "como_usar": [
           "Descarga el último reporte de avance y busca proyectos con retrasos o trabas de 'gestión social/liberación de predios'.",
@@ -569,8 +794,14 @@
       "guia_leyenda": {
         "que_es": "Visor operativo de transitabilidad de carreteras del Ministerio de Transportes y Comunicaciones (complementado por las alertas viales de SUTRAN) para monitorear interrupciones de la red nacional.",
         "leyenda_secciones": [
-          { "elemento": "Código de color vial", "descripcion": "Tramos en tránsito normal, restringido (un carril/precaución) o interrumpido (bloqueo total)." },
-          { "elemento": "Causa de la incidencia", "descripcion": "Distingue emergencias climáticas (huaicos/derrumbes), accidentes, obras o factores humanos/manifestaciones." }
+          {
+            "elemento": "Código de color vial",
+            "descripcion": "Tramos en tránsito normal, restringido (un carril/precaución) o interrumpido (bloqueo total)."
+          },
+          {
+            "elemento": "Causa de la incidencia",
+            "descripcion": "Distingue emergencias climáticas (huaicos/derrumbes), accidentes, obras o factores humanos/manifestaciones."
+          }
         ],
         "como_usar": [
           "Monitorea corredores estratégicos (Panamericana, Carretera Central, Interoceánica Sur, Corredor Vial del Sur) durante paros o conflictos.",
@@ -596,9 +827,18 @@
       "guia_leyenda": {
         "que_es": "Repositorio oficial en Gob.pe de todas las ediciones del Marco Macroeconómico Multianual (incluyendo el vigente MMM 2027-2030 y sus antecedentes).",
         "leyenda_secciones": [
-          { "elemento": "Supuestos externos y commodities", "descripcion": "Proyecciones oficiales de precios de exportación clave (cobre, oro, zinc, petróleo) y términos de intercambio." },
-          { "elemento": "Inversión privada y fiscalidad", "descripcion": "Cronograma macro de proyectos mineros/APP esperados y proyección de ingresos tributarios e inversión pública." },
-          { "elemento": "Anexos y cuadros XLSX", "descripcion": "Series numéricas descargables para modelar brechas de expectativa fiscal subnacional." }
+          {
+            "elemento": "Supuestos externos y commodities",
+            "descripcion": "Proyecciones oficiales de precios de exportación clave (cobre, oro, zinc, petróleo) y términos de intercambio."
+          },
+          {
+            "elemento": "Inversión privada y fiscalidad",
+            "descripcion": "Cronograma macro de proyectos mineros/APP esperados y proyección de ingresos tributarios e inversión pública."
+          },
+          {
+            "elemento": "Anexos y cuadros XLSX",
+            "descripcion": "Series numéricas descargables para modelar brechas de expectativa fiscal subnacional."
+          }
         ],
         "como_usar": [
           "Compara los supuestos de precio de cobre/oro y la lista de proyectos mineros proyectados en el MMM con el estado real en MINEM y Defensoría.",
@@ -625,8 +865,14 @@
       "guia_leyenda": {
         "que_es": "Aplicativo oficial del MEF que desagrega mes a mes y por tipo de recurso las transferencias fiscales enviadas a gobiernos locales (con consulta homóloga para gobiernos regionales).",
         "leyenda_secciones": [
-          { "elemento": "Tipo de recurso", "descripcion": "Permite aislar Canon Minero, Regalía Minera, Sobrecanon Petrolero, Canon Gasífero, Canon Hidroenergético y Foncomun." },
-          { "elemento": "Nivel territorial", "descripcion": "Desglose jerárquico por departamento, provincia y municipalidad distrital." }
+          {
+            "elemento": "Tipo de recurso",
+            "descripcion": "Permite aislar Canon Minero, Regalía Minera, Sobrecanon Petrolero, Canon Gasífero, Canon Hidroenergético y Foncomun."
+          },
+          {
+            "elemento": "Nivel territorial",
+            "descripcion": "Desglose jerárquico por departamento, provincia y municipalidad distrital."
+          }
         ],
         "como_usar": [
           "Selecciona un año y el rubro 'Canon Minero' o 'Regalía Minera' para identificar los distritos con mayor renta extractiva.",
@@ -655,8 +901,14 @@
       "guia_leyenda": {
         "que_es": "Referencia global oficial del Banco Mundial ('Pink Sheet' y Commodity Markets Outlook) para seguir el ciclo de precios nominales y reales de materias primas.",
         "leyenda_secciones": [
-          { "elemento": "CMO Historical Data Monthly", "descripcion": "Archivo Excel abierto con cotizaciones mensuales globales de energía, metales/minerales, agricultura y fertilizantes." },
-          { "elemento": "Índices y pronósticos semestrales", "descripcion": "Reportes Outlook con proyecciones globales de demanda industrial y riesgos geopolíticos." }
+          {
+            "elemento": "CMO Historical Data Monthly",
+            "descripcion": "Archivo Excel abierto con cotizaciones mensuales globales de energía, metales/minerales, agricultura y fertilizantes."
+          },
+          {
+            "elemento": "Índices y pronósticos semestrales",
+            "descripcion": "Reportes Outlook con proyecciones globales de demanda industrial y riesgos geopolíticos."
+          }
         ],
         "como_usar": [
           "Descarga el archivo mensual de precios para construir indicadores adelantados del ingreso minero y los términos de intercambio del Perú.",
@@ -682,8 +934,14 @@
       "guia_leyenda": {
         "que_es": "Hub de analítica y datos abiertos del sector energético-minero administrado por OSINERGMIN para investigadores, periodistas y entidades públicas.",
         "leyenda_secciones": [
-          { "elemento": "Tableros sectoriales", "descripcion": "Estadísticas de operación eléctrica, combustibles, gas natural y minería formal supervisada." },
-          { "elemento": "Acceso a mapas y datos", "descripcion": "Enlaces integrados hacia el visor cartográfico GISEM y series descargables." }
+          {
+            "elemento": "Tableros sectoriales",
+            "descripcion": "Estadísticas de operación eléctrica, combustibles, gas natural y minería formal supervisada."
+          },
+          {
+            "elemento": "Acceso a mapas y datos",
+            "descripcion": "Enlaces integrados hacia el visor cartográfico GISEM y series descargables."
+          }
         ],
         "como_usar": [
           "Revisa series de producción y demanda eléctrica regional para detectar cuellos de botella antes de nuevos proyectos mineros o portuarios.",
@@ -709,8 +967,14 @@
       "guia_leyenda": {
         "que_es": "Plataforma local de la Comisión Multisectorial Permanente EITI Perú que aloja los informes nacionales, regionales y actas de transparencia tripartita.",
         "leyenda_secciones": [
-          { "elemento": "Informes Nacionales EITI", "descripcion": "PDFs completos de conciliación de tributos, regalías y aportes de las principales empresas extractivas." },
-          { "elemento": "Estudios de transparencia regional", "descripcion": "Análisis focalizados sobre el destino y uso de transferencias mineras/energéticas en regiones clave." }
+          {
+            "elemento": "Informes Nacionales EITI",
+            "descripcion": "PDFs completos de conciliación de tributos, regalías y aportes de las principales empresas extractivas."
+          },
+          {
+            "elemento": "Estudios de transparencia regional",
+            "descripcion": "Análisis focalizados sobre el destino y uso de transferencias mineras/energéticas en regiones clave."
+          }
         ],
         "como_usar": [
           "Descarga el IX Informe Nacional EITI (2021-2022) para consultar pagos desagregados por empresa y tributo.",
@@ -736,8 +1000,14 @@
       "guia_leyenda": {
         "que_es": "Archivo especializado de periodismo de investigación y datos de OjoPúblico centrado en la Amazonía peruana, economías ilegales y derechos territoriales.",
         "leyenda_secciones": [
-          { "elemento": "Reportajes de datos y mapas", "descripcion": "Cruces propios entre concesiones INGEMMET, bases aduaneras/exportaciones de oro y alertas satelitales." },
-          { "elemento": "Contexto político y normativo", "descripcion": "Seguimiento a iniciativas legislativas y redes que operan en fronteras extractivas." }
+          {
+            "elemento": "Reportajes de datos y mapas",
+            "descripcion": "Cruces propios entre concesiones INGEMMET, bases aduaneras/exportaciones de oro y alertas satelitales."
+          },
+          {
+            "elemento": "Contexto político y normativo",
+            "descripcion": "Seguimiento a iniciativas legislativas y redes que operan en fronteras extractivas."
+          }
         ],
         "como_usar": [
           "Identifica casos recientes de superposición entre derechos mineros, comunidades y áreas protegidas en la Amazonía.",
@@ -820,10 +1090,15 @@
       "eje": "RENTA EXTRACTIVA • CANON, REGALÍAS Y EJECUCIÓN",
       "titulo": "Consulta Amigable MEF (SIAF) y Transferencias de Canon y Regalías",
       "descripcion": "Cruza cuánto canon y regalía minero-energética recibe cada distrito/región con su porcentaje real de ejecución (devengado) para identificar brechas de gasto que alimentan el malestar social.",
-      "indicadores": ["Canon y Regalías", "Avance Devengado (%)", "PIM vs. Ejecución", "Gasto por Función"],
+      "indicadores": [
+        "Canon y Regalías",
+        "Avance Devengado (%)",
+        "PIM vs. Ejecución",
+        "Gasto por Función"
+      ],
       "url": "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx",
       "btn_label": "Abrir Consulta Amigable ↗",
-      "ficha_ref_id": "mef_consulta_amigable"
+      "ficha_ref_id": "mef_canon_regalias_conflictividad"
     },
     {
       "id": "conf_impact_bcrp",
@@ -831,10 +1106,15 @@
       "eje": "MACROECONOMÍA • COMMODITIES Y TÉRMINOS DE INTERCAMBIO",
       "titulo": "BCRPData — Precios de Metales, Términos de Intercambio y PBI Minero",
       "descripcion": "Series históricas mensuales y anuales de cotizaciones de cobre, oro, plata y zinc, exportaciones tradicionales e inversión privada minera para contextualizar el ciclo fiscal de la conflictividad.",
-      "indicadores": ["Cobre / Oro / Zinc", "Términos de Intercambio", "PBI Minero", "Inversión Privada"],
+      "indicadores": [
+        "Cobre / Oro / Zinc",
+        "Términos de Intercambio",
+        "PBI Minero",
+        "Inversión Privada"
+      ],
       "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/",
       "btn_label": "Abrir BCRPData ↗",
-      "ficha_ref_id": "bcrp_series"
+      "ficha_ref_id": "bcrp_metales_conflictividad"
     },
     {
       "id": "conf_impact_defensoria",
@@ -842,7 +1122,12 @@
       "eje": "CONFLICTIVIDAD • REGISTRO OFICIAL Y DIÁLOGO",
       "titulo": "Reportes Mensuales de Conflictos Sociales y Prevención",
       "descripcion": "Fuente oficial peruana de monitoreo continuo de conflictos activos y latentes, tipologías socioambientales, mesas de diálogo e intervenciones defensoriales por departamento.",
-      "indicadores": ["Casos Activos y Latentes", "Tipo Socioambiental", "Mesas de Diálogo", "Acciones de Protesta"],
+      "indicadores": [
+        "Casos Activos y Latentes",
+        "Tipo Socioambiental",
+        "Mesas de Diálogo",
+        "Acciones de Protesta"
+      ],
       "url": "https://www.defensoria.gob.pe/areas_tematicas/paz-social-y-prevencion-de-conflictos/",
       "btn_label": "Abrir Defensoría ↗",
       "ficha_ref_id": "defensoria_conflictos"

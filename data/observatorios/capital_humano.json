@@ -1070,7 +1070,7 @@
       ],
       "url": "https://apps5.mineco.gob.pe/transparencia/Mensual/default.aspx",
       "btn_label": "Abrir Consulta Amigable mensual",
-      "ficha_ref_id": "mef_consulta_amigable"
+      "ficha_ref_id": "mef_dit_cti_capital_humano"
     },
     {
       "id": "capital_humano_impact_endes_dit",
@@ -1086,7 +1086,7 @@
       ],
       "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8284124-desarrollo-infantil-temprano-en-ninos-menores-de-6-anos-de-edad-endes-2025",
       "btn_label": "Abrir informe ENDES 2025",
-      "ficha_ref_id": "inei_microdatos_enaho_endes"
+      "ficha_ref_id": "inei_endes_dit_capital_humano"
     },
     {
       "id": "capital_humano_impact_incore",

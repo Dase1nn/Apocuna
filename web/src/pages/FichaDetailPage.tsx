@@ -15,8 +15,25 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
   const [searchParams] = useSearchParams();
   const origen = searchParams.get("origen") || "datos";
   const from = searchParams.get("from");
-  const backUrl = origen === "fen" ? "/fen" : from ? `/datos?${from}` : "/datos";
-  const backLabel = origen === "fen" ? "Volver a Monitoreo El Niño" : "Volver a Políticas y Datos";
+  const observatorios = bundle.catalog?.observatorios || [];
+  const obsOrigen =
+    origen !== "datos" && origen !== "fen"
+      ? observatorios.find((o) => o.slug === origen)
+      : undefined;
+  const backUrl =
+    origen === "fen"
+      ? "/fen?tab=catalogo"
+      : obsOrigen
+        ? `/observatorio/${obsOrigen.slug}?tab=catalogo`
+        : from
+          ? `/datos?${from}`
+          : "/datos";
+  const backLabel =
+    origen === "fen"
+      ? "Volver a Monitoreo El Niño"
+      : obsOrigen
+        ? `Volver a ${obsOrigen.nombre_corto || obsOrigen.nombre}`
+        : "Volver a Políticas y Datos";
 
   const fichas = bundle.catalog?.fichas_tecnicas || [];
   const ficha = resolveFichaForItem(fichas, id);
@@ -43,9 +60,20 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
   const hasGuide =
     (ficha.guia_acceso && ficha.guia_acceso.length > 0) ||
     (ficha.capturas_acceso && ficha.capturas_acceso.length > 0);
+  const interpretacion = ficha.interpretacion_indicadores || [];
+  const fichaBase = ficha.ficha_base_id
+    ? fichas.find((f) => f.id === ficha.ficha_base_id)
+    : undefined;
+  const fichasTematicas = fichas.filter((f) => f.ficha_base_id === ficha.id);
   const formats = ficha.contenido_variables?.formatos || [];
   const keysText = ficha.alcance_cobertura?.llaves_cruce || "";
   const refs = ficha.investigaciones_referencia || [];
+
+  const getObsLabel = (slug?: string): string | undefined => {
+    if (!slug) return undefined;
+    if (slug === "fen") return "El Niño y GRD";
+    return observatorios.find((o) => o.slug === slug)?.nombre_corto || slug;
+  };
 
   return (
     <div>
@@ -66,6 +94,11 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
         <div className="badge-group" style={{ marginBottom: "0.6rem" }}>
           {ficha.institucion && <span className="badge badge-blue">{ficha.institucion}</span>}
           {ficha.categoria && <span className="badge">{ficha.categoria}</span>}
+          {ficha.observatorio_slug && (
+            <span className="badge badge-gold">
+              Ficha temática · {getObsLabel(ficha.observatorio_slug)}
+            </span>
+          )}
           {ficha.frecuencia && <span className="badge badge-green">{ficha.frecuencia}</span>}
         </div>
         <h1 className="page-title">{ficha.nombre}</h1>
@@ -74,6 +107,29 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
 
       <div className="read-layout">
         <article className="read-main">
+          {fichaBase && (
+            <section className="panel panel-body accent-gold" style={{ marginBottom: "1.5rem" }}>
+              <div className="badge-group" style={{ marginBottom: "0.4rem" }}>
+                <span className="badge badge-gold">Guía matriz de la plataforma</span>
+              </div>
+              <p className="card-desc" style={{ marginBottom: "0.75rem" }}>
+                Esta es una ficha técnica temática. Para el tutorial general de navegación,
+                exportación y uso de la plataforma base, consulta{" "}
+                <strong>{fichaBase.nombre}</strong>.
+              </p>
+              <div className="action-row">
+                <Link
+                  to={`/ficha/${fichaBase.id}${
+                    origen && origen !== "datos" ? `?origen=${encodeURIComponent(origen)}` : ""
+                  }`}
+                  className="btn-secondary"
+                >
+                  Ver ficha general de uso
+                </Link>
+              </div>
+            </section>
+          )}
+
           {hasGuide && (
             <section id="guia-acceso" className="read-section">
               <h2>Cómo encontrar y descargar los datos</h2>
@@ -96,6 +152,17 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
                     <figcaption className="figure-caption">{cap.pie}</figcaption>
                   </figure>
                 ))}
+            </section>
+          )}
+
+          {interpretacion.length > 0 && (
+            <section id="interpretacion" className="read-section">
+              <h2>Cómo interpretar los datos</h2>
+              <ul className="read-list">
+                {interpretacion.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
             </section>
           )}
 
@@ -141,6 +208,61 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
                   <li key={i}>{p}</li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {fichasTematicas.length > 0 && (
+            <section id="fichas-tematicas" className="read-section">
+              <h2>Fichas técnicas temáticas vinculadas ({fichasTematicas.length})</h2>
+              <p className="card-desc" style={{ marginBottom: "0.9rem" }}>
+                Guías específicas por observatorio y programa presupuestal para buscar, extraer e
+                interpretar información puntual usando esta plataforma:
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                {fichasTematicas.map((tf) => (
+                  <div key={tf.id} className="panel panel-body accent-gold">
+                    <div className="badge-group" style={{ marginBottom: "0.35rem" }}>
+                      {tf.observatorio_slug && (
+                        <span className="badge badge-gold">
+                          {getObsLabel(tf.observatorio_slug)}
+                        </span>
+                      )}
+                      {tf.frecuencia && <span className="badge">{tf.frecuencia}</span>}
+                    </div>
+                    <h3 className="card-title" style={{ marginTop: "0.2rem" }}>
+                      {tf.nombre}
+                    </h3>
+                    {tf.resumen_ejecutivo && (
+                      <p className="card-desc" style={{ marginTop: "0.3rem" }}>
+                        {tf.resumen_ejecutivo}
+                      </p>
+                    )}
+                    <div className="action-row" style={{ marginTop: "0.65rem" }}>
+                      <Link
+                        to={`/ficha/${tf.id}${
+                          tf.observatorio_slug
+                            ? `?origen=${encodeURIComponent(tf.observatorio_slug)}`
+                            : ""
+                        }`}
+                        className="btn-secondary"
+                      >
+                        Abrir ficha temática
+                      </Link>
+                      {tf.url_oficial && (
+                        <a
+                          href={tf.url_oficial}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-quiet"
+                        >
+                          Portal oficial
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </section>
           )}
 
@@ -261,6 +383,11 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
                   <a href="#guia-acceso">Cómo encontrar y descargar</a>
                 </li>
               )}
+              {interpretacion.length > 0 && (
+                <li>
+                  <a href="#interpretacion">Cómo interpretar los datos</a>
+                </li>
+              )}
               <li>
                 <a href="#variables">Variables y formatos</a>
               </li>
@@ -272,6 +399,13 @@ export const FichaDetailPage: React.FC<Props> = ({ bundle }) => {
               {(ficha.precauciones_metodologicas || []).length > 0 && (
                 <li>
                   <a href="#precauciones">Precauciones metodológicas</a>
+                </li>
+              )}
+              {fichasTematicas.length > 0 && (
+                <li>
+                  <a href="#fichas-tematicas">
+                    Fichas temáticas ({fichasTematicas.length})
+                  </a>
                 </li>
               )}
               {refs.length > 0 && (

@@ -1031,7 +1031,7 @@
       ],
       "url": "https://www.vanderbilt.edu/cgd/publications/",
       "btn_label": "Abrir publicaciones CGD",
-      "ficha_ref_id": "iep_opinion_repositorio"
+      "ficha_ref_id": "lapop_cgd_democracia"
     },
     {
       "id": "dem_impact_defensoria",
@@ -1047,7 +1047,7 @@
       ],
       "url": "https://www.defensoria.gob.pe/observatorio-informes-defensoriales/",
       "btn_label": "Abrir Informes Defensoriales",
-      "ficha_ref_id": "defensoria_conflictos"
+      "ficha_ref_id": "defensoria_informes_democracia"
     },
     {
       "id": "dem_impact_transparencia",
@@ -1063,7 +1063,7 @@
       ],
       "url": "https://www.gob.pe/institucion/antaip/informes-publicaciones",
       "btn_label": "Abrir reportes ANTAIP",
-      "ficha_ref_id": "pcm_gestion_publica"
+      "ficha_ref_id": "antaip_saip_democracia"
     }
   ],
   "referencias_apocuna": {

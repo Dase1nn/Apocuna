@@ -1030,7 +1030,7 @@
       ],
       "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/ocupacion-y-vivienda/",
       "btn_label": "Abrir series INEI",
-      "ficha_ref_id": "inei_microdatos_enaho_endes"
+      "ficha_ref_id": "inei_ocupacion_trabajo"
     },
     {
       "id": "trab_impact_mtpe_bcrp",
@@ -1046,7 +1046,7 @@
       ],
       "url": "https://www.gob.pe/institucion/mtpe/informes-publicaciones/8754218-boletin-estadistico-sectorial-i-semestre-2026",
       "btn_label": "Abrir Boletín MTPE 2026",
-      "ficha_ref_id": "bcrp_series"
+      "ficha_ref_id": "mtpe_planilla_trabajo"
     }
   ],
   "referencias_apocuna": {
