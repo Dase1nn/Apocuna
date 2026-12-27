@@ -1,7 +1,7 @@
 {
-  "version_id": "2026-12-v3.2",
+  "version_id": "2026-12-v3.3",
   "fecha_publicacion": "2026-12-26",
-  "titulo_edicion": "Edición v3.2",
+  "titulo_edicion": "Edición v3.3",
   "slides": [
     {
       "id": "suite-12-observatorios",
@@ -11,6 +11,9 @@
       "fecha": "26 dic 2026",
       "motivo_kene": "caminos",
       "paleta_acento": "green",
+      "imagen_light": "/assets/novedades/slide_1_observatorios_light.webp",
+      "imagen_dark": "/assets/novedades/slide_1_observatorios_dark.webp",
+      "imagen_alt": "Vista de la barra lateral con los 12 observatorios y los filtros por eje en /observatorios",
       "cta_label": "Explorar observatorios",
       "cta_ruta": "/observatorios"
     },
@@ -22,6 +25,9 @@
       "fecha": "26 dic 2026",
       "motivo_kene": "estrella",
       "paleta_acento": "blue",
+      "imagen_light": "/assets/novedades/slide_2_papers_light.webp",
+      "imagen_dark": "/assets/novedades/slide_2_papers_dark.webp",
+      "imagen_alt": "Sección de literatura científica con el selector Top 5 Perú y Top 5 Global",
       "cta_label": "Ver observatorios",
       "cta_ruta": "/observatorios"
     },
@@ -33,6 +39,9 @@
       "fecha": "26 dic 2026",
       "motivo_kene": "tejido",
       "paleta_acento": "gold",
+      "imagen_light": "/assets/novedades/slide_3_guardados_light.webp",
+      "imagen_dark": "/assets/novedades/slide_3_guardados_dark.webp",
+      "imagen_alt": "Vista de Mis Guardados con filtros por tipo, carpeta y notas personales",
       "cta_label": "Abrir mis guardados",
       "cta_ruta": "/guardados"
     },
@@ -44,6 +53,9 @@
       "fecha": "26 dic 2026",
       "motivo_kene": "rio",
       "paleta_acento": "pink",
+      "imagen_light": "/assets/novedades/slide_4_personalizacion_light.webp",
+      "imagen_dark": "/assets/novedades/slide_4_personalizacion_dark.webp",
+      "imagen_alt": "Interruptor de Modo Personalizado en el sidebar y selector de preferencias en Mi Cuenta",
       "cta_label": "Configurar mi cuenta",
       "cta_ruta": "/cuenta"
     },
@@ -55,6 +67,9 @@
       "fecha": "26 dic 2026",
       "motivo_kene": "semilla",
       "paleta_acento": "green",
+      "imagen_light": "/assets/novedades/slide_5_asistente_light.webp",
+      "imagen_dark": "/assets/novedades/slide_5_asistente_dark.webp",
+      "imagen_alt": "Pantalla del Asistente de Investigación IA accesible desde la barra lateral",
       "cta_label": "Probar asistente IA",
       "cta_ruta": "/asistente"
     }

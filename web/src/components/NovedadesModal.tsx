@@ -15,6 +15,34 @@ interface NovedadesModalProps {
   returnFocusRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
+function useResolvedThemeMode(): "light" | "dark" {
+  const [mode, setMode] = useState<"light" | "dark">(() =>
+    typeof document !== "undefined" &&
+    document.documentElement.getAttribute("data-resolved-theme") === "dark"
+      ? "dark"
+      : "light"
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setMode(
+        document.documentElement.getAttribute("data-resolved-theme") === "dark"
+          ? "dark"
+          : "light"
+      );
+    };
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-resolved-theme"],
+    });
+    return () => obs.disconnect();
+  }, []);
+
+  return mode;
+}
+
 const ACCENT_HEX: Record<NovedadPaletaAcento, { light: string; dark: string }> = {
   green: { light: "#1B8668", dark: "#4CD4AA" },
   blue: { light: "#1D6494", dark: "#63B8EE" },
@@ -263,6 +291,7 @@ export const NovedadesModal: React.FC<NovedadesModalProps> = ({
   returnFocusRef,
 }) => {
   const navigate = useNavigate();
+  const resolvedTheme = useResolvedThemeMode();
   const slides = novedades.slides || [];
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -408,6 +437,10 @@ export const NovedadesModal: React.FC<NovedadesModalProps> = ({
   if (!open || !activeSlide) return null;
 
   const accentHex = ACCENT_HEX[activeSlide.paleta_acento] || ACCENT_HEX.green;
+  const activeShot =
+    resolvedTheme === "dark"
+      ? activeSlide.imagen_dark || activeSlide.imagen_light
+      : activeSlide.imagen_light || activeSlide.imagen_dark;
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     touchStartXRef.current = e.touches[0]?.clientX ?? null;
@@ -500,11 +533,23 @@ export const NovedadesModal: React.FC<NovedadesModalProps> = ({
         </div>
 
         <div ref={stageRef} className="novedades-stage">
-          <div className="novedades-art-pane">
-            <KeneMotifArt
-              motivo={activeSlide.motivo_kene}
-              accent={activeSlide.paleta_acento}
-            />
+          <div className={`novedades-art-pane ${activeShot ? "has-shot" : ""}`}>
+            {activeShot ? (
+              <div className="novedades-shot-frame">
+                <img
+                  key={`${activeSlide.id}-${resolvedTheme}`}
+                  src={activeShot}
+                  alt={activeSlide.imagen_alt || activeSlide.titulo}
+                  className="novedades-shot-img"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <KeneMotifArt
+                motivo={activeSlide.motivo_kene}
+                accent={activeSlide.paleta_acento}
+              />
+            )}
           </div>
 
           <div className="novedades-copy-pane">
@@ -532,6 +577,15 @@ export const NovedadesModal: React.FC<NovedadesModalProps> = ({
               </div>
             </div>
           </div>
+
+          {activeShot && (
+            <span className="novedades-kene-corner" aria-hidden="true">
+              <KeneMotifArt
+                motivo={activeSlide.motivo_kene}
+                accent={activeSlide.paleta_acento}
+              />
+            </span>
+          )}
         </div>
 
         <div className="novedades-controls">

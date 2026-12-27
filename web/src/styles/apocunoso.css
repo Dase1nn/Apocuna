@@ -4049,6 +4049,14 @@ textarea::placeholder {
 
 .auth-profile-meta {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.auth-profile-meta span {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 .auth-profile-meta .card-title {
   margin-bottom: 0.15rem;
@@ -6366,10 +6374,10 @@ textarea::placeholder {
 
 .novedades-stage {
   display: grid;
-  grid-template-columns: 356px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: 3rem;
-  padding: 2rem 3rem 2.4rem;
+  gap: 2.4rem;
+  padding: 1.8rem 2.4rem 2.15rem;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -6385,6 +6393,60 @@ textarea::placeholder {
   border: 1px solid var(--surface-border-subtle);
   border-radius: var(--radius-sm);
   backdrop-filter: blur(4px);
+}
+
+.novedades-art-pane.has-shot {
+  padding: 0;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+}
+
+.novedades-shot-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--surface-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-spotlight);
+}
+
+.novedades-shot-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.novedades-kene-corner {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 58px;
+  height: 58px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+:root[data-resolved-theme="dark"] .novedades-kene-corner {
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+.novedades-kene-corner .novedades-kene-svg {
+  width: 100%;
+  height: 100%;
+  max-width: none;
 }
 
 :root[data-resolved-theme="dark"] .novedades-art-pane {
@@ -6615,6 +6677,15 @@ textarea::placeholder {
   }
   .novedades-art-pane {
     padding: 0.75rem;
+  }
+  .novedades-art-pane.has-shot {
+    padding: 0;
+  }
+  .novedades-kene-corner {
+    width: 44px;
+    height: 44px;
+    right: 8px;
+    bottom: 8px;
   }
   .novedades-kene-svg {
     max-width: 196px;

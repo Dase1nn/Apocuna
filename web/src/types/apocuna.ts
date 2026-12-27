@@ -297,6 +297,11 @@ export interface NovedadSlide {
   fecha: string;
   motivo_kene: NovedadMotivoKene;
   paleta_acento: NovedadPaletaAcento;
+  /** Captura real acercada al elemento de la interfaz (Light). */
+  imagen_light?: string;
+  /** Captura real acercada al elemento de la interfaz (Dark). */
+  imagen_dark?: string;
+  imagen_alt?: string;
   cta_label: string;
   cta_ruta: string;
 }
