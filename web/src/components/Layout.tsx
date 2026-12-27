@@ -352,19 +352,7 @@ function buildObservatoriosSubItems(
     }
   }
 
-  const total = ordered.length;
-  if (total <= 6) {
-    return ordered;
-  }
-
-  return [
-    ...ordered.slice(0, 6),
-    {
-      to: "/observatorios",
-      label: `Ver todos (${total}) →`,
-      matchPath: "/observatorios",
-    },
-  ];
+  return ordered;
 }
 
 const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
