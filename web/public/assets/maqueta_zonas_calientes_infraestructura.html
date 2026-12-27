@@ -193,20 +193,122 @@
   }
 
   .svg-wrap {
+    position: relative;
     width: 100%;
-    max-width: 515px;
+    max-width: 530px;
     flex: 1 1 auto;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--bg);
+    cursor: grab;
+    touch-action: none;
   }
+  .svg-wrap.is-dragging { cursor: grabbing; }
 
   svg#peru-map {
     width: 100%;
     height: auto;
-    max-height: 590px;
+    max-height: 540px;
     display: block;
-    overflow: visible;
+    user-select: none;
+  }
+
+  .map-guide-card {
+    width: 100%;
+    padding: 0.55rem 0.72rem;
+    margin-bottom: 0.45rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: 2px;
+    font-size: 0.77rem;
+    line-height: 1.44;
+    color: var(--body);
+  }
+  .map-guide-card strong { color: var(--ink); }
+
+  .zoom-controls {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    padding: 0.22rem;
+    box-shadow: var(--shadow);
+  }
+  .zoom-btn {
+    width: 28px;
+    height: 26px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zoom-btn:hover { background: var(--hover); border-color: var(--border-strong); }
+  .zoom-btn:active { transform: scale(0.95); }
+  .zoom-level {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    padding: 0.08rem 0;
+  }
+
+  .legend-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem 0.7rem;
+    margin-top: 0.5rem;
+    padding: 0.55rem 0.68rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.71rem;
+    color: var(--body);
+  }
+  .legend-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+  .legend-col-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .legend-line {
+    width: 16px;
+    height: 0;
+    border-top: 3px solid var(--blue);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .legend-line.dashed {
+    border-top: 2.5px dashed var(--red);
+  }
+  @media (max-width: 640px) {
+    .legend-grid { grid-template-columns: 1fr; }
   }
 
   .dept-shape {
@@ -610,10 +712,20 @@
     <div class="map-pane" id="map-pane">
       <div class="map-header-inline">
         <h1 class="map-title">Plan de Gobierno × MMM × Infraestructura y Zonas Calientes</h1>
-        <span class="map-hint">Haz clic en cualquier proyecto, corredor o región</span>
+        <span class="map-hint">Haz clic para acercar · Arrastra con zoom activo</span>
       </div>
 
-      <div class="svg-wrap">
+      <div class="map-guide-card" role="note" aria-label="Cómo leer este mapa">
+        <strong>Cómo leer este mapa:</strong> El <strong>color de cada región</strong> indica presión acumulada (obras paralizadas + conflictos); las <strong>líneas continuas</strong> trazan los 4 corredores logísticos; los <strong>círculos</strong> muestran 13 megaproyectos (su tamaño refleja el monto en USD); y las <strong>líneas rojas punteadas</strong> señalan cuellos de botella. Haz clic en cualquier corredor o nodo para acercar la vista y abrir su ficha.
+      </div>
+
+      <div class="svg-wrap" id="svg-wrap">
+        <div class="zoom-controls" role="group" aria-label="Controles de zoom del mapa">
+          <button type="button" id="btn-zoom-in" class="zoom-btn" title="Acercar" aria-label="Acercar mapa">+</button>
+          <span id="zoom-level" class="zoom-level" aria-live="polite">100%</span>
+          <button type="button" id="btn-zoom-out" class="zoom-btn" title="Alejar" aria-label="Alejar mapa">−</button>
+          <button type="button" id="btn-zoom-fit" class="zoom-btn" title="Ver todo el Perú" aria-label="Restablecer encuadre">⌖</button>
+        </div>
         <svg id="peru-map" viewBox="0 0 560 720" role="img" aria-label="Mapa interactivo de infraestructura, marco macroeconómico, planes de gobierno y zonas calientes del Perú">
           <g id="layer-depts"></g>
           <g id="layer-corridors"></g>
@@ -625,12 +737,24 @@
 
       <div id="map-tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
 
-      <div class="legend-bar" aria-label="Leyenda del mapa">
-        <span class="legend-item"><span class="legend-swatch" style="background:var(--hot-critico)"></span>Presión crítica</span>
-        <span class="legend-item"><span class="legend-swatch" style="background:var(--hot-alto)"></span>Presión alta</span>
-        <span class="legend-item"><span class="dot" style="background:#1B8668"></span>En ejecución</span>
-        <span class="legend-item"><span class="dot" style="background:#2775AA"></span>En cartera</span>
-        <span class="legend-item"><span class="dot" style="background:#C43B2B"></span>Entrampado</span>
+      <div class="legend-grid" aria-label="Leyenda del mapa">
+        <div class="legend-col">
+          <span class="legend-col-title">Fondo regional (presión)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--hot-critico)"></span>Crítica (obras + conflictos)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--hot-alto)"></span>Alta presión territorial</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--hot-medio)"></span>Presión metropolitana</span>
+        </div>
+        <div class="legend-col">
+          <span class="legend-col-title">Proyectos (tamaño = USD)</span>
+          <span class="legend-item"><span class="dot" style="background:#1B8668"></span>En ejecución / marcha</span>
+          <span class="legend-item"><span class="dot" style="background:#2775AA"></span>En cartera (PNI / MINEM)</span>
+          <span class="legend-item"><span class="dot" style="background:#C43B2B"></span>Entrampado / con retraso</span>
+        </div>
+        <div class="legend-col">
+          <span class="legend-col-title">Conexiones (clic acerca)</span>
+          <span class="legend-item"><span class="legend-line"></span>Corredor logístico / minero</span>
+          <span class="legend-item"><span class="legend-line dashed"></span>Cuello de botella / ruptura</span>
+        </div>
       </div>
     </div>
 
@@ -651,6 +775,9 @@
   };
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const svgEl = document.getElementById("peru-map");
+  const svgWrap = document.getElementById("svg-wrap");
+  const zoomLabel = document.getElementById("zoom-level");
   const gDepts = document.getElementById("layer-depts");
   const gCorridors = document.getElementById("layer-corridors");
   const gBottlenecks = document.getElementById("layer-bottlenecks");
@@ -659,6 +786,114 @@
   const detailPane = document.getElementById("detail-pane");
   const tooltip = document.getElementById("map-tooltip");
   const mapPane = document.getElementById("map-pane");
+
+  // Smooth SVG camera (zoom + pan + auto-focus on corridors/bottlenecks/nodes)
+  const BASE_VB = { x: 0, y: 0, w: 560, h: 720 };
+  const cam = { x: 0, y: 0, w: 560, h: 720 };
+  let animRaf = 0;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function clampViewBox(vb) {
+    const minW = 140, maxW = 560;
+    const w = Math.max(minW, Math.min(maxW, vb.w));
+    const h = w * (BASE_VB.h / BASE_VB.w);
+    const x = Math.max(-40, Math.min(BASE_VB.w - w + 40, vb.x));
+    const y = Math.max(-40, Math.min(BASE_VB.h - h + 40, vb.y));
+    return { x, y, w, h };
+  }
+
+  function applyViewBox(vb) {
+    const c = clampViewBox(vb);
+    cam.x = c.x; cam.y = c.y; cam.w = c.w; cam.h = c.h;
+    svgEl.setAttribute("viewBox", `${c.x.toFixed(1)} ${c.y.toFixed(1)} ${c.w.toFixed(1)} ${c.h.toFixed(1)}`);
+    const pct = Math.round((BASE_VB.w / c.w) * 100);
+    if (zoomLabel) zoomLabel.textContent = pct + "%";
+  }
+
+  function animateToViewBox(target) {
+    const dst = clampViewBox(target);
+    if (animRaf) cancelAnimationFrame(animRaf);
+    if (reducedMotion) { applyViewBox(dst); return; }
+    const src = { x: cam.x, y: cam.y, w: cam.w, h: cam.h };
+    const start = performance.now();
+    const dur = 380;
+    function step(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      applyViewBox({
+        x: src.x + (dst.x - src.x) * ease,
+        y: src.y + (dst.y - src.y) * ease,
+        w: src.w + (dst.w - src.w) * ease,
+        h: src.h + (dst.h - src.h) * ease
+      });
+      if (t < 1) animRaf = requestAnimationFrame(step);
+    }
+    animRaf = requestAnimationFrame(step);
+  }
+
+  function zoomBy(factor) {
+    const cx = cam.x + cam.w / 2;
+    const cy = cam.y + cam.h / 2;
+    const nw = cam.w / factor;
+    const nh = nw * (BASE_VB.h / BASE_VB.w);
+    animateToViewBox({ x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh });
+  }
+
+  function fitPoints(points, minSpan) {
+    if (!points || !points.length) return;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const pt of points) {
+      if (pt[0] < minX) minX = pt[0];
+      if (pt[0] > maxX) maxX = pt[0];
+      if (pt[1] < minY) minY = pt[1];
+      if (pt[1] > maxY) maxY = pt[1];
+    }
+    const pad = 55;
+    let spanW = Math.max(minSpan || 210, (maxX - minX) + pad * 2);
+    let spanH = Math.max((minSpan || 210) * (BASE_VB.h / BASE_VB.w), (maxY - minY) + pad * 2);
+    const ratio = BASE_VB.w / BASE_VB.h;
+    if (spanW / spanH > ratio) spanH = spanW / ratio;
+    else spanW = spanH * ratio;
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    animateToViewBox({ x: cx - spanW / 2, y: cy - spanH / 2, w: spanW, h: spanH });
+  }
+
+  function resetCamera() { animateToViewBox(BASE_VB); }
+
+  // Drag-to-pan when zoomed in
+  let dragging = false, dragStart = null, vbStart = null;
+  svgWrap.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".zoom-controls")) return;
+    if (cam.w >= BASE_VB.w - 2) return;
+    dragging = true;
+    dragStart = { x: e.clientX, y: e.clientY };
+    vbStart = { x: cam.x, y: cam.y, w: cam.w, h: cam.h };
+    svgWrap.classList.add("is-dragging");
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging || !dragStart || !vbStart) return;
+    const rect = svgEl.getBoundingClientRect();
+    if (!rect.width) return;
+    const dx = (e.clientX - dragStart.x) * (vbStart.w / rect.width);
+    const dy = (e.clientY - dragStart.y) * (vbStart.h / rect.height);
+    applyViewBox({ x: vbStart.x - dx, y: vbStart.y - dy, w: vbStart.w, h: vbStart.h });
+  });
+  window.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    svgWrap.classList.remove("is-dragging");
+  });
+  svgWrap.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
+    if (e.ctrlKey) {
+      e.preventDefault();
+      zoomBy(e.deltaY < 0 ? 1.25 : 0.8);
+    }
+  }, { passive: false });
+  document.getElementById("btn-zoom-in").addEventListener("click", () => zoomBy(1.38));
+  document.getElementById("btn-zoom-out").addEventListener("click", () => zoomBy(1 / 1.38));
+  document.getElementById("btn-zoom-fit").addEventListener("click", () => resetCamera());
 
   function el(tag, attrs) {
     const node = document.createElementNS(SVG_NS, tag);
@@ -725,6 +960,7 @@
       path.addEventListener("mouseleave", hideTip);
       path.addEventListener("click", () => {
         state.selected = { kind: "dept", id: d.name };
+        fitPoints([[d.cx, d.cy]], 250);
         renderAll();
       });
       gDepts.appendChild(path);
@@ -751,6 +987,7 @@
         line.addEventListener("click", (e) => {
           e.stopPropagation();
           state.selected = { kind: "corridor", id: c.id };
+          fitPoints(c.coords, 220);
           renderAll();
         });
         gCorridors.appendChild(line);
@@ -773,6 +1010,7 @@
         line.addEventListener("click", (e) => {
           e.stopPropagation();
           state.selected = { kind: "bottleneck", id: b.id };
+          fitPoints([b.from, b.to], 190);
           renderAll();
         });
         gBottlenecks.appendChild(line);
@@ -806,12 +1044,14 @@
         g.addEventListener("click", (e) => {
           e.stopPropagation();
           state.selected = { kind: "project", id: p.id };
+          fitPoints([p.coord], 200);
           renderAll();
         });
         g.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             state.selected = { kind: "project", id: p.id };
+            fitPoints([p.coord], 200);
             renderAll();
           }
         });
@@ -880,7 +1120,10 @@
       `;
       detailPane.querySelectorAll("[data-pick-project]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.selected = { kind: "project", id: btn.getAttribute("data-pick-project") };
+          const pid = btn.getAttribute("data-pick-project");
+          state.selected = { kind: "project", id: pid };
+          const found = DATA.projects.find((x) => x.id === pid);
+          if (found) fitPoints([found.coord], 200);
           renderAll();
         });
       });
@@ -1077,6 +1320,7 @@
     document.getElementById("filter-tipo").value = "todos";
     document.getElementById("filter-estado").value = "todos";
     document.getElementById("filter-cruce").value = "todos";
+    resetCamera();
     renderAll();
   });
 
