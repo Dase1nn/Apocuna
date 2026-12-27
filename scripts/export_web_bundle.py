@@ -284,6 +284,7 @@ def build_bundle() -> dict[str, Any]:
     cursos = _read_json(DATA_DIR / "cursos.json", [])
     becas = _read_json(DATA_DIR / "becas.json", [])
     eventos = _read_json(DATA_DIR / "eventos.json", [])
+    novedades = _read_json(DATA_DIR / "novedades.json", None)
 
     noticias = _load_generated_with_git_fallback("noticias.json", [])
     normas_prensa = _load_generated_with_git_fallback("normas.json", [])
@@ -333,6 +334,7 @@ def build_bundle() -> dict[str, Any]:
             "cursos": cursos,
             "becas": becas,
             "eventos": eventos,
+            "novedades": novedades,
         },
         "live_feeds": {
             "normas_oficiales": normas_oficiales,

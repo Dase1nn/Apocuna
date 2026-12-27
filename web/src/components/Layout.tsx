@@ -50,6 +50,7 @@ import {
   type SearchModuleFilter,
 } from "../lib/searchEngine";
 import { formatSyncTimestamp } from "../lib/formatters";
+import { NovedadesModal } from "./NovedadesModal";
 
 interface LayoutProps {
   bundle: ApocunaBundle;
@@ -577,12 +578,54 @@ export const Layout: React.FC<LayoutProps> = ({
   const [activeIndex, setActiveIndex] = useState(-1);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [glossaryQuery, setGlossaryQuery] = useState("");
+  const novedades = bundle.catalog?.novedades || null;
+  const novedadesStorageKey = novedades?.version_id
+    ? `apocuna_novedades_seen_${novedades.version_id}`
+    : "";
+  const [novedadesOpen, setNovedadesOpen] = useState(false);
+  const [novedadesSeen, setNovedadesSeen] = useState<boolean>(() => {
+    if (!novedadesStorageKey) return true;
+    try {
+      return window.localStorage.getItem(novedadesStorageKey) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [novedadesJustSeen, setNovedadesJustSeen] = useState(false);
 
   const searchWrapRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const glossaryTriggerRef = useRef<HTMLButtonElement>(null);
   const glossaryInputRef = useRef<HTMLInputElement>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const novedadesTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!novedadesStorageKey) {
+      setNovedadesSeen(true);
+      return;
+    }
+    try {
+      setNovedadesSeen(window.localStorage.getItem(novedadesStorageKey) === "1");
+    } catch {
+      setNovedadesSeen(false);
+    }
+  }, [novedadesStorageKey]);
+
+  const handleOpenNovedades = () => {
+    if (!novedades) return;
+    setDrawerOpen(false);
+    if (!novedadesSeen && novedadesStorageKey) {
+      try {
+        window.localStorage.setItem(novedadesStorageKey, "1");
+      } catch {
+        // Ignorar errores de almacenamiento privado
+      }
+      setNovedadesJustSeen(true);
+      setNovedadesSeen(true);
+    }
+    setNovedadesOpen(true);
+  };
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -1210,6 +1253,57 @@ export const Layout: React.FC<LayoutProps> = ({
         </nav>
 
         <div className="sidebar-footer">
+          {novedades && novedades.slides?.length > 0 && (
+            <>
+              {/* Filtro SVG sutil para borde de tinta mojada en la capa decorativa */}
+              <svg width="0" height="0" aria-hidden="true" className="novedades-svg-defs">
+                <defs>
+                  <filter id="apoc-ink-bleed" x="-8%" y="-8%" width="116%" height="116%">
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.045 0.08"
+                      numOctaves="2"
+                      seed="7"
+                      result="noise"
+                    />
+                    <feDisplacementMap
+                      in="SourceGraphic"
+                      in2="noise"
+                      scale="2.4"
+                      xChannelSelector="R"
+                      yChannelSelector="G"
+                    />
+                  </filter>
+                </defs>
+              </svg>
+
+              <button
+                ref={novedadesTriggerRef}
+                type="button"
+                className={`novedades-trigger ${
+                  novedadesSeen ? "is-seen" : "is-unseen"
+                } ${novedadesJustSeen ? "just-seen" : ""}`}
+                onClick={handleOpenNovedades}
+                aria-haspopup="dialog"
+                aria-expanded={novedadesOpen}
+              >
+                <span className="novedades-wash-layer" aria-hidden="true" />
+                <span className="novedades-kene-ribbon" aria-hidden="true" />
+                <span className="novedades-trigger-content">
+                  <span className="novedades-trigger-row">
+                    <span className="novedades-trigger-title">Novedades</span>
+                    {!novedadesSeen && <span className="novedades-new-pill">Nuevo</span>}
+                  </span>
+                  <span className="novedades-trigger-sub">
+                    {novedadesSeen
+                      ? `${novedades.titulo_edicion || "Edición actual"} · Vista`
+                      : `Qué hay de nuevo · ${novedades.titulo_edicion || novedades.version_id}`}
+                  </span>
+                </span>
+              </button>
+            </>
+          )}
+
           {!isPersonalizedActive && renderNavSection(NAV_SOBRE)}
 
           <div className="theme-control-wrap">
@@ -1680,6 +1774,15 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {novedades && novedades.slides?.length > 0 && (
+        <NovedadesModal
+          open={novedadesOpen}
+          novedades={novedades}
+          onClose={() => setNovedadesOpen(false)}
+          returnFocusRef={novedadesTriggerRef}
+        />
       )}
     </div>
   );

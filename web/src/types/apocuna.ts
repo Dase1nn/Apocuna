@@ -286,6 +286,28 @@ export interface NotaEnsayo {
   contenido_md: string;
 }
 
+export type NovedadMotivoKene = "caminos" | "semilla" | "tejido" | "rio" | "estrella";
+export type NovedadPaletaAcento = "green" | "blue" | "pink" | "gold";
+
+export interface NovedadSlide {
+  id: string;
+  etiqueta: string;
+  titulo: string;
+  descripcion: string;
+  fecha: string;
+  motivo_kene: NovedadMotivoKene;
+  paleta_acento: NovedadPaletaAcento;
+  cta_label: string;
+  cta_ruta: string;
+}
+
+export interface NovedadesCatalogo {
+  version_id: string;
+  fecha_publicacion: string;
+  titulo_edicion?: string;
+  slides: NovedadSlide[];
+}
+
 export interface ApocunaBundle {
   meta: {
     generated_at_utc: string;
@@ -313,6 +335,7 @@ export interface ApocunaBundle {
     cursos: CursoItem[];
     becas: BecaItem[];
     eventos: EventoItem[];
+    novedades?: NovedadesCatalogo | null;
   };
   live_feeds: {
     normas_oficiales: NormaOficial[];

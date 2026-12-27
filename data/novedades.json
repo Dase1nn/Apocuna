@@ -1,0 +1,62 @@
+{
+  "version_id": "2026-12-v3.2",
+  "fecha_publicacion": "2026-12-26",
+  "titulo_edicion": "Edición v3.2",
+  "slides": [
+    {
+      "id": "suite-12-observatorios",
+      "etiqueta": "Observatorios",
+      "titulo": "Suite de 12 observatorios temáticos",
+      "descripcion": "Nuevos módulos de Educación, Capital Humano, Electoral, Democracia, Trabajo y Agro.",
+      "fecha": "26 dic 2026",
+      "motivo_kene": "caminos",
+      "paleta_acento": "green",
+      "cta_label": "Explorar observatorios",
+      "cta_ruta": "/observatorios"
+    },
+    {
+      "id": "top-papers-mensual",
+      "etiqueta": "Evidencia",
+      "titulo": "Top 5 Perú y Top 5 Global en cada observatorio",
+      "descripcion": "120 artículos científicos con DOI actualizados cada mes para lectura comparada.",
+      "fecha": "26 dic 2026",
+      "motivo_kene": "estrella",
+      "paleta_acento": "blue",
+      "cta_label": "Ver observatorios",
+      "cta_ruta": "/observatorios"
+    },
+    {
+      "id": "guardados-carpetas",
+      "etiqueta": "Biblioteca personal",
+      "titulo": "Guardados universales y carpetas de lectura",
+      "descripcion": "Guarda normas, fichas y ensayos en un solo espacio para revisarlos después.",
+      "fecha": "26 dic 2026",
+      "motivo_kene": "tejido",
+      "paleta_acento": "gold",
+      "cta_label": "Abrir mis guardados",
+      "cta_ruta": "/guardados"
+    },
+    {
+      "id": "personalizacion-roles",
+      "etiqueta": "Experiencia",
+      "titulo": "Personalización por rol y áreas temáticas",
+      "descripcion": "Prioriza observatorios, normas y sistemas LOPE sin perder el Modo Base.",
+      "fecha": "26 dic 2026",
+      "motivo_kene": "rio",
+      "paleta_acento": "pink",
+      "cta_label": "Configurar mi cuenta",
+      "cta_ruta": "/cuenta"
+    },
+    {
+      "id": "asistente-ia-citas",
+      "etiqueta": "Investigación",
+      "titulo": "Asistente de investigación IA con citas reales",
+      "descripcion": "Plantea un problema público y recibe normas y fuentes del catálogo oficial.",
+      "fecha": "26 dic 2026",
+      "motivo_kene": "semilla",
+      "paleta_acento": "green",
+      "cta_label": "Probar asistente IA",
+      "cta_ruta": "/asistente"
+    }
+  ]
+}
