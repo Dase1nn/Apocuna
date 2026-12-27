@@ -50,6 +50,7 @@ import {
   formatEntityName,
   formatHumanDate,
 } from "../lib/formatters";
+import { NormasCountdown } from "../components/NormasCountdown";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -695,6 +696,9 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                 Filtrado automático de <strong>El Peruano</strong> y noticias según tus áreas
                 temáticas seleccionadas.
               </p>
+              <div style={{ marginTop: "0.45rem" }}>
+                <NormasCountdown lastSync={bundle.meta?.last_sync} />
+              </div>
             </div>
             <Link to="/normas" className="btn-secondary">
               Ver todas las normas
@@ -977,6 +981,7 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
             <div className="card-meta-row">
               <span className="badge badge-gold">Edición diaria · El Peruano</span>
               <span className="badge badge-mono">{oficiales.length} fichas</span>
+              <NormasCountdown lastSync={bundle.meta?.last_sync} compact />
             </div>
 
             <h2 className="spotlight-title">Normas Legales clasificadas por Polity y Policy</h2>

@@ -16,6 +16,7 @@ import { normalizeText } from "../lib/searchEngine";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
 import { BookmarkButton } from "../components/BookmarkButton";
+import { NormasCountdown } from "../components/NormasCountdown";
 
 interface Props {
   bundle: ApocunaBundle;
@@ -288,6 +289,9 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
             <p className="page-lead">
               Normas diarias de <strong>El Peruano</strong> y monitoreo en prensa legal.
             </p>
+            <div style={{ marginTop: "0.45rem" }}>
+              <NormasCountdown lastSync={bundle.meta?.last_sync} />
+            </div>
           </div>
           <button
             type="button"
