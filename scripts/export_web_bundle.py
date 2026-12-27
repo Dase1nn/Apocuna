@@ -49,47 +49,88 @@ def _read_json(path: Path, default: Any) -> Any:
 
 
 def _load_normas_oficiales() -> list[dict[str, Any]]:
-    """Carga normas oficiales desde data/generated/normas_oficiales/ o desde la rama origin/data."""
+    """Carga y fusiona normas oficiales desde origin/data y disco local (sin perder meses previos)."""
     normas_by_id: dict[str, dict[str, Any]] = {}
 
+    def _merge_items(items: Any, prefer_incoming: bool = False) -> None:
+        if not isinstance(items, list):
+            return
+        for item in items:
+            if not isinstance(item, dict) or not item.get("id"):
+                continue
+            nid = item["id"]
+            if nid not in normas_by_id:
+                normas_by_id[nid] = item
+            elif prefer_incoming:
+                prev_ts = _parse_iso_utc(normas_by_id[nid].get("fecha_ia"))
+                new_ts = _parse_iso_utc(item.get("fecha_ia"))
+                if new_ts and (not prev_ts or new_ts > prev_ts):
+                    normas_by_id[nid] = item
+
+    # 1. Fuente histórica autoritativa: origin/data
+    try:
+        ls = subprocess.run(
+            ["git", "ls-tree", "-r", "--name-only", "origin/data", "data/generated/normas_oficiales"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if ls.returncode == 0:
+            for rel in sorted(line.strip() for line in ls.stdout.splitlines() if line.strip().endswith(".json")):
+                show = subprocess.run(
+                    ["git", "show", f"origin/data:{rel}"],
+                    cwd=ROOT,
+                    capture_output=True,
+                    timeout=15,
+                )
+                if show.returncode == 0:
+                    payload = json.loads(show.stdout.decode("utf-8"))
+                    items = payload.get("normas", []) if isinstance(payload, dict) else payload
+                    _merge_items(items, prefer_incoming=True)
+    except Exception:
+        pass
+
+    # 2. Mezclar copia local sin sobrescribir registros más recientes de origin/data
     local_dir = GEN_DIR / "normas_oficiales"
     if local_dir.is_dir():
         for f in sorted(local_dir.glob("*.json")):
             payload = _read_json(f, {})
             items = payload.get("normas", []) if isinstance(payload, dict) else payload
-            for item in items:
-                if isinstance(item, dict) and item.get("id"):
-                    normas_by_id[item["id"]] = item
-
-    if not normas_by_id:
-        try:
-            ls = subprocess.run(
-                ["git", "ls-tree", "-r", "--name-only", "origin/data", "data/generated/normas_oficiales"],
-                cwd=ROOT,
-                capture_output=True,
-                text=True,
-                timeout=10,
-            )
-            if ls.returncode == 0:
-                for rel in sorted(line.strip() for line in ls.stdout.splitlines() if line.strip().endswith(".json")):
-                    show = subprocess.run(
-                        ["git", "show", f"origin/data:{rel}"],
-                        cwd=ROOT,
-                        capture_output=True,
-                        timeout=10,
-                    )
-                    if show.returncode == 0:
-                        payload = json.loads(show.stdout.decode("utf-8"))
-                        items = payload.get("normas", []) if isinstance(payload, dict) else payload
-                        for item in items:
-                            if isinstance(item, dict) and item.get("id"):
-                                normas_by_id[item["id"]] = item
-        except Exception:
-            pass
+            _merge_items(items, prefer_incoming=True)
 
     normas = list(normas_by_id.values())
     normas.sort(key=lambda x: str(x.get("fecha_publicacion") or x.get("fecha") or ""), reverse=True)
     return normas
+
+
+def write_normas_archive(normas_oficiales: list[dict[str, Any]]) -> tuple[int, int]:
+    """Escribe archivos mensuales en web/public/data/normas/YYYY-MM.json + index.json."""
+    out_dir = OUT_DATA_DIR / "normas"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    by_month: dict[str, list[dict[str, Any]]] = {}
+    for n in normas_oficiales:
+        ym = str(n.get("fecha_publicacion") or n.get("fecha") or "")[:7]
+        if len(ym) == 7 and ym[4] == "-":
+            by_month.setdefault(ym, []).append(n)
+    meses_meta: list[dict[str, Any]] = []
+    for ym in sorted(by_month.keys(), reverse=True):
+        items = by_month[ym]
+        (out_dir / f"{ym}.json").write_text(
+            json.dumps(items, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        meses_meta.append({"mes": ym, "count": len(items)})
+    index_payload = {
+        "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "total": len(normas_oficiales),
+        "meses": meses_meta,
+    }
+    (out_dir / "index.json").write_text(
+        json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return len(meses_meta), len(normas_oficiales)
 
 
 def _load_generated_with_git_fallback(filename: str, default: Any) -> Any:
@@ -324,11 +365,16 @@ def sync_assets() -> int:
 def main() -> None:
     OUT_DATA_DIR.mkdir(parents=True, exist_ok=True)
     bundle = build_bundle()
+    all_normas = bundle["live_feeds"]["normas_oficiales"]
+    n_months, n_normas = write_normas_archive(all_normas)
+    # Mantener el snapshot inicial ágil (últimas 150) mientras el archivo mensual sirve el 100% histórico
+    bundle["live_feeds"]["normas_oficiales"] = all_normas[:150]
     out_file = OUT_DATA_DIR / "apocuna_bundle.json"
     out_file.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     copied = sync_assets()
     size_kb = round(out_file.stat().st_size / 1024, 1)
     print(f"Bundle generado: {out_file} ({size_kb} KB) | Activos copiados: {copied}")
+    print(f"Archivo mensual de normas: {n_months} meses / {n_normas} normas totales en {OUT_DATA_DIR / 'normas'}")
     print("Conteos:", bundle["meta"]["counts"])
 
 

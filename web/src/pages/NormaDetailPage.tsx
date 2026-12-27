@@ -1,7 +1,8 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { AlertTriangle, ArrowLeft, CheckCircle2, ExternalLink, Flag, Info } from "lucide-react";
-import type { ApocunaBundle } from "../types/apocuna";
+import type { ApocunaBundle, NormaOficial } from "../types/apocuna";
+import { loadAllNormasArchive } from "../lib/dataService";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { CopyButton } from "../components/CopyButton";
 import { BookmarkButton } from "../components/BookmarkButton";
@@ -77,7 +78,29 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
   const fromQuery = searchParams.get("from");
   const backPath = fromQuery ? `/normas?${fromQuery}` : "/normas";
 
-  const norma = (bundle.live_feeds?.normas_oficiales || []).find((n) => n.id === id);
+  const liveList = bundle.live_feeds?.normas_oficiales || [];
+  const initialNorma = liveList.find((n) => n.id === id);
+  const [archivedNorma, setArchivedNorma] = useState<NormaOficial | undefined>(undefined);
+  const [loadingArchive, setLoadingArchive] = useState(!initialNorma);
+
+  useEffect(() => {
+    if (initialNorma) {
+      setLoadingArchive(false);
+      return;
+    }
+    let active = true;
+    setLoadingArchive(true);
+    void loadAllNormasArchive(liveList).then((all) => {
+      if (!active) return;
+      setArchivedNorma(all.find((n) => n.id === id));
+      setLoadingArchive(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [id, initialNorma, liveList]);
+
+  const norma = initialNorma || archivedNorma;
 
   const politicasMap = useMemo(() => {
     const map: Record<string, string> = {};
@@ -86,6 +109,16 @@ export const NormaDetailPage: React.FC<Props> = ({ bundle }) => {
     }
     return map;
   }, [bundle.catalog]);
+
+  if (!norma && loadingArchive) {
+    return (
+      <div className="panel panel-body" style={{ maxWidth: "640px" }}>
+        <p className="page-lead" style={{ margin: 0 }}>
+          Buscando ficha en el archivo histórico de El Peruano…
+        </p>
+      </div>
+    );
+  }
 
   if (!norma) {
     return (

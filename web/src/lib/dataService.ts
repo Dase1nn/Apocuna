@@ -205,3 +205,68 @@ export function resolveFichaForItem(
   }
   return undefined;
 }
+
+interface NormasArchiveIndex {
+  total?: number;
+  meses?: Array<{ mes: string; count: number }>;
+}
+
+let normasArchiveCache: NormaOficial[] | null = null;
+let normasArchivePromise: Promise<NormaOficial[]> | null = null;
+
+/**
+ * Carga todos los meses históricos de normas oficiales desde /data/normas/YYYY-MM.json
+ * y los fusiona con las normas recientes de Firestore (las más recientes tienen prioridad).
+ */
+export async function loadAllNormasArchive(
+  liveNormas: NormaOficial[]
+): Promise<NormaOficial[]> {
+  if (!normasArchivePromise) {
+    normasArchivePromise = (async () => {
+      try {
+        const idxResp = await fetch("/data/normas/index.json");
+        if (!idxResp.ok) return [];
+        const idx = (await idxResp.json()) as NormasArchiveIndex;
+        const meses = (idx.meses || []).map((m) => m.mes).filter(Boolean);
+        const results = await Promise.all(
+          meses.map(async (ym) => {
+            try {
+              const r = await fetch(`/data/normas/${ym}.json`);
+              if (!r.ok) return [] as NormaOficial[];
+              const data = (await r.json()) as NormaOficial[];
+              return Array.isArray(data) ? data : [];
+            } catch {
+              return [] as NormaOficial[];
+            }
+          })
+        );
+        const merged = new Map<string, NormaOficial>();
+        for (const list of results) {
+          for (const item of list) {
+            if (item?.id) merged.set(item.id, item);
+          }
+        }
+        normasArchiveCache = Array.from(merged.values());
+        return normasArchiveCache;
+      } catch {
+        return [];
+      }
+    })();
+  }
+
+  const archived = normasArchiveCache ?? (await normasArchivePromise);
+  if (!archived.length) return liveNormas;
+
+  const byId = new Map<string, NormaOficial>();
+  for (const n of archived) {
+    if (n?.id) byId.set(n.id, n);
+  }
+  for (const n of liveNormas) {
+    if (n?.id) byId.set(n.id, n);
+  }
+  return Array.from(byId.values()).sort((a, b) =>
+    String(b.fecha_publicacion || b.fecha || "").localeCompare(
+      String(a.fecha_publicacion || a.fecha || "")
+    )
+  );
+}

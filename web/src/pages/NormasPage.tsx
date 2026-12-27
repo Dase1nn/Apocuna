@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
@@ -10,7 +10,8 @@ import {
   RotateCcw,
   ShieldCheck,
 } from "lucide-react";
-import type { ApocunaBundle } from "../types/apocuna";
+import type { ApocunaBundle, NormaOficial } from "../types/apocuna";
+import { loadAllNormasArchive } from "../lib/dataService";
 import { normalizeText } from "../lib/searchEngine";
 import { formatEntityName, formatHumanDate } from "../lib/formatters";
 import { EmptyFilterState } from "../components/EmptyFilterState";
@@ -110,8 +111,22 @@ export const NormasPage: React.FC<Props> = ({ bundle }) => {
     [rawAxes]
   );
 
-  const oficiales = bundle.live_feeds?.normas_oficiales || [];
+  const liveOficiales = bundle.live_feeds?.normas_oficiales || [];
+  const [oficiales, setOficiales] = useState<NormaOficial[]>(liveOficiales);
   const prensa = bundle.live_feeds?.normas_prensa || [];
+
+  useEffect(() => {
+    let active = true;
+    setOficiales((prev) => (prev.length > liveOficiales.length ? prev : liveOficiales));
+    void loadAllNormasArchive(liveOficiales).then((merged) => {
+      if (active && merged.length >= liveOficiales.length) {
+        setOficiales(merged);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [liveOficiales]);
   const pipelineAlert = useMemo(
     () => extractPipelineAlert(bundle.meta?.estado_pipeline),
     [bundle.meta?.estado_pipeline]
