@@ -5033,6 +5033,87 @@ textarea::placeholder {
   gap: 0.35rem;
 }
 
+/* Modal de exportación en Mis Guardados */
+.export-modal {
+  max-width: 720px;
+  max-height: min(86vh, 760px);
+}
+.export-modal-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.export-modal-body {
+  padding: 1rem 1.2rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.export-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.export-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 640px) {
+  .export-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+.export-checklist {
+  border: 1px solid var(--surface-border-subtle);
+  background: var(--surface-elevated);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.95rem 0.85rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+.export-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text-body);
+  cursor: pointer;
+}
+.export-check-item input[type="checkbox"] {
+  margin-top: 0.18rem;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--kene-blue);
+}
+.export-feedback-ok {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--kene-green);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  color: var(--text-green);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.export-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
 .bookmark-remove-btn {
   color: var(--text-muted);
 }

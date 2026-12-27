@@ -199,7 +199,7 @@ export const App: React.FC = () => {
                     <Route path="/sistema/:id" element={<SistemaDetailPage bundle={bundle} />} />
                     <Route path="/sobre" element={<SobrePage />} />
                     <Route path="/cuenta" element={<CuentaPage />} />
-                    <Route path="/guardados" element={<GuardadosPage />} />
+                    <Route path="/guardados" element={<GuardadosPage bundle={bundle} />} />
                     <Route path="/asistente" element={<AsistentePage bundle={bundle} />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>

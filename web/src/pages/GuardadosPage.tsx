@@ -1,15 +1,20 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Bookmark,
   Check,
+  Copy,
+  Download,
   ExternalLink,
+  FileText,
   FolderOpen,
   Pencil,
+  Printer,
   Trash2,
   X,
 } from "lucide-react";
+import type { ApocunaBundle } from "../types/apocuna";
 import { useAuth } from "../context/AuthContext";
 import { useBookmarks } from "../context/BookmarksContext";
 import {
@@ -20,9 +25,22 @@ import {
   type BookmarkRecord,
 } from "../types/bookmark";
 import { normalizeText } from "../lib/searchEngine";
+import {
+  DEFAULT_EXPORT_OPTIONS,
+  buildApaOnlyText,
+  enrichBookmarks,
+  exportBookmarksDocument,
+  type ExportFormat,
+  type ExportGroupBy,
+  type ExportOptions,
+} from "../lib/exportBookmarks";
 import { EmptyFilterState } from "../components/EmptyFilterState";
 
-export const GuardadosPage: React.FC = () => {
+interface Props {
+  bundle?: ApocunaBundle | null;
+}
+
+export const GuardadosPage: React.FC<Props> = ({ bundle }) => {
   const { user, openLoginModal } = useAuth();
   const { bookmarks, loading, error, updateBookmarkMeta, removeBookmark } = useBookmarks();
 
@@ -33,6 +51,33 @@ export const GuardadosPage: React.FC = () => {
   const [draftFolder, setDraftFolder] = useState("");
   const [draftNotes, setDraftNotes] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportOpts, setExportOpts] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
+  const [exportScope, setExportScope] = useState<"filtrados" | "todos" | string>("todos");
+  const [exportFeedback, setExportFeedback] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [copiedApa, setCopiedApa] = useState(false);
+  const exportBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!exportOpen) return;
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setExportOpen(false);
+        exportBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [exportOpen]);
 
   const availableTypes = useMemo(() => {
     const counts = new Map<BookmarkItemType, number>();
@@ -65,6 +110,79 @@ export const GuardadosPage: React.FC = () => {
       return true;
     });
   }, [bookmarks, typeFilter, folderFilter, query]);
+
+  const exportItems = useMemo(() => {
+    if (exportScope === "todos") return bookmarks;
+    if (exportScope === "filtrados") return filteredBookmarks;
+    if (exportScope === "__sin_carpeta__") return bookmarks.filter((b) => !b.folder);
+    return bookmarks.filter((b) => b.folder === exportScope);
+  }, [bookmarks, filteredBookmarks, exportScope]);
+
+  const openExportModal = () => {
+    const hasFilter = typeFilter !== "todos" || folderFilter !== "todas" || query.trim().length > 0;
+    setExportScope(hasFilter ? "filtrados" : "todos");
+    setExportFeedback(null);
+    setExportError(null);
+    setCopiedApa(false);
+    setExportOpen(true);
+  };
+
+  const applySoloApaPreset = () => {
+    setExportOpts((prev) => ({
+      ...prev,
+      includeApa: true,
+      includeLinks: true,
+      includeNotas: false,
+      includeFicha: false,
+      includeResumen: false,
+      includeChecklist: false,
+      includeBibtex: false,
+      groupBy: "ninguno",
+    }));
+  };
+
+  const applyFullPreset = () => {
+    setExportOpts((prev) => ({
+      ...prev,
+      includeApa: true,
+      includeLinks: true,
+      includeNotas: true,
+      includeFicha: true,
+      includeResumen: true,
+      includeChecklist: false,
+    }));
+  };
+
+  const handleRunExport = () => {
+    setExportError(null);
+    setExportFeedback(null);
+    if (exportItems.length === 0) {
+      setExportError("No hay elementos para exportar con el alcance seleccionado.");
+      return;
+    }
+    const res = exportBookmarksDocument(exportItems, bundle, exportOpts);
+    if (!res.ok) {
+      setExportError(res.error || "No se pudo completar la exportación.");
+      return;
+    }
+    const fmtLabel = exportOpts.format === "md" ? "Markdown (.md)" : exportOpts.format === "txt" ? "Texto (.txt)" : "PDF (impresión)";
+    setExportFeedback(`Listo: ${exportItems.length} elemento(s) exportado(s) como ${fmtLabel}.`);
+  };
+
+  const handleCopyApa = async () => {
+    setExportError(null);
+    if (exportItems.length === 0) return;
+    const enriched = enrichBookmarks(exportItems, bundle);
+    const text = buildApaOnlyText(enriched);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedApa(true);
+      setExportFeedback(`Copiadas ${exportItems.length} referencia(s) APA 7 al portapapeles.`);
+      window.setTimeout(() => setCopiedApa(false), 2200);
+    } catch {
+      setExportError("No se pudo acceder al portapapeles. Usa Exportar (.txt o .md).");
+    }
+  };
 
   const startEdit = (item: BookmarkRecord) => {
     setEditingId(item.id);
@@ -144,9 +262,22 @@ export const GuardadosPage: React.FC = () => {
               Tu biblioteca personal de lectura con carpetas y notas breves.
             </p>
           </div>
-          <Link to="/cuenta" className="btn-secondary">
-            Ir a Mi Cuenta
-          </Link>
+          <div className="action-row">
+            {bookmarks.length > 0 && (
+              <button
+                ref={exportBtnRef}
+                type="button"
+                className="btn-primary"
+                onClick={openExportModal}
+              >
+                <Download size={15} aria-hidden="true" />
+                Exportar (MD / TXT / PDF)
+              </button>
+            )}
+            <Link to="/cuenta" className="btn-secondary">
+              Ir a Mi Cuenta
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -377,6 +508,266 @@ export const GuardadosPage: React.FC = () => {
               </article>
             );
           })}
+        </div>
+      )}
+
+      {exportOpen && (
+        <div
+          className="glossary-backdrop"
+          role="presentation"
+          onClick={() => {
+            setExportOpen(false);
+            exportBtnRef.current?.focus();
+          }}
+        >
+          <div
+            className="glossary-modal export-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="export-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="glossary-modal-head">
+              <div>
+                <h2 id="export-modal-title" className="glossary-modal-title">
+                  Exportar mis guardados
+                </h2>
+                <p className="export-modal-sub">
+                  {exportItems.length} elemento(s) seleccionado(s) · Sin librerías externas pesadas
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setExportOpen(false);
+                  exportBtnRef.current?.focus();
+                }}
+              >
+                <X size={15} aria-hidden="true" />
+                Cerrar
+              </button>
+            </div>
+
+            <div className="export-modal-body">
+              <div className="export-presets-row">
+                <span className="field-label" style={{ margin: 0 }}>Atajos rápidos:</span>
+                <button type="button" className="btn-secondary" onClick={applySoloApaPreset}>
+                  Solo fuentes APA 7 + enlaces
+                </button>
+                <button type="button" className="btn-secondary" onClick={applyFullPreset}>
+                  Paquete completo (APA + nota + ficha)
+                </button>
+              </div>
+
+              <div className="export-grid-2">
+                <div className="field-group">
+                  <label htmlFor="export-format" className="field-label">
+                    Formato de archivo
+                  </label>
+                  <select
+                    id="export-format"
+                    className="select-field"
+                    value={exportOpts.format}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, format: e.target.value as ExportFormat }))
+                    }
+                  >
+                    <option value="md">Markdown (.md) — Obsidian, Notion, GitHub</option>
+                    <option value="txt">Texto plano (.txt) — Word, Docs, correo</option>
+                    <option value="pdf">PDF (vista de impresión con enlaces clicables)</option>
+                  </select>
+                </div>
+
+                <div className="field-group">
+                  <label htmlFor="export-scope" className="field-label">
+                    Qué elementos incluir
+                  </label>
+                  <select
+                    id="export-scope"
+                    className="select-field"
+                    value={exportScope}
+                    onChange={(e) => setExportScope(e.target.value)}
+                  >
+                    <option value="todos">Todos mis guardados ({bookmarks.length})</option>
+                    <option value="filtrados">Solo los filtrados actuales ({filteredBookmarks.length})</option>
+                    {availableFolders.map((f) => (
+                      <option key={f} value={f}>
+                        Carpeta: {f} ({bookmarks.filter((b) => b.folder === f).length})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="export-grid-2">
+                <div className="field-group">
+                  <label htmlFor="export-group" className="field-label">
+                    Organización
+                  </label>
+                  <select
+                    id="export-group"
+                    className="select-field"
+                    value={exportOpts.groupBy}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, groupBy: e.target.value as ExportGroupBy }))
+                    }
+                  >
+                    <option value="carpeta">Agrupar por carpeta</option>
+                    <option value="tipo">Agrupar por tipo de recurso</option>
+                    <option value="ninguno">Sin agrupar (orden alfabético APA 7)</option>
+                  </select>
+                </div>
+
+                <div className="field-group">
+                  <label htmlFor="export-title" className="field-label">
+                    Título del documento
+                  </label>
+                  <input
+                    id="export-title"
+                    type="text"
+                    className="input-field"
+                    value={exportOpts.docTitle || ""}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, docTitle: e.target.value }))
+                    }
+                    placeholder="Mis guardados — Apocuna Hub"
+                  />
+                </div>
+              </div>
+
+              <fieldset className="export-checklist">
+                <legend className="field-label">Contenido a exportar</legend>
+                <label className="export-check-item">
+                  <input
+                    type="checkbox"
+                    checked={exportOpts.includeApa}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, includeApa: e.target.checked }))
+                    }
+                  />
+                  <span>
+                    <strong>Citas en formato APA 7.ª edición</strong> con sus respectivos enlaces
+                  </span>
+                </label>
+                <label className="export-check-item">
+                  <input
+                    type="checkbox"
+                    checked={exportOpts.includeLinks}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, includeLinks: e.target.checked }))
+                    }
+                  />
+                  <span>
+                    <strong>Enlaces oficiales y permalink de Apocuna</strong> clicables
+                  </span>
+                </label>
+                <label className="export-check-item">
+                  <input
+                    type="checkbox"
+                    checked={exportOpts.includeNotas}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, includeNotas: e.target.checked }))
+                    }
+                  />
+                  <span>
+                    <strong>Nota personal y carpeta</strong> de cada elemento guardado
+                  </span>
+                </label>
+                <label className="export-check-item">
+                  <input
+                    type="checkbox"
+                    checked={exportOpts.includeFicha}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, includeFicha: e.target.checked }))
+                    }
+                  />
+                  <span>
+                    <strong>Ficha técnica / metadatos completos</strong> (resumen, cobertura, acceso, precauciones o disposiciones)
+                  </span>
+                </label>
+                <label className="export-check-item">
+                  <input
+                    type="checkbox"
+                    checked={exportOpts.includeResumen}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, includeResumen: e.target.checked }))
+                    }
+                  />
+                  <span>
+                    <strong>Encabezado con fecha y conteo por tipo</strong>
+                  </span>
+                </label>
+                <label className="export-check-item">
+                  <input
+                    type="checkbox"
+                    checked={exportOpts.includeChecklist}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, includeChecklist: e.target.checked }))
+                    }
+                  />
+                  <span>
+                    <strong>Casillas de seguimiento de lectura</strong> (<code>[ ]</code> en Markdown/TXT, <code>☐</code> en PDF)
+                  </span>
+                </label>
+                <label className="export-check-item">
+                  <input
+                    type="checkbox"
+                    checked={exportOpts.includeBibtex}
+                    onChange={(e) =>
+                      setExportOpts((prev) => ({ ...prev, includeBibtex: e.target.checked }))
+                    }
+                  />
+                  <span>
+                    <strong>Bloque BibTeX al final</strong> (solo en .md / .txt, para Overleaf o Zotero)
+                  </span>
+                </label>
+              </fieldset>
+
+              {exportError && (
+                <div className="auth-error-box" role="alert">
+                  <span>{exportError}</span>
+                </div>
+              )}
+              {exportFeedback && (
+                <div className="export-feedback-ok" role="status">
+                  <Check size={15} aria-hidden="true" />
+                  <span>{exportFeedback}</span>
+                </div>
+              )}
+
+              <div className="export-modal-actions">
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  disabled={exportItems.length === 0}
+                  onClick={() => void handleCopyApa()}
+                >
+                  {copiedApa ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                  <span>{copiedApa ? "APA 7 copiado" : "Copiar solo APA 7"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  disabled={exportItems.length === 0}
+                  onClick={handleRunExport}
+                >
+                  {exportOpts.format === "pdf" ? (
+                    <Printer size={15} aria-hidden="true" />
+                  ) : (
+                    <FileText size={15} aria-hidden="true" />
+                  )}
+                  <span>
+                    {exportOpts.format === "md"
+                      ? "Descargar .md"
+                      : exportOpts.format === "txt"
+                        ? "Descargar .txt"
+                        : "Abrir vista PDF"}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>
