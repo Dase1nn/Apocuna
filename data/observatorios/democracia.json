@@ -1,0 +1,1137 @@
+{
+  "slug": "democracia",
+  "nombre": "Observatorio de Calidad Democrática y Espacio Cívico",
+  "nombre_corto": "Democracia",
+  "subtitulo": "Seguimiento legislativo y constitucional, separación de poderes, libertad de prensa, espacio cívico, gobierno abierto, cultura política y estándares comparados de democracia en Perú y América Latina.",
+  "enfoque_experto": "Evaluar la calidad democrática en el Perú requiere separar con rigor el desempeño electoral (cubierto en el observatorio Electoral) y la integridad administrativa o anticorrupción (cubierta en Integridad) del funcionamiento efectivo de las instituciones representativas, los contrapesos constitucionales y las libertades civiles. Este observatorio articula cuatro capas complementarias: (1) actividad legislativa, control constitucional y garantías de acceso a la información pública (SPLEY del Congreso, jurisprudencia del Tribunal Constitucional, Defensoría del Pueblo y ANTAIP); (2) monitoreo comparado de régimen, derechos políticos y espacio cívico (Freedom House, RSF, CIVICUS Monitor, International IDEA, BTI, OGP y Our World in Data); (3) opinión pública y cultura democrática regional (Barómetro de las Américas / LAPOP y referencias del repositorio IEP); y (4) vigilancia independiente y tecnología cívica peruana sobre libertad de prensa, derechos digitales y parlamento abierto (IPYS, ANP, Hiperderecho, congreso-abierto-peru y peru-congreso).",
+  "pilar_analitico": {
+    "titulo": "Cómo evaluar la salud democrática, el control legislativo y el espacio cívico en el Perú",
+    "resumen": "Ruta metodológica para contrastar reformas normativas, fallos constitucionales, garantías para la prensa y la sociedad civil, y actitudes ciudadanas frente a estándares comparados internacionales.",
+    "pasos_rastreo": [
+      "Trazabilidad de iniciativas y reglas parlamentarias: identifica proyectos de ley, autores, comisiones dictaminadoras y estado del trámite en el portal SPLEY del Congreso, contrastándolos con la Constitución Política y el Reglamento vigente.",
+      "Control constitucional y defensa de derechos fundamentales: revisa sentencias y criterios vinculantes en el buscador sistematizado del Tribunal Constitucional y complementa con la supervisión de la Adjuntía en Asuntos Constitucionales de la Defensoría del Pueblo.",
+      "Transparencia activa y acceso a la información pública: verifica el cumplimiento institucional y los lineamientos de la ANTAIP, además de los compromisos asumidos por el Estado en el marco de Open Government Partnership (OGP).",
+      "Monitoreo de libertad de prensa y espacio cívico: cruza alertas de agresiones, hostigamiento judicial y restricciones regulatorias reportadas por IPYS, ANP, Hiperderecho y CPJ con las series comparadas de RSF y CIVICUS Monitor.",
+      "Contraste comparado y percepción ciudadana: sitúa los cambios institucionales en Freedom House, International IDEA Democracy Tracker, BTI y Our World in Data, y compáralos con tendencias de apoyo y satisfacción democrática del Barómetro de las Américas y el IEP."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Contrapesos institucionales, transición bicameral y espacio cívico en el Perú: guía para analizar calidad democrática sin sesgos coyunturales",
+      "resumen": "Nota técnica en preparación sobre el equilibrio Ejecutivo-Legislativo, las implicancias del retorno a la bicameralidad, las garantías para el periodismo y la protesta social, y la lectura metodológica de índices comparados de democracia.",
+      "nota_slug": "calidad_democratica_espacio_civico_peru"
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "congreso_proyectos_ley",
+      "entidad": "Congreso de la República del Perú",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "SPLEY — Consulta y Seguimiento de Proposiciones Legislativas",
+      "descripcion": "Portal oficial del Congreso de la República para consultar el expediente completo de proyectos de ley presentados por congresistas, el Poder Ejecutivo y organismos autónomos: texto original, decretos, comisiones, dictámenes, autógrafas y leyes publicadas.",
+      "previewBase": "/assets/observatorios_previews/democracia/congreso_proyectos_ley",
+      "metricas": [
+        "Expedientes legislativos",
+        "Estado procesal",
+        "Comisiones y dictámenes",
+        "Autores y bancadas"
+      ],
+      "url": "https://wb2server.congreso.gob.pe/spley-portal/",
+      "btn": "Abrir SPLEY Congreso",
+      "enlaces_secundarios": [
+        {
+          "label": "Constitución y reglamentos parlamentarios",
+          "url": "https://www.congreso.gob.pe/constitucion-del-peru-y-reglamento/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Sistema oficial de seguimiento legislativo del Parlamento peruano que centraliza las proposiciones de ley por periodo parlamentario y permite auditar cada etapa de su tramitación.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Búsqueda por periodo y número",
+            "descripcion": "Permite localizar una iniciativa exacta por código de expediente o filtrar entre periodos parlamentarios históricos y vigentes."
+          },
+          {
+            "elemento": "Filtros avanzados",
+            "descripcion": "Segmenta por proponente (grupo parlamentario, Ejecutivo u organismo autónomo), comisión dictaminadora, estado procesal y rango de fechas."
+          },
+          {
+            "elemento": "Tabla de resultados y exportación",
+            "descripcion": "Muestra fecha de presentación, sumilla, estado actual y acceso al expediente completo con PDFs de dictámenes y autógrafas."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el periodo parlamentario e ingresa palabras clave del tema o el número de proposición legislativa.",
+          "Abre el expediente individual para revisar si hubo acumulación de proyectos, exoneración de trámite en comisión o insistencia tras observación del Ejecutivo.",
+          "Exporta los resultados para sistematizar producción normativa por bancada, comisión o materia de reforma constitucional."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de proposiciones legislativas del Congreso. Actualización continua conforme ingresan nuevas iniciativas o avanzan en agenda.",
+        "llaves_cruce": "Número de proyecto de ley (p. ej. 00001/2026-CR), periodo parlamentario, grupo parlamentario, comisión y número de ley promulgada.",
+        "precauciones": [
+          "Un proyecto presentado no implica aprobación ni viabilidad fiscal o constitucional; revisa siempre dictámenes de comisión y opinión técnica del Ejecutivo.",
+          "Los proyectos acumulados comparten un dictamen principal, por lo que contar sumillas sin deduplicar puede inflar la producción legislativa aparente."
+        ]
+      }
+    },
+    {
+      "id": "tc_jurisprudencia",
+      "entidad": "Tribunal Constitucional del Perú",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "Jurisprudencia Sistematizada del Tribunal Constitucional",
+      "descripcion": "Plataforma oficial de acceso a las sentencias, autos, precedentes vinculantes y criterios jurisprudenciales emitidos por el Pleno y las Salas del Tribunal Constitucional del Perú en procesos de amparo, hábeas corpus, hábeas data, inconstitucionalidad y competenciales.",
+      "previewBase": "/assets/observatorios_previews/democracia/tc_jurisprudencia",
+      "metricas": [
+        "Sentencias del Pleno",
+        "Precedentes vinculantes",
+        "Procesos constitucionales",
+        "Gaceta jurisprudencial"
+      ],
+      "url": "https://jurisprudencia.sedetc.gob.pe/",
+      "btn": "Abrir Jurisprudencia TC",
+      "enlaces_secundarios": [
+        {
+          "label": "Portal institucional del TC",
+          "url": "https://www.tc.gob.pe/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Centro documental y buscador especializado del Tribunal Constitucional que organiza la interpretación suprema de la Constitución Política y el alcance de los derechos fundamentales en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador de Jurisprudencia",
+            "descripcion": "Consulta por número de expediente, texto libre, tipo de proceso constitucional, año o magistrado ponente."
+          },
+          {
+            "elemento": "Gaceta Jurisprudencial",
+            "descripcion": "Compilación periódica de fallos relevantes sobre división de poderes, debido proceso, libertad de expresión y derechos sociales."
+          },
+          {
+            "elemento": "Jurisprudencia Comparada",
+            "descripcion": "Referencias sistemáticas a criterios constitucionales e interamericanos útiles para el análisis jurídico."
+          }
+        ],
+        "como_usar": [
+          "Utiliza el Buscador de Jurisprudencia filtrando por tipo de proceso (inconstitucionalidad o competencial) para estudiar tensiones entre Ejecutivo, Congreso y organismos autónomos.",
+          "Revisa los votos singulares y fundamentos de voto en fallos divididos para mapear líneas interpretativas dentro del Pleno.",
+          "Contrasta la fecha de publicación del fallo con reformas legislativas posteriores que puedan haber modificado la norma objeto de control."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional histórica y vigente de resoluciones constitucionales. Actualización continua tras publicación oficial.",
+        "llaves_cruce": "Número de expediente (p. ej. 00001-2024-PI/TC), tipo de proceso, fecha de resolución y norma cuestionada.",
+        "precauciones": [
+          "Una sentencia en proceso de amparo o hábeas corpus tiene efectos inter partes salvo que se fije explícitamente como precedente vinculante o doctrina jurisprudencial.",
+          "El texto completo de resoluciones recientes debe verificarse contra posibles pedidos de aclaración o subsanación."
+        ]
+      }
+    },
+    {
+      "id": "freedom_house_peru",
+      "entidad": "Freedom House",
+      "estado": "GLOBAL · PERFIL PERÚ",
+      "ambito": "global",
+      "titulo": "Freedom in the World — Perfil Democrático del Perú",
+      "descripcion": "Evaluación anual de referencia sobre derechos políticos y libertades civiles en más de 200 países y territorios. Clasifica al Perú según su puntaje agregado (0–100) y desglosa proceso electoral, pluralismo político, funcionamiento del gobierno, libertad de expresión, asociación y Estado de derecho.",
+      "previewBase": "/assets/observatorios_previews/democracia/freedom_house_peru",
+      "metricas": [
+        "Derechos políticos (0–40)",
+        "Libertades civiles (0–60)",
+        "Puntaje global (0–100)",
+        "Estatus de libertad"
+      ],
+      "url": "https://freedomhouse.org/country/peru",
+      "btn": "Abrir perfil Freedom House",
+      "guia_leyenda": {
+        "que_es": "Ficha país del programa insignia Freedom in the World de Freedom House, con seguimiento histórico anual de las condiciones efectivas para el ejercicio de libertades democráticas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Freedom at a Glance",
+            "descripcion": "Tarjeta resumen con el puntaje total sobre 100, categoría de estatus (Free, Partly Free o Not Free) y subpuntajes de derechos políticos y libertades civiles."
+          },
+          {
+            "elemento": "Resumen ejecutivo anual",
+            "descripcion": "Síntesis de los eventos institucionales, legales y políticos más relevantes ocurridos durante el año evaluado."
+          },
+          {
+            "elemento": "Acceso a reportes por edición",
+            "descripcion": "Enlaces a las evaluaciones narrativas detalladas pregunta por pregunta para reconstruir la evolución del país."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero los subpuntajes separados de Derechos Políticos (máx. 40) y Libertades Civiles (máx. 60) para identificar qué dimensión explicó cambios recientes.",
+          "Abre la edición más reciente para leer la justificación de cada ítem (por ejemplo, independencia judicial, libertad de prensa o funcionamiento parlamentario).",
+          "Compara la trayectoria de Perú frente a pares andinos y del Cono Sur en el mismo año de edición."
+        ],
+        "cobertura_frecuencia": "Cobertura global (más de 200 países y territorios). Actualización anual.",
+        "llaves_cruce": "País (Peru), año de edición del reporte, estatus y código de subindicador (A–G).",
+        "precauciones": [
+          "El año de portada del informe evalúa los acontecimientos ocurridos durante el año calendario previo (rezago de un año).",
+          "Al basarse en evaluación experta estandarizada, combínalo con datos objetivos nacionales de litigios, normas y alertas de prensa."
+        ]
+      }
+    },
+    {
+      "id": "rsf_peru",
+      "entidad": "Reporteros Sin Fronteras (RSF)",
+      "estado": "GLOBAL · ÍNDICE PRENSA",
+      "ambito": "global",
+      "titulo": "Índice Mundial de Libertad de Prensa — Ficha Perú",
+      "descripcion": "Clasificación y perfil analítico de Reporteros Sin Fronteras sobre el entorno para el ejercicio del periodismo en el Perú. Desglosa el puntaje total en cinco indicadores estructurales: contexto político, marco legal, contexto económico, contexto sociocultural y seguridad de periodistas.",
+      "previewBase": "/assets/observatorios_previews/democracia/rsf_peru",
+      "metricas": [
+        "Ranking mundial",
+        "Puntaje global (0–100)",
+        "5 subindicadores clave",
+        "Contexto y seguridad"
+      ],
+      "url": "https://rsf.org/es/pais/per%C3%BA",
+      "btn": "Abrir RSF Perú",
+      "guia_leyenda": {
+        "que_es": "Perfil en español del World Press Freedom Index de RSF dedicado al Perú, que cuantifica las presiones políticas, judiciales, económicas y de violencia contra medios y periodistas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Clasificación y variación interanual",
+            "descripcion": "Posición del Perú entre 180 países y territorios evaluados junto al cambio respecto al año anterior."
+          },
+          {
+            "elemento": "Desglose por cinco dimensiones",
+            "descripcion": "Puntuación y posición independiente en Política, Legislación, Economía, Sociedad y Seguridad."
+          },
+          {
+            "elemento": "Diagnóstico narrativo",
+            "descripcion": "Resumen editorial sobre concentración mediática, reformas penales de difamación, ataques en protestas y presiones a periodistas de investigación."
+          }
+        ],
+        "como_usar": [
+          "Examina el puntaje absoluto (0–100) además del puesto en el ranking, ya que un país puede cambiar de posición por variaciones en terceros países.",
+          "Identifica cuál de los cinco indicadores (por ejemplo, seguridad o marco legal) registra la mayor caída.",
+          "Triangula el diagnóstico anual de RSF con los registros continuos de alertas locales de IPYS, ANP y CPJ."
+        ],
+        "cobertura_frecuencia": "Cobertura global (180 países y territorios). Publicación anual.",
+        "llaves_cruce": "País (Perú / ISO PER), año de edición y nombre del subindicador RSF.",
+        "precauciones": [
+          "RSF renovó su metodología en 2022 incorporando los cinco subindicadores actuales; evita comparar puntajes brutos previos a 2022 sin leer la nota técnica.",
+          "No captura de forma inmediata incidentes ocurridos después del cierre anual del cuestionario."
+        ]
+      }
+    },
+    {
+      "id": "civicus_monitor_peru",
+      "entidad": "CIVICUS Monitor",
+      "estado": "GLOBAL · ESPACIO CÍVICO",
+      "ambito": "global",
+      "titulo": "CIVICUS Monitor — Estado del Espacio Cívico en Perú",
+      "descripcion": "Plataforma global colaborativa que clasifica la apertura del espacio cívico en cinco categorías (Abierto, Estrecho, Obstruido, Reprimido y Cerrado) y documenta incidentes verificados sobre libertad de expresión, reunión pacífica y asociación en el Perú.",
+      "previewBase": "/assets/observatorios_previews/democracia/civicus_monitor_peru",
+      "metricas": [
+        "Clasificación espacio cívico",
+        "Puntaje (0–100)",
+        "Incidentes documentados",
+        "Libertad de asociación y protesta"
+      ],
+      "url": "https://monitor.civicus.org/country/peru/",
+      "btn": "Abrir CIVICUS Perú",
+      "guia_leyenda": {
+        "que_es": "Rastreador internacional mantenido por una alianza de organizaciones de sociedad civil que monitorea las condiciones reales para organizarse, expresarse y manifestarse pacíficamente.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa y calificación de país",
+            "descripcion": "Puntaje de 0 a 100 y estatus vigente del espacio cívico peruano con codificación cromática internacional."
+          },
+          {
+            "elemento": "Feed de actualizaciones",
+            "descripcion": "Reportes cronológicos sobre restricciones legales a ONG, uso de la fuerza en protestas, ataques a personas defensoras y procesos judiciales."
+          },
+          {
+            "elemento": "Evaluación por libertades",
+            "descripcion": "Detalle separado sobre libertad de asociación, asamblea pacífica y expresión."
+          }
+        ],
+        "como_usar": [
+          "Revisa el estatus y el puntaje actual junto con las actualizaciones recientes que explican los cambios de clasificación.",
+          "Contrasta los incidentes reportados sobre regulación de ONG o protestas con los proyectos de ley en SPLEY y los informes de la Defensoría del Pueblo.",
+          "Usa la ficha como complemento de fuentes institucionales para documentar riesgos sobre defensores ambientales y sociales."
+        ],
+        "cobertura_frecuencia": "Cobertura global (198 países y territorios). Actualización continua de reportes y revisión anual de calificación.",
+        "llaves_cruce": "País (Peru), fecha del reporte, tipo de libertad vulnerada y calificación cívica.",
+        "precauciones": [
+          "Los puntajes reflejan evaluaciones agregadas de redes de sociedad civil; verifica siempre las normas oficiales o resoluciones judiciales citadas en cada alerta.",
+          "Al ser un monitor de eventos, la visibilidad puede concentrarse en periodos de alta conflictividad o reformas legales."
+        ]
+      }
+    },
+    {
+      "id": "idea_democracy_tracker_peru",
+      "entidad": "International IDEA",
+      "estado": "GLOBAL · GSoD TRACKER",
+      "ambito": "global",
+      "titulo": "Global State of Democracy (GSoD) / Democracy Tracker — Perú",
+      "descripcion": "Rastreador mensual e índice global de International IDEA que evalúa el desempeño democrático del Perú en cuatro categorías centrales (Representación, Derechos, Estado de Derecho y Participación), complementado con un registro cronológico de eventos institucionales relevantes.",
+      "previewBase": "/assets/observatorios_previews/democracia/idea_democracy_tracker_peru",
+      "metricas": [
+        "Ranking en 4 categorías",
+        "Eventos mensuales",
+        "Tratados DDHH",
+        "Exportación PDF"
+      ],
+      "url": "https://www.idea.int/democracytracker/country/peru",
+      "btn": "Abrir Democracy Tracker Perú",
+      "guia_leyenda": {
+        "que_es": "Herramienta integrada de International IDEA que combina los índices anuales Global State of Democracy (GSoD) con una bitácora mensual de acontecimientos que fortalecen o debilitan la democracia.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Global ranking per category",
+            "descripcion": "Posición del Perú entre 173 países en Representación, Derechos, Estado de Derecho y Participación."
+          },
+          {
+            "elemento": "Monthly Event Reports",
+            "descripcion": "Seguimiento cronológico de decisiones judiciales, legislativas, reformas constitucionales y protestas sociales."
+          },
+          {
+            "elemento": "Basic Information y Human Rights Treaties",
+            "descripcion": "Resumen institucional del país y estado de ratificación de tratados internacionales de derechos humanos."
+          }
+        ],
+        "como_usar": [
+          "Compara las cuatro categorías principales para identificar asimetrías (por ejemplo, desempeño relativamente mayor en Participación frente a Estado de Derecho).",
+          "Explora los reportes mensuales para construir líneas de tiempo verificables de crisis o reformas institucionales.",
+          "Usa el botón Export Profile PDF para conservar un corte reproducible del desempeño del país."
+        ],
+        "cobertura_frecuencia": "Cobertura global (173 países). Índices GSoD anuales y bitácora de eventos mensual.",
+        "llaves_cruce": "Código ISO3 (PER), mes/año del reporte, categoría GSoD y tratado internacional.",
+        "precauciones": [
+          "Los índices anuales GSoD consolidan fuentes externas (incluyendo indicadores académicos) con rezago respecto al mes en curso.",
+          "No duplica los datos de participación electoral ni financiamiento de partidos, disponibles en el observatorio Electoral."
+        ]
+      }
+    },
+    {
+      "id": "lapop_americasbarometer",
+      "entidad": "LAPOP Lab — Vanderbilt CGD",
+      "estado": "REGIONAL · ENCUESTAS",
+      "ambito": "regional",
+      "titulo": "Barómetro de las Américas (AmericasBarometer) — Cultura Política",
+      "descripcion": "Programa insignia de encuestas comparadas de opinión pública sobre democracia en las Américas, gestionado por el Center for Global Democracy (LAPOP Lab) de la Universidad de Vanderbilt. Mide apoyo a la democracia, satisfacción con el sistema, confianza institucional y tolerancia política en Perú y la región.",
+      "previewBase": "/assets/observatorios_previews/democracia/lapop_americasbarometer",
+      "metricas": [
+        "Apoyo a la democracia",
+        "Confianza institucional",
+        "Tolerancia política",
+        "Rondas comparadas"
+      ],
+      "url": "https://www.vanderbilt.edu/cgd/americasbarometer/",
+      "btn": "Abrir AmericasBarometer",
+      "guia_leyenda": {
+        "que_es": "Plataforma metodológica y puerta de acceso al Barómetro de las Américas, la encuesta regional más extensa sobre actitudes y valores democráticos en América Latina y el Caribe.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Diseño y rondas de encuesta",
+            "descripcion": "Información sobre muestras representativas nacionales, cuestionarios armonizados y cobertura de países (incluido Perú desde 2006)."
+          },
+          {
+            "elemento": "Módulos temáticos",
+            "descripcion": "Baterías estandarizadas sobre legitimidad democrática, corrupción, seguridad ciudadana, confianza en el Congreso y medios de comunicación."
+          },
+          {
+            "elemento": "Acceso a informes y datos",
+            "descripcion": "Rutas hacia publicaciones regionales, reportes de país y documentación técnica de microdatos."
+          }
+        ],
+        "como_usar": [
+          "Revisa los cambios en las preguntas núcleo entre rondas antes de construir series históricas sobre apoyo al sistema democrático.",
+          "Contrasta la evolución peruana con el promedio regional latinoamericano para distinguir factores locales de tendencias continentales.",
+          "Complementa las rondas bienales con las encuestas coyunturales peruanas referenciadas en el repositorio del IEP."
+        ],
+        "cobertura_frecuencia": "Cobertura hemisférica (incluido Perú). Rondas periódicas comparadas (enfoque bienal desde 2004/2006).",
+        "llaves_cruce": "Código de país (PER), ola/año de encuesta, nombre de variable del cuestionario y estrato territorial.",
+        "precauciones": [
+          "Los modos de aplicación telefónica durante 2021 frente a rondas presenciales previas y posteriores requieren cuidado metodológico en comparaciones directas.",
+          "El acceso a algunos microdatos completos exige registro académico gratuito o descarga desde los archivos indicados por el laboratorio."
+        ]
+      }
+    },
+    {
+      "id": "ogp_peru",
+      "entidad": "Open Government Partnership (OGP)",
+      "estado": "GLOBAL · GOBIERNO ABIERTO",
+      "ambito": "global",
+      "titulo": "Alianza para el Gobierno Abierto (OGP) — Perfil y Planes de Acción del Perú",
+      "descripcion": "Portal oficial del desempeño del Perú como Estado miembro de la Alianza para el Gobierno Abierto desde 2011. Documenta sus planes de acción nacional, compromisos concretos en transparencia, participación ciudadana y rendición de cuentas, y las evaluaciones independientes del IRM.",
+      "previewBase": "/assets/observatorios_previews/democracia/ogp_peru",
+      "metricas": [
+        "Planes de acción",
+        "Compromisos cumplidos",
+        "Evaluaciones IRM",
+        "Cocreado con sociedad civil"
+      ],
+      "url": "https://www.opengovpartnership.org/members/peru/",
+      "btn": "Abrir OGP Perú",
+      "guia_leyenda": {
+        "que_es": "Registro internacional verificable de los compromisos de gobierno abierto asumidos por el Perú ante la Alianza para el Gobierno Abierto y auditados por su Mecanismo de Revisión Independiente (IRM).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Resumen de membresía",
+            "descripcion": "Año de incorporación (2011), número de plan de acción vigente e historial de participación."
+          },
+          {
+            "elemento": "Compromisos y planes de acción",
+            "descripcion": "Listado de metas específicas en justicia abierta, datos abiertos, participación ciudadana e integridad institucional."
+          },
+          {
+            "elemento": "Evaluaciones IRM",
+            "descripcion": "Informes independientes sobre el nivel de ambición, cocreación con sociedad civil y grado real de cumplimiento de cada compromiso."
+          }
+        ],
+        "como_usar": [
+          "Revisa el plan de acción más reciente junto con la evaluación IRM del ciclo anterior para distinguir entre metas declaradas y resultados implementados.",
+          "Filtra compromisos vinculados a justicia abierta, parlamento abierto o acceso a la información pública.",
+          "Contrasta la ejecución reportada con la normativa y supervisión publicada por ANTAIP y la PCM."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional dentro de los más de 70 países miembros de OGP. Actualización por ciclo de plan de acción.",
+        "llaves_cruce": "País (Peru), número de Plan de Acción, código de compromiso y periodo evaluado por IRM.",
+        "precauciones": [
+          "Un compromiso completado formalmente en el papel no siempre garantiza impacto sustantivo en la calidad democrática.",
+          "Los informes IRM se publican con desfase respecto al cierre de cada ciclo."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "ipys_alertas",
+      "autor_colectivo": "Instituto Prensa y Sociedad (IPYS)",
+      "organizacion": "IPYS",
+      "entidad": "Sociedad civil Perú",
+      "tipo": "Monitoreo de libertad de prensa",
+      "estado": "ACTIVO · CONTINUO",
+      "titulo": "IPYS — Alertas de Libertad de Prensa y Periodismo de Investigación",
+      "descripcion": "Organización independiente peruana referente en la defensa de la libertad de expresión y acceso a la información en el Perú y América Latina. Publica alertas sobre amenazas, agresiones, censura, acoso judicial a periodistas e iniciativas de periodismo investigativo como COLPIN.",
+      "previewBase": "/assets/observatorios_previews/democracia/ipys_alertas",
+      "metricas": [
+        "Alertas a periodistas",
+        "Defensa legal e informativa",
+        "Acceso a la información",
+        "Investigación regional"
+      ],
+      "url": "https://ipys.org/",
+      "btn": "Abrir IPYS",
+      "guia_leyenda": {
+        "que_es": "Portal del Instituto Prensa y Sociedad que documenta incidentes contra la libertad de prensa y difunde recursos para periodistas de investigación en el Perú y la región.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Alertas de Libertad de Expresión",
+            "descripcion": "Registro continuo de agresiones físicas, amenazas, querellas penales, censura previa y obstáculos al trabajo informativo."
+          },
+          {
+            "elemento": "Informes especiales",
+            "descripcion": "Análisis de tendencias sobre seguridad de periodistas y clima regulatorio para la prensa."
+          },
+          {
+            "elemento": "Recursos y COLPIN",
+            "descripcion": "Conferencia Latinoamericana de Periodismo de Investigación, premios y formación en transparencia."
+          }
+        ],
+        "como_usar": [
+          "Revisa las alertas cronológicas para documentar episodios específicos ocurridos en regiones fuera de Lima.",
+          "Contrasta los reportes de IPYS con los registros de la ANP y el perfil internacional de RSF.",
+          "Utiliza la fecha y el tipo de incidente documentado para categorizar presiones políticas, judiciales o criminales."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en Perú y seguimiento regional latinoamericano. Publicación continua.",
+        "llaves_cruce": "Fecha de alerta, región/ciudad, tipo de agresión y medio o periodista afectado.",
+        "precauciones": [
+          "No es una base estadística estatal con cobertura exhaustiva; puede existir subregistro en zonas rurales o medios comunitarios.",
+          "Distingue entre alertas preliminares en desarrollo y resoluciones judiciales o administrativas concluidas."
+        ]
+      }
+    },
+    {
+      "id": "anp_observatorio",
+      "autor_colectivo": "Asociación Nacional de Periodistas del Perú (ANP)",
+      "organizacion": "ANP Perú",
+      "entidad": "Gremio periodístico Perú",
+      "tipo": "Observatorio de ataques a la prensa",
+      "estado": "ACTIVO · CONTINUO",
+      "titulo": "ANP — Oficina de Derechos Humanos del Periodista (OFIP) y Reportes",
+      "descripcion": "Gremio periodístico fundado en 1928 que, a través de su Oficina de Derechos Humanos del Periodista (OFIP), monitorea y sistematiza a nivel nacional agresiones físicas, intimidaciones, amenazas, restricciones al acceso informativo y casos de periodistas en riesgo o exilio.",
+      "previewBase": "/assets/observatorios_previews/democracia/anp_observatorio",
+      "metricas": [
+        "Registro OFIP nacional",
+        "Informes periódicos",
+        "Cobertura regional",
+        "Alertas de riesgo"
+      ],
+      "url": "https://anp.org.pe/",
+      "btn": "Abrir ANP Perú",
+      "guia_leyenda": {
+        "que_es": "Plataforma gremial e informativa de la ANP que visibiliza la situación de seguridad laboral y libertad informativa de periodistas en las distintas regiones del Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Informes y alertas",
+            "descripcion": "Publicación de recuentos anuales y mensuales de ataques contra hombres y mujeres de prensa por tipo de agresor y modalidad."
+          },
+          {
+            "elemento": "Periodistas en exilio y casos emblemáticos",
+            "descripcion": "Seguimiento de situaciones graves de amenaza o desplazamiento forzado vinculadas a investigaciones locales."
+          },
+          {
+            "elemento": "Revistas y pronunciamientos",
+            "descripcion": "Posiciones gremiales frente a proyectos de ley que afectan la libertad de expresión o la independencia editorial."
+          }
+        ],
+        "como_usar": [
+          "Consulta la sección Informes para obtener el conteo consolidado de agresiones por año y compararlo entre regiones.",
+          "Distingue las agresiones cometidas por funcionarios o agentes estatales de aquellas atribuidas a civiles o redes criminales.",
+          "Cruza los pronunciamientos sobre normas en debate con el estado de los proyectos en SPLEY del Congreso."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional a través de bases filiales regionales. Publicación continua e informes periódicos.",
+        "llaves_cruce": "Fecha del incidente, departamento/filial, tipo de agresión y categoría de agresor.",
+        "precauciones": [
+          "Los recuentos gremiales registran denuncias recibidas y verificadas por la red ANP, por lo que no sustituyen estadísticas fiscales ni judiciales.",
+          "Revisa siempre la metodología de clasificación antes de sumar cifras de ANP e IPYS para evitar duplicidades."
+        ]
+      }
+    },
+    {
+      "id": "hiperderecho_espacio_civico",
+      "autor_colectivo": "Hiperderecho",
+      "organizacion": "Hiperderecho",
+      "entidad": "Sociedad civil Perú",
+      "tipo": "Derechos digitales y espacio cívico",
+      "estado": "ACTIVO · CONTINUO",
+      "titulo": "Hiperderecho — Libertades en Línea, Vigilancia y Espacio Cívico",
+      "descripcion": "Asociación civil peruana dedicada a investigar, defender y promover derechos humanos en entornos digitales. Monitorea iniciativas legislativas sobre censura en internet, privacidad, vigilancia estatal, libertad de expresión digital y restricciones al espacio cívico y a organizaciones sociales.",
+      "previewBase": "/assets/observatorios_previews/democracia/hiperderecho_espacio_civico",
+      "metricas": [
+        "Libertad de expresión digital",
+        "Vigilancia y privacidad",
+        "Análisis legislativo",
+        "Defensa espacio cívico"
+      ],
+      "url": "https://hiperderecho.org/",
+      "btn": "Abrir Hiperderecho",
+      "guia_leyenda": {
+        "que_es": "Centro de investigación y litigio estratégico peruano que analiza cómo las leyes, regulaciones técnicas y prácticas estatales impactan las libertades civiles dentro y fuera de internet.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Blog e investigaciones",
+            "descripcion": "Análisis jurídicos y técnicos sobre bloqueos de sitios web, protección de datos, regulación de ONG y libertad de expresión en redes."
+          },
+          {
+            "elemento": "Nuestro trabajo y campañas",
+            "descripcion": "Iniciativas de monitoreo cívico, gobernanza de internet y acompañamiento a activistas y periodistas."
+          },
+          {
+            "elemento": "Posicionamientos legales",
+            "descripcion": "Informes y opiniones remitidas al Congreso, el Ejecutivo y organismos internacionales."
+          }
+        ],
+        "como_usar": [
+          "Revisa sus análisis normativos para evaluar el impacto en derechos fundamentales de proyectos de ley sobre ciberseguridad, desinformación o control de plataformas.",
+          "Combina sus reportes de espacio cívico con las alertas internacionales de CIVICUS Monitor.",
+          "Verifica la fecha de cada pronunciamiento para cotejar si la norma analizada fue modificada o archivada."
+        ],
+        "cobertura_frecuencia": "Foco nacional en Perú con participación en redes regionales de derechos digitales. Publicación editorial continua.",
+        "llaves_cruce": "Fecha de publicación, número de proyecto de ley o norma analizada y eje de derechos.",
+        "precauciones": [
+          "Corresponde a análisis de una organización de sociedad civil con mandato explícito de defensa de derechos digitales; triangula con fuentes oficiales.",
+          "No ofrece tableros cuantitativos continuos sino investigación jurídica y reportes temáticos."
+        ]
+      }
+    },
+    {
+      "id": "github_congreso_abierto",
+      "autor_colectivo": "Comunidad abierta (unimauro)",
+      "organizacion": "GitHub · Código abierto",
+      "entidad": "Proyecto abierto Perú",
+      "tipo": "Observatorio legislativo abierto",
+      "estado": "ACTIVO · 2026",
+      "titulo": "congreso-abierto-peru — Observatorio de Datos del Congreso de la República",
+      "descripcion": "Repositorio activo de código abierto orientado a la transparencia y el análisis cuantitativo del Congreso de la República del Perú. Integra pipelines y documentación sobre proyectos de ley, comisiones, presupuestos y personal parlamentario extraídos de fuentes públicas oficiales.",
+      "previewBase": "/assets/observatorios_previews/democracia/github_congreso_abierto",
+      "metricas": [
+        "Scrapers legislativos",
+        "Proyectos y comisiones",
+        "Presupuesto y personal",
+        "Licencia AGPL-3.0"
+      ],
+      "url": "https://github.com/unimauro/congreso-abierto-peru",
+      "btn": "Abrir repositorio GitHub",
+      "guia_leyenda": {
+        "que_es": "Proyecto comunitario independiente en GitHub que automatiza la recolección y estructuración de información pública del Parlamento peruano para facilitar fiscalización ciudadana reproducible.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Estructura del repositorio",
+            "descripcion": "Carpetas de pipelines, scrapers, backend, frontend y documentación técnica de fuentes oficiales."
+          },
+          {
+            "elemento": "Flujos automatizados",
+            "descripcion": "Workflows de actualización periódica orientados a mantener series históricas de iniciativas y gasto parlamentario."
+          },
+          {
+            "elemento": "README y licencia",
+            "descripcion": "Explicación de fuentes públicas utilizadas (SPLEY y portales de transparencia) y licencia abierta AGPL-3.0."
+          }
+        ],
+        "como_usar": [
+          "Lee el README y el historial de commits para identificar la fecha del último corte y el alcance de los módulos activos.",
+          "Reutiliza los esquemas de datos o scripts de extracción si construyes indicadores propios de productividad o gasto legislativo.",
+          "Audita siempre una muestra de registros contra el portal oficial SPLEY del Congreso."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional del Congreso del Perú. Mantenimiento comunitario activo registrado en GitHub.",
+        "llaves_cruce": "Número de proyecto de ley, periodo parlamentario, unidad orgánica o comisión y fecha de commit.",
+        "precauciones": [
+          "Iniciativa independiente sin afiliación ni respaldo oficial del Congreso de la República.",
+          "Cambios en el diseño HTML o endpoints oficiales del Congreso pueden interrumpir temporalmente algún pipeline de extracción."
+        ]
+      }
+    },
+    {
+      "id": "github_decidebien_congreso",
+      "autor_colectivo": "DecideBien Perú",
+      "organizacion": "GitHub · Código abierto",
+      "entidad": "Proyecto abierto Perú",
+      "tipo": "Dataset histórico legislativo",
+      "estado": "ABIERTO · ARCHIVO",
+      "titulo": "peru-congreso — Datos Históricos Estructurados del Parlamento (DecideBien)",
+      "descripcion": "Repositorio abierto histórico desarrollado por DecideBien Perú para simplificar la extracción y estructuración en formatos reutilizables del directorio de congresistas y proyectos de ley publicados por el Parlamento peruano, útil como base de referencia y archivo metodológico.",
+      "previewBase": "/assets/observatorios_previews/democracia/github_decidebien_congreso",
+      "metricas": [
+        "Archivo legislativo",
+        "Directorio parlamentario",
+        "Scripts abiertos",
+        "Referencia metodológica"
+      ],
+      "url": "https://github.com/DecideBienpe/peru-congreso",
+      "btn": "Abrir repositorio GitHub",
+      "enlaces_secundarios": [
+        {
+          "label": "Repositorio votoabierto/peru en GitHub",
+          "url": "https://github.com/votoabierto/peru"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Proyecto pionero de tecnología cívica en GitHub que conserva estructuras de extracción y tablas históricas del Congreso peruano para análisis comparativo entre periodos legislativos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Scripts de extracción y carga",
+            "descripcion": "Código histórico para importar listados de congresistas y expedientes legislativos a formatos estructurados."
+          },
+          {
+            "elemento": "Archivos de datos",
+            "descripcion": "Tablas de referencia útiles para estudiar esquemas de modelado parlamentario en periodos previos."
+          },
+          {
+            "elemento": "Enlace complementario abierto",
+            "descripcion": "Acceso al repositorio votoabierto/peru para iniciativas recientes de transparencia parlamentaria y ciudadana."
+          }
+        ],
+        "como_usar": [
+          "Utilízalo como archivo de referencia o base de aprendizaje para estructurar datos de periodos legislativos pasados.",
+          "Contrasta la vigencia de sus extractores frente a proyectos activos como congreso-abierto-peru.",
+          "Verifica siempre la información final en el portal SPLEY del Congreso antes de publicar cifras."
+        ],
+        "cobertura_frecuencia": "Archivo histórico de código abierto sin actualización reciente en la rama principal.",
+        "llaves_cruce": "Nombre de archivo, identificador de proyecto de ley y periodo parlamentario histórico.",
+        "precauciones": [
+          "Repositorio histórico (últimos commits de hace varios años): no refleja la composición ni la agenda legislativa actual.",
+          "No ejecutar scripts de scraping sin adaptarlos a la estructura actual de congreso.gob.pe."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "constitute_peru",
+      "nombre": "Constitute Project — Constitución Política del Perú (1993, rev. 2021)",
+      "institucion": "Constitute Project",
+      "ambito": "global",
+      "categoria": "Derecho constitucional comparado",
+      "frecuencia": "Por revisión incorporada",
+      "utilidad": "Versión estructurada, navegable y comparable del texto constitucional peruano que permite rastrear artículos sobre derechos fundamentales, separación de poderes, reformas y contrastarlos directamente con otras constituciones del mundo.",
+      "url": "https://www.constituteproject.org/constitution/Peru_2021",
+      "previewBase": "/assets/observatorios_previews/democracia/constitute_peru",
+      "guia_leyenda": {
+        "que_es": "Edición digital comparada de la Constitución de 1993 (con revisiones hasta 2021) alojada en Constitute Project para investigación constitucional y análisis de diseño institucional.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Índice temático y texto articulado",
+            "descripcion": "Estructura navegable por títulos, capítulos y artículos etiquetados por temas constitucionales comparables."
+          },
+          {
+            "elemento": "Herramienta de comparación",
+            "descripcion": "Permite cotejar cláusulas específicas (vacancia, disolución, bicameralidad, libertad de prensa) con otras jurisdicciones."
+          },
+          {
+            "elemento": "Metadatos históricos",
+            "descripcion": "Información sobre año de promulgación, última revisión incorporada y descarga en PDF."
+          }
+        ],
+        "como_usar": [
+          "Explora por tema para comparar cómo regula la Constitución peruana los límites al poder Ejecutivo y Legislativo frente a otros sistemas presidenciales.",
+          "Descarga el texto en inglés para citas en análisis internacionales.",
+          "Contrasta siempre cualquier reforma posterior a 2021 (incluido el retorno a la bicameralidad) en la edición oficial 2026 del Congreso."
+        ],
+        "cobertura_frecuencia": "Texto constitucional de 1993 con enmiendas incorporadas hasta 2021.",
+        "llaves_cruce": "Título, artículo, tema comparado Constitute y país.",
+        "precauciones": [
+          "No incluye reformas constitucionales promulgadas después de 2021; verifica la vigencia exacta en el PDF oficial del Congreso.",
+          "Al ser una traducción al inglés, la interpretación jurídica vinculante debe realizarse sobre el texto oficial en español."
+        ]
+      }
+    },
+    {
+      "id": "bti_peru",
+      "nombre": "BTI 2026 — Bertelsmann Transformation Index (Perú)",
+      "institucion": "Bertelsmann Stiftung",
+      "ambito": "global",
+      "categoria": "Calidad democrática comparada",
+      "frecuencia": "Bienal",
+      "utilidad": "Informe exhaustivo de país que evalúa la transformación política y económica del Perú en 17 criterios y 49 indicadores, cubriendo estatalidad, participación política, Estado de derecho, estabilidad institucional y gobernanza.",
+      "url": "https://bti-project.org/en/reports/country-report/PER",
+      "previewBase": "/assets/observatorios_previews/democracia/bti_peru",
+      "guia_leyenda": {
+        "que_es": "Evaluación académica bienal elaborada por la Fundación Bertelsmann que ofrece puntajes numéricos y un extenso análisis narrativo sobre calidad democrática y gestión gubernamental en más de 130 países en desarrollo y transición.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Status Index (Democracia y Economía)",
+            "descripcion": "Calificación global de 1 a 10 desglosada en estatalidad, participación, Estado de derecho, instituciones democráticas y sistema de partidos."
+          },
+          {
+            "elemento": "Governance Index",
+            "descripcion": "Evaluación de capacidad de conducción, eficiencia de recursos, construcción de consensos y cooperación internacional."
+          },
+          {
+            "elemento": "Informe narrativo de país",
+            "descripcion": "Análisis en profundidad sobre polarización, fragmentación legislativa, independencia judicial y espacio de la sociedad civil."
+          }
+        ],
+        "como_usar": [
+          "Lee los subindicadores de estabilidad de instituciones democráticas y separación de poderes para comprender la dinámica estructural del periodo.",
+          "Compara los resultados del Perú con economías pares de la Alianza del Pacífico o América del Sur.",
+          "Revisa la serie histórica bienal del BTI para evaluar tendencias acumuladas de deterioro o recuperación."
+        ],
+        "cobertura_frecuencia": "Más de 130 países. Publicación bienal (edición 2026 disponible).",
+        "llaves_cruce": "Código ISO3 (PER), edición bienal BTI, criterio e indicador (1–10).",
+        "precauciones": [
+          "El informe cubre un periodo bianual cerrado antes de su fecha de publicación; contrasta coyuntura reciente con monitores mensuales.",
+          "La escala BTI va de 1 (bajo desempeño) a 10 (alto desempeño)."
+        ]
+      }
+    },
+    {
+      "id": "owid_democracy",
+      "nombre": "Our World in Data — Democracy",
+      "institucion": "Our World in Data (Universidad de Oxford)",
+      "ambito": "global",
+      "categoria": "Series históricas comparadas",
+      "frecuencia": "Anual",
+      "utilidad": "Síntesis visual y de datos abiertos de largo plazo sobre tipos de régimen político, democracia electoral y liberal, derechos humanos, elecciones libres y libertades civiles en el mundo, con descargas CSV listas para replicación.",
+      "url": "https://ourworldindata.org/democracy",
+      "previewBase": "/assets/observatorios_previews/democracia/owid_democracy",
+      "guia_leyenda": {
+        "que_es": "Página temática abierta de Our World in Data que reúne gráficos interactivos y series armonizadas provenientes de proyectos académicos internacionales para explorar la evolución histórica de la democracia.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Gráficos y mapas interactivos",
+            "descripcion": "Visualizaciones temporales por tipo de régimen (autocracia cerrada/electoral, democracia electoral/liberal) y subcomponentes institucionales."
+          },
+          {
+            "elemento": "Documentación de fuentes",
+            "descripcion": "Explicación detallada sobre cómo cada indicador define y mide democracia, derechos políticos y separación de poderes."
+          },
+          {
+            "elemento": "Descarga CSV y citación",
+            "descripcion": "Exportación directa de tablas filtradas y metadatos para uso docente o periodístico."
+          }
+        ],
+        "como_usar": [
+          "Añade a Perú junto con Chile, Colombia, Brasil y Uruguay en los gráficos interactivos para contextualizar trayectorias históricas.",
+          "Revisa las notas metodológicas para distinguir entre democracia electoral y democracia liberal.",
+          "Descarga los CSV cuando necesites reproducir series largas sin limpiar bases originales de gran tamaño."
+        ],
+        "cobertura_frecuencia": "Cobertura global con series seculares en varios indicadores. Actualización anual según fuente primaria.",
+        "llaves_cruce": "Código ISO3 (PER), año y variable armonizada.",
+        "precauciones": [
+          "OWID actúa como agregador secundario; cita siempre la fuente académica primaria indicada debajo de cada gráfico.",
+          "No ofrece información subnacional peruana ni detalle de leyes específicas."
+        ]
+      }
+    },
+    {
+      "id": "cpj_peru",
+      "nombre": "Committee to Protect Journalists (CPJ) — Archivo Perú",
+      "institucion": "Committee to Protect Journalists (CPJ)",
+      "ambito": "global",
+      "categoria": "Libertad de prensa internacional",
+      "frecuencia": "Continua",
+      "utilidad": "Registro internacional independiente sobre ataques, amenazas, asesinatos, detenciones y presiones legales contra periodistas en el Perú, que reemplaza fuentes bloqueadas por controles automatizados y ofrece alertas verificadas en acceso abierto.",
+      "url": "https://cpj.org/americas/peru/",
+      "previewBase": "/assets/observatorios_previews/democracia/cpj_peru",
+      "enlaces_secundarios": [
+        {
+          "label": "UNESCO — Tendencias Mundiales en Libertad de Expresión",
+          "url": "https://www.unesco.org/en/world-media-trends"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Sección de país del Comité para la Protección de los Periodistas dedicada a documentar riesgos graves, casos de impunidad y pronunciamientos internacionales sobre libertad de prensa en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Alertas y reportajes",
+            "descripcion": "Cobertura verificada de agresiones, iniciativas legales restrictivas y casos emblemáticos de acoso contra periodistas peruanos."
+          },
+          {
+            "elemento": "Conteo de periodistas asesinados",
+            "descripcion": "Serie histórica filtrable por año y motivo confirmado o por confirmar."
+          },
+          {
+            "elemento": "Cartas y incidencia",
+            "descripcion": "Comunicaciones dirigidas a autoridades peruanas y organismos internacionales sobre protección de la prensa."
+          }
+        ],
+        "como_usar": [
+          "Filtra las alertas recientes para identificar patrones de hostigamiento judicial o violencia física documentados a escala internacional.",
+          "Cruza los casos históricos con el registro local de IPYS y la ANP para validar detalles judiciales y de investigación.",
+          "Complementa el panorama global con el enlace secundario de tendencias mundiales de UNESCO."
+        ],
+        "cobertura_frecuencia": "Cobertura global con sección específica para Perú. Actualización continua según alertas verificadas.",
+        "llaves_cruce": "Fecha de publicación, tipo de alerta (legal, ataque, asesinato), medio y región.",
+        "precauciones": [
+          "El CPJ aplica criterios estrictos de verificación internacional, por lo que registra menos incidentes menores que gremios locales como la ANP.",
+          "Contenido principal publicado en inglés."
+        ]
+      }
+    },
+    {
+      "id": "rltl_transparencia",
+      "nombre": "Red Latinoamericana por la Transparencia Legislativa (RLTL)",
+      "institucion": "RLTL",
+      "ambito": "regional",
+      "categoria": "Transparencia parlamentaria",
+      "frecuencia": "Periódica",
+      "utilidad": "Coalición regional de organizaciones de sociedad civil que promueve estándares de parlamento abierto, publica el Índice Latinoamericano de Transparencia Legislativa (ILTL), fichas de buenas prácticas y guías comparadas sobre normatividad, labor del Congreso y participación ciudadana.",
+      "url": "https://transparencialegislativa.org/",
+      "previewBase": "/assets/observatorios_previews/democracia/rltl_transparencia",
+      "guia_leyenda": {
+        "que_es": "Plataforma regional de referencia en parlamento abierto que evalúa de forma comparable el nivel de transparencia, acceso a la información y participación en los congresos de América Latina.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Índice Latinoamericano (ILTL)",
+            "descripcion": "Metodología y resultados comparados en cuatro dimensiones: normatividad, labor legislativa, presupuesto y gestión administrativa, y participación ciudadana."
+          },
+          {
+            "elemento": "Fichas de buenas prácticas",
+            "descripcion": "Casos concretos y herramientas reproducibles de apertura de datos parlamentarios en la región."
+          },
+          {
+            "elemento": "Publicaciones y red de miembros",
+            "descripcion": "Informes temáticos y contacto con las organizaciones nacionales que ejecutan el monitoreo."
+          }
+        ],
+        "como_usar": [
+          "Emplea las cuatro dimensiones del ILTL como rúbrica técnica al evaluar la apertura del Congreso peruano.",
+          "Revisa las fichas de buenas prácticas para comparar estándares de publicación de votaciones nominales, presupuestos y asesorías en la región.",
+          "Contrasta la disponibilidad de datos abiertos reales en los portales oficiales peruanos."
+        ],
+        "cobertura_frecuencia": "Cobertura regional latinoamericana. Publicaciones e índices periódicos.",
+        "llaves_cruce": "País, dimensión ILTL, año de medición y tipo de buena práctica.",
+        "precauciones": [
+          "Las ediciones del Índice Latinoamericano no siempre se realizan anualmente para todos los países; verifica el año de corte de la última evaluación de Perú.",
+          "No reemplaza el seguimiento expediente por expediente en SPLEY."
+        ]
+      }
+    },
+    {
+      "id": "parlamericas_abierto",
+      "nombre": "ParlAmericas — Parlamento Abierto y Fortalecimiento Democrático",
+      "institucion": "ParlAmericas",
+      "ambito": "regional",
+      "categoria": "Estándares parlamentarios",
+      "frecuencia": "Continua",
+      "utilidad": "Institución interparlamentaria del hemisferio occidental que ofrece guías técnicas, marcos de parlamento abierto, igualdad política, cambio climático y transparencia legislativa para legislaturas nacionales de las Américas.",
+      "url": "https://parlamericas.org/",
+      "previewBase": "/assets/observatorios_previews/democracia/parlamericas_abierto",
+      "guia_leyenda": {
+        "que_es": "Red hemisférica de parlamentos nacionales dedicada al fortalecimiento de la democracia representativa mediante redes temáticas de parlamento abierto, igualdad de género y sostenibilidad.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Red de Parlamento Abierto",
+            "descripcion": "Documentos de estándares sobre transparencia legislativa, rendición de cuentas, ética parlamentaria y participación ciudadana."
+          },
+          {
+            "elemento": "Publicaciones y herramientas",
+            "descripcion": "Manuales metodológicos, hojas de ruta e informes de encuentros interparlamentarios en español e inglés."
+          },
+          {
+            "elemento": "Noticias y actividad regional",
+            "descripcion": "Seguimiento de compromisos e intercambios entre congresos de América Latina, el Caribe y Norteamérica."
+          }
+        ],
+        "como_usar": [
+          "Consulta sus hojas de ruta de parlamento abierto para contrastar buenas prácticas de acceso público a votaciones, agendas y registros de lobby.",
+          "Revisa informes sobre calidad deliberativa y participación ciudadana en procesos de reforma legal.",
+          "Utiliza sus guías como marco técnico complementario al índice de RLTL."
+        ],
+        "cobertura_frecuencia": "Cobertura hemisférica (Estados miembros de la OEA). Actualización editorial continua.",
+        "llaves_cruce": "Red temática (Parlamento Abierto / Igualdad / Sostenibilidad), país y año de publicación.",
+        "precauciones": [
+          "Es una plataforma normativa y de cooperación interparlamentaria, no una base cuantitativa de escaños ni resultados electorales.",
+          "No refleja disputas internas ni juicios críticos sobre el desempeño cotidiano de un congreso nacional."
+        ]
+      }
+    },
+    {
+      "id": "defensoria_asuntos_constitucionales",
+      "nombre": "Defensoría del Pueblo — Adjuntía en Asuntos Constitucionales",
+      "institucion": "Defensoría del Pueblo del Perú",
+      "ambito": "peru",
+      "categoria": "Control constitucional y derechos",
+      "frecuencia": "Continua",
+      "utilidad": "Área especializada de la Defensoría del Pueblo encargada de velar por la supremacía constitucional, el acceso a la justicia, los procesos constitucionales, la transparencia, el acceso a la información pública, la protección de datos personales y la libertad de expresión.",
+      "url": "https://www.defensoria.gob.pe/adjuntia/asuntos-constitucionales/",
+      "previewBase": "/assets/observatorios_previews/democracia/defensoria_asuntos_constitucionales",
+      "enlaces_secundarios": [
+        {
+          "label": "Adjuntía para los Derechos Humanos",
+          "url": "https://www.defensoria.gob.pe/adjuntia/derechos-humanos/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Página institucional del órgano defensorial dedicado específicamente a la defensa de garantías constitucionales, transparencia estatal y libertades informativas (distinto de la línea de conflictos sociales).",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mandato y competencias",
+            "descripcion": "Descripción de supervisión en procesos constitucionales, libertad de expresión, protección de datos y acceso a la información pública."
+          },
+          {
+            "elemento": "Líneas de intervención",
+            "descripcion": "Acceso a pronunciamientos, informes defensoriales y acciones de litigio estratégico de interés colectivo."
+          },
+          {
+            "elemento": "Enlace a Derechos Humanos",
+            "descripcion": "Acceso complementario a la Adjuntía para los Derechos Humanos para casos de personas defensoras y grupos vulnerables."
+          }
+        ],
+        "como_usar": [
+          "Revisa esta línea institucional para ubicar opiniones defensoriales sobre reformas constitucionales o restricciones a la libertad de expresión.",
+          "Complementa las recomendaciones no vinculantes de la Defensoría con la jurisprudencia vinculante del Tribunal Constitucional.",
+          "Para reportes de conflictividad social, utiliza las fuentes enlazadas en el observatorio de Conflictividad."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización continua según publicaciones y acciones defensoriales.",
+        "llaves_cruce": "Tema constitucional, número de informe defensorial y fecha de pronunciamiento.",
+        "precauciones": [
+          "Las recomendaciones de la Defensoría del Pueblo no tienen carácter coercitivo ni reemplazan fallos judiciales o del TC.",
+          "Revisa los informes más recientes en el Observatorio de Informes Defensoriales enlazado en las tarjetas de impacto."
+        ]
+      }
+    },
+    {
+      "id": "antaip_transparencia",
+      "nombre": "ANTAIP — Autoridad Nacional de Transparencia y Acceso a la Información Pública",
+      "institucion": "MINJUSDH — ANTAIP",
+      "ambito": "peru",
+      "categoria": "Acceso a la información pública",
+      "frecuencia": "Continua",
+      "utilidad": "Canal oficial de la autoridad rectora del sistema de transparencia y acceso a la información pública en el Perú. Supervisa el cumplimiento de la Ley N° 27806 y de los Portales de Transparencia Estándar (PTE), y emite opiniones consultivas vinculantes y reportes anuales.",
+      "url": "https://www.gob.pe/antaip",
+      "previewBase": "/assets/observatorios_previews/democracia/antaip_transparencia",
+      "guia_leyenda": {
+        "que_es": "Portal institucional en Gob.pe de la ANTAIP, encargada de fomentar la cultura de transparencia estatal, fiscalizar respuestas a solicitudes ciudadanas (SAIP) y normar estándares de publicidad activa.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Trámites y servicios",
+            "descripcion": "Orientación ciudadana sobre solicitudes de acceso a la información pública, reclamos y herramientas de transparencia."
+          },
+          {
+            "elemento": "Normas y documentos",
+            "descripcion": "Opiniones jurídicas, criterios interpretativos y lineamientos sobre clasificación de información reservada, secreta o confidencial."
+          },
+          {
+            "elemento": "Informes de supervisión",
+            "descripcion": "Reportes anuales sobre cumplimiento de SAIP y actualización de Portales de Transparencia Estándar en entidades públicas."
+          }
+        ],
+        "como_usar": [
+          "Consulta los criterios interpretativos antes de sustentar una solicitud de acceso a información pública compleja o recurrir una denegatoria.",
+          "Revisa los reportes anuales de supervisión para medir qué sectores o niveles de gobierno registran mayores incumplimientos.",
+          "Enlaza esta herramienta con los informes publicados en la tarjeta de impacto de ANTAIP."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en todas las entidades públicas sujetas al TUO de la Ley N° 27806. Actualización continua.",
+        "llaves_cruce": "Nombre de entidad pública, número de opinión consultiva o informe jurídico y año fiscal.",
+        "precauciones": [
+          "Las opiniones consultivas fijan criterios interpretativos de alcance general; las apelaciones sobre casos concretos las resuelve el Tribunal de Transparencia y Acceso a la Información Pública.",
+          "Un puntaje alto de carga en el Portal de Transparencia Estándar no siempre garantiza calidad ni reutilización abierta de los datos."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_constitucion_2026",
+      "titulo": "Constitución Política del Perú (Edición Oficial Web 2026)",
+      "institucion": "Congreso de la República del Perú",
+      "tipo": "Norma Fundamental",
+      "anio": 2026,
+      "norma_o_codigo": "Constitución de 1993 (rev. 2026)",
+      "descripcion": "Texto oficial vigente de la Constitución Política del Perú actualizado por el Congreso de la República, incluyendo reformas constitucionales recientes sobre organización del Estado, derechos fundamentales y régimen bicameral.",
+      "url": "https://www3.congreso.gob.pe/Docs/constitucion/constitucion/Constitucion-web_2026.pdf"
+    },
+    {
+      "id": "doc_reglamento_congreso_2026",
+      "titulo": "Reglamento del Congreso de la República (Edición 2026)",
+      "institucion": "Congreso de la República del Perú",
+      "tipo": "Reglamento Orgánico",
+      "anio": 2026,
+      "norma_o_codigo": "Reglamento del Congreso",
+      "descripcion": "Norma con fuerza de ley orgánica que regula las funciones legislativas y de control político, la organización de los órganos parlamentarios, las votaciones, el procedimiento de acusación constitucional y los deberes de los parlamentarios.",
+      "url": "https://www.congreso.gob.pe/wp-content/uploads/2026/07/Reglamento-del-Congreso-de-la-Republica-1.pdf"
+    },
+    {
+      "id": "doc_reglamento_senado_2026",
+      "titulo": "Reglamento del Senado de la República (Marco Bicameral 2026)",
+      "institucion": "Congreso de la República del Perú",
+      "tipo": "Reglamento Parlamentario",
+      "anio": 2026,
+      "norma_o_codigo": "Reglamento del Senado 2026",
+      "descripcion": "Instrumento reglamentario aprobado para el funcionamiento de la Cámara Alta en la transición bicameral del Parlamento peruano, detallando revisión legislativa, control de tratados y elección o ratificación de altas autoridades.",
+      "url": "https://www.congreso.gob.pe/wp-content/uploads/2026/07/Reglamento-del-Senado-de-la-Republica.pdf"
+    },
+    {
+      "id": "doc_informe_anual_defensoria_2025",
+      "titulo": "Informe Anual 2025 al Congreso de la República",
+      "institucion": "Defensoría del Pueblo del Perú",
+      "tipo": "Informe Anual Constitucional",
+      "anio": 2026,
+      "norma_o_codigo": "Informe Anual 2025 — DP",
+      "descripcion": "Balance constitucional anual presentado por la Defensoría del Pueblo sobre la vigencia de los derechos fundamentales, supervisión de la administración estatal, acceso a la información pública y cumplimiento de recomendaciones en todo el país.",
+      "url": "https://www.defensoria.gob.pe/wp-content/uploads/2026/05/InformeAnualFinal2025.pdf"
+    },
+    {
+      "id": "doc_freedom_house_peru_2026",
+      "titulo": "Freedom in the World 2026 — Peru Country Report",
+      "institucion": "Freedom House",
+      "tipo": "Informe Comparado de País",
+      "anio": 2026,
+      "norma_o_codigo": "FITW 2026 — Peru",
+      "descripcion": "Evaluación narrativa y cuantitativa detallada del ejercicio de derechos políticos y libertades civiles en el Perú durante el ciclo evaluado en la edición 2026 de Freedom in the World.",
+      "url": "https://freedomhouse.org/country/peru/freedom-world/2026"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "dem_impact_opinion",
+      "institucion": "VANDERBILT CGD / IEP",
+      "eje": "CULTURA POLÍTICA • OPINIÓN PÚBLICA",
+      "titulo": "Publicaciones comparadas y tendencias de confianza democrática",
+      "descripcion": "Explora las publicaciones e informes metodológicos del Center for Global Democracy (LAPOP) y crúzalos con la ficha del repositorio de encuestas de opinión del IEP para contextualizar apoyo al sistema, polarización y confianza en instituciones.",
+      "indicadores": [
+        "Informes comparados",
+        "Confianza en el Congreso",
+        "Satisfacción democrática",
+        "Series Perú y región"
+      ],
+      "url": "https://www.vanderbilt.edu/cgd/publications/",
+      "btn_label": "Abrir publicaciones CGD",
+      "ficha_ref_id": "iep_opinion_repositorio"
+    },
+    {
+      "id": "dem_impact_defensoria",
+      "institucion": "DEFENSORÍA DEL PUEBLO",
+      "eje": "DERECHOS FUNDAMENTALES • SUPERVISIÓN",
+      "titulo": "Observatorio de Informes Defensoriales",
+      "descripcion": "Accede a la colección sistematizada de informes defensoriales sobre garantías constitucionales, estados de excepción, derechos fundamentales y actuación estatal, vinculándola con la ficha institucional de la Defensoría en Apocuna.",
+      "indicadores": [
+        "Informes defensoriales",
+        "Medidas de excepción",
+        "Derechos fundamentales",
+        "Recomendaciones al Estado"
+      ],
+      "url": "https://www.defensoria.gob.pe/observatorio-informes-defensoriales/",
+      "btn_label": "Abrir Informes Defensoriales",
+      "ficha_ref_id": "defensoria_conflictos"
+    },
+    {
+      "id": "dem_impact_transparencia",
+      "institucion": "MINJUSDH — ANTAIP / PCM",
+      "eje": "TRANSPARENCIA ACTIVA • LEY N° 27806",
+      "titulo": "Reportes de Supervisión de Acceso a la Información y PTE",
+      "descripcion": "Revisa los informes anuales de supervisión sobre atención de solicitudes de acceso a la información pública (SAIP) y cumplimiento de los Portales de Transparencia Estándar, articulados con la ficha de Gestión Pública en Apocuna.",
+      "indicadores": [
+        "Supervisión SAIP",
+        "Cumplimiento PTE",
+        "Criterios interpretativos",
+        "Informes anuales"
+      ],
+      "url": "https://www.gob.pe/institucion/antaip/informes-publicaciones",
+      "btn_label": "Abrir reportes ANTAIP",
+      "ficha_ref_id": "pcm_gestion_publica"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "acuerdo_nacional",
+      "pn_derechos_humanos_2040",
+      "pn_modernizacion_2030"
+    ],
+    "lope_ids": [
+      "apunte_002",
+      "apunte_005",
+      "apunte_011"
+    ],
+    "ficha_ids": [
+      "iep_opinion_repositorio",
+      "defensoria_conflictos",
+      "pcm_gestion_publica",
+      "pcm_datos_abiertos",
+      "pnud_peru"
+    ],
+    "norma_entidades": [
+      "CONGRESO DE LA REPUBLICA",
+      "TRIBUNAL CONSTITUCIONAL",
+      "DEFENSORIA DEL PUEBLO",
+      "JUSTICIA Y DERECHOS HUMANOS",
+      "PRESIDENCIA DEL CONSEJO DE MINISTROS"
+    ],
+    "radar_keywords": [
+      "democracia",
+      "calidad democrática",
+      "espacio cívico",
+      "libertad de expresión",
+      "libertad de prensa",
+      "periodistas",
+      "difamación",
+      "censura",
+      "derecho a la protesta",
+      "estado de excepción",
+      "estado de emergencia",
+      "congreso de la república",
+      "bicameralidad",
+      "senado",
+      "cámara de diputados",
+      "reglamento del congreso",
+      "reforma constitucional",
+      "constitución política",
+      "tribunal constitucional",
+      "proceso competencial",
+      "inconstitucionalidad",
+      "amparo",
+      "hábeas data",
+      "defensoría del pueblo",
+      "derechos humanos",
+      "acceso a la información pública",
+      "ley 27806",
+      "27806",
+      "antaip",
+      "gobierno abierto",
+      "parlamento abierto",
+      "transparencia legislativa",
+      "sociedad civil",
+      "ong",
+      "apci",
+      "división de poderes",
+      "contrapesos",
+      "vacancia presidencial",
+      "cuestión de confianza",
+      "acusación constitucional"
+    ]
+  }
+}

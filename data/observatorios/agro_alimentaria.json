@@ -1,0 +1,1138 @@
+{
+  "slug": "agro_alimentaria",
+  "nombre": "Observatorio de Agro, Pesca y Seguridad Alimentaria",
+  "nombre_corto": "Agro y Alimentación",
+  "subtitulo": "Estadística agraria, precios mayoristas, desembarques pesqueros y acuícolas, intervenciones alimentarias (ollas comunes y comedores), censos agropecuarios y alerta temprana global para Perú y América Latina.",
+  "enfoque_experto": "El análisis riguroso del sistema agroalimentario y pesquero peruano exige articular cuatro capas complementarias: (1) producción, siembras y precios en mercados mayoristas (SIEA y SISAP del MIDAGRI, censos y encuestas agropecuarias del INEI y compendios de commodities); (2) recursos hidrobiológicos y acuicultura (tableros del sector pesca de PRODUCE y reportes de actividad pesquera del IMARPE, junto con monitoreo satelital abierto de flotas en Global Fishing Watch); (3) acceso y protección alimentaria (registro e intervenciones alimentarias del MIDIS para ollas comunes y comedores, Ley N.° 31458 y redes de rescate como Banco de Alimentos Perú); y (4) mercados internacionales y alerta temprana (FAOSTAT, WFP HungerMap LIVE, AMIS Market Monitor, FAO Food Price Index, GIEWS, FishStatJ e IFPRI Food Security Portal). Este observatorio mantiene una frontera estricta respecto de la sanidad agropecuaria y pesquera (SENASA y SANIPES, en Salud), los recursos hídricos y monitoreo ENSO/ENFEN (ANA SNIRH y ENFEN, en el módulo FEN) y los índices agregados de commodities del Banco Mundial (en Conflictividad).",
+  "pilar_analitico": {
+    "titulo": "Cómo rastrear una alerta agroalimentaria, pesquera o de precios desde el campo hasta la mesa",
+    "resumen": "Ruta metodológica para diagnosticar shocks de oferta, variaciones de precios mayoristas, anomalías de desembarque y brechas de acceso alimentario combinando fuentes oficiales peruanas y sistemas internacionales de alerta temprana.",
+    "pasos_rastreo": [
+      "Oferta agraria y costos de siembra: revisa campañas, rendimientos y boletines de «El Agro en Cifras» en el SIEA del MIDAGRI, contrastando la estructura productiva regional con los tabulados del IV CENAGRO 2012 y la Encuesta Nacional Agropecuaria (ENA) del INEI.",
+      "Volúmenes y precios en mercados mayoristas: monitorea ingresos diarios y precios mayoristas por variedad y procedencia en el SISAP del MIDAGRI y compáralos con el índice mensual de precios internacionales de alimentos de la FAO (FFPI) y el monitoreo de granos de AMIS.",
+      "Desembarques pesqueros y esfuerzo de flota: consulta la evolución mensual de desembarques por puerto y especie en el tablero de Pesca de PRODUCE y los reportes de actividad pesquera del IMARPE, cruzándolos con actividad aparente satelital en Global Fishing Watch y análisis de Oceana Perú.",
+      "Protección y acceso alimentario en territorio: verifica padrones e intervenciones vigentes de ollas comunes y comedores en el listado oficial del MIDIS bajo el marco de la Ley N.° 31458, complementando con reportes de rescate de alimentos y alertas de inseguridad alimentaria aguda en WFP HungerMap LIVE y FAO GIEWS.",
+      "Política sectorial e investigación aplicada: encuadra los hallazgos en la Política Nacional Agraria 2021–2030, la Política Nacional de Acuicultura al 2030, la Ley General de Pesca y el informe SOFI de FAO/PMA, apoyándote en el repositorio científico del INIA y los datos abiertos del MIDAGRI."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Seguridad alimentaria, agricultura familiar y pesca en el Perú: cómo leer precios, desembarques y vulnerabilidad nutricional",
+      "resumen": "Nota técnica en preparación sobre la articulación entre oferta agrícola nacional, dependencia de granos importados, desempeño pesquero para consumo humano directo e indirecto, y sostenibilidad de las intervenciones alimentarias comunitarias frente a choques climáticos.",
+      "nota_slug": "agro_pesca_seguridad_alimentaria_peru"
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "midagri_siea",
+      "entidad": "MIDAGRI — DGESEP",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "SIEA — Sistema Integrado de Estadística Agraria",
+      "descripcion": "Plataforma oficial del Ministerio de Desarrollo Agrario y Riego que integra información estadística agropecuaria nacional, perfiles por actor (productores, gestión pública, agroexportadores e investigadores), herramientas de consulta y acceso al Padrón de Productores Agrarios.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/midagri_siea",
+      "metricas": [
+        "Producción y siembras",
+        "Perfiles agrarios",
+        "Publicaciones y series",
+        "Gestión pública agraria"
+      ],
+      "url": "https://siea.midagri.gob.pe/",
+      "btn": "Abrir SIEA MIDAGRI",
+      "guia_leyenda": {
+        "que_es": "Portal central del Sistema Integrado de Estadística Agraria administrado por la Dirección General de Estadística, Seguimiento y Evaluación de Políticas (DGESEP) del MIDAGRI.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Perfiles temáticos",
+            "descripcion": "Accesos diferenciados para investigación agraria, gestión pública, asesores técnicos, agroempresarios y exportadores."
+          },
+          {
+            "elemento": "Herramientas y sistemas",
+            "descripcion": "Enlaces a aplicativos estadísticos sectoriales, seguimiento de campañas y consultas del Padrón de Productores Agrarios."
+          },
+          {
+            "elemento": "Publicaciones estadísticas",
+            "descripcion": "Compendios, anuarios y boletines periódicos sobre desempeño agrícola, pecuario y forestal."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el perfil «Gestión Pública Agraria» o «Investigación y Formación Agraria» para ubicar series y tableros sectoriales.",
+          "Distingue entre superficie sembrada, superficie cosechada, volumen producido y rendimiento por hectárea antes de comparar regiones.",
+          "Cruza los datos departamentales de producción con los tabulados del IV CENAGRO 2012 y la ENA del INEI."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (24 departamentos y Callao). Actualización mensual y anual según campaña agrícola.",
+        "llaves_cruce": "UBIGEO, cultivo/producto agrario, campaña agrícola (agosto–julio), año y mes.",
+        "precauciones": [
+          "Algunas series preliminares mensuales se ajustan posteriormente en los cierres anuales de campaña.",
+          "Para precios mayoristas diarios de Lima y ciudades, consulta directamente el SISAP."
+        ]
+      }
+    },
+    {
+      "id": "midagri_sisap",
+      "entidad": "MIDAGRI — DEIA",
+      "estado": "OFICIAL · DIARIO",
+      "ambito": "peru",
+      "titulo": "SISAP — Sistema de Información de Abastecimiento y Precios",
+      "descripcion": "Sistema oficial del MIDAGRI que reporta en tiempo real volúmenes de ingreso, procedencia y precios mayoristas y minoristas diarios de productos agropecuarios en los principales mercados de Lima Metropolitana (Gran Mercado Mayorista, Frutas y aves vivas) y 27 ciudades del país.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/midagri_sisap",
+      "metricas": [
+        "Precios mayoristas diarios",
+        "Volúmenes de ingreso (TM)",
+        "Lima y 27 ciudades",
+        "Series semanales y anuales"
+      ],
+      "url": "http://sistemas.midagri.gob.pe/sisap/portal/",
+      "btn": "Abrir SISAP MIDAGRI",
+      "guia_leyenda": {
+        "que_es": "Aplicativo oficial de seguimiento de mercados mayoristas administrado por el MIDAGRI para monitorear abastecimiento, oferta comercial y evolución de precios de alimentos agrícolas y pecuarios.",
+        "leyenda_secciones": [
+          {
+            "elemento": "SISAP Lima (Mercados y Aves Vivas)",
+            "descripcion": "Reportes diarios de volúmenes ingresados y precios en el Gran Mercado Mayorista de Lima, Mercado Mayorista de Frutas N.° 2 y centros de acopio de aves vivas."
+          },
+          {
+            "elemento": "SISAP Precios de Ciudades",
+            "descripcion": "Información de precios mayoristas y minoristas recopilada en mercados de 27 ciudades del país."
+          },
+          {
+            "elemento": "Consultas por temporalidad",
+            "descripcion": "Módulos históricos para extraer series diarias, semanales, mensuales y anuales."
+          }
+        ],
+        "como_usar": [
+          "Ingresa al módulo «Mercados» de SISAP Lima para comparar toneladas ingresadas frente al precio promedio por kilogramo de papa, cebolla, tomate, arroz o limón.",
+          "Contrasta simultáneamente variaciones en volumen y precio para diferenciar shocks de oferta (lluvias, bloqueos, heladas) de cambios estacionales.",
+          "Complementa con SISAP Precios de Ciudades para medir brechas territoriales y márgenes entre precio mayorista y minorista."
+        ],
+        "cobertura_frecuencia": "Lima Metropolitana y 27 ciudades principales del Perú. Actualización diaria (requiere acceso HTTP directo en navegadores que fuerzan HTTPS).",
+        "llaves_cruce": "Fecha, código/nombre de mercado, departamento de procedencia, producto, variedad y unidad de medida.",
+        "precauciones": [
+          "El portal oficial opera sobre HTTP; si tu navegador redirige automáticamente a HTTPS puede mostrar error 500 del servidor.",
+          "Los precios reflejan transacciones mayoristas y pueden diferir del IPC minorista que publica el INEI."
+        ]
+      }
+    },
+    {
+      "id": "produce_pesca_tablero",
+      "entidad": "PRODUCE — OEE",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "PRODUCE — Tablero de Desenvolvimiento Mensual del Sector Pesca",
+      "descripcion": "Tablero interactivo oficial de la Oficina de Estudios Económicos (OEE) del Ministerio de la Producción dentro del Observatorio PRODUCEmpresarial. Presenta el PBI pesquero, desembarques totales, consumo humano directo e indirecto, volumen por puerto, departamento y especie.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/produce_pesca_tablero",
+      "metricas": [
+        "PBI pesca y aporte",
+        "Desembarques en TM",
+        "CHD vs. CHI",
+        "Por puerto y especie"
+      ],
+      "url": "https://www.producempresarial.pe/pesca-tablero/",
+      "btn": "Abrir Tablero Pesca PRODUCE",
+      "enlaces_secundarios": [
+        {
+          "label": "Reportes coyunturales de pesca",
+          "url": "https://www.producempresarial.pe/pesca-reportes/"
+        },
+        {
+          "label": "Tablero de acuicultura",
+          "url": "https://www.producempresarial.pe/acuicultura-tablero/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Dashboard oficial interactivo de PRODUCE que consolida cifras mensuales de producción extractiva pesquera y su contribución económica, con filtros dinámicos y exportación a Excel.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Desembarques por utilización",
+            "descripcion": "Separación entre consumo humano indirecto (harina y aceite de anchoveta) y consumo humano directo (enlatado, congelado, curado y fresco)."
+          },
+          {
+            "elemento": "Desglose territorial y por especie",
+            "descripcion": "Gráficos por departamento, puerto de desembarque y principales especies marinas (anchoveta, pota, jurel, caballa, merluza)."
+          },
+          {
+            "elemento": "Navegación lateral",
+            "descripcion": "Accesos a reportes coyunturales, fichas por pesquerías, boletines de pesca y anuarios estadísticos."
+          }
+        ],
+        "como_usar": [
+          "Filtra por utilización («Consumo Humano Directo» vs. «Consumo Humano Indirecto») antes de interpretar variaciones porcentuales del sector.",
+          "Usa el botón «Descargar Excel» dentro del tablero para construir series propias comparables año contra año.",
+          "Revisa los enlaces secundarios de acuicultura y reportes coyunturales para contextualizar vedas y cuotas de temporada."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de puertos pesqueros. Actualización mensual con rezago operativo aproximado de 4 a 6 semanas.",
+        "llaves_cruce": "Año, mes, utilización (CHD/CHI), especie, departamento y puerto de desembarque.",
+        "precauciones": [
+          "El volumen total en toneladas está fuertemente dominado por la anchoveta; evalúa siempre el subsector CHD por separado al analizar seguridad alimentaria.",
+          "Las cifras recientes pueden ser preliminares hasta el cierre del Anuario Estadístico Pesquero y Acuícola."
+        ]
+      }
+    },
+    {
+      "id": "imarpe_reporte_pesca",
+      "entidad": "IMARPE",
+      "estado": "OFICIAL · SERVICIO",
+      "ambito": "peru",
+      "titulo": "IMARPE — Reporte Diario y Mensual de la Actividad Pesquera",
+      "descripcion": "Servicio digital oficial del Instituto del Mar del Perú que publica reportes de desembarques de recursos pelágicos (anchoveta, jurel, caballa, bonito y perico), demersales (merluza), invertebrados (pota, concha de abanico, langostino) y especies continentales.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/imarpe_reporte_pesca",
+      "metricas": [
+        "Recursos pelágicos",
+        "Demersales e invertebrados",
+        "Pesca continental",
+        "Seguimiento científico"
+      ],
+      "url": "https://www.gob.pe/12280-consultar-el-reporte-de-la-actividad-pesquera",
+      "btn": "Abrir Reporte IMARPE",
+      "guia_leyenda": {
+        "que_es": "Ficha oficial del servicio de información biológico-pesquera del IMARPE en Gob.pe, que centraliza el acceso a reportes diarios y mensuales de desembarques por grupo de recursos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Botón «Ir al servicio»",
+            "descripcion": "Acceso directo al aplicativo de consulta de reportes diarios y mensuales publicados por el IMARPE."
+          },
+          {
+            "elemento": "Cobertura de especies",
+            "descripcion": "Detalle de pelágicos, demersales, invertebrados marinos y recursos de aguas continentales (ríos y lagos)."
+          },
+          {
+            "elemento": "Enlaces relacionados",
+            "descripcion": "Acceso al catálogo digital de biodiversidad acuática del Perú y servicios complementarios."
+          }
+        ],
+        "como_usar": [
+          "Ingresa desde el botón «Ir al servicio» para revisar reportes recientes por especie antes y después de vedas o anomalías térmicas.",
+          "Contrasta los desembarques biológicos del IMARPE con las cifras económicas consolidadas del tablero de PRODUCE.",
+          "Complementa la lectura de anomalías oceánicas con la ficha del ENFEN en Apocuna."
+        ],
+        "cobertura_frecuencia": "Litoral peruano y principales cuencas continentales. Reportes diarios y mensuales según pesquería.",
+        "llaves_cruce": "Fecha, puerto/caleta, especie o grupo biológico y región.",
+        "precauciones": [
+          "Este servicio se centra en seguimiento de actividad pesquera y desembarques; para el estado de alertas oceanográficas El Niño usa el portal ENFEN.",
+          "Los reportes diarios de flota son operativos y pueden consolidarse posteriormente."
+        ]
+      }
+    },
+    {
+      "id": "midis_ollas_comunes",
+      "entidad": "MIDIS",
+      "estado": "OFICIAL · REGISTRO",
+      "ambito": "peru",
+      "titulo": "MIDIS — Listado de Intervenciones Alimentarias (Ollas Comunes y Mankachay)",
+      "descripcion": "Página oficial del Ministerio de Desarrollo e Inclusión Social que agrupa los listados públicos de beneficiarios y ollas comunes registradas bajo el sistema Mankachay Perú, el Programa de Complementación Alimentaria (PCA) y los decretos de urgencia de apoyo alimentario.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/midis_ollas_comunes",
+      "metricas": [
+        "Ollas comunes (ICAAT)",
+        "Sistema Mankachay Perú",
+        "Listados de beneficiarios",
+        "Decretos de urgencia"
+      ],
+      "url": "https://www.gob.pe/56633-listado-de-intervenciones-alimentarias",
+      "btn": "Abrir Intervenciones MIDIS",
+      "guia_leyenda": {
+        "que_es": "Índice oficial de transparencia del MIDIS con acceso a los listados vigentes de ollas comunes, padrones aprobados para entrega de alimentos y registros normados bajo Mankachay Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Listados por norma vigente",
+            "descripcion": "Enlaces agrupados por decreto de urgencia y ley (incluyendo Ley N.° 31728 y D.U. N.° 029-2023) para descargar relaciones de ollas comunes."
+          },
+          {
+            "elemento": "Mankachay Perú",
+            "descripcion": "Listados de ollas comunes registradas y actualizadas por los gobiernos locales en el registro único."
+          },
+          {
+            "elemento": "Control y consulta",
+            "descripcion": "Trazabilidad pública de padrones habilitados para la asignación de recursos y raciones alimentarias."
+          }
+        ],
+        "como_usar": [
+          "Descarga el listado correspondiente a la intervención o decreto más reciente para verificar ollas comunes activas por distrito.",
+          "Distingue entre padrones de emergencia temporal y organizaciones con atención permanente del PCA.",
+          "Contrasta la cobertura territorial de ollas comunes con indicadores de pobreza monetaria y gasto alimentario de ENAHO."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (municipalidades distritales y provinciales registradas). Actualización periódica conforme a normas de transferencia.",
+        "llaves_cruce": "UBIGEO, código de olla común / ICAAT, nombre de municipalidad y norma habilitante.",
+        "precauciones": [
+          "El empadronamiento y actualización en Mankachay depende del reporte oportuno de cada municipalidad distrital.",
+          "Revisa siempre la fecha del decreto de urgencia para no mezclar padrones de ciclos presupuestales distintos."
+        ]
+      }
+    },
+    {
+      "id": "fao_faostat",
+      "entidad": "FAO",
+      "estado": "GLOBAL · BASE DE DATOS",
+      "ambito": "global",
+      "titulo": "FAOSTAT — Base de Datos Estadísticos sobre Alimentación y Agricultura",
+      "descripcion": "Mayor base de datos abierta del mundo sobre agricultura, pesca, alimentación, precios al productor, balances de alimentos, comercio agroalimentario, emisiones e indicadores de seguridad alimentaria, con cobertura desde 1961 para más de 245 países y territorios en español.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/fao_faostat",
+      "metricas": [
+        "Series desde 1961",
+        "Balances de alimentos",
+        "Seguridad alimentaria",
+        "Interfaz en español"
+      ],
+      "url": "https://www.fao.org/faostat/es/#home",
+      "btn": "Abrir FAOSTAT",
+      "guia_leyenda": {
+        "que_es": "Repositorio estadístico global de la Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO), que armoniza estadísticas nacionales para comparación internacional.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Dominios temáticos",
+            "descripcion": "Secciones de Producción, Comercio, Balances de Alimentos, Seguridad Alimentaria, Precios, Insumos y Clima."
+          },
+          {
+            "elemento": "Comparar datos y descargas masivas",
+            "descripcion": "Herramientas interactivas para graficar series de Perú frente a América Latina y descargar archivos CSV completos."
+          },
+          {
+            "elemento": "Clasificaciones y metadatos",
+            "descripcion": "Diccionarios de productos agrícolas, unidades estandarizadas, definiciones y calendarios de actualización."
+          }
+        ],
+        "como_usar": [
+          "Entra al dominio «Seguridad alimentaria y nutrición» para consultar prevalencia de subalimentación (PoU) e inseguridad alimentaria moderada o grave (FIES) para Perú.",
+          "Usa «Balances de Alimentos» para medir dependencia importadora en trigo, maíz amarillo duro, soya y aceites vegetales.",
+          "Descarga las series en CSV junto con sus metadatos antes de combinarlas con datos de MIDAGRI o INEI."
+        ],
+        "cobertura_frecuencia": "Más de 245 países y territorios, incluido Perú. Actualización continua por dominio (anual o semestral).",
+        "llaves_cruce": "Código ISO3 (PER) / M49 (604), código de ítem FAO, código de elemento y año.",
+        "precauciones": [
+          "Los datos de FAOSTAT suelen tener un rezago de uno a dos años respecto de los reportes coyunturales de MIDAGRI.",
+          "Verifica si el valor corresponde a cifra oficial reportada, estimación o imputación de la FAO mediante la columna de banderas (Flag)."
+        ]
+      }
+    },
+    {
+      "id": "wfp_hungermap",
+      "entidad": "PMA / WFP",
+      "estado": "GLOBAL · TIEMPO REAL",
+      "ambito": "global",
+      "titulo": "WFP HungerMap LIVE — Monitoreo Global de Inseguridad Alimentaria",
+      "descripcion": "Sistema global de monitoreo casi en tiempo real del Programa Mundial de Alimentos (WFP) que combina encuestas continuas, datos macroeconómicos, inflación de alimentos, choques climáticos, conflictos y proyecciones de focos críticos de hambre en más de 95 países.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/wfp_hungermap",
+      "metricas": [
+        "Más de 95 países",
+        "Focos críticos de hambre",
+        "Inflación y clima",
+        "Mapa interactivo vivo"
+      ],
+      "url": "https://hungermap.wfp.org/",
+      "btn": "Abrir HungerMap LIVE",
+      "guia_leyenda": {
+        "que_es": "Plataforma geoespacial interactiva del PMA/WFP para visualizar severidad y tendencias de inseguridad alimentaria aguda, con capas de alertas climáticas y económicas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Mapa coroplético global",
+            "descripcion": "Prevalencia de inseguridad alimentaria y focos críticos proyectados por país y región."
+          },
+          {
+            "elemento": "Panel lateral de indicadores",
+            "descripcion": "Estimación reciente de población en crisis alimentaria, inflación alimentaria, conflictos y eventos extremos."
+          },
+          {
+            "elemento": "Filtros de alerta y capa climática",
+            "descripcion": "Activación de focos proyectados (Hunger Hotspots), sequías, inundaciones y anomalías de precipitación."
+          }
+        ],
+        "como_usar": [
+          "Cierra el tutorial inicial si aparece y haz clic en cualquier país o región para abrir su ficha resumida de inseguridad alimentaria.",
+          "Combina la capa de «Hunger Hotspots» con la de choques climáticos para anticipar presiones sobre precios y ayuda humanitaria.",
+          "Usa los reportes de referencia de América Latina para contextualizar la situación alimentaria regional."
+        ],
+        "cobertura_frecuencia": "Cobertura global en más de 95 países. Actualización continua (diaria/semanal según fuente subyacente).",
+        "llaves_cruce": "País (ISO3), fecha de estimación, nivel de severidad y tipo de choque.",
+        "precauciones": [
+          "En países sin encuestas telefónicas diarias del WFP, la plataforma emplea estimaciones modeladas y fuentes secundarias (p. ej. IPC/GRFC).",
+          "No sustituye las estadísticas nacionales de inseguridad alimentaria ni la ENAHO del INEI."
+        ]
+      }
+    },
+    {
+      "id": "amis_market_monitor",
+      "entidad": "AMIS (G20 / FAO)",
+      "estado": "GLOBAL · MONITOREO",
+      "ambito": "global",
+      "titulo": "AMIS — Agricultural Market Information System (Market Monitor)",
+      "descripcion": "Iniciativa interagencial del G20 alojada por la FAO dedicada a mejorar la transparencia de los mercados globales de cuatro cultivos críticos para la seguridad alimentaria: trigo, maíz, arroz y soya, mediante boletines mensuales, balances de oferta-demanda y base de políticas.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/amis_market_monitor",
+      "metricas": [
+        "Trigo, maíz, arroz y soya",
+        "Market Monitor mensual",
+        "Balances oferta-demanda",
+        "Base de políticas"
+      ],
+      "url": "https://www.amis-outlook.org/",
+      "btn": "Abrir AMIS Outlook",
+      "guia_leyenda": {
+        "que_es": "Sistema internacional de monitoreo de mercados agrícolas que consolida pronósticos de cosecha, existencias, comercio y restricciones de exportación para los principales granos básicos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Market Monitor",
+            "descripcion": "Informe mensual con diagnóstico de precios, clima agrícola y perspectivas de oferta y demanda global."
+          },
+          {
+            "elemento": "Market Database",
+            "descripcion": "Balances armonizados de producción, utilización, comercio y stocks finales de trigo, maíz, arroz y soya."
+          },
+          {
+            "elemento": "Policy Database",
+            "descripcion": "Seguimiento de medidas comerciales y políticas agrícolas (aranceles, cuotas, subsidios y prohibiciones de exportación)."
+          }
+        ],
+        "como_usar": [
+          "Revisa el Market Monitor mensual para anticipar presiones externas sobre el costo del pan, pollo y aceite en el Perú (importador neto de trigo, maíz amarillo duro y soya).",
+          "Consulta la Policy Database ante episodios de volatilidad para identificar restricciones a la exportación en países proveedores.",
+          "Contrasta la evolución de los cuatro granos con el índice FAO Food Price Index."
+        ],
+        "cobertura_frecuencia": "Cobertura global con foco en principales productores e importadores. Actualización mensual.",
+        "llaves_cruce": "Cultivo (wheat, maize, rice, soybeans), campaña comercial, país/región y mes.",
+        "precauciones": [
+          "No incluye cultivos andinos ni hortofrutícolas locales; úsalo exclusivamente para seguimiento de granos globales.",
+          "Las proyecciones de cosecha se revisan cada mes según condiciones climáticas internacionales."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "agraria_pe",
+      "autor_colectivo": "Agencia Agraria de Noticias",
+      "organizacion": "Agraria.pe",
+      "entidad": "Medio especializado Perú",
+      "tipo": "Inteligencia y noticias agrarias",
+      "estado": "ACTIVO · DIARIO",
+      "titulo": "Agraria.pe — Agencia Agraria de Noticias, Estadísticas y Coyuntura Agroexportadora",
+      "descripcion": "Portal periodístico y técnico especializado en el agro peruano que cubre campañas agrícolas, agroexportación, agricultura familiar, riego, innovación, políticas del MIDAGRI y análisis de mercados, con secciones dedicadas de boletines, estadísticas y reportajes.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/agraria_pe",
+      "metricas": [
+        "Coyuntura agraria diaria",
+        "Agroexportación y mercados",
+        "Políticas MIDAGRI",
+        "Boletines y estadísticas"
+      ],
+      "url": "https://agraria.pe/",
+      "btn": "Abrir Agraria.pe",
+      "guia_leyenda": {
+        "que_es": "Agencia especializada en información agropecuaria y agroindustrial del Perú con actualización diaria de noticias, entrevistas técnicas y síntesis de reportes oficiales.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Titulares y Publireportajes",
+            "descripcion": "Cobertura diaria sobre campañas productivas, exportaciones, mercados regionales, sanidad y tecnología agrícola."
+          },
+          {
+            "elemento": "Secciones de Estadísticas y Boletines",
+            "descripcion": "Compilación temática de notas basadas en reportes de MIDAGRI, ADEX, SENASA y gremios productivos."
+          },
+          {
+            "elemento": "Temas del agro",
+            "descripcion": "Archivo clasificado por cultivos, cadenas productivas y políticas sectoriales."
+          }
+        ],
+        "como_usar": [
+          "Úsalo como radar cualitativo diario para detectar alertas tempranas sobre costos de insumos, heladas, huelgas o apertura de mercados.",
+          "Verifica siempre las cifras citadas en la nota regresando a la fuente primaria (SIEA, SISAP, INEI o BCRP).",
+          "Explora sus archivos temáticos por cultivo para reconstruir el contexto reciente de un shock de precios."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional del sector agrario peruano. Publicación diaria.",
+        "llaves_cruce": "Fecha de publicación, cultivo, región productora y entidad citada.",
+        "precauciones": [
+          "Es un medio especializado que incluye declaraciones gremiales y publirreportajes claramente etiquetados; no es estadística oficial.",
+          "Triangula siempre datos de exportación y producción con fuentes públicas primarias."
+        ]
+      }
+    },
+    {
+      "id": "banco_alimentos_peru",
+      "autor_colectivo": "Banco de Alimentos Perú",
+      "organizacion": "Banco de Alimentos Perú",
+      "entidad": "Organización social Perú",
+      "tipo": "Rescate alimentario e impacto social",
+      "estado": "ACTIVO · PERÚ",
+      "titulo": "Banco de Alimentos Perú — Rescate de Alimentos y Lucha contra el Hambre",
+      "descripcion": "Organización peruana sin fines de lucro que articula el rescate y redistribución de alimentos aptos para el consumo provenientes de empresas agroindustriales, mercados y supermercados hacia ollas comunes, comedores, albergues y poblaciones en inseguridad alimentaria.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/banco_alimentos_peru",
+      "metricas": [
+        "Rescate de alimentos",
+        "Pérdida y desperdicio",
+        "Red de beneficiarios",
+        "Seguridad alimentaria"
+      ],
+      "url": "https://bancodealimentosperu.org/",
+      "btn": "Abrir Banco de Alimentos",
+      "guia_leyenda": {
+        "que_es": "Portal institucional del Banco de Alimentos Perú con indicadores de impacto, alianzas con empresas y voluntarios, y campañas para reducir la pérdida y desperdicio de alimentos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Nuestro impacto",
+            "descripcion": "Cifras acumuladas de toneladas rescatadas, raciones entregadas y personas atendidas a través de organizaciones sociales."
+          },
+          {
+            "elemento": "Alianzas y voluntariado",
+            "descripcion": "Mecanismos para donación de alimentos, logística solidaria y articulación con el sector privado."
+          },
+          {
+            "elemento": "Contexto de desperdicio",
+            "descripcion": "Diagnósticos sobre la magnitud de alimentos perdidos frente a la inseguridad alimentaria en el Perú."
+          }
+        ],
+        "como_usar": [
+          "Revisa los reportes de impacto para dimensionar la contribución del rescate alimentario privado complementando los programas estatales.",
+          "Contrasta sus cifras con la cobertura de ollas comunes y comedores publicada por el MIDIS.",
+          "Consulta sus memorias institucionales para conocer metodologías de redistribución y logística en regiones."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en Lima y regiones articuladas. Actualización periódica por reportes anuales.",
+        "llaves_cruce": "Año, región, tipo de organización receptora y toneladas/raciones distribuidas.",
+        "precauciones": [
+          "Representa exclusivamente la red privada-social del Banco de Alimentos; no sustituye datos oficiales de pobreza ni de ejecución del PCA.",
+          "Verifica la fecha de corte de los contadores e indicadores mostrados en portada."
+        ]
+      }
+    },
+    {
+      "id": "oceana_peru",
+      "autor_colectivo": "Oceana Perú",
+      "organizacion": "Oceana",
+      "entidad": "Sociedad civil marina Perú",
+      "tipo": "Transparencia pesquera y conservación",
+      "estado": "ACTIVO · PERÚ",
+      "titulo": "Oceana Perú — Transparencia Pesquera, Conservación Marina y Pesca Sostenible",
+      "descripcion": "Oficina peruana de la organización internacional Oceana dedicada a la protección de los ecosistemas marinos y la incidencia basada en evidencia sobre transparencia pesquera, trazabilidad de recursos hidrobiológicos, defensa de las cinco millas marinas y combate a la pesca ilegal.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/oceana_peru",
+      "metricas": [
+        "Transparencia pesquera",
+        "Combate a pesca ilegal",
+        "Conservación marina",
+        "Análisis normativo"
+      ],
+      "url": "https://peru.oceana.org/",
+      "btn": "Abrir Oceana Perú",
+      "guia_leyenda": {
+        "que_es": "Plataforma de investigaciones, campañas e informes técnicos sobre sostenibilidad y gobernanza de las pesquerías peruanas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Nuestras campañas",
+            "descripcion": "Seguimiento a iniciativas de protección de hábitats marinos, pesca ilegal no declarada y no reglamentada (INDNR) y etiquetado/trazabilidad."
+          },
+          {
+            "elemento": "Noticias e informes",
+            "descripcion": "Análisis sobre cuotas, vedas, normativa pesquera y desempeño de la flota artesanal e industrial."
+          },
+          {
+            "elemento": "Recursos de incidencia",
+            "descripcion": "Documentos técnicos, reportes descargables y posicionamientos frente a proyectos de ley del sector."
+          }
+        ],
+        "como_usar": [
+          "Consulta sus informes para comprender debates regulatorios sobre ordenamiento pesquero, captura incidental y trazabilidad.",
+          "Contrasta sus análisis de fiscalización con los reportes oficiales de PRODUCE e IMARPE.",
+          "Combina la lectura de sus investigaciones con la visualización satelital de flotas en Global Fishing Watch."
+        ],
+        "cobertura_frecuencia": "Mar peruano y pesquerías estratégicas. Publicación editorial continua.",
+        "llaves_cruce": "Pesquería/especie, área marina protegida, norma pesquera y año.",
+        "precauciones": [
+          "Organización de conservación e incidencia con agenda definida; contrasta siempre sus recomendaciones con evaluaciones científicas del IMARPE y postura de PRODUCE.",
+          "Verifica la fecha de publicación de cada informe frente a cambios reglamentarios recientes."
+        ]
+      }
+    },
+    {
+      "id": "global_fishing_watch",
+      "autor_colectivo": "Global Fishing Watch",
+      "organizacion": "Global Fishing Watch",
+      "entidad": "Plataforma abierta global / Perú",
+      "tipo": "Monitoreo satelital de pesca",
+      "estado": "EN VIVO · SATELITAL",
+      "titulo": "Global Fishing Watch — Mapa Satelital de Esfuerzo Pesquero (Perú SISESAT / VMS)",
+      "descripcion": "Mapa interactivo abierto que visualiza actividad pesquera aparente mediante señales satelitales AIS, sistemas de seguimiento satelital VMS (incluyendo datos públicos de la flota peruana en alianza con el Estado), detecciones ópticas y radar de apertura sintética (SAR) frente al mar peruano.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/global_fishing_watch",
+      "metricas": [
+        "AIS + VMS (Perú)",
+        "Radar SAR y nocturno",
+        "Actividad pesquera aparente",
+        "Datos abiertos"
+      ],
+      "url": "https://globalfishingwatch.org/platform/map",
+      "btn": "Abrir Mapa GFW",
+      "enlaces_secundarios": [
+        {
+          "label": "Alianza científica Perú y Global Fishing Watch",
+          "url": "https://globalfishingwatch.org/news-story/peru-and-global-fishing-watch-sign-scientific-partnership-to-strengthen-marine-research-and-transparency/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Visor cartográfico satelital de libre acceso que permite inspeccionar la distribución espacial y temporal de embarcaciones pesqueras en el Perú y el mundo.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Actividad de pesca aparente (AIS / VMS)",
+            "descripcion": "Capas de horas de esfuerzo pesquero detectadas por transpondedores AIS y sistemas nacionales VMS (incluido Perú)."
+          },
+          {
+            "elemento": "Detecciones satelitales (Óptico / Nocturno / SAR)",
+            "descripcion": "Identificación de embarcaciones que operan sin señal AIS visible mediante imágenes de satélite, luces nocturnas y radar."
+          },
+          {
+            "elemento": "Línea temporal",
+            "descripcion": "Selector de rango de fechas para analizar estacionalidad, vedas o concentración de flota en el límite de las 200 millas."
+          }
+        ],
+        "como_usar": [
+          "Centra el mapa sobre la costa peruana y las 200 millas marinas para inspeccionar presión pesquera industrial y flotas distantes.",
+          "Activa simultáneamente las capas AIS y VMS para comparar cobertura de seguimiento de la flota nacional frente a embarcaciones extranjeras.",
+          "Ajusta la línea temporal para verificar cambios de actividad durante temporadas de veda de anchoveta o pota."
+        ],
+        "cobertura_frecuencia": "Cobertura global con capa VMS integrada para Perú. Actualización continua con breve rezago de procesamiento satelital.",
+        "llaves_cruce": "Coordenadas geográficas, fecha/rango temporal, bandera, tipo de arte y código de embarcación (MMSI/IMO).",
+        "precauciones": [
+          "La «actividad de pesca aparente» se estima mediante algoritmos sobre trayectorias y velocidad; no constituye por sí sola prueba legal de pesca ilegal.",
+          "Algunas embarcaciones artesanales pequeñas no portan AIS ni VMS y no aparecen en estas capas."
+        ]
+      }
+    },
+    {
+      "id": "lima_food_prices_pipeline",
+      "autor_colectivo": "Comunidad abierta (Rodgrandez)",
+      "organizacion": "GitHub · Código abierto",
+      "entidad": "Pipeline abierto Perú",
+      "tipo": "Ingeniería de datos de precios",
+      "estado": "ABIERTO · 2026",
+      "titulo": "lima-food-prices-pipeline — Pipeline Diario y Controles de Calidad de Precios (SISAP)",
+      "descripcion": "Repositorio comunitario de código abierto orientado a la ingesta diaria, validación de calidad, almacenamiento y visualización de precios mayoristas de alimentos en Lima Metropolitana a partir de datos públicos del SISAP del MIDAGRI.",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/lima_food_prices_pipeline",
+      "metricas": [
+        "Pipeline reproducible",
+        "Controles de calidad",
+        "Basado en SISAP-MIDAGRI",
+        "Licencia abierta"
+      ],
+      "url": "https://github.com/Rodgrandez/lima-food-prices-pipeline",
+      "btn": "Abrir repositorio GitHub",
+      "guia_leyenda": {
+        "que_es": "Proyecto independiente en GitHub que documenta y automatiza el procesamiento técnico de series diarias de precios mayoristas de alimentos de Lima Metropolitana.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Flujos de trabajo y scripts",
+            "descripcion": "Código de extracción, transformación y verificación de consistencia sobre reportes del SISAP."
+          },
+          {
+            "elemento": "Reportes y figuras",
+            "descripcion": "Salidas analíticas y resúmenes de cobertura temporal generados por el pipeline."
+          },
+          {
+            "elemento": "Historial de commits",
+            "descripcion": "Registro público de ejecuciones y ajustes técnicos ante intermitencias del portal fuente."
+          }
+        ],
+        "como_usar": [
+          "Revisa el README para conocer la estructura del dataset, reglas de validación de calidad y productos incluidos.",
+          "Usa sus controles como referencia si construyes pipelines propios de monitoreo de inflación alimentaria.",
+          "Valida siempre los valores puntuales contra los reportes oficiales publicados por el MIDAGRI en SISAP."
+        ],
+        "cobertura_frecuencia": "Lima Metropolitana (precios mayoristas SISAP). Mantenimiento comunitario documentado en GitHub.",
+        "llaves_cruce": "Fecha, producto/variedad, mercado mayorista, precio promedio y volumen.",
+        "precauciones": [
+          "Es una iniciativa comunitaria independiente sin aval oficial del MIDAGRI.",
+          "Cuando el servidor SISAP presenta intermitencias, el pipeline puede mostrar brechas de fechas pendientes de recuperación."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "inei_cenagro_2012",
+      "nombre": "IV Censo Nacional Agropecuario 2012 (Tabulados INEI)",
+      "institucion": "INEI",
+      "ambito": "peru",
+      "categoria": "Censos y estructura agraria",
+      "frecuencia": "Censal (línea base 2012)",
+      "utilidad": "Sistema de consulta de resultados definitivos y cuadros estadísticos del IV CENAGRO 2012: unidades agropecuarias, superficie agrícola y no agrícola, riego, ganado, tenencia de la tierra y perfil sociodemográfico del productor por departamento, provincia y distrito.",
+      "url": "https://censos.inei.gob.pe/cenagro/tabulados/",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/inei_cenagro_2012",
+      "enlaces_secundarios": [
+        {
+          "label": "Encuesta Nacional Agropecuaria (ENA) 2026 — INEI",
+          "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/4304991-encuesta-nacional-agropecuaria-ena-2026"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Módulo oficial del INEI para explorar y exportar los tabulados censales definitivos del IV Censo Nacional Agropecuario 2012 a escala subnacional.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Cuadros estadísticos temáticos",
+            "descripcion": "Secciones sobre uso de la tierra, prácticas agrícolas, riego, población pecuaria, maquinaria y características del productor."
+          },
+          {
+            "elemento": "Desagregación territorial",
+            "descripcion": "Consultas hasta nivel distrital, imposibles de obtener con la misma precisión en encuestas muestrales."
+          },
+          {
+            "elemento": "Enlace complementario ENA",
+            "descripcion": "Acceso a la ficha de la Encuesta Nacional Agropecuaria (ENA) para actualizar tendencias posteriores a 2012."
+          }
+        ],
+        "como_usar": [
+          "Utiliza CENAGRO 2012 como línea base estructural de tenencia, minifundio y riego para análisis distritales o provinciales.",
+          "Combínalo con los informes anuales recientes de la ENA para evaluar evolución de prácticas, fertilización y tecnificación.",
+          "Cruza los cuadros por UBIGEO con estadísticas mensuales de producción del SIEA."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional exhaustiva (referencia 2012). Complementar con ENA anual para series recientes.",
+        "llaves_cruce": "UBIGEO (departamento, provincia, distrito), tamaño de unidad agropecuaria y cultivo/especie.",
+        "precauciones": [
+          "El IV CENAGRO data de 2012; no lo uses como cifra actual de superficie sembrada o producción sin contrastar con ENA o SIEA.",
+          "Verifica la definición de «unidad agropecuaria» y «superficie en barbecho» antes de calcular rendimientos."
+        ]
+      }
+    },
+    {
+      "id": "midagri_commodities",
+      "nombre": "MIDAGRI — Compendio de Commodities Agrícolas",
+      "institucion": "MIDAGRI",
+      "ambito": "peru",
+      "categoria": "Mercados y commodities",
+      "frecuencia": "Trimestral",
+      "utilidad": "Colección oficial de compendios trimestrales y reportes de perspectivas elaborados por el MIDAGRI sobre el comportamiento mundial y nacional de commodities clave para la seguridad alimentaria y la balanza agraria peruana: maíz amarillo, arroz, azúcar, algodón, café, cacao y leche.",
+      "url": "https://www.gob.pe/institucion/midagri/colecciones/445-commodities",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/midagri_commodities",
+      "guia_leyenda": {
+        "que_es": "Compendio oficial publicado por el MIDAGRI en Gob.pe que reúne informes trimestrales sobre oferta, demanda, comercio exterior y precios de commodities agropecuarios.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Informes trimestrales",
+            "descripcion": "Ediciones seriadas que sintetizan evolución internacional y transmisión de precios hacia el mercado peruano."
+          },
+          {
+            "elemento": "Productos estratégicos",
+            "descripcion": "Cobertura enfocada en maíz amarillo duro, arroz, azúcar, café, cacao, algodón y lácteos."
+          },
+          {
+            "elemento": "Archivos descargables",
+            "descripcion": "Documentos PDF con gráficos comparativos, balances y proyecciones de corto plazo."
+          }
+        ],
+        "como_usar": [
+          "Descarga el informe trimestral más reciente para vincular precios internacionales de granos con costos de la cadena avícola y molinera nacional.",
+          "Revisa las secciones de café y cacao para evaluar desempeño agroexportador de agricultura familiar.",
+          "Contrasta con el portal AMIS y el índice FAO Food Price Index."
+        ],
+        "cobertura_frecuencia": "Mercado nacional e internacional de commodities agrarios seleccionados. Publicación trimestral.",
+        "llaves_cruce": "Producto/commodity, trimestre, año y origen (producción nacional / importación).",
+        "precauciones": [
+          "Es un informe analítico con rezago trimestral; para seguimiento mensual usa «El Agro en Cifras» y para cotizaciones diarias revisa SISAP.",
+          "Las perspectivas reflejan el escenario de mercado vigente a la fecha de cierre del boletín."
+        ]
+      }
+    },
+    {
+      "id": "midagri_agro_en_cifras",
+      "nombre": "MIDAGRI — Boletín Estadístico Mensual «El Agro en Cifras»",
+      "institucion": "MIDAGRI — DEIA / DGESEP",
+      "ambito": "peru",
+      "categoria": "Boletines estadísticos agrarios",
+      "frecuencia": "Mensual",
+      "utilidad": "Colección oficial mensual del SIEA que consolida indicadores clave del sector agropecuario: producción agrícola y pecuaria, siembras acumuladas, comercio exterior agrario, precios en chacra, abastecimiento mayorista e insumos agrícolas.",
+      "url": "https://www.gob.pe/institucion/midagri/colecciones/388-boletin-estadistico-mensual-el-agro-en-cifras",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/midagri_agro_en_cifras",
+      "guia_leyenda": {
+        "que_es": "Publicación estadística mensual de referencia elaborada dentro del Sistema Integrado de Estadística Agraria (SIEA) para seguir el pulso coyuntural del agro peruano.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Boletines mensuales PDF",
+            "descripcion": "Compendios ordenados cronológicamente con cuadros ejecutivos de producción, superficie sembrada y comercio exterior."
+          },
+          {
+            "elemento": "Indicadores de precios e insumos",
+            "descripcion": "Evolución de precios en chacra, precios mayoristas, fertilizantes y tipo de cambio real sectorial."
+          },
+          {
+            "elemento": "Seguimiento de campaña agrícola",
+            "descripcion": "Comparativos acumulados respecto de la campaña anterior y del promedio histórico."
+          }
+        ],
+        "como_usar": [
+          "Descarga el último boletín mensual para verificar variaciones interanuales en el Valor Bruto de la Producción (VBP) agropecuaria.",
+          "Usa la tabla de siembras acumuladas para anticipar cosechas de los próximos 3 a 6 meses.",
+          "Contrasta los cuadros de comercio exterior agrario con reportes de BCRPData."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y desagregación regional en cuadros seleccionados. Publicación mensual.",
+        "llaves_cruce": "Mes, año, campaña agrícola, subsector (agrícola/pecuario) y producto.",
+        "precauciones": [
+          "Las cifras de los últimos meses suelen tener carácter preliminar sujetas a revisión anual.",
+          "No confundir el VBP agropecuario (en soles constantes de 2007) con el valor de exportaciones FOB en dólares."
+        ]
+      }
+    },
+    {
+      "id": "inia_repositorio",
+      "nombre": "INIA — Repositorio Institucional Científico Agrario",
+      "institucion": "INIA (MIDAGRI)",
+      "ambito": "peru",
+      "categoria": "Investigación e innovación agraria",
+      "frecuencia": "Continua",
+      "utilidad": "Repositorio digital abierto (DSpace) del Instituto Nacional de Innovación Agraria que preserva y difunde publicaciones científicas, tesis, manuales técnicos, libros, boletines y estadísticas sobre semillas mejoradas, suelos, sanidad vegetal, recursos genéticos y agricultura familiar.",
+      "url": "https://repositorio.inia.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/inia_repositorio",
+      "guia_leyenda": {
+        "que_es": "Biblioteca científica digital de acceso abierto del INIA con evidencia técnica aplicada a sistemas productivos de costa, sierra y selva del Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador principal y comunidades",
+            "descripcion": "Acceso por colecciones temáticas: publicaciones científicas, tesis, manuales técnicos, libros, boletines y estadísticas."
+          },
+          {
+            "elemento": "Registros con metadatos",
+            "descripcion": "Fichas bibliográficas con identificador persistente (Handle), autores, palabras clave y archivo PDF descargable."
+          },
+          {
+            "elemento": "Innovación y semillas",
+            "descripcion": "Documentación técnica sobre variedades mejoradas, manejo integrado de plagas y adaptación climática."
+          }
+        ],
+        "como_usar": [
+          "Busca por cultivo y región (p. ej. «papa nativa heladas», «quinua», «café roya») para hallar evidencia técnica aplicada al Perú.",
+          "Filtra por manuales técnicos cuando necesites parámetros agronómicos o recomendaciones de extensión rural.",
+          "Cita el enlace Handle persistente al referenciar estudios o boletines en informes de política pública."
+        ],
+        "cobertura_frecuencia": "Producción científica y técnica nacional del INIA. Actualización continua.",
+        "llaves_cruce": "Handle, año de publicación, cultivo/especie, región y colección documental.",
+        "precauciones": [
+          "Revisa siempre el año de publicación del manual o ensayo, ya que insumos y variedades recomendadas evolucionan.",
+          "No es una base estadística de series continuas; para cifras productivas usa SIEA o ENA."
+        ]
+      }
+    },
+    {
+      "id": "fao_food_price_index",
+      "nombre": "FAO Food Price Index (FFPI)",
+      "institucion": "FAO",
+      "ambito": "global",
+      "categoria": "Índices internacionales de precios",
+      "frecuencia": "Mensual",
+      "utilidad": "Índice mensual de referencia mundial que mide la variación internacional de los precios de una canasta de cinco grupos de alimentos comercializados globalmente: cereales, aceites vegetales, lácteos, carne y azúcar (base 2014–2016 = 100).",
+      "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/fao_food_price_index",
+      "guia_leyenda": {
+        "que_es": "Indicador mensual publicado por la FAO para seguir la inflación y volatilidad internacional de precios de alimentos básicos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Índice general y 5 subíndices",
+            "descripcion": "Series desagregadas para cereales, aceites vegetales, lácteos, carne y azúcar."
+          },
+          {
+            "elemento": "Resumen de coyuntura mensual",
+            "descripcion": "Explicación de los factores de oferta, clima, energía y demanda que explican el movimiento mensual."
+          },
+          {
+            "elemento": "Descargas en Excel/CSV",
+            "descripcion": "Base histórica mensual en términos nominales y reales desde 1990 y fechas programadas de publicación."
+          }
+        ],
+        "como_usar": [
+          "Descarga el archivo mensual y compáralo con la variación del IPC de Alimentos y Bebidas en el Perú para evaluar traspaso de precios externos.",
+          "Observa específicamente los subíndices de cereales y aceites vegetales, de alta incidencia en la canasta básica peruana.",
+          "Verifica la diferencia entre índice nominal y real deflactado antes de comparar décadas distintas."
+        ],
+        "cobertura_frecuencia": "Mercados internacionales de exportación. Publicación mensual el primer viernes de cada mes.",
+        "llaves_cruce": "Mes, año y grupo de alimentos (cereals, vegetable oils, dairy, meat, sugar).",
+        "precauciones": [
+          "Mide precios internacionales en dólares de referencia; el impacto en Perú depende además del tipo de cambio, fletes marítimos y costos locales.",
+          "No refleja el comportamiento de productos frescos de oferta doméstica como tubérculos u hortalizas locales."
+        ]
+      }
+    },
+    {
+      "id": "fao_giews",
+      "nombre": "FAO GIEWS — Sistema Mundial de Información y Alerta",
+      "institucion": "FAO",
+      "ambito": "global",
+      "categoria": "Alerta temprana alimentaria",
+      "frecuencia": "Continua / Semestral",
+      "utilidad": "Sistema de alerta temprana de la FAO que monitorea oferta y demanda mundial de alimentos, publica informes conjuntos con el PMA sobre Focos Críticos de Hambre (Hunger Hotspots), boletines por país y herramientas de monitoreo agrícola satelital (Earth Observation).",
+      "url": "https://www.fao.org/giews/en/",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/fao_giews",
+      "guia_leyenda": {
+        "que_es": "Portal del Global Information and Early Warning System on Food and Agriculture (GIEWS), orientado a detectar riesgos de escasez, alzas de precios y emergencias alimentarias.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Informes Hunger Hotspots",
+            "descripcion": "Alertas semestrales FAO–PMA sobre países y regiones con riesgo de deterioro agudo de la seguridad alimentaria."
+          },
+          {
+            "elemento": "Country Analysis y Country Briefs",
+            "descripcion": "Fichas nacionales sobre cosechas, balance de cereales, importaciones requeridas y evolución de precios locales."
+          },
+          {
+            "elemento": "Earth Observation y FPMA",
+            "descripcion": "Acceso a monitoreo satelital de estrés hídrico de cultivos (ASI) y herramienta de seguimiento de precios domésticos."
+          }
+        ],
+        "como_usar": [
+          "Revisa los Country Briefs y las alertas de América Latina para contextualizar choques climáticos regionales sobre la oferta de alimentos.",
+          "Explora la sección Earth Observation para identificar anomalías de vegetación o sequías en zonas agrícolas clave.",
+          "Cruza los avisos globales con las alertas meteorológicas de SENAMHI y los reportes de SISAP."
+        ],
+        "cobertura_frecuencia": "Cobertura global con foco en países con vulnerabilidad alimentaria. Actualización continua y boletines periódicos.",
+        "llaves_cruce": "País, fecha de emisión, tipo de alerta y cultivo monitoreado.",
+        "precauciones": [
+          "Los boletines de país se priorizan para economías con crisis alimentarias severas; la frecuencia de actualización para Perú puede ser menor.",
+          "Verifica siempre la fecha del informe antes de citar balances o alertas."
+        ]
+      }
+    },
+    {
+      "id": "ifpri_food_security_portal",
+      "nombre": "IFPRI — Food Security Portal",
+      "institucion": "IFPRI",
+      "ambito": "global",
+      "categoria": "Riesgo y volatilidad de alimentos",
+      "frecuencia": "Continua",
+      "utilidad": "Plataforma del Instituto Internacional de Investigación sobre Políticas Alimentarias (IFPRI) que integra tableros de riesgo sistémico alimentario global y nacional, análisis de volatilidad de precios, restricciones comerciales y perfiles de país con síntesis de crisis alimentarias.",
+      "url": "https://www.foodsecurityportal.org/?risk=national#risk-dashboard",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/ifpri_food_security_portal",
+      "guia_leyenda": {
+        "que_es": "Tablero interactivo de investigación y monitoreo temprano del IFPRI centrado en factores macroeconómicos, comerciales y climáticos que afectan la seguridad alimentaria.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Global / National Food System Crisis Risk",
+            "descripcion": "Selector de tableros de riesgo alimentario global y nacional con actualizaciones periódicas."
+          },
+          {
+            "elemento": "Monitoring & Drivers",
+            "descripcion": "Seguimiento de volatilidad de precios, precios de fertilizantes, políticas de exportación e inflación alimentaria."
+          },
+          {
+            "elemento": "Country Profiles",
+            "descripcion": "Fichas comparadas por país con indicadores estructurales y exposición comercial."
+          }
+        ],
+        "como_usar": [
+          "Alterna entre «Global Food System Crisis Risk» y «National Food System Crisis Risk» para evaluar vulnerabilidad externa frente a choques internos.",
+          "Revisa los monitores de fertilizantes y comercio para analizar transmisión de costos hacia el agro peruano.",
+          "Complementa las alertas de corto plazo con WFP HungerMap LIVE y FAO GIEWS."
+        ],
+        "cobertura_frecuencia": "Cobertura global con indicadores nacionales y alertas periódicas. Actualización continua.",
+        "llaves_cruce": "País (ISO3), indicador de riesgo, fecha de actualización y grupo de commodity.",
+        "precauciones": [
+          "Se basa en múltiples fuentes internacionales (FEWS NET, IPC, FAO, Banco Mundial); verifica la nota de cada indicador.",
+          "Está orientado al análisis comparado de política pública, no a precios minoristas subnacionales."
+        ]
+      }
+    },
+    {
+      "id": "fao_fishstat",
+      "nombre": "FAO FishStatJ — Estadísticas Globales de Pesca y Acuicultura",
+      "institucion": "FAO",
+      "ambito": "global",
+      "categoria": "Estadísticas pesqueras globales",
+      "frecuencia": "Anual",
+      "utilidad": "Sistema oficial de la FAO para acceder y descargar series históricas armonizadas (desde 1950) de producción pesquera global, captura extractiva, acuicultura, comercio pesquero y productos procesados por país y especie, comparables a nivel mundial.",
+      "url": "https://www.fao.org/fishery/statistics/software/fishstatj/en",
+      "previewBase": "/assets/observatorios_previews/agro_alimentaria/fao_fishstat",
+      "enlaces_secundarios": [
+        {
+          "label": "FAO AQUASTAT — Agua y agricultura global",
+          "url": "https://www.fao.org/aquastat/en/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Herramienta y conjunto de espacios de trabajo oficiales de la FAO que agrupan las estadísticas mundiales de pesca y acuicultura con cobertura histórica desde 1950.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Global production / Capture / Aquaculture workspaces",
+            "descripcion": "Bases de trabajo separadas para producción total, pesca de captura (1950–2024) y acuicultura en volumen y valor."
+          },
+          {
+            "elemento": "Global aquatic trade workspace",
+            "descripcion": "Flujos bilaterales de comercio de productos pesqueros y acuícolas en cantidades y valor (USD)."
+          },
+          {
+            "elemento": "Global aquatic processed production",
+            "descripcion": "Estadísticas de harina, aceite, conservas y congelados pesqueros por país."
+          }
+        ],
+        "como_usar": [
+          "Descarga el paquete de trabajo «Global capture production» para ubicar la participación del Perú en las capturas mundiales (anchoveta, pota y otras).",
+          "Contrasta la trayectoria peruana de acuicultura frente a Chile, Ecuador y otros pares latinoamericanos.",
+          "Consulta el enlace secundario a FAO AQUASTAT cuando analices uso agrícola del agua a escala comparada."
+        ],
+        "cobertura_frecuencia": "Cobertura global (más de 240 países y territorios). Actualización anual (cortes publicados en marzo/junio).",
+        "llaves_cruce": "Código ISO3 (PER), especie (ASFIS 3-alpha), área pesquera FAO, fuente (captura/acuicultura) y año.",
+        "precauciones": [
+          "Los cortes anuales de FishStat presentan un rezago mayor al tablero mensual de PRODUCE.",
+          "Distingue claramente entre peso vivo equivalente (captura) y peso de producto procesado o comercializado."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_pna_2021_2030",
+      "titulo": "Política Nacional Agraria 2021–2030",
+      "institucion": "Ministerio de Desarrollo Agrario y Riego (MIDAGRI)",
+      "tipo": "Política Nacional",
+      "anio": 2021,
+      "norma_o_codigo": "D.S. N.° 017-2021-MIDAGRI",
+      "descripcion": "Instrumento rector multisectorial de cumplimiento obligatorio orientado a incrementar la integración vertical de los productores en cadenas de valor, reducir la agricultura familiar de subsistencia y fortalecer el manejo sostenible de los recursos naturales frente al cambio climático.",
+      "url": "https://busquedas.elperuano.pe/dispositivo/NL/1975873-14"
+    },
+    {
+      "id": "doc_pn_acuicultura_2030",
+      "titulo": "Política Nacional de Acuicultura al 2030",
+      "institucion": "Ministerio de la Producción (PRODUCE)",
+      "tipo": "Política Nacional",
+      "anio": 2023,
+      "norma_o_codigo": "D.S. N.° 001-2023-PRODUCE",
+      "descripcion": "Política nacional que fija objetivos prioritarios, servicios e indicadores al 2030 para diversificar la producción acuícola, fortalecer la competitividad de su cadena de valor, impulsar la investigación e innovación y aportar a la seguridad alimentaria del país.",
+      "url": "https://www.gob.pe/institucion/produce/normas-legales/3858139-001-2023-produce"
+    },
+    {
+      "id": "doc_ley_general_pesca",
+      "titulo": "Ley General de Pesca",
+      "institucion": "Congreso / Ministerio de la Producción (PRODUCE)",
+      "tipo": "Decreto Ley",
+      "anio": 1992,
+      "norma_o_codigo": "Decreto Ley N.° 25977",
+      "descripcion": "Norma matriz que declara los recursos hidrobiológicos como patrimonio de la Nación y regula el ordenamiento pesquero, cuotas de captura, vedas, derechos administrativos, preservación ambiental y fomento de la pesca artesanal e industrial sostenible.",
+      "url": "https://www.leyes.congreso.gob.pe/Documentos/Leyes/25977.pdf"
+    },
+    {
+      "id": "doc_reglamento_ley_31458",
+      "titulo": "Reglamento de la Ley N.° 31458 — Ley que reconoce las ollas comunes y garantiza su sostenibilidad",
+      "institucion": "Ministerio de Desarrollo e Inclusión Social (MIDIS)",
+      "tipo": "Decreto Supremo / Reglamento",
+      "anio": 2022,
+      "norma_o_codigo": "D.S. N.° 002-2022-MIDIS (Ley N.° 31458)",
+      "descripcion": "Reglamenta el reconocimiento legal de las ollas comunes como organizaciones sociales de base, su inscripción en el registro único mediante Mankachay Perú, los criterios de financiamiento temporal o permanente y el apoyo al trabajo productivo de sus beneficiarios.",
+      "url": "https://www.gob.pe/institucion/midis/normas-legales/3149838-002-2022-midis"
+    },
+    {
+      "id": "doc_fao_sofi",
+      "titulo": "The State of Food Security and Nutrition in the World (SOFI)",
+      "institucion": "FAO, FIDA, UNICEF, PMA y OMS",
+      "tipo": "Informe Global Anual",
+      "anio": 2025,
+      "norma_o_codigo": "Informe insignia ODS 2",
+      "descripcion": "Publicación anual de referencia interagencial que evalúa el avance global y regional hacia Hambre Cero (ODS 2), presentando estimaciones de subalimentación, inseguridad alimentaria moderada y grave (FIES), malnutrición y costo y asequibilidad de dietas saludables.",
+      "url": "https://www.fao.org/publications/fao-flagship-publications/the-state-of-food-security-and-nutrition-in-the-world/en"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "agro_impact_datos_abiertos",
+      "institucion": "MIDAGRI — PNDA",
+      "eje": "DATOS ABIERTOS • PRESUPUESTO AGRARIO",
+      "titulo": "Datasets abiertos del MIDAGRI y seguimiento presupuestal",
+      "descripcion": "Explora el catálogo oficial de datos abiertos del MIDAGRI (intención de siembras, estadística agrícola y registros sectoriales) y crúzalo con la ejecución de programas agrarios y de riego en Consulta Amigable MEF.",
+      "indicadores": [
+        "Intención de siembras",
+        "Estadística agrícola CSV",
+        "Ejecución PIM y devengado",
+        "Catálogo PNDA MIDAGRI"
+      ],
+      "url": "https://www.datosabiertos.gob.pe/group/ministerio-de-desarrollo-agrario-y-riego-midagri",
+      "btn_label": "Abrir Datos Abiertos MIDAGRI",
+      "ficha_ref_id": "mef_consulta_amigable"
+    },
+    {
+      "id": "agro_impact_inei_agropecuario",
+      "institucion": "INEI",
+      "eje": "ESTADÍSTICA AGROPECUARIA • HOGARES",
+      "titulo": "Índice temático agropecuario del INEI y cruces con ENAHO",
+      "descripcion": "Accede a las series oficiales agropecuarias del INEI y enlázalas con la ficha de microdatos ENAHO/ENDES para analizar gasto alimentario, ingresos rurales y brechas de seguridad alimentaria en hogares.",
+      "indicadores": [
+        "Series agropecuarias",
+        "Gasto alimentario rural",
+        "Ingresos del productor",
+        "Microdatos ENAHO"
+      ],
+      "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/agricultural-and-livestock/",
+      "btn_label": "Abrir Índice Agropecuario INEI",
+      "ficha_ref_id": "inei_microdatos_enaho_endes"
+    },
+    {
+      "id": "agro_impact_imarpe_boletin",
+      "institucion": "IMARPE",
+      "eje": "CIENCIA MARINA • CLIMA OCEÁNICO",
+      "titulo": "Boletín Científico del IMARPE y seguimiento oceanográfico",
+      "descripcion": "Consulta las publicaciones arbitradas del Boletín Científico del IMARPE y crúzalas con la ficha ENFEN en Apocuna para interpretar cómo las variaciones térmicas del mar afectan stocks y desembarques pesqueros.",
+      "indicadores": [
+        "Investigación biológico-pesquera",
+        "Oceanografía del mar peruano",
+        "Variabilidad térmica y stocks",
+        "Acceso abierto científico"
+      ],
+      "url": "https://revistas.imarpe.gob.pe/index.php/boletin/es",
+      "btn_label": "Abrir Boletín IMARPE",
+      "ficha_ref_id": "enfen_imarpe"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "acuerdo_nacional",
+      "pgg_2026_2031",
+      "pn_agraria_2030",
+      "pn_pesca_2040",
+      "pn_inclusion_social_2030"
+    ],
+    "lope_ids": [
+      "apunte_001",
+      "apunte_003",
+      "apunte_004",
+      "apunte_005"
+    ],
+    "ficha_ids": [
+      "mef_consulta_amigable",
+      "inei_microdatos_enaho_endes",
+      "enfen_imarpe",
+      "pcm_datos_abiertos",
+      "cepal_cepalstat"
+    ],
+    "norma_entidades": [
+      "MINISTERIO DE DESARROLLO AGRARIO Y RIEGO",
+      "MINISTERIO DE LA PRODUCCIÓN",
+      "INSTITUTO DEL MAR DEL PERÚ",
+      "INSTITUTO NACIONAL DE INNOVACIÓN AGRARIA",
+      "MINISTERIO DE DESARROLLO E INCLUSIÓN SOCIAL"
+    ],
+    "radar_keywords": [
+      "agrario",
+      "agraria",
+      "agricultura familiar",
+      "agroalimentario",
+      "agroexportación",
+      "midagri",
+      "siea",
+      "sisap",
+      "cenagro",
+      "encuesta nacional agropecuaria",
+      "inia",
+      "siembras",
+      "cosechas",
+      "fertilizantes",
+      "riego",
+      "pesca",
+      "pesquero",
+      "pesquera",
+      "anchoveta",
+      "pota",
+      "desembarque",
+      "veda",
+      "acuicultura",
+      "produce",
+      "imarpe",
+      "ollas comunes",
+      "mankachay",
+      "comedores populares",
+      "pca",
+      "seguridad alimentaria",
+      "inseguridad alimentaria",
+      "banco de alimentos",
+      "canasta básica",
+      "precios mayoristas",
+      "ley 31458",
+      "31458",
+      "25977",
+      "017-2021-midagri",
+      "001-2023-produce",
+      "012-2025-produce"
+    ]
+  }
+}

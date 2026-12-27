@@ -29,6 +29,7 @@ Salida: `data/generated/observatorios_top_papers.json`
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import math
@@ -70,6 +71,9 @@ OPENALEX_DISCIPLINAS: dict[str, str] = {
     "3313": "Transportation",
     "3322": "Urban Studies",
     "2739": "Public Health, Environmental and Occupational Health",
+    "3304": "Education",
+    "1405": "Management of Technology and Innovation",
+    "3317": "Demography",
 }
 
 CORE_GLOBAL_SUBFIELDS = {"3320", "3312", "3321", "2308"}
@@ -112,6 +116,8 @@ REJECTED_SOURCES_RE = re.compile(
     r"educational process international|revista eletr[oô]nica de direito processu|"
     r"tem journal|working paper|bulletin of|proceedings|conference|"
     r"revista internacional de investigaci[oó]n en ciencias sociales|"
+    r"methodsx|solo universal journal of islamic|islamic education|prohominum|"
+    r"topoi|current directions in psychological|"
     r"revista internacional de doctrina)",
     re.I,
 )
@@ -186,7 +192,8 @@ OTHER_COUNTRY_TITLE_RE = re.compile(
 
 # Rechazo explícito de medicina clínica pura, geología, biología molecular, ML puro, etc.
 COMMON_EXCLUDE_RE = re.compile(
-    r"(random forest|xgboost|shap\s|deep learning|convolutional neural|machine learning|"
+    r"(\bretracted\b|\bretraction\b|\berratum\b|\bcorrigendum\b|"
+    r"random forest|xgboost|shap\s|deep learning|convolutional neural|machine learning|"
     r"llm\s|large language model|digital twin|immersive|remote sensing only|"
     r"molecular|genomic|protein|in vitro|mice\b|rat model|zebrafish|biomarker|"
     r"randomized clinical trial|double-blind|surgery|surgical|carcinoma|tumor|"
@@ -464,6 +471,385 @@ OBSERVATORIOS_CONFIG: list[dict[str, Any]] = [
         ),
         "crossref_peru_query": "Peru public infrastructure transport port Chancay broadband connectivity investment",
     },
+    {
+        "slug": "educacion",
+        "nombre": "Educación, Aprendizajes y Gestión Escolar",
+        "default_subfield_id": "3304",
+        "default_discipline": "Education",
+        "global_subfields": "3304|3320|3321|3312|2002",
+        "peru_subfields": "3304|3320|3321|3312|2308|2002|2000|3308|3303|3305",
+        "global_queries": [
+            'title_and_abstract.search:(("education policy" OR "educational reform" OR "teacher reform" OR "school management" OR "school governance" OR "higher education governance" OR "learning outcomes") AND (policy OR governance OR reform OR accountability OR equity OR "Latin America"))',
+            'title_and_abstract.search:(("PISA" OR "learning poverty" OR "education financing" OR "teacher quality" OR "teacher accountability" OR "higher education accreditation") AND (policy OR reform OR governance OR public))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR SUNEDU OR MINEDU) AND (education OR educación OR educativa OR educativo OR school OR escolar OR teacher OR docente OR magisterial OR university OR universitaria OR universidad OR learning OR aprendizajes OR PISA OR SUNEDU OR accreditation OR licenciamiento))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("education policy" OR "política educativa" OR "reforma magisterial" OR "gestión escolar" OR "educación superior" OR SUNEDU OR "learning outcomes" OR "calidad educativa" OR "deserción escolar"))',
+        ],
+        "crossref_peru_queries": [
+            "Peru education",
+            "Perú educación",
+            "Peru higher education",
+            "Perú universidad SUNEDU",
+            "Perú docente",
+        ],
+        "crossref_global_queries": [
+            "education policy reform learning outcomes",
+            "teacher reform accountability school management",
+            "higher education governance accreditation policy",
+            "PISA educational inequality public policy",
+        ],
+        "require_re": re.compile(
+            r"(education policy|educational policy|pol[ií]tica[s]? educativa[s]?|"
+            r"education reform|educational reform|reforma educativa|reforma magisterial|"
+            r"school management|gesti[oó]n escolar|school governance|gobernanza escolar|"
+            r"teacher reform|teacher policy|teacher quality|teacher evaluation|docente[s]?|"
+            r"magisterial|learning outcomes?|aprendizaje[s]?|learning crisis|learning poverty|"
+            r"pisa\b|higher education|educaci[oó]n superior|sunedu|licenciamiento|"
+            r"accreditation|acreditaci[oó]n|university governance|universidad|universitaria|"
+            r"educational inequality|desigualdad educativa|school choice|education financing|"
+            r"financiamiento educativo|school dropout|deserci[oó]n escolar|calidad educativa|"
+            r"public education|educaci[oó]n p[uú]blica|basic education|educaci[oó]n b[aá]sica|"
+            r"rural education|educaci[oó]n rural|educational quality|quality of education)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(early childhood|desarrollo infantil|stunting|anemia|cuna m[aá]s|malnutrition|"
+            r"r&d|research and development|patent|innovation system|cti\b|concytec|tvet|"
+            r"vocational training|reskilling|skills gap|knowledge economy|human capital|"
+            r"generative ai|chatgpt|artificial intelligence|mooc|gamification|self-efficacy|"
+            r"pre-service|undergraduate perception|medical student|nursing|dental|pharmacy|"
+            r"physical education|music education|tourism|marketing|corporate|employee|"
+            r"financial literacy|health literacy|environmental education|sex education|"
+            r"special education|autism|dyslexia|adhd|bullying|depression|anxiety|burnout|"
+            r"bilingual.*neural|bibliometric|scoping review|systematic review of.*ai|"
+            r"ai governance|operationalising ai|using ai|chatbots?)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(education policy|pol[ií]tica educativa|reform|reforma|governance|gobernanza|"
+            r"school management|gesti[oó]n escolar|teacher|docente|magisterial|learning|"
+            r"aprendizaje|pisa|sunedu|higher education|educaci[oó]n superior|accreditation|"
+            r"equity|inequality|latin america|peru|minedu|financing|accountability|dropout)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru education policy school teacher higher education SUNEDU",
+    },
+    {
+        "slug": "capital_humano",
+        "nombre": "Capital Humano, Desarrollo Infantil e I+D",
+        "default_subfield_id": "1405",
+        "default_discipline": "Management of Technology and Innovation",
+        "global_subfields": "1405|3303|2002|2000|3320|3321|3317",
+        "peru_subfields": "1405|3303|2002|2000|3320|3321|3312|2308|3317|2739",
+        "global_queries": [
+            'title_and_abstract.search:(("early childhood development" OR "human capital formation" OR "human capital" OR "innovation policy" OR "science technology and innovation" OR "R&D policy" OR "national innovation system") AND (policy OR governance OR productivity OR development OR growth OR public))',
+            'title_and_abstract.search:(("skills development" OR "reskilling" OR "talent policy" OR "research and development" OR "STI policy" OR "stunting" OR "child nutrition policy") AND (policy OR investment OR productivity OR development))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR CONCYTEC) AND ("human capital" OR "capital humano" OR "early childhood" OR "desarrollo infantil" OR stunting OR desnutrición OR anemia OR "Cuna Más" OR innovation OR innovación OR "R&D" OR "I+D" OR "science, technology" OR "ciencia y tecnología" OR CTI OR CONCYTEC OR skills OR habilidades OR productivity OR productividad OR patent))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("early childhood development" OR "desarrollo infantil temprano" OR "human capital" OR "capital humano" OR "innovation policy" OR "política de innovación" OR "national innovation system" OR CONCYTEC OR "Cuna Más" OR "chronic malnutrition" OR "skills formation"))',
+        ],
+        "crossref_peru_queries": [
+            "Peru early childhood",
+            "Peru human capital",
+            "Peru innovation",
+            "Perú innovación",
+            "Perú desarrollo infantil",
+        ],
+        "crossref_global_queries": [
+            "innovation policy productivity",
+            "national innovation system",
+            "R&D policy innovation",
+            "early childhood development policy",
+        ],
+        "require_re": re.compile(
+            r"(early childhood|desarrollo infantil|child development|stunting|"
+            r"chronic malnutrition|desnutrici[oó]n cr[oó]nica|anemia.*polic|cuna m[aá]s|"
+            r"human capital|capital humano|skills? development|skills? formation|"
+            r"formaci[oó]n de habilidades|reskilling|upskilling|talent policy|tvet|"
+            r"vocational|innovation policy|pol[ií]tica de innovaci[oó]n|national innovation|"
+            r"sistema nacional de innovaci[oó]n|science.*technology.*innovation|"
+            r"ciencia.*tecnolog[ií]a.*innovaci[oó]n|sti policy|r&d policy|r&d\b|i\+d|"
+            r"research and development|concytec|knowledge economy|patent[s]?.*polic|"
+            r"technology transfer|technological capability|innovation ecosystem|"
+            r"ecosistema de innovaci[oó]n|absorptive capacity|talent attraction)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(higher education governance|sunedu|school management|gesti[oó]n escolar|"
+            r"pisa\b|teacher reform|reforma magisterial|magisterio|k-12|secondary school|"
+            r"primary school|school dropout|deserci[oó]n escolar|undergraduate|classroom|"
+            r"pedagog|microplastic|soil pollution|toxic metal|gut microbiota|flavonoid|"
+            r"pesticide|cancer|carcinoma|clinical trial|hospital|surgery|psychiatric|"
+            r"depression|autism|obesity|diabetes|vaccine|breastfeeding.*infection|"
+            r"maternal mortality|covid-19.*clinical|generative ai|chatgpt|llm\b|"
+            r"neural network|firm esg|stock return|green bond|tourism|hotel|restaurant|"
+            r"green human resource|corporate human resource|employee burnout|leadership style|"
+            r"dance|scaffolding.*individuality|school readiness.*english|"
+            r"bibliometric|literature review of.*ai)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(early childhood|desarrollo infantil|human capital|capital humano|innovation policy|"
+            r"science|technology|r&d|cti|concytec|skills|productivity|productividad|"
+            r"stunting|cuna m[aá]s|development|policy|governance|latin america|peru|"
+            r"public investment|knowledge|patent|national innovation)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru human capital early childhood innovation policy CONCYTEC",
+    },
+    {
+        "slug": "electoral",
+        "nombre": "Sistemas Electorales, Partidos y Comportamiento del Voto",
+        "default_subfield_id": "3320",
+        "default_discipline": "Political Science and International Relations",
+        "global_subfields": "3320|3312|3321|2002",
+        "peru_subfields": "3320|3312|3321|2308|2002|2000|3308|3303|3305",
+        "global_queries": [
+            'title_and_abstract.search:(("electoral system" OR "electoral reform" OR "campaign finance" OR "party financing" OR "political parties" OR "party system" OR "voting behavior" OR "voter turnout") AND (policy OR reform OR comparative OR "Latin America" OR governance OR representation))',
+            'title_and_abstract.search:(("compulsory voting" OR "proportional representation" OR "electoral integrity" OR "ballot" OR "primary elections" OR "party fragmentation" OR "bicameral") AND (election OR party OR voter OR reform OR comparative))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR ONPE OR JNE) AND (electoral OR election OR elecciones OR votación OR voto OR voter OR voting OR party OR parties OR partido OR partidos OR campaign OR campaña OR bicameral OR bicameralidad OR ballot OR primaries OR "gender quota" OR cuota))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("electoral system" OR "sistema electoral" OR "electoral reform" OR "reforma electoral" OR "political parties" OR "partidos políticos" OR "campaign finance" OR "financiamiento político" OR "voting behavior" OR "comportamiento electoral" OR "bicameral" OR ONPE OR JNE))',
+        ],
+        "crossref_peru_queries": [
+            "Peru elections",
+            "Peru electoral",
+            "Peru voting",
+            "Peru political parties",
+            "Perú elecciones",
+        ],
+        "crossref_global_queries": [
+            "electoral system reform proportional representation",
+            "campaign finance political party funding reform",
+            "party system fragmentation polarization voting",
+            "compulsory voting voter turnout electoral integrity",
+        ],
+        "require_re": re.compile(
+            r"(electoral|election[s]?|elecci[oó]n|elecciones|political part(y|ies)|"
+            r"partido[s]? pol[ií]tico[s]?|party system|sistema de partidos|party collapse|"
+            r"party fragmentation|fragmentaci[oó]n partidaria|campaign finance|"
+            r"party financ|financiamiento.*pol[ií]tico|financiamiento de campa[ñn]a|"
+            r"voting behavior|voter behavior|comportamiento electoral|voter turnout|"
+            r"participaci[oó]n electoral|compulsory voting|voto obligatorio|ballot|"
+            r"proportional representation|representaci[oó]n proporcional|majoritarian|"
+            r"bicameral|bicameralidad|primary election|primarias|electoral integrity|"
+            r"integridad electoral|electoral commission|onpe\b|jne\b|gerrymander|"
+            r"gender quota.*elect|cuota de g[eé]nero|split-ticket|incumbency|vote choice|"
+            r"voto preferencial|preferential voting|electoral volatility|volatilidad electoral)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(democratic backsliding|autocratization|erosion of democracy|democratic erosion|"
+            r"democratic resilience|separation of powers|impeachment|press freedom|"
+            r"media freedom|civic space|journalism|voting classifier|ensemble|soft voting|"
+            r"majority based voting|breast cancer|churn prediction|sepsis|biodiversity finance|"
+            r"machine learning|neural|deep learning|llm\b|chatgpt|blockchain|cryptocurrency|"
+            r"smart contract|e-voting security|cybersecurity|health|hospital|clinical|patient|"
+            r"stock market|firm value|corporate board|shareholder|consumer|marketing)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(electoral|election|party system|partidos|campaign finance|voting|voter|"
+            r"turnout|compulsory|bicameral|representation|reform|reforma|onpe|jne|"
+            r"latin america|peru|comparative|volatility|fragmentation|integrity|ballot)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru electoral system political parties voting campaign finance",
+    },
+    {
+        "slug": "democracia",
+        "nombre": "Calidad Democrática, Poderes y Espacio Cívico",
+        "default_subfield_id": "3320",
+        "default_discipline": "Political Science and International Relations",
+        "global_subfields": "3320|3312|3321|3308",
+        "peru_subfields": "3320|3312|3321|2308|2002|2000|3308|3303|3305",
+        "global_queries": [
+            'title_and_abstract.search:(("democratic backsliding" OR "democratic erosion" OR "democratic resilience" OR "autocratization" OR "separation of powers" OR "executive-legislative") AND (democracy OR governance OR institution OR comparative OR "Latin America"))',
+            'title_and_abstract.search:(("civic space" OR "press freedom" OR "media freedom" OR "democratic quality" OR "constitutional checks" OR "presidentialism") AND (democracy OR authoritarian OR rule OR institution OR state))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR Congreso) AND (democracy OR democracia OR democratic OR democrática OR autocratization OR backsliding OR authoritarian OR autoritarismo OR presidential OR presidencialismo OR parliament OR parlamentarismo OR "separation of powers" OR impeachment OR vacancia OR "press freedom" OR "libertad de prensa" OR "civic space" OR "espacio cívico" OR constitutional OR constitucional OR polarization OR polarización))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("democratic backsliding" OR "democratic erosion" OR "quality of democracy" OR "calidad democrática" OR "separation of powers" OR "executive-legislative" OR "impeachment" OR "vacancia presidencial" OR "press freedom" OR "civic space" OR "constitutional crisis"))',
+        ],
+        "crossref_peru_queries": [
+            "Peru democracy",
+            "Peru democratic",
+            "Peru autocratization",
+            "Perú democracia",
+            "Perú vacancia",
+        ],
+        "crossref_global_queries": [
+            "democratic backsliding erosion autocratization",
+            "democratic resilience separation of powers",
+            "civic space press freedom democracy",
+            "executive legislative relations presidentialism democracy",
+        ],
+        "require_re": re.compile(
+            r"(democrac(y|ies)|democratic|democr[aá]tic[ao]|democracia|autocratiz|"
+            r"backsliding|erosi[oó]n democr|resiliencia democr|democratic erosion|"
+            r"democratic resilience|democratic quality|calidad democr|authoritarian|"
+            r"autoritarismo|regime|r[eé]gimen|separation of powers|separaci[oó]n de poderes|"
+            r"checks and balances|executive-legislative|ejecutivo-legislativo|"
+            r"presidentialism|presidencialismo|parliamentarism|parlamentarismo|"
+            r"impeachment|vacancia|coup\b|golpe de estado|constitutional crisis|"
+            r"crisis constitucional|civic space|espacio c[ií]vico|press freedom|"
+            r"libertad de prensa|media freedom|freedom of expression|libertad de expresi[oó]n|"
+            r"civil society|sociedad civil|illiberal|populism|populismo|rule of law|"
+            r"constitutional court|tribunal constitucional|political crisis|crisis pol[ií]tica)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(electoral system|electoral reform|campaign finance|party financing|"
+            r"voter turnout|compulsory voting|ballot|bicameral|primary election|"
+            r"gender quota|biofilm|heat-stress|tomato|supply chain resilience|mpvx|"
+            r"tecovirimat|battery|energy storage|ai swarms|malicious ai|microplastic|"
+            r"clinical|cancer|patient|hospital|earthquake|flood|mining|water security|"
+            r"corporate|marketing|tourism|blockchain|cryptocurrency|llm\b|chatgpt|"
+            r"neural network|deep learning|bibliometric|corruption.*procurement|"
+            r"impervious corruption|defining corruption|public procurement)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(backsliding|erosion|resilience|autocratization|separation of powers|"
+            r"checks and balances|executive-legislative|presidentialism|impeachment|"
+            r"vacancia|civic space|press freedom|media freedom|democracy|democracia|"
+            r"authoritarian|latin america|peru|constitutional|crisis|populism)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru democracy backsliding presidentialism impeachment press freedom",
+    },
+    {
+        "slug": "trabajo",
+        "nombre": "Mercado Laboral, Informalidad y Protección Social",
+        "default_subfield_id": "2002",
+        "default_discipline": "Economics and Econometrics",
+        "global_subfields": "2002|2000|3320|3321|3312|3303|3308",
+        "peru_subfields": "2002|2000|3320|3321|3312|2308|3308|3303|3305",
+        "global_queries": [
+            'title_and_abstract.search:(("minimum wage" OR "informal employment" OR "labor informality" OR "pension reform" OR "labor inspection" OR "employment policy" OR "unemployment policy") AND (policy OR labor OR labour OR social OR "Latin America" OR economic OR protection))',
+            'title_and_abstract.search:(("contributory social protection" OR "collective bargaining" OR "labor market regulation" OR "youth employment" OR "labor market informality") AND (policy OR reform OR wage OR welfare OR formalization))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Lima OR SUNAFIL OR AFP OR ONP) AND (labor OR labour OR laboral OR employment OR empleo OR informalidad OR informality OR "minimum wage" OR "salario mínimo" OR "remuneración mínima" OR pension OR pensión OR pensiones OR AFP OR ONP OR SUNAFIL OR "inspección laboral" OR unemployment OR desempleo OR "social security" OR "seguridad social"))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("labor market" OR "mercado laboral" OR "informal employment" OR "empleo informal" OR "minimum wage" OR "salario mínimo" OR "pension reform" OR "reforma de pensiones" OR "pension system" OR "sistema de pensiones" OR "labor inspection" OR SUNAFIL OR "youth employment"))',
+        ],
+        "crossref_peru_queries": [
+            "Peru labor market informality employment",
+            "Peru minimum wage labor policy",
+            "Peru pension reform system AFP ONP",
+            "Perú informalidad laboral empleo salario mínimo",
+            "Perú sistema de pensiones inspección laboral SUNAFIL",
+        ],
+        "crossref_global_queries": [
+            "minimum wage employment informal labor market policy",
+            "informal employment formalization policy developing countries",
+            "pension reform contributory social protection sustainability",
+            "labor inspection enforcement compliance minimum wage",
+        ],
+        "require_re": re.compile(
+            r"(labor market|labour market|mercado laboral|informal employment|empleo informal|"
+            r"labor informality|labour informality|informalidad laboral|informalidad\b|"
+            r"informal sector|informal work|trabajo informal|minimum wage|salario m[ií]nimo|"
+            r"remuneraci[oó]n m[ií]nima|pension[s]?|pensi[oó]n|pensiones|afp\b|onp\b|"
+            r"social security|seguridad social|social protection|protecci[oó]n social|"
+            r"labor inspection|labour inspection|inspecci[oó]n laboral|sunafil|"
+            r"employment polic|pol[ií]tica de empleo|unemployment|desempleo|"
+            r"youth employment|empleo juvenil|labor regulation|regulaci[oó]n laboral|"
+            r"collective bargaining|negociaci[oó]n colectiva|labor formalization|"
+            r"formalizaci[oó]n laboral|wage inequality|gender wage gap|brecha salarial|"
+            r"working conditions|condiciones laborales|labor rights|derechos laborales|"
+            r"decent work|trabajo decente|precarious work|precariedad laboral)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(informal mining|artisanal mining|copper mining|criminal governance|"
+            r"informal housing|informal settlement|slum|nursing|nurses|clinical|patient|"
+            r"hospital|burnout|job satisfaction|turnover intention|work-life|"
+            r"organizational commitment|leadership style|green hrm|human resource management|"
+            r"miqe|microplastic|quantum|pcr\b|healthcare ai|electronic palm|material|battery|"
+            r"generative ai|chatgpt|llm\b|machine learning|neural|deep learning|"
+            r"domestic workers: the anita project|health insurance on healthcare utilization|"
+            r"tourism|hotel|restaurant|marketing|corporate social responsibility|"
+            r"stock market|audit|tax justice|bibliometric|gangs, labor mobility)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(minimum wage|informality|informal employment|labor market|labour market|"
+            r"pension|social protection|social security|labor inspection|sunafil|"
+            r"employment policy|unemployment|collective bargaining|formalization|"
+            r"latin america|peru|wage|reform|afp|onp|labor regulation)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru labor market informality minimum wage pension reform",
+    },
+    {
+        "slug": "agro_alimentaria",
+        "nombre": "Política Agraria, Pesca y Seguridad Alimentaria",
+        "default_subfield_id": "3303",
+        "default_discipline": "Development",
+        "global_subfields": "3303|2002|3320|3321|2308|3305",
+        "peru_subfields": "3303|2002|2000|3320|3321|3312|2308|3308|3305",
+        "global_queries": [
+            'title_and_abstract.search:(("agricultural policy" OR "food security" OR "food insecurity" OR "family farming" OR "smallholder" OR "fisheries governance" OR "agri-food" OR "rural development") AND (policy OR governance OR reform OR "Latin America" OR market OR institutional OR trade))',
+            'title_and_abstract.search:(("agrarian reform" OR "land tenure" OR "small-scale fisheries" OR "food sovereignty" OR "value chain" OR "rural poverty") AND (policy OR governance OR development OR institution OR agricultural))',
+        ],
+        "peru_queries": [
+            'title.search:((Peru OR Perú OR Peruvian OR Andes OR Amazon) AND (agriculture OR agricultural OR agraria OR agrario OR farming OR farmer OR campesino OR fisheries OR fishery OR pesca OR pesquera OR artisanal OR "food security" OR "seguridad alimentaria" OR "food insecurity" OR "inseguridad alimentaria" OR "agri-food" OR agroalimentaria OR "value chain" OR "rural development" OR "desarrollo rural" OR irrigation OR riego OR agrarian))',
+            'title_and_abstract.search:((Peru OR Perú OR Peruvian) AND ("agricultural policy" OR "política agraria" OR "family farming" OR "agricultura familiar" OR "food security" OR "seguridad alimentaria" OR "food insecurity" OR "inseguridad alimentaria" OR "small-scale fisheries" OR "pesca artesanal" OR "agri-food value chain" OR "rural development"))',
+        ],
+        "crossref_peru_queries": [
+            "Peru food security",
+            "Peru food insecurity",
+            "Peru agriculture",
+            "Peru fisheries",
+            "Peru smallholder",
+        ],
+        "crossref_global_queries": [
+            "agricultural policy family farming smallholder governance",
+            "food security insecurity public policy governance",
+            "small-scale fisheries governance policy",
+            "agri-food value chains rural development policy",
+        ],
+        "require_re": re.compile(
+            r"(agricultural polic|pol[ií]tica agraria|agrarian reform|reforma agraria|"
+            r"agrarian|agrar[ioa]|family farm|agricultura familiar|smallholder|"
+            r"peasant|campesino|fisher(y|ies)|fishing|pesca|pesquer[ao]|artisanal fish|"
+            r"agri-?food|agrifood|agroalimentari[ao]|food security|seguridad alimentaria|"
+            r"food insecurity|inseguridad alimentaria|food sovereignty|soberan[ií]a alimentaria|"
+            r"food system[s]?|sistema[s]? alimentario[s]?|rural development|desarrollo rural|"
+            r"rural poverty|pobreza rural|land tenure|tenencia de la tierra|irrigation governance|"
+            r"gobernanza del riego|agricultural value chain|cadena[s]? productiva|"
+            r"cadena[s]? agroalimentaria|agricultural trade|agricultural subsidy|"
+            r"subsidio[s]? agr[ií]cola|hunger policy|right to food|derecho a la alimentaci[oó]n|"
+            r"food program|comedor|qali warma|agribusiness.*polic)",
+            re.I,
+        ),
+        "exclude_re": re.compile(
+            r"(soil pollution|toxic metal|maillard|plant disease|computer vision|"
+            r"deep learning|machine learning|random forest|xgboost|pesticide residue|"
+            r"heavy metal|biochar|fertilizer|crop yield prediction|microplastic|iot\b|"
+            r"internet of things|blockchain|llm\b|large language model|chatgpt|"
+            r"antioxidant|phenolic|essential oil|starch|probiotic|ferment|shelf life|"
+            r"sensory|carcass|broiler|dairy cow|aquaculture feed|microalga|genomic|"
+            r"gene editing|crispr|fungus|pathogen|nematode|in vitro|extract of|pitahaya|"
+            r"maize genetics|potato virus|rice blast|enzyme|protein|metabolite|lipid|"
+            r"measuring food system resilience in the peruvian regions of amazonas|"
+            r"eat-lancet|clinical|diabetes|obesity|cancer|anemia.*pregnancy|"
+            r"nursing|tourism|hotel|restaurant|mining|flood susceptibility|bibliometric)",
+            re.I,
+        ),
+        "boost_re": re.compile(
+            r"(food security|food insecurity|agricultural policy|family farming|smallholder|"
+            r"fisheries|fishing|pesca|agri-food|rural development|agrarian|land tenure|"
+            r"value chain|governance|policy|latin america|peru|andes|subsistence|"
+            r"food system|food sovereignty|seguridad alimentaria|agricultura familiar)",
+            re.I,
+        ),
+        "crossref_peru_query": "Peru agricultural policy family farming fisheries food security rural",
+    },
 ]
 
 
@@ -715,81 +1101,99 @@ def _fetch_crossref_fallback(
     session: requests.Session,
 ) -> list[dict[str, Any]]:
     """Complementa un bloque con Crossref (`query.title`) si OpenAlex aporta menos de 5 papers citados."""
-    q = cfg["crossref_peru_query"] if ambito == "peru" else cfg.get("crossref_global_query") or cfg["crossref_peru_query"].replace("Peru ", "")
-    params = {
-        "query.title": q,
-        "filter": f"type:journal-article,from-pub-date:{cutoff},until-pub-date:{max_date}",
-        "sort": "relevance",
-        "order": "desc",
-        "rows": 35,
-    }
-    r = _http_get_with_retry(session, CROSSREF_WORKS_URL, params=params, timeout=25)
-    if not r or r.status_code != 200:
-        return []
-    out: list[dict[str, Any]] = []
-    try:
-        items = ((r.json() or {}).get("message") or {}).get("items") or []
-    except Exception:
-        return []
+    key = "crossref_peru_queries" if ambito == "peru" else "crossref_global_queries"
+    raw_queries = cfg.get(key)
+    if isinstance(raw_queries, list) and raw_queries:
+        queries = raw_queries
+    else:
+        fallback_q = cfg["crossref_peru_query"] if ambito == "peru" else cfg.get("crossref_global_query") or cfg["crossref_peru_query"].replace("Peru ", "")
+        queries = [fallback_q]
 
-    for it in items:
-        if not isinstance(it, dict):
+    default_sf = str(cfg.get("default_subfield_id") or "3320")
+    default_disc = str(cfg.get("default_discipline") or OPENALEX_DISCIPLINAS.get(default_sf, "Public Policy & Social Sciences"))
+    email = (os.environ.get("CROSSREF_EMAIL") or os.environ.get("OPENALEX_EMAIL") or "").strip()
+
+    seen_dois_local: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for q in queries:
+        params: dict[str, Any] = {
+            "query.title": q,
+            "filter": f"type:journal-article,from-pub-date:{cutoff},until-pub-date:{max_date}",
+            "sort": "relevance",
+            "order": "desc",
+            "rows": 40,
+        }
+        if email:
+            params["mailto"] = email
+        r = _http_get_with_retry(session, CROSSREF_WORKS_URL, params=params, timeout=25)
+        if not r or r.status_code != 200:
+            time.sleep(0.3)
             continue
-        cited = int(it.get("is-referenced-by-count") or 0)
-        if cited <= 0:
+        try:
+            items = ((r.json() or {}).get("message") or {}).get("items") or []
+        except Exception:
             continue
-        titles = it.get("title") or []
-        title = _clean_text(titles[0], 260) if titles else ""
-        if not title or len(title) < 12:
-            continue
-        containers = it.get("container-title") or []
-        source_name = html.unescape(" ".join(str(containers[0]).split())) if containers else ""
-        if not source_name or REJECTED_SOURCES_RE.search(source_name):
-            continue
-        doi = _normalize_doi(it.get("DOI"))
-        if not doi:
-            continue
-        url = f"https://doi.org/{doi}"
-        date_parts = (
-            (it.get("published-online") or it.get("published-print") or it.get("issued") or {})
-            .get("date-parts", [[0]])[0]
-        )
-        if not date_parts or not date_parts[0]:
-            continue
-        yr = int(date_parts[0])
-        mo = int(date_parts[1]) if len(date_parts) > 1 else 1
-        dy = int(date_parts[2]) if len(date_parts) > 2 else 1
-        pub_date = f"{yr:04d}-{mo:02d}-{dy:02d}"
-        if pub_date < cutoff or pub_date > max_date:
-            continue
-        authors = []
-        for a in it.get("author") or []:
-            if not isinstance(a, dict):
+
+        for it in items:
+            if not isinstance(it, dict):
                 continue
-            full = f"{a.get('given', '')} {a.get('family', '')}".strip()
-            if full:
-                authors.append(full)
-        autores = (", ".join(authors[:6]) + " et al.") if len(authors) > 6 else (", ".join(authors) or "Autoría institucional")
-        resumen = _clean_text(it.get("abstract") or "", MAX_ABSTRACT_LEN)
-        out.append(
-            {
-                "id": f"https://doi.org/{doi}",
-                "doi": doi,
-                "titulo": title,
-                "autores": autores,
-                "anio": yr,
-                "fecha_publicacion": pub_date,
-                "revista": source_name,
-                "cited_by_count": cited,
-                "fuente_api": "Crossref",
-                "open_access": bool(it.get("license")),
-                "url": url,
-                "resumen": resumen,
-                "tema_disciplina": "Public Policy & Social Sciences",
-                "_subfield_id": "3320",
-                "_has_pe_affiliation": False,
-            }
-        )
+            cited = int(it.get("is-referenced-by-count") or 0)
+            if cited <= 0:
+                continue
+            doi = _normalize_doi(it.get("DOI"))
+            if not doi or doi in seen_dois_local:
+                continue
+            titles = it.get("title") or []
+            title = _clean_text(titles[0], 260) if titles else ""
+            if not title or len(title) < 12:
+                continue
+            containers = it.get("container-title") or []
+            source_name = html.unescape(" ".join(str(containers[0]).split())) if containers else ""
+            if not source_name or REJECTED_SOURCES_RE.search(source_name):
+                continue
+            url = f"https://doi.org/{doi}"
+            date_parts = (
+                (it.get("published-online") or it.get("published-print") or it.get("issued") or {})
+                .get("date-parts", [[0]])[0]
+            )
+            if not date_parts or not date_parts[0]:
+                continue
+            yr = int(date_parts[0])
+            mo = int(date_parts[1]) if len(date_parts) > 1 else 1
+            dy = int(date_parts[2]) if len(date_parts) > 2 else 1
+            pub_date = f"{yr:04d}-{mo:02d}-{dy:02d}"
+            if pub_date < cutoff or pub_date > max_date:
+                continue
+            authors = []
+            for a in it.get("author") or []:
+                if not isinstance(a, dict):
+                    continue
+                full = f"{a.get('given', '')} {a.get('family', '')}".strip()
+                if full:
+                    authors.append(full)
+            autores = (", ".join(authors[:6]) + " et al.") if len(authors) > 6 else (", ".join(authors) or "Autoría institucional")
+            resumen = _clean_text(it.get("abstract") or "", MAX_ABSTRACT_LEN)
+            seen_dois_local.add(doi)
+            out.append(
+                {
+                    "id": f"https://doi.org/{doi}",
+                    "doi": doi,
+                    "titulo": title,
+                    "autores": autores,
+                    "anio": yr,
+                    "fecha_publicacion": pub_date,
+                    "revista": source_name,
+                    "cited_by_count": cited,
+                    "fuente_api": "Crossref",
+                    "open_access": bool(it.get("license")),
+                    "url": url,
+                    "resumen": resumen,
+                    "tema_disciplina": default_disc,
+                    "_subfield_id": default_sf,
+                    "_has_pe_affiliation": False,
+                }
+            )
+        time.sleep(0.25)
     return out
 
 
@@ -1061,7 +1465,25 @@ def _select_top_papers(
     return selected
 
 
-def build_top_papers_payload() -> dict[str, Any]:
+def _load_existing_observatorios() -> dict[str, dict[str, list[dict[str, Any]]]]:
+    if not OUT_FILE.is_file():
+        return {}
+    try:
+        data = json.loads(OUT_FILE.read_text(encoding="utf-8"))
+        obs = data.get("observatorios") or {}
+        if isinstance(obs, dict):
+            return obs
+    except Exception as exc:
+        print(f"[WARN] No se pudo cargar {OUT_FILE}: {exc}", file=sys.stderr)
+    return {}
+
+
+def build_top_papers_payload(
+    *,
+    preserve_existing: bool = False,
+    only_slugs: set[str] | None = None,
+    skip_openalex: bool = False,
+) -> dict[str, Any]:
     today = datetime.now(timezone.utc).date()
     cutoff = _safe_years_ago(today, 2).isoformat()
     max_date = today.isoformat()
@@ -1069,26 +1491,58 @@ def build_top_papers_payload() -> dict[str, Any]:
     seen_dois, seen_titles = _load_academico_dedup()
     initial_academico_count = len(seen_dois) + len(seen_titles)
 
+    existing_obs = _load_existing_observatorios() if (preserve_existing or only_slugs) else {}
+    preserved_slugs: set[str] = set()
+    if preserve_existing:
+        for cfg in OBSERVATORIOS_CONFIG:
+            s = cfg["slug"]
+            if only_slugs and s in only_slugs:
+                continue
+            bucket = existing_obs.get(s)
+            if (
+                isinstance(bucket, dict)
+                and len(bucket.get("peru") or []) >= TOP_N_PER_BUCKET
+                and len(bucket.get("global") or []) >= TOP_N_PER_BUCKET
+            ):
+                preserved_slugs.add(s)
+                for amb in ("peru", "global"):
+                    for p in bucket[amb]:
+                        d = _normalize_doi(p.get("doi"))
+                        t = _normalize_title(p.get("titulo"))
+                        if d:
+                            seen_dois.add(d)
+                        if t:
+                            seen_titles.add(t)
+
     session = requests.Session()
     observatorios_out: dict[str, dict[str, list[dict[str, Any]]]] = {}
 
     print(
-        f"Consultando OpenAlex + Crossref ({cutoff} .. {max_date}) | "
-        f"Claves previas de academico.json para deduplicación: {initial_academico_count}"
+        f"Consultando {'Crossref' if skip_openalex else 'OpenAlex + Crossref'} ({cutoff} .. {max_date}) | "
+        f"Claves previas (academico.json + preservados): {len(seen_dois) + len(seen_titles)} "
+        f"(academico={initial_academico_count}, preservados={len(preserved_slugs)})"
     )
 
     for cfg in OBSERVATORIOS_CONFIG:
         slug = cfg["slug"]
+        if slug in preserved_slugs:
+            observatorios_out[slug] = existing_obs[slug]
+            print(f"  [{slug}] PRESERVADO (peru={len(existing_obs[slug]['peru'])}, global={len(existing_obs[slug]['global'])})")
+            continue
+        if only_slugs and slug not in only_slugs and slug in existing_obs:
+            observatorios_out[slug] = existing_obs[slug]
+            print(f"  [{slug}] RETENIDO (fuera de --only-slugs)")
+            continue
+
         # Seleccionamos PERÚ primero para que el pool más estrecho preserve sus mejores papers
         # sin que el bloque global los duplique ni desplace.
-        peru_candidates = _fetch_candidates_for_bucket(cfg, "peru", cutoff, max_date, session)
+        peru_candidates = [] if skip_openalex else _fetch_candidates_for_bucket(cfg, "peru", cutoff, max_date, session)
         peru_top = _select_top_papers(peru_candidates, cfg, "peru", seen_dois, seen_titles, session)
 
         if len(peru_top) < TOP_N_PER_BUCKET:
             cr_extra = _fetch_crossref_peru_fallback(cfg, cutoff, max_date, session)
             if cr_extra:
                 merged = peru_candidates + cr_extra
-                # Reintentar solo los faltantes
                 extra_selected = _select_top_papers(merged, cfg, "peru", seen_dois, seen_titles, session)
                 for item in extra_selected:
                     if len(peru_top) >= TOP_N_PER_BUCKET:
@@ -1096,7 +1550,7 @@ def build_top_papers_payload() -> dict[str, Any]:
                     peru_top.append(item)
                 peru_top.sort(key=lambda r: (int(r["cited_by_count"]), r["fecha_publicacion"]), reverse=True)
 
-        global_candidates = _fetch_candidates_for_bucket(cfg, "global", cutoff, max_date, session)
+        global_candidates = [] if skip_openalex else _fetch_candidates_for_bucket(cfg, "global", cutoff, max_date, session)
         global_top = _select_top_papers(global_candidates, cfg, "global", seen_dois, seen_titles, session)
 
         if len(global_top) < TOP_N_PER_BUCKET:
@@ -1116,8 +1570,8 @@ def build_top_papers_payload() -> dict[str, Any]:
         }
 
         print(
-            f"  [{slug}] peru={len(peru_top)} (cands={len(peru_candidates)}) | "
-            f"global={len(global_top)} (cands={len(global_candidates)})"
+            f"  [{slug}] peru={len(peru_top)} (oa={len(peru_candidates)}) | "
+            f"global={len(global_top)} (oa={len(global_candidates)})"
         )
         for ambito in ("peru", "global"):
             print(f"    [{ambito.upper()}]")
@@ -1146,7 +1600,31 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 
 
 def main() -> int:
-    payload = build_top_papers_payload()
+    parser = argparse.ArgumentParser(description="Actualiza Top 5 Global + Top 5 Perú por observatorio.")
+    parser.add_argument(
+        "--preserve-existing",
+        action="store_true",
+        help="Conserva los observatorios ya completos en observatorios_top_papers.json y consulta solo los faltantes.",
+    )
+    parser.add_argument(
+        "--only-slugs",
+        type=str,
+        default="",
+        help="Lista separada por comas de slugs a regenerar (conserva el resto si existe en observatorios_top_papers.json).",
+    )
+    parser.add_argument(
+        "--skip-openalex",
+        action="store_true",
+        help="Omite OpenAlex y usa Crossref directamente (útil cuando la cuota anónima diaria de OpenAlex está agotada).",
+    )
+    args = parser.parse_args()
+    only_slugs = {s.strip() for s in args.only_slugs.split(",") if s.strip()} or None
+
+    payload = build_top_papers_payload(
+        preserve_existing=args.preserve_existing,
+        only_slugs=only_slugs,
+        skip_openalex=args.skip_openalex,
+    )
     total = sum(
         len(bucket["global"]) + len(bucket["peru"])
         for bucket in payload["observatorios"].values()

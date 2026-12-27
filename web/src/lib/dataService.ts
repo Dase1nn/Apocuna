@@ -1,4 +1,18 @@
-import type { ApocunaBundle, FichaTecnica, NormaOficial } from "../types/apocuna";
+import type {
+  ApocunaBundle,
+  FichaTecnica,
+  NormaOficial,
+  ObservatorioCatalogo,
+} from "../types/apocuna";
+
+interface ObservatoriosMeta {
+  chunks?: number;
+  total?: number;
+}
+
+type FirestoreCatalogDoc = Omit<ApocunaBundle["catalog"], "fichas_tecnicas"> & {
+  observatorios_meta?: ObservatoriosMeta;
+};
 
 let memoryCache: ApocunaBundle | null = null;
 
@@ -52,7 +66,31 @@ async function tryLoadFromFirestore(): Promise<ApocunaBundle | null> {
     }
 
     const meta = metaSnap.data() as ApocunaBundle["meta"];
-    const cat = catSnap.data() as Omit<ApocunaBundle["catalog"], "fichas_tecnicas">;
+    const catDoc = catSnap.data() as FirestoreCatalogDoc;
+    const { observatorios_meta: obsMeta, observatorios: legacyObservatorios, ...catRest } = catDoc;
+
+    let observatorios: ObservatorioCatalogo[] = Array.isArray(legacyObservatorios)
+      ? legacyObservatorios
+      : [];
+
+    const chunkCount = typeof obsMeta?.chunks === "number" ? obsMeta.chunks : 0;
+    if (chunkCount > 0) {
+      const chunkSnaps = await Promise.all(
+        Array.from({ length: chunkCount }, (_, idx) =>
+          getDoc(doc(db, "apocuna_bundles", `observatorios_chunk_${idx + 1}`))
+        )
+      );
+      const assembled: ObservatorioCatalogo[] = [];
+      for (const snap of chunkSnaps) {
+        if (!snap.exists()) continue;
+        const items = snap.data().items;
+        if (Array.isArray(items)) {
+          assembled.push(...(items as ObservatorioCatalogo[]));
+        }
+      }
+      observatorios = assembled;
+    }
+
     const fichas = (fichasSnap.exists() ? fichasSnap.data().items : []) as FichaTecnica[];
     const feeds = feedsSnap.exists()
       ? (feedsSnap.data() as Omit<ApocunaBundle["live_feeds"], "normas_oficiales">)
@@ -69,7 +107,8 @@ async function tryLoadFromFirestore(): Promise<ApocunaBundle | null> {
     return {
       meta,
       catalog: {
-        ...cat,
+        ...catRest,
+        observatorios,
         fichas_tecnicas: fichas,
       },
       live_feeds: {

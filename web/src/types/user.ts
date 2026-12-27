@@ -16,7 +16,45 @@ export type ObservatorioAreaSlug =
   | "salud"
   | "conflictividad"
   | "integridad"
-  | "infraestructura";
+  | "infraestructura"
+  | "educacion"
+  | "capital_humano"
+  | "electoral"
+  | "democracia"
+  | "trabajo"
+  | "agro_alimentaria";
+
+export type ObservatorioAxisId = "territorio" | "estado" | "sociedad";
+
+export const OBSERVATORIO_AXES: Array<{
+  id: ObservatorioAxisId;
+  label: string;
+  chipLabel: string;
+}> = [
+  {
+    id: "territorio",
+    label: "Territorio, Clima e Infraestructura",
+    chipLabel: "Territorio y Clima",
+  },
+  {
+    id: "estado",
+    label: "Estado, Justicia y Democracia",
+    chipLabel: "Estado y Democracia",
+  },
+  {
+    id: "sociedad",
+    label: "Servicios, Capital Humano y Trabajo",
+    chipLabel: "Educación, Salud y Trabajo",
+  },
+];
+
+export const THEMATIC_AREA_GROUPS: Array<{
+  id: ObservatorioAxisId | "transversal";
+  label: string;
+}> = [
+  ...OBSERVATORIO_AXES.map(({ id, label }) => ({ id, label })),
+  { id: "transversal", label: "Transversales y Métodos" },
+];
 
 export type ThematicAreaId =
   | "grd"
@@ -25,6 +63,12 @@ export type ThematicAreaId =
   | "conflictividad"
   | "integridad"
   | "infraestructura"
+  | "educacion"
+  | "capital_humano"
+  | "electoral"
+  | "democracia"
+  | "trabajo"
+  | "agro_alimentaria"
   | "economia"
   | "sociales"
   | "instituciones"
@@ -69,7 +113,9 @@ export interface ThematicAreaOption {
   shortLabel: string;
   shortDesc: string;
   observatorioSlug?: ObservatorioAreaSlug;
-  /** Valores compactos y disjuntos (máx. 2 por área para respetar el límite de 20 ítems / 600 chars de firestore.rules) */
+  /** Agrupación visual por eje temático para onboarding y cuenta */
+  axisGroup: ObservatorioAxisId | "transversal";
+  /** Exactamente 1 valor corto y disjunto por área para respetar el límite de 20 ítems / 600 chars de firestore.rules */
   sectorValues: string[];
   /** Valores históricos aceptados al leer perfiles existentes en Firestore */
   legacySectorValues?: string[];
@@ -150,8 +196,11 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     shortLabel: "GRD y Clima",
     shortDesc: "Monitoreo El Niño, declaratorias de emergencia, PP 0068 y CENEPRED.",
     observatorioSlug: "fen",
-    sectorValues: ["GRD y Desastres", "Clima y El Niño"],
+    axisGroup: "territorio",
+    sectorValues: ["GRD y El Niño"],
     legacySectorValues: [
+      "GRD y Desastres",
+      "Clima y El Niño",
       "Gestión del Riesgo de Desastres (GRD)",
       "Clima y Fenómeno El Niño (FEN)",
       "Territorio y Descentralización",
@@ -189,7 +238,9 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     shortLabel: "Seguridad",
     shortDesc: "DATA-CRIM, SIDPOL, criminalidad organizada, INPE, DEVIDA y PP 0030.",
     observatorioSlug: "seguridad",
-    sectorValues: ["Seguridad Ciudadana", "Orden Interno"],
+    axisGroup: "estado",
+    sectorValues: ["Seguridad Ciudadana"],
+    legacySectorValues: ["Orden Interno"],
     defaultEjes: ["policy", "polity"],
     defaultCeplanIds: ["pn_seguridad_ciudadana_2030"],
     defaultLopeIds: ["apunte_001", "apunte_005", "apunte_011"],
@@ -222,7 +273,9 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     shortLabel: "Salud Pública",
     shortDesc: "SUSALUD, DIGEMID, INS, vigilancia epidemiológica, SENASA y SANIPES.",
     observatorioSlug: "salud",
-    sectorValues: ["Salud Pública", "Sanidad y Vigilancia"],
+    axisGroup: "sociedad",
+    sectorValues: ["Salud Pública"],
+    legacySectorValues: ["Sanidad y Vigilancia"],
     defaultEjes: ["policy"],
     defaultCeplanIds: ["pn_sst_2030"],
     defaultLopeIds: ["apunte_001", "apunte_005", "apunte_007"],
@@ -255,7 +308,9 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     shortLabel: "Conflictividad",
     shortDesc: "Zonas calientes: Planes de Infraestructura + Marco Macroeconómico, OEFA, SENACE y canon.",
     observatorioSlug: "conflictividad",
-    sectorValues: ["Conflictividad Social", "Infraestructura y Macro"],
+    axisGroup: "territorio",
+    sectorValues: ["Conflictividad Social"],
+    legacySectorValues: ["Infraestructura y Macro"],
     defaultEjes: ["policy", "polity", "politics"],
     defaultCeplanIds: ["pn_ambiente_2030", "pn_transporte_urbano"],
     defaultLopeIds: ["apunte_003", "apunte_004", "apunte_005", "apunte_001"],
@@ -289,7 +344,9 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     shortLabel: "Integridad",
     shortDesc: "CONOSCE/OECE, SEACE, ICP-PCM, RNSSC, UIF-Perú, CPI y control anticorrupción.",
     observatorioSlug: "integridad",
-    sectorValues: ["Integridad Pública", "Contrataciones"],
+    axisGroup: "estado",
+    sectorValues: ["Integridad Pública"],
+    legacySectorValues: ["Contrataciones"],
     defaultEjes: ["polity", "policy"],
     defaultCeplanIds: ["pn_modernizacion_2030", "pn_derechos_humanos_2040"],
     defaultLopeIds: ["apunte_005", "apunte_007", "apunte_011", "apunte_002"],
@@ -322,7 +379,9 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     shortLabel: "Infraestructura",
     shortDesc: "INFOBRAS, SSI Invierte.pe, OSITRAN, PUNKU-OSIPTEL, ONSV, APN y brechas.",
     observatorioSlug: "infraestructura",
-    sectorValues: ["Infraestructura", "Transporte y Conectividad"],
+    axisGroup: "territorio",
+    sectorValues: ["Infraestructura"],
+    legacySectorValues: ["Transporte y Conectividad"],
     defaultEjes: ["policy", "polity"],
     defaultCeplanIds: ["pn_transporte_urbano", "pn_seguridad_vial_2030"],
     defaultLopeIds: ["apunte_004", "apunte_001", "apunte_007", "apunte_005"],
@@ -351,12 +410,209 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     featuredLabel: "Observatorio de Infraestructura",
   },
   {
+    id: "educacion",
+    label: "Educación Básica, Técnica y Universitaria",
+    shortLabel: "Educación",
+    shortDesc: "SICRECE/UMC, SUNEDU, Identicole, SINEACE, PISA, UNESCO UIS y PP 0090.",
+    observatorioSlug: "educacion",
+    axisGroup: "sociedad",
+    sectorValues: ["Educación"],
+    defaultEjes: ["policy"],
+    defaultCeplanIds: ["pedn_2050"],
+    defaultLopeIds: ["apunte_001", "apunte_003", "apunte_004", "apunte_006"],
+    defaultFenAlerts: false,
+    keywords: [
+      "educaci",
+      "minedu",
+      "umc",
+      "sicrece",
+      "enla",
+      "sunedu",
+      "sineace",
+      "siagie",
+      "escale",
+      "pronied",
+      "identicole",
+      "pisa",
+      "universidad",
+      "colegio",
+      "docente",
+      "aprendizaje",
+      "pp 0090",
+    ],
+    featuredRoute: "/observatorio/educacion",
+    featuredLabel: "Observatorio de Educación",
+  },
+  {
+    id: "capital_humano",
+    label: "Capital Humano, Habilidades e I+D",
+    shortLabel: "Capital Humano",
+    shortDesc: "DIT, CONCYTEC/RENACYT, PROCIENCIA, Mi Carrera, HCI, GII e IDH.",
+    observatorioSlug: "capital_humano",
+    axisGroup: "sociedad",
+    sectorValues: ["Capital Humano e I+D"],
+    defaultEjes: ["policy"],
+    defaultCeplanIds: ["pn_cti", "pn_inclusion_social_2030"],
+    defaultLopeIds: ["apunte_003", "apunte_001", "apunte_006"],
+    defaultFenAlerts: false,
+    keywords: [
+      "capital humano",
+      "concytec",
+      "renacyt",
+      "prociencia",
+      "alicia",
+      "perucris",
+      "ciencia",
+      "tecnologia",
+      "innovacion",
+      "habilidades",
+      "desarrollo infantil",
+      "infomidis",
+      "hci",
+      "mi carrera",
+      "patente",
+      "indecopi",
+    ],
+    featuredRoute: "/observatorio/capital_humano",
+    featuredLabel: "Observatorio de Capital Humano",
+  },
+  {
+    id: "electoral",
+    label: "Sistema Electoral y Partidos Políticos",
+    shortLabel: "Electoral",
+    shortDesc: "ONPE, ROP, JNE, financiamiento partidario, voto electrónico e IDEA.",
+    observatorioSlug: "electoral",
+    axisGroup: "estado",
+    sectorValues: ["Sistema Electoral"],
+    defaultEjes: ["politics", "polity"],
+    defaultCeplanIds: ["pn_modernizacion_2030"],
+    defaultLopeIds: ["apunte_002", "apunte_005", "apunte_003"],
+    defaultFenAlerts: false,
+    keywords: [
+      "electoral",
+      "eleccion",
+      "onpe",
+      "jne",
+      "reniec",
+      "rop",
+      "partido",
+      "voto",
+      "financiamiento partidario",
+      "infogob",
+      "candidat",
+      "padron",
+      "comicios",
+      "idea",
+    ],
+    featuredRoute: "/observatorio/electoral",
+    featuredLabel: "Observatorio Electoral",
+  },
+  {
+    id: "democracia",
+    label: "Calidad Democrática y Derechos",
+    shortLabel: "Democracia",
+    shortDesc: "Estado de derecho, libertad de prensa, IPYS, LAPOP, Latinobarómetro e índices globales.",
+    observatorioSlug: "democracia",
+    axisGroup: "estado",
+    sectorValues: ["Calidad Democrática"],
+    defaultEjes: ["politics", "polity"],
+    defaultCeplanIds: ["pn_derechos_humanos_2040"],
+    defaultLopeIds: ["apunte_002", "apunte_005", "apunte_011"],
+    defaultFenAlerts: false,
+    keywords: [
+      "democracia",
+      "democrati",
+      "estado de derecho",
+      "libertad de prensa",
+      "ipys",
+      "lapop",
+      "latinobarometro",
+      "derechos humanos",
+      "ciudadania",
+      "participacion",
+      "opinion publica",
+      "v-dem",
+      "pluralismo",
+      "gobernabilidad",
+    ],
+    featuredRoute: "/observatorio/democracia",
+    featuredLabel: "Observatorio de Democracia",
+  },
+  {
+    id: "trabajo",
+    label: "Trabajo, Informalidad y Previsión Social",
+    shortLabel: "Trabajo",
+    shortDesc: "MTPE, SUNAFIL, OSEL, empleo formal/informal, salarios, AFP/ONP y protección social.",
+    observatorioSlug: "trabajo",
+    axisGroup: "sociedad",
+    sectorValues: ["Trabajo e Informalidad"],
+    defaultEjes: ["policy", "polity"],
+    defaultCeplanIds: ["pn_sst_2030"],
+    defaultLopeIds: ["apunte_001", "apunte_006", "apunte_005"],
+    defaultFenAlerts: false,
+    keywords: [
+      "trabajo",
+      "empleo",
+      "laboral",
+      "informalidad",
+      "sunafil",
+      "mtpe",
+      "osel",
+      "salario",
+      "remuneracion",
+      "afp",
+      "onp",
+      "pension",
+      "prevision",
+      "essalud",
+      "sst",
+      "desempleo",
+    ],
+    featuredRoute: "/observatorio/trabajo",
+    featuredLabel: "Observatorio de Trabajo",
+  },
+  {
+    id: "agro_alimentaria",
+    label: "Agro, Pesca y Seguridad Alimentaria",
+    shortLabel: "Agro y Pesca",
+    shortDesc: "MIDAGRI, SIEA, SISAP, CENAGRO, IMARPE, FAOSTAT, WFP y cadenas rurales.",
+    observatorioSlug: "agro_alimentaria",
+    axisGroup: "territorio",
+    sectorValues: ["Agro y Alimentación"],
+    defaultEjes: ["policy"],
+    defaultCeplanIds: ["pn_ambiente_2030", "pedn_2050"],
+    defaultLopeIds: ["apunte_001", "apunte_003", "apunte_004"],
+    defaultFenAlerts: false,
+    keywords: [
+      "agro",
+      "agricul",
+      "midagri",
+      "siea",
+      "sisap",
+      "cenagro",
+      "imarpe",
+      "pesca",
+      "acuicult",
+      "faostat",
+      "fao",
+      "wfp",
+      "alimenta",
+      "seguridad alimentaria",
+      "canasta",
+      "riego",
+      "campes",
+    ],
+    featuredRoute: "/observatorio/agro_alimentaria",
+    featuredLabel: "Observatorio Agro y Alimentación",
+  },
+  {
     id: "economia",
     label: "Economía y Presupuesto Público",
     shortLabel: "Economía y PP",
     shortDesc: "Créditos suplementarios, Invierte.pe, contrataciones y SIAF.",
-    sectorValues: ["Economía y Finanzas", "Inversión Pública"],
-    legacySectorValues: ["Contrataciones y Abastecimiento"],
+    axisGroup: "transversal",
+    sectorValues: ["Economía y Finanzas"],
+    legacySectorValues: ["Inversión Pública", "Contrataciones y Abastecimiento"],
     defaultEjes: ["policy", "polity"],
     defaultCeplanIds: [],
     defaultLopeIds: ["apunte_001", "apunte_004", "apunte_007", "apunte_008"],
@@ -387,13 +643,14 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
   },
   {
     id: "sociales",
-    label: "Políticas Sociales y Brechas",
+    label: "Políticas Sociales e Inclusión",
     shortLabel: "Políticas Sociales",
-    shortDesc: "Educación, inclusión social, saneamiento, programas MIDIS y empleo.",
-    sectorValues: ["Educación y Brechas", "Inclusión Social"],
+    shortDesc: "Inclusión social, saneamiento, programas MIDIS y reducción de pobreza.",
+    axisGroup: "transversal",
+    sectorValues: ["Inclusión Social"],
     legacySectorValues: [
+      "Educación y Brechas",
       "Salud y Seguridad Social",
-      "Educación",
       "Desarrollo e Inclusión Social",
       "Trabajo y Empleo",
     ],
@@ -402,8 +659,6 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     defaultLopeIds: ["apunte_001", "apunte_003", "apunte_006", "apunte_002"],
     defaultFenAlerts: false,
     keywords: [
-      "educaci",
-      "minedu",
       "midis",
       "pobreza",
       "social",
@@ -413,11 +668,8 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
       "programa",
       "vivienda",
       "saneamiento",
-      "empleo",
-      "trabajo",
       "genero",
       "protecc",
-      "alimenta",
       "beca",
     ],
     featuredRoute: "/datos?tab=ceplan",
@@ -428,8 +680,10 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     label: "Instituciones, Servicio Civil y Control",
     shortLabel: "Instituciones",
     shortDesc: "Reforma del Estado, SERVIR, Contraloría y defensa jurídica.",
-    sectorValues: ["Servicio Civil y LOPE", "Control e Integridad"],
+    axisGroup: "transversal",
+    sectorValues: ["Servicio Civil y LOPE"],
     legacySectorValues: [
+      "Control e Integridad",
       "Modernización y Servicio Civil",
       "Control y Transparencia",
       "Justicia y Defensa Jurídica",
@@ -458,7 +712,6 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
       "tupa",
       "descentraliz",
       "congreso",
-      "electoral",
       "integridad",
     ],
     featuredRoute: "/normas",
@@ -469,8 +722,10 @@ export const THEMATIC_AREAS_CATALOG: ThematicAreaOption[] = [
     label: "Metodología, Microdatos y Evaluación",
     shortLabel: "Datos y Métodos",
     shortDesc: "ENAHO, ENDES, OpenAlex, Crossref, guías R/Python y ensayos.",
-    sectorValues: ["Microdatos y Censos", "Evaluación Aplicada"],
+    axisGroup: "transversal",
+    sectorValues: ["Microdatos y Censos"],
     legacySectorValues: [
+      "Evaluación Aplicada",
       "Microdatos y Datos Territoriales",
       "Evaluación e Investigación Aplicada",
     ],
@@ -566,7 +821,7 @@ export const GRD_DEMO_PRESET: {
   subEnfoqueLabel: "Riesgo de Desastres, Clima y Territorio",
   intereses: {
     ejes: ["policy", "polity"],
-    sectores: ["GRD y Desastres", "Clima y El Niño"],
+    sectores: ["GRD y El Niño"],
     politicas_ceplan_ids: ["pedn_2050"],
     sistemas_lope: ["apunte_004", "apunte_001", "apunte_003", "apunte_005"],
     alertas_fen: true,

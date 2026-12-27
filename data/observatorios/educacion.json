@@ -1,0 +1,995 @@
+{
+  "slug": "educacion",
+  "nombre": "Observatorio de Educación",
+  "nombre_corto": "Educación",
+  "subtitulo": "Aprendizajes, acceso y calidad en educación básica, técnica y universitaria; infraestructura escolar, financiamiento y comparaciones internacionales para Perú y América Latina.",
+  "enfoque_experto": "El análisis educativo requiere distinguir resultados de aprendizaje, acceso y trayectoria, calidad institucional y recursos. Este observatorio articula evaluaciones nacionales (ECE/ENLA) y regionales (ERCE, PISA) con el Censo Educativo, la oferta universitaria y técnica licenciada o acreditada, la infraestructura escolar y la ejecución de programas presupuestales, siempre con los códigos de cruce (código modular, UGEL, UBIGEO) y las precauciones de comparabilidad.",
+  "pilar_analitico": {
+    "titulo": "De la brecha de aprendizajes al gasto: cómo rastrear un problema educativo",
+    "resumen": "Ruta metodológica para evaluar una brecha educativa a partir de resultados de aprendizaje, condiciones de la escuela y financiamiento.",
+    "pasos_rastreo": [
+      "Mide el resultado: consulta los niveles de logro por región, UGEL e IE en SICRECE y contrasta con pares internacionales en UIS y Banco Mundial.",
+      "Caracteriza la oferta: identifica la IE con el Mapa de Escuelas y el padrón de ESCALE, y revisa infraestructura con PRONIED.",
+      "En educación superior, verifica licenciamiento (SUNEDU), acreditación (SINEACE) y retorno de estudios (TUNI).",
+      "Vincula el resultado con el gasto: analiza la ejecución del PP 0090 en Consulta Amigable y el Proyecto Educativo Nacional al 2036."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Brechas de aprendizaje en el Perú: qué dicen ECE, ENLA, ERCE y PISA, y cómo leerlas sin errores de comparación",
+      "resumen": "Nota técnica en preparación que compara las evaluaciones nacionales e internacionales y su relación con infraestructura, docentes y presupuesto.",
+      "nota_slug": "brechas_aprendizaje_educacion_peru"
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "sicrece_umc",
+      "entidad": "MINEDU — Oficina de Medición de la Calidad de los Aprendizajes (UMC)",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "SICRECE — Sistema de Consulta de Resultados de Evaluaciones",
+      "descripcion": "Consulta pública de los resultados de las evaluaciones nacionales de aprendizajes (ECE y ENLA) por región, UGEL, institución educativa y nivel de logro en comprensión lectora y matemática.",
+      "previewBase": "/assets/observatorios_previews/educacion/sicrece_umc",
+      "metricas": [
+        "Niveles de logro por IE",
+        "Resultados por UGEL y región",
+        "Comprensión lectora y matemática",
+        "Series entre evaluaciones"
+      ],
+      "url": "https://sicrece.minedu.gob.pe/",
+      "btn": "Abrir SICRECE",
+      "guia_leyenda": {
+        "que_es": "Aplicativo oficial de la UMC-MINEDU para consultar los resultados de las evaluaciones estandarizadas de estudiantes de educación básica, con desagregación hasta la institución educativa.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Selector de evaluación y grado",
+            "descripcion": "Permite elegir la evaluación (ECE, ENLA), el año, el grado y el área curricular evaluada."
+          },
+          {
+            "elemento": "Niveles de logro",
+            "descripcion": "Distribuye a los estudiantes en categorías como previo al inicio, en inicio, en proceso y satisfactorio."
+          },
+          {
+            "elemento": "Filtros territoriales y de gestión",
+            "descripcion": "Desagrega por DRE/GRE, UGEL, ámbito urbano o rural y gestión pública o privada."
+          }
+        ],
+        "como_usar": [
+          "Fija primero la evaluación y el grado: los resultados de distintos años no siempre son comparables entre sí.",
+          "Compara porcentaje de estudiantes en nivel satisfactorio y no solo promedios, y contrasta zonas urbanas y rurales.",
+          "Usa el código modular de la IE para cruzar con ESCALE y el Mapa de Escuelas."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional según el año y grado evaluado. Publicación anual o por ciclo de evaluación, con rezagos y discontinuidad desde la pandemia.",
+        "llaves_cruce": "Código modular de la IE, código de local, UGEL y UBIGEO.",
+        "precauciones": [
+          "Los resultados no son comparables entre ECE, ENLA y evaluaciones previas sin revisar la nota metodológica de cada ciclo.",
+          "Una evaluación muestral (como 6.° de primaria) no permite inferir resultados de cada escuela."
+        ]
+      }
+    },
+    {
+      "id": "sunedu_licenciadas",
+      "entidad": "SUNEDU",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "SUNEDU — Licenciamiento institucional y portal oficial",
+      "descripcion": "Portal institucional de SUNEDU en gob.pe: normativa de licenciamiento, universidades licenciadas o con licencia denegada, informes y servicios de la Superintendencia.",
+      "previewBase": "/assets/observatorios_previews/educacion/sunedu_licenciadas",
+      "metricas": [
+        "Licenciamiento institucional",
+        "Normas y resoluciones",
+        "Informes y publicaciones",
+        "Servicios al ciudadano"
+      ],
+      "url": "https://www.gob.pe/sunedu",
+      "btn": "Abrir portal SUNEDU",
+      "guia_leyenda": {
+        "que_es": "Página institucional de SUNEDU donde se publica la situación de licenciamiento de las universidades del país, requisito para ofrecer servicio educativo superior universitario.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Universidades licenciadas",
+            "descripcion": "Acceso a la información sobre universidades con licencia vigente, con el acto resolutivo que la otorga."
+          },
+          {
+            "elemento": "Licencia denegada y cese",
+            "descripcion": "Universidades que no cumplieron las Condiciones Básicas de Calidad y su cronograma de cierre."
+          },
+          {
+            "elemento": "Programas y filiales",
+            "descripcion": "Detalle de programas de pregrado, posgrado y locales autorizados."
+          }
+        ],
+        "como_usar": [
+          "Verifica el estado de licenciamiento antes de recomendar una universidad o analizar su matrícula.",
+          "Consulta los locales y programas autorizados, no solo la licencia de la institución.",
+          "Contrasta la lista con los reportes de matrícula y deserción antes de sacar conclusiones sobre calidad."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional del sistema universitario. Actualización según resoluciones del Consejo Directivo de SUNEDU.",
+        "llaves_cruce": "Código de universidad SUNEDU, RUC, número de resolución de licenciamiento.",
+        "precauciones": [
+          "El licenciamiento acredita condiciones básicas de calidad; no equivale a un ranking ni a acreditación de excelencia.",
+          "El marco normativo de SUNEDU ha tenido modificaciones legislativas recientes; confirma el estado vigente en la norma oficial."
+        ]
+      }
+    },
+    {
+      "id": "tuni_sunedu",
+      "entidad": "SUNEDU",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "TUNI — Tu Universidad: información para elegir carrera",
+      "descripcion": "Portal de SUNEDU para comparar universidades y programas licenciados: costos, duración, tasa de empleo y remuneración de egresados, deserción e infraestructura reportada.",
+      "previewBase": "/assets/observatorios_previews/educacion/tuni_sunedu",
+      "metricas": [
+        "Comparador de universidades",
+        "Costo de pensiones",
+        "Empleabilidad e ingresos de egresados",
+        "Tasa de deserción"
+      ],
+      "url": "https://www.tuni.pe/",
+      "btn": "Abrir TUNI",
+      "guia_leyenda": {
+        "que_es": "Plataforma de información orientada al ciudadano que reúne datos de universidades licenciadas y sus programas para apoyar decisiones informadas sobre estudios superiores.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador de programas",
+            "descripcion": "Permite buscar por carrera, universidad, región y tipo de gestión."
+          },
+          {
+            "elemento": "Indicadores del programa",
+            "descripcion": "Costo, duración, empleo formal y remuneración promedio de egresados según registros administrativos."
+          },
+          {
+            "elemento": "Ficha de la universidad",
+            "descripcion": "Resume estado de licencia, oferta, infraestructura y características de la institución."
+          }
+        ],
+        "como_usar": [
+          "Compara programas equivalentes entre universidades de una misma región.",
+          "Revisa las cifras de empleo e ingresos junto con su año de referencia y su fuente.",
+          "Contrasta con el resto de herramientas del observatorio antes de generalizar sobre una carrera."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de universidades licenciadas. Actualización periódica según cortes de información administrativa.",
+        "llaves_cruce": "Código de universidad y programa, nombre de carrera, UBIGEO de la sede.",
+        "precauciones": [
+          "Los indicadores de empleo provienen de registros formales y no capturan empleo informal ni migración.",
+          "La disponibilidad de datos varía entre programas, sobre todo en carreras con pocos egresados."
+        ]
+      }
+    },
+    {
+      "id": "sigmed_mapa_educativo",
+      "entidad": "MINEDU — ESCALE / SIGMED",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "Mapa de Escuelas — Servicios educativos georreferenciados",
+      "descripcion": "Visor cartográfico del MINEDU para localizar instituciones educativas y servicios por nivel, gestión, código modular y ámbito político-administrativo.",
+      "previewBase": "/assets/observatorios_previews/educacion/sigmed_mapa_educativo",
+      "metricas": [
+        "Ubicación de IE",
+        "Búsqueda por código modular",
+        "Límites por departamento y distrito",
+        "Centros poblados"
+      ],
+      "url": "https://sigmed.minedu.gob.pe/mapaeducativo/",
+      "btn": "Abrir Mapa de Escuelas",
+      "guia_leyenda": {
+        "que_es": "Visor georreferenciado de ESCALE con capas de servicios educativos y centros poblados, y buscador por nombre, código modular o código de local.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Capas de IE",
+            "descripcion": "Ubicación de colegios por nivel y gestión."
+          },
+          {
+            "elemento": "Límites administrativos",
+            "descripcion": "Regiones, provincias y distritos."
+          },
+          {
+            "elemento": "Herramientas de consulta",
+            "descripcion": "Búsqueda y medición de distancias."
+          }
+        ],
+        "como_usar": [
+          "Activa la capa de IE y filtra por nivel.",
+          "Analiza la distancia a la IE más cercana.",
+          "Combina con capas de población."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización según padrón y censo.",
+        "llaves_cruce": "Código modular, código de local y coordenadas.",
+        "precauciones": [
+          "La ubicación puede tener errores de georreferenciación; los límites de INEI son referenciales.",
+          "No refleja la calidad del servicio."
+        ]
+      }
+    },
+    {
+      "id": "sineace_gobpe",
+      "entidad": "SINEACE",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "SINEACE — Acreditación y evaluación de la calidad educativa",
+      "descripcion": "Portal oficial del Sistema Nacional de Evaluación, Acreditación y Certificación de la Calidad Educativa, con instituciones y programas acreditados, modelos de acreditación y resoluciones.",
+      "previewBase": "/assets/observatorios_previews/educacion/sineace_gobpe",
+      "metricas": [
+        "Instituciones acreditadas",
+        "Programas acreditados",
+        "Modelos de acreditación",
+        "Certificación de competencias"
+      ],
+      "url": "https://www.gob.pe/sineace",
+      "btn": "Abrir SINEACE",
+      "guia_leyenda": {
+        "que_es": "Canal oficial del SINEACE en gob.pe, organismo que promueve la acreditación voluntaria de la calidad de programas e instituciones de educación básica, técnica y superior.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Acreditación institucional y de programas",
+            "descripcion": "Resoluciones y listados de las acreditadas por nivel y modalidad."
+          },
+          {
+            "elemento": "Modelos y estándares",
+            "descripcion": "Documentos con criterios y dimensiones de calidad por tipo de institución."
+          },
+          {
+            "elemento": "Certificación de competencias",
+            "descripcion": "Información sobre procesos de certificación de competencias laborales y profesionales."
+          }
+        ],
+        "como_usar": [
+          "Distingue acreditación (SINEACE, voluntaria) del licenciamiento (SUNEDU, obligatorio).",
+          "Consulta las resoluciones para conocer la vigencia de la acreditación.",
+          "Compara el estándar aplicado según el tipo de institución antes de contrastar programas."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización continua según resoluciones y comunicados del organismo.",
+        "llaves_cruce": "Nombre de la institución o programa, número de resolución, año de acreditación.",
+        "precauciones": [
+          "La acreditación es temporal y voluntaria; la ausencia de acreditación no implica mala calidad.",
+          "Confirma la vigencia de la acreditación en la resolución, no solo en listados resumidos."
+        ]
+      }
+    },
+    {
+      "id": "unesco_uis_databrowser",
+      "entidad": "UNESCO — Instituto de Estadística (UIS)",
+      "estado": "ACTIVO",
+      "ambito": "global",
+      "titulo": "UNESCO UIS Data Browser — Indicadores de educación y ODS 4",
+      "descripcion": "Fuente global de estadísticas comparables de matrícula, finalización, gasto en educación, docentes, alfabetización y metas del ODS 4 para Perú y el resto de países.",
+      "previewBase": "/assets/observatorios_previews/educacion/unesco_uis_databrowser",
+      "metricas": [
+        "Indicadores ODS 4",
+        "Gasto público en educación",
+        "Docentes y matrícula",
+        "Series por país"
+      ],
+      "url": "https://databrowser.uis.unesco.org/",
+      "btn": "Abrir UIS Data Browser",
+      "enlaces_secundarios": [
+        {
+          "label": "UIS — perfil de Perú",
+          "url": "https://uis.unesco.org/en/country/pe"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Explorador de datos del UIS que consolida las estadísticas oficiales que los países reportan a UNESCO, con metadatos de definición y cobertura.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador de indicadores",
+            "descripcion": "Catálogo por tema, nivel educativo y meta ODS."
+          },
+          {
+            "elemento": "Selector de países y años",
+            "descripcion": "Permite comparar Perú con países de la región y del mundo."
+          },
+          {
+            "elemento": "Metadatos y notas",
+            "descripcion": "Definición, método de cálculo y observaciones de cada indicador."
+          }
+        ],
+        "como_usar": [
+          "Selecciona Perú y compara con países de América Latina y el promedio mundial en el mismo indicador.",
+          "Lee los metadatos para entender si es un dato administrativo, de encuesta o estimación.",
+          "Descarga las series para análisis comparativos con tus propios datos."
+        ],
+        "cobertura_frecuencia": "Cobertura global con series históricas largas. Actualización por ciclos de recolección anual del UIS.",
+        "llaves_cruce": "Código ISO-3 del país (PER), código de indicador UIS, año y nivel CINE.",
+        "precauciones": [
+          "Los datos globales pueden diferir de las cifras de MINEDU por definiciones y fechas de corte.",
+          "Hay rezago de publicación de uno a dos años en varios indicadores."
+        ]
+      }
+    },
+    {
+      "id": "worldbank_edstats",
+      "entidad": "Banco Mundial",
+      "estado": "ACTIVO",
+      "ambito": "global",
+      "titulo": "World Bank Education Statistics (EdStats) — Education Data Topics",
+      "descripcion": "Portal del Banco Mundial con indicadores de acceso, aprendizaje, gasto y gestión educativa, y mediciones como la pobreza de aprendizajes y años de escolaridad ajustados por aprendizaje.",
+      "previewBase": "/assets/observatorios_previews/educacion/worldbank_edstats",
+      "metricas": [
+        "Pobreza de aprendizajes",
+        "Años de escolaridad ajustados",
+        "Gasto y financiamiento",
+        "Perfiles por país"
+      ],
+      "url": "https://datatopics.worldbank.org/education/",
+      "btn": "Abrir EdStats",
+      "guia_leyenda": {
+        "que_es": "Plataforma temática del Banco Mundial que reúne bases de datos educativas globales y los indicadores del Human Capital Project relacionados con educación.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Perfiles de país",
+            "descripcion": "Resumen de indicadores clave para Perú frente a pares regionales."
+          },
+          {
+            "elemento": "Pobreza de aprendizajes",
+            "descripcion": "Porcentaje de niños de 10 años que no pueden leer y comprender un texto simple."
+          },
+          {
+            "elemento": "Bases y descargas",
+            "descripcion": "Accesos a la base EdStats y a las series completas para análisis."
+          }
+        ],
+        "como_usar": [
+          "Compara a Perú con países de ingreso medio alto de la región en pobreza de aprendizajes.",
+          "Revisa la definición y el año base de cada indicador antes de citarlo.",
+          "Descarga las series para construir tableros propios."
+        ],
+        "cobertura_frecuencia": "Cobertura global. Actualización anual o por ciclo de estimación del Banco Mundial.",
+        "llaves_cruce": "Código ISO-3 (PER), código de indicador del Banco Mundial y año.",
+        "precauciones": [
+          "Varias cifras son estimaciones armonizadas, con intervalos de incertidumbre.",
+          "Combina fuentes distintas (PISA, ERCE, ENLA); no todas son comparables entre sí."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "educaccion_peru",
+      "autor_colectivo": "Educación Perú (colectivo educativo)",
+      "organizacion": "Educacción",
+      "tipo": "Observatorio y comunidad de práctica",
+      "estado": "Activo",
+      "titulo": "Educacción — Comunidad y recursos para la mejora educativa",
+      "descripcion": "Iniciativa peruana que difunde evidencia, experiencias y propuestas para la mejora de la educación escolar.",
+      "previewBase": "/assets/observatorios_previews/educacion/educaccion_peru",
+      "metricas": [
+        "Recursos y publicaciones",
+        "Experiencias educativas",
+        "Propuestas de política",
+        "Comunidad de docentes"
+      ],
+      "url": "https://www.educaccionperu.org/",
+      "btn": "Abrir Educacción",
+      "guia_leyenda": {
+        "que_es": "Sitio de una organización peruana que reúne notas, estudios y materiales sobre desafíos de la educación.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Publicaciones",
+            "descripcion": "Notas y documentos sobre política educativa y gestión escolar."
+          },
+          {
+            "elemento": "Experiencias",
+            "descripcion": "Casos y buenas prácticas escolares."
+          },
+          {
+            "elemento": "Comunidad",
+            "descripcion": "Espacios de encuentro y difusión."
+          }
+        ],
+        "como_usar": [
+          "Úsalo como capa cualitativa para interpretar las cifras oficiales.",
+          "Revisa las fechas de publicación antes de citar.",
+          "Contrasta propuestas con evidencia de GRADE y MINEDU."
+        ],
+        "cobertura_frecuencia": "Foco en Perú. Publicación editorial irregular.",
+        "llaves_cruce": "No usa llave tabular; cita normas y programas.",
+        "precauciones": [
+          "Contenido de opinión y propuesta, no estadística oficial.",
+          "Verifica datos citados en la fuente primaria."
+        ]
+      }
+    },
+    {
+      "id": "tarea_educacion",
+      "autor_colectivo": "Tarea — Asociación de Publicaciones Educativas",
+      "organizacion": "Tarea (Perú)",
+      "tipo": "ONG y revista educativa",
+      "estado": "Activo",
+      "titulo": "Tarea — Asociación de Publicaciones Educativas",
+      "descripcion": "Organización peruana que promueve el derecho a la educación mediante publicaciones, la revista Tarea y análisis de política educativa.",
+      "previewBase": "/assets/observatorios_previews/educacion/tarea_educacion",
+      "metricas": [
+        "Revista Tarea",
+        "Análisis de política",
+        "Recursos educativos",
+        "Rendición de cuentas"
+      ],
+      "url": "https://tarea.org.pe/",
+      "btn": "Abrir Tarea",
+      "guia_leyenda": {
+        "que_es": "Espacio de análisis y vigilancia de la sociedad civil sobre la educación en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Análisis de política",
+            "descripcion": "Posiciones y estudios sobre reformas y presupuesto."
+          },
+          {
+            "elemento": "Vigilancia",
+            "descripcion": "Seguimiento a compromisos y ejecución."
+          },
+          {
+            "elemento": "Publicaciones",
+            "descripcion": "Boletines y documentos de trabajo."
+          }
+        ],
+        "como_usar": [
+          "Revisa su lectura del presupuesto educativo y contrástala con Consulta Amigable.",
+          "Úsalo para identificar temas en agenda pública.",
+          "Cita documentos específicos con fecha."
+        ],
+        "cobertura_frecuencia": "Foco en Perú. Publicación continua.",
+        "llaves_cruce": "Programas presupuestales, normas y años fiscales.",
+        "precauciones": [
+          "Es una fuente de sociedad civil con posición definida.",
+          "Triangula con cifras oficiales."
+        ]
+      }
+    },
+    {
+      "id": "high_school_access_peru",
+      "autor_colectivo": "Romina Ratto (proyecto abierto)",
+      "organizacion": "Comunidad de datos educativos",
+      "tipo": "Repositorio de análisis geoespacial",
+      "estado": "Activo",
+      "titulo": "High School Access Peru — Acceso a secundaria con datos ESCALE",
+      "descripcion": "Proyecto abierto en Python y Streamlit que analiza la accesibilidad geográfica a colegios de secundaria usando datos de ESCALE.",
+      "previewBase": "/assets/observatorios_previews/educacion/high_school_access_peru",
+      "metricas": [
+        "Acceso a secundaria",
+        "Análisis geoespacial",
+        "Código en Python",
+        "Datos ESCALE"
+      ],
+      "url": "https://github.com/rominaratto/High-School-Access-Peru",
+      "btn": "Ver repositorio",
+      "guia_leyenda": {
+        "que_es": "Repositorio de GitHub con código y análisis reproducible sobre distancias y brechas de acceso a escuelas secundarias.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Código fuente",
+            "descripcion": "Scripts de procesamiento y visualización."
+          },
+          {
+            "elemento": "Datos",
+            "descripcion": "Descripción de las fuentes ESCALE utilizadas."
+          },
+          {
+            "elemento": "Aplicación",
+            "descripcion": "Tablero exploratorio con Streamlit."
+          }
+        ],
+        "como_usar": [
+          "Revisa el README para reproducir el análisis.",
+          "Actualiza los datos con el Censo Educativo más reciente.",
+          "Adapta la metodología a otras regiones."
+        ],
+        "cobertura_frecuencia": "Depende de la versión de datos usada por el autor.",
+        "llaves_cruce": "Código modular, UBIGEO y coordenadas de IE.",
+        "precauciones": [
+          "Proyecto individual sin garantía de actualización.",
+          "Verifica la fecha de los datos."
+        ]
+      }
+    },
+    {
+      "id": "peru_ugel_geojson",
+      "autor_colectivo": "swamperu",
+      "organizacion": "Comunidad de datos abiertos",
+      "tipo": "Dataset geoespacial abierto",
+      "estado": "Activo",
+      "titulo": "peru-ugel-geojson — Polígonos de las UGEL del Perú",
+      "descripcion": "Repositorio con límites geográficos de las UGEL para mapas de gestión educativa descentralizada.",
+      "previewBase": "/assets/observatorios_previews/educacion/peru_ugel_geojson",
+      "metricas": [
+        "GeoJSON de UGEL",
+        "Base para coropletas",
+        "Datos INEI y ESCALE",
+        "Uso libre"
+      ],
+      "url": "https://github.com/swamperu/peru-ugel-geojson",
+      "btn": "Ver repositorio",
+      "guia_leyenda": {
+        "que_es": "Recurso geoespacial que permite visualizar indicadores educativos por UGEL.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Archivos GeoJSON",
+            "descripcion": "Geometrías de las UGEL."
+          },
+          {
+            "elemento": "Documentación",
+            "descripcion": "Fuentes y método."
+          },
+          {
+            "elemento": "Licencia",
+            "descripcion": "Condiciones de uso."
+          }
+        ],
+        "como_usar": [
+          "Une el GeoJSON con tablas de ESCALE o SICRECE por código de UGEL.",
+          "Valida los límites con fuentes oficiales.",
+          "Cita el repositorio."
+        ],
+        "cobertura_frecuencia": "Depende de la última actualización del repositorio.",
+        "llaves_cruce": "Código de UGEL y UBIGEO.",
+        "precauciones": [
+          "Los límites no son oficiales.",
+          "Puede haber diferencias con creaciones recientes de UGEL."
+        ]
+      }
+    },
+    {
+      "id": "useminedu_stata",
+      "autor_colectivo": "Maykol Medrano",
+      "organizacion": "Comunidad de econometría aplicada",
+      "tipo": "Paquete de software abierto",
+      "estado": "Activo",
+      "titulo": "useminedu — Descarga del Censo Educativo en Stata",
+      "descripcion": "Módulo de Stata que automatiza la descarga y el procesamiento de las bases del Censo Educativo de ESCALE.",
+      "previewBase": "/assets/observatorios_previews/educacion/useminedu_stata",
+      "metricas": [
+        "Descarga automatizada",
+        "Procesamiento Stata",
+        "Censo Educativo",
+        "Reproducibilidad"
+      ],
+      "url": "https://github.com/MaykolMedrano/useminedu",
+      "btn": "Ver repositorio",
+      "guia_leyenda": {
+        "que_es": "Herramienta de código abierto para investigadores que trabajan con microdatos del Censo Escolar en Stata.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Instalación",
+            "descripcion": "Instrucciones de uso del módulo."
+          },
+          {
+            "elemento": "Comandos",
+            "descripcion": "Opciones de descarga por año y módulo."
+          },
+          {
+            "elemento": "Ejemplos",
+            "descripcion": "Casos de uso."
+          }
+        ],
+        "como_usar": [
+          "Instala el módulo según el README.",
+          "Verifica los años disponibles frente a ESCALE.",
+          "Documenta la versión de datos."
+        ],
+        "cobertura_frecuencia": "Depende de mantenimiento del autor.",
+        "llaves_cruce": "Código modular y año del censo.",
+        "precauciones": [
+          "Cambios en el formato de ESCALE pueden romper el módulo.",
+          "Contrasta con la descarga oficial."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "pronied_infraestructura",
+      "nombre": "PRONIED — Programa Nacional de Infraestructura Educativa",
+      "institucion": "MINEDU — PRONIED",
+      "ambito": "peru",
+      "categoria": "Infraestructura escolar",
+      "frecuencia": "Continua",
+      "utilidad": "Canal oficial del programa que ejecuta obras, mantenimiento y equipamiento de locales escolares y el Plan Nacional de Infraestructura Educativa.",
+      "url": "https://www.gob.pe/pronied",
+      "previewBase": "/assets/observatorios_previews/educacion/pronied_infraestructura",
+      "guia_leyenda": {
+        "que_es": "Portal de PRONIED con normas, convocatorias, avances de obras y publicaciones sobre la brecha de infraestructura educativa.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Normas y planes",
+            "descripcion": "Normas técnicas de diseño y el Plan Nacional de Infraestructura Educativa."
+          },
+          {
+            "elemento": "Avance de obras",
+            "descripcion": "Comunicados y reportes de proyectos."
+          },
+          {
+            "elemento": "Mantenimiento",
+            "descripcion": "Programas de mantenimiento de locales escolares."
+          }
+        ],
+        "como_usar": [
+          "Cruza el estado de la IE con el CUI en el SSI del MEF.",
+          "Contrasta la brecha con el Censo de Infraestructura Educativa.",
+          "Revisa normas técnicas para evaluar condiciones."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización continua.",
+        "llaves_cruce": "CUI, código de local, código modular y UBIGEO.",
+        "precauciones": [
+          "Un reporte de obra no equivale a servicio educativo operando.",
+          "Verifica el estado en INFOBRAS."
+        ]
+      }
+    },
+    {
+      "id": "siagie_minedu",
+      "nombre": "SIAGIE — Sistema de Información de Apoyo a la Gestión de la IE",
+      "institucion": "MINEDU",
+      "ambito": "peru",
+      "categoria": "Matrícula y gestión escolar",
+      "frecuencia": "Continua",
+      "utilidad": "Sistema donde las IE registran matrícula, nóminas y evaluación; fuente administrativa de la trayectoria escolar.",
+      "url": "https://siagie.minedu.gob.pe/inicio/",
+      "previewBase": "/assets/observatorios_previews/educacion/siagie_minedu",
+      "guia_leyenda": {
+        "que_es": "Plataforma de acceso restringido para directivos y docentes, pero clave para entender la fuente de los datos de matrícula y trayectoria.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Matrícula",
+            "descripcion": "Registro de estudiantes por IE, grado y sección."
+          },
+          {
+            "elemento": "Evaluación",
+            "descripcion": "Calificaciones y situación final."
+          },
+          {
+            "elemento": "Nómina y traslados",
+            "descripcion": "Movimientos entre IE."
+          }
+        ],
+        "como_usar": [
+          "Úsalo para comprender qué datos alimentan ESCALE y el Censo Educativo.",
+          "Revisa los manuales de uso del registro.",
+          "Distingue datos administrativos del Censo Escolar."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de IE públicas y privadas.",
+        "llaves_cruce": "Código de estudiante, código modular y año.",
+        "precauciones": [
+          "El acceso a datos individuales está protegido por ley.",
+          "La calidad depende del registro de cada IE."
+        ]
+      }
+    },
+    {
+      "id": "owid_global_education",
+      "nombre": "Our World in Data — Educación global",
+      "institucion": "Our World in Data (Universidad de Oxford)",
+      "ambito": "global",
+      "categoria": "Educación comparada",
+      "frecuencia": "Continua",
+      "utilidad": "Colección de gráficos y datos abiertos sobre escolaridad, alfabetización y aprendizajes con series de largo plazo.",
+      "url": "https://ourworldindata.org/global-education",
+      "previewBase": "/assets/observatorios_previews/educacion/owid_global_education",
+      "guia_leyenda": {
+        "que_es": "Síntesis visual y de datos abiertos sobre la evolución de la educación en el mundo, con fuentes primarias documentadas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Gráficos interactivos",
+            "descripcion": "Series por país y mapa."
+          },
+          {
+            "elemento": "Fuentes",
+            "descripcion": "Organismo primario y transformaciones."
+          },
+          {
+            "elemento": "Descargas",
+            "descripcion": "CSV y gráficos."
+          }
+        ],
+        "como_usar": [
+          "Añade a Perú y compara con la región.",
+          "Cita siempre la fuente primaria.",
+          "Descarga la serie para replicar."
+        ],
+        "cobertura_frecuencia": "Cobertura global. Actualización según fuente.",
+        "llaves_cruce": "ISO-3 (PER) y año.",
+        "precauciones": [
+          "No es una fuente estadística primaria.",
+          "Sin desagregación subnacional."
+        ]
+      }
+    },
+    {
+      "id": "cepalstat_educacion",
+      "nombre": "CEPALSTAT — Educación en América Latina",
+      "institucion": "CEPAL",
+      "ambito": "regional",
+      "categoria": "Estadísticas regionales",
+      "frecuencia": "Anual",
+      "utilidad": "Base de indicadores regionales de CEPAL con series educativas armonizadas para países de América Latina.",
+      "url": "https://statistics.cepal.org/portal/cepalstat/dashboard.html?theme=1&lang=es",
+      "previewBase": "/assets/observatorios_previews/educacion/cepalstat_educacion",
+      "guia_leyenda": {
+        "que_es": "Portal estadístico de la CEPAL con indicadores sociales y educativos para comparar países de la región.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Temas",
+            "descripcion": "Indicadores sociales y de educación."
+          },
+          {
+            "elemento": "Perfiles de país",
+            "descripcion": "Resumen comparativo."
+          },
+          {
+            "elemento": "Descarga",
+            "descripcion": "Tablas exportables."
+          }
+        ],
+        "como_usar": [
+          "Filtra Perú y países de comparación.",
+          "Revisa las notas metodológicas.",
+          "Combina con UIS y Banco Mundial."
+        ],
+        "cobertura_frecuencia": "Cobertura regional. Actualización anual.",
+        "llaves_cruce": "Código de país y año.",
+        "precauciones": [
+          "Las series se armonizan y pueden diferir de las nacionales.",
+          "Algunos indicadores tienen cobertura desigual."
+        ]
+      }
+    },
+    {
+      "id": "perueduca",
+      "nombre": "PerúEduca — Plataforma de recursos educativos",
+      "institucion": "MINEDU",
+      "ambito": "peru",
+      "categoria": "Recursos y formación docente",
+      "frecuencia": "Continua",
+      "utilidad": "Plataforma de formación docente y recursos digitales del MINEDU, útil para evaluar la oferta de capacitación.",
+      "url": "https://www.perueduca.pe/",
+      "previewBase": "/assets/observatorios_previews/educacion/perueduca",
+      "guia_leyenda": {
+        "que_es": "Portal del MINEDU con cursos, recursos y comunidades para docentes y directivos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Cursos",
+            "descripcion": "Oferta de formación docente."
+          },
+          {
+            "elemento": "Recursos",
+            "descripcion": "Materiales para el aula."
+          },
+          {
+            "elemento": "Comunidades",
+            "descripcion": "Espacios de intercambio."
+          }
+        ],
+        "como_usar": [
+          "Identifica la oferta de capacitación según nivel.",
+          "Contrasta con indicadores de desempeño docente.",
+          "Revisa la vigencia de cada recurso."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización continua.",
+        "llaves_cruce": "Código de curso y año.",
+        "precauciones": [
+          "Oferta de formación no implica mejora de aprendizajes.",
+          "Algunos recursos pueden estar desactualizados."
+        ]
+      }
+    },
+    {
+      "id": "cne_seguimiento_pen",
+      "nombre": "CNE — Consejo Nacional de Educación",
+      "institucion": "CNE — MINEDU",
+      "ambito": "peru",
+      "categoria": "Planeamiento educativo",
+      "frecuencia": "Continua",
+      "utilidad": "Portal del CNE con el Proyecto Educativo Nacional al 2036, el Observatorio del PEN y los Proyectos Educativos Regionales.",
+      "url": "https://www.gob.pe/cne",
+      "previewBase": "/assets/observatorios_previews/educacion/cne_seguimiento_pen",
+      "guia_leyenda": {
+        "que_es": "Canal oficial del Consejo Nacional de Educación, órgano consultivo que formula y da seguimiento al Proyecto Educativo Nacional.",
+        "leyenda_secciones": [
+          {
+            "elemento": "PEN al 2036",
+            "descripcion": "Documento y orientaciones estratégicas."
+          },
+          {
+            "elemento": "Observatorio del PEN",
+            "descripcion": "Indicadores de seguimiento."
+          },
+          {
+            "elemento": "Proyectos regionales",
+            "descripcion": "PER alineados al PEN."
+          }
+        ],
+        "como_usar": [
+          "Consulta los indicadores de seguimiento del PEN.",
+          "Revisa el PER de tu región.",
+          "Compara metas con resultados de SICRECE."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización según publicaciones del CNE.",
+        "llaves_cruce": "Propósito del PEN, región y año.",
+        "precauciones": [
+          "Es un órgano consultivo: sus documentos orientan, no ejecutan.",
+          "Verifica la vigencia del indicador de seguimiento."
+        ]
+      }
+    },
+    {
+      "id": "repositorio_minedu",
+      "nombre": "Repositorio Institucional del MINEDU",
+      "institucion": "MINEDU",
+      "ambito": "peru",
+      "categoria": "Investigación y evidencia",
+      "frecuencia": "Continua",
+      "utilidad": "Repositorio abierto con estudios sobre COAR, Jornada Escolar Completa, investigaciones educativas y publicaciones oficiales.",
+      "url": "https://repositorio.minedu.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/educacion/repositorio_minedu",
+      "guia_leyenda": {
+        "que_es": "Repositorio DSpace con publicaciones oficiales y estudios del MINEDU de acceso gratuito.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Comunidades",
+            "descripcion": "COAR, JEC, investigaciones y publicaciones."
+          },
+          {
+            "elemento": "Búsqueda",
+            "descripcion": "Por autor, título, fecha o materia."
+          },
+          {
+            "elemento": "Documentos",
+            "descripcion": "PDF con metadatos."
+          }
+        ],
+        "como_usar": [
+          "Busca por programa o tema (JEC, COAR, evaluación).",
+          "Cita el identificador persistente.",
+          "Revisa el año del estudio."
+        ],
+        "cobertura_frecuencia": "Cobertura histórica y actual. Actualización continua.",
+        "llaves_cruce": "Handle, año y materia.",
+        "precauciones": [
+          "Son estudios con diseños distintos; revisa la metodología.",
+          "No es una base estadística."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "pen_2036_cne",
+      "titulo": "Proyecto Educativo Nacional al 2036: El reto de la ciudadanía plena",
+      "institucion": "Consejo Nacional de Educación (CNE)",
+      "tipo": "Política de Estado",
+      "anio": 2020,
+      "norma_o_codigo": "D.S. N.° 009-2020-MINEDU",
+      "descripcion": "Marco de largo plazo con cuatro propósitos y orientaciones estratégicas para el sistema educativo.",
+      "url": "https://www.gob.pe/institucion/cne/informes-publicaciones/1942002-proyecto-educativo-nacional-al-2036-"
+    },
+    {
+      "id": "enla_reportes_minedu",
+      "titulo": "Informes y publicaciones del MINEDU: reportes de evaluaciones nacionales de aprendizajes (ENLA)",
+      "institucion": "MINEDU",
+      "tipo": "Informes técnicos",
+      "anio": 2025,
+      "descripcion": "Repositorio oficial de informes del MINEDU; ubica los reportes de la ENLA que elabora la UMC. Para consulta interactiva, ver SICRECE.",
+      "url": "https://www.gob.pe/institucion/minedu/informes-publicaciones"
+    },
+    {
+      "id": "informe_bienal_sunedu",
+      "titulo": "Informe Bienal sobre la Realidad Universitaria Peruana",
+      "institucion": "SUNEDU",
+      "tipo": "Informe bienal",
+      "anio": 2024,
+      "descripcion": "Diagnóstico estadístico del sistema universitario: oferta, matrícula, docentes e investigación. Disponible en el repositorio de publicaciones de SUNEDU.",
+      "url": "https://www.gob.pe/institucion/sunedu/informes-publicaciones"
+    },
+    {
+      "id": "pnie_pronied",
+      "titulo": "Plan Nacional de Infraestructura Educativa (PNIE) 2017-2028",
+      "institucion": "MINEDU — PRONIED",
+      "tipo": "Plan sectorial",
+      "anio": 2026,
+      "norma_o_codigo": "R.M. N.° 076-2026-MINEDU",
+      "descripcion": "Plan de inversión en locales escolares; su vigencia fue ampliada hasta 2028. Documentos y normas técnicas en el portal de PRONIED.",
+      "url": "https://www.gob.pe/institucion/pronied/informes-publicaciones"
+    },
+    {
+      "id": "pp0090_pp0106_mef",
+      "titulo": "Programas Presupuestales de Educación: PP 0090 Logros de Aprendizaje y PP 0106 Inclusión",
+      "institucion": "MEF — Presupuesto por Resultados",
+      "tipo": "Programas presupuestales",
+      "anio": 2025,
+      "descripcion": "Documentos de diseño, anexos y evaluaciones de los programas presupuestales educativos publicados por el MEF.",
+      "url": "https://www.mef.gob.pe/es/?option=com_content&language=es-ES&Itemid=101162&lang=es-ES&view=article&id=5344"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "edu_impact_pp0090",
+      "institucion": "MEF — MINEDU",
+      "eje": "PRESUPUESTO POR RESULTADOS • APRENDIZAJES",
+      "titulo": "PP 0090 Logros de Aprendizaje de Estudiantes de la EBR",
+      "descripcion": "Seguimiento de la ejecución del programa presupuestal orientado a mejorar los aprendizajes de la Educación Básica Regular.",
+      "indicadores": [
+        "PIM y devengado",
+        "Ejecución por pliego",
+        "Productos y metas físicas",
+        "Brecha frente a resultados ECE/ENLA"
+      ],
+      "url": "https://apps5.mineco.gob.pe/bingos/seguimiento_pi/Navegador/default.aspx",
+      "btn_label": "Abrir seguimiento presupuestal",
+      "ficha_ref_id": "mef_consulta_amigable"
+    },
+    {
+      "id": "edu_impact_censo",
+      "institucion": "MINEDU — ESCALE",
+      "eje": "CENSO EDUCATIVO • OFERTA Y MATRÍCULA",
+      "titulo": "Padrón de IE y microdatos del Censo Educativo",
+      "descripcion": "Consulta del padrón de instituciones educativas y acceso a las bases del Censo Educativo sobre matrícula, docentes, locales y servicios.",
+      "indicadores": [
+        "Matrícula por nivel",
+        "Docentes por IE",
+        "Locales y servicios básicos",
+        "Padrón de IE"
+      ],
+      "url": "https://escale.minedu.gob.pe/web/inicio/padron-de-iiee",
+      "btn_label": "Abrir padrón de IE",
+      "ficha_ref_id": "minedu_escale"
+    },
+    {
+      "id": "edu_impact_enaho",
+      "institucion": "INEI",
+      "eje": "HOGARES • ASISTENCIA Y GASTO EDUCATIVO",
+      "titulo": "Indicadores de educación del INEI (ENAHO)",
+      "descripcion": "Series de asistencia escolar, logro educativo y acceso del INEI; permiten medir brechas de cobertura y gasto de los hogares.",
+      "indicadores": [
+        "Asistencia escolar",
+        "Años de educación",
+        "Gasto educativo del hogar",
+        "Brechas urbano-rural"
+      ],
+      "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/education/",
+      "btn_label": "Abrir indicadores de educación",
+      "ficha_ref_id": "inei_microdatos_enaho_endes"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "pedn_2050"
+    ],
+    "lope_ids": [
+      "apunte_001",
+      "apunte_003",
+      "apunte_004",
+      "apunte_006"
+    ],
+    "ficha_ids": [
+      "minedu_escale",
+      "inei_microdatos_enaho_endes",
+      "mef_consulta_amigable",
+      "grade_evidencia"
+    ],
+    "norma_entidades": [
+      "EDUCACIÓN",
+      "INSTITUCIONES EDUCATIVAS"
+    ],
+    "radar_keywords": [
+      "educación",
+      "minedu",
+      "escuela",
+      "colegio",
+      "docente",
+      "aprendizajes",
+      "ece",
+      "enla",
+      "sunedu",
+      "sineace",
+      "universidad",
+      "pronied",
+      "infraestructura educativa",
+      "pronabec",
+      "beca",
+      "ugel",
+      "censo educativo",
+      "deserción escolar",
+      "pisa",
+      "educación técnica"
+    ]
+  }
+}

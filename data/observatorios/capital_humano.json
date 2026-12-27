@@ -1,0 +1,1161 @@
+{
+  "slug": "capital_humano",
+  "nombre": "Observatorio de Capital Humano, Habilidades e I+D",
+  "nombre_corto": "Capital Humano",
+  "subtitulo": "Desarrollo infantil temprano, formación técnico-productiva, certificación de competencias, talento científico y financiamiento de I+D en Perú, América Latina y el mundo.",
+  "enfoque_experto": "El capital humano se acumula en tres etapas encadenadas: la primera infancia (nutrición, apego seguro, estimulación y lenguaje), la formación de habilidades técnicas y socioemocionales, y la capacidad de investigar e innovar. Este observatorio sigue esa cadena con evidencia comparable y la separa con rigor de la educación escolar y universitaria (que cubre su propio observatorio) y del mercado laboral y la informalidad. Aquí se vigilan los resultados de desarrollo infantil temprano (DIT), la oferta y certificación de competencias, el registro de investigadores y proyectos de CTI, la propiedad intelectual y el financiamiento de I+D, siempre contrastados con índices internacionales (Índice de Capital Humano del Banco Mundial, Índice Global de Innovación de la OMPI, Índice de Desarrollo Humano del PNUD).",
+  "pilar_analitico": {
+    "titulo": "Ruta analítica: de la primera infancia al talento que investiga e innova",
+    "resumen": "Medir el capital humano de un territorio exige encadenar cuatro capas: resultados de desarrollo infantil temprano, formación y certificación de habilidades, capacidad científica instalada (investigadores, proyectos y producción) y recursos asignados a I+D. Mirar solo una de ellas oculta cuellos de botella que se heredan de una etapa a la siguiente.",
+    "pasos_rastreo": [
+      "Resultados en la primera infancia: parte de los indicadores de Desarrollo Infantil Temprano de ENDES (INEI) y de los productos e indicadores de «Primero la Infancia» (MIDIS), y compáralos con el Índice de Capital Humano del Banco Mundial y los informes de desarrollo humano del PNUD.",
+      "Habilidades y demanda de talento: contrasta los retornos y la demanda de carreras en Mi Carrera (MTPE) con la Encuesta de Demanda Ocupacional, y verifica qué competencias cuentan con certificación oficial en SINEACE antes de inferir brechas de talento.",
+      "Capacidad científica instalada: cuenta investigadores calificados en RENACYT y CTI Vitae, proyectos y financiamiento en PerúCRIS y PROCIENCIA, producción abierta en ALICIA y patentes solicitadas ante INDECOPI, y ubícalos frente a los países de la región con RICYT y la OMPI.",
+      "Recursos e institucionalidad: vincula los hallazgos con el gasto devengado en programas de DIT y de CTI (Consulta Amigable del MEF), con la competitividad regional (INCORE) y con la Política Nacional de CTI al 2030 y la Estrategia «Primero la Infancia» como marcos de rendición de cuentas."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Capital humano, habilidades e I+D en el Perú: de la primera infancia a la innovación",
+      "resumen": "Ensayo en preparación que articula la evidencia sobre desarrollo infantil temprano, formación de habilidades y capacidad de I+D para identificar dónde se pierde el potencial productivo del país y qué instrumentos de política permiten recuperarlo.",
+      "nota_slug": "capital_humano_habilidades_idi_peru"
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "mtpe_micarrera",
+      "entidad": "MTPE — Ministerio de Trabajo y Promoción del Empleo",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "Mi Carrera — retornos salariales y demanda de carreras técnicas y profesionales",
+      "descripcion": "Plataforma oficial que permite comparar carreras técnicas y universitarias según ingreso promedio, empleabilidad y oferta formativa, a partir de registros administrativos. Orienta decisiones de formación y permite contrastar los retornos de cada trayectoria.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/mtpe_micarrera",
+      "metricas": [
+        "Ingreso promedio por carrera",
+        "Empleabilidad formal",
+        "Carreras técnicas y universitarias",
+        "Comparador por institución"
+      ],
+      "url": "https://micarrera.trabajo.gob.pe/",
+      "btn": "Abrir Mi Carrera",
+      "enlaces_secundarios": [
+        {
+          "label": "Encuesta de Demanda Ocupacional (EDO) — MTPE",
+          "url": "https://www.gob.pe/institucion/mtpe/campa%C3%B1as/29518-encuesta-de-demanda-ocupacional-edo"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Herramienta de información sobre el mercado de formación del MTPE que presenta, por carrera e institución, indicadores de inserción y remuneración construidos con registros administrativos de empleo formal.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Búsqueda de carrera",
+            "descripcion": "Permite localizar una carrera técnica o profesional y ver su descripción, duración y campos de desempeño."
+          },
+          {
+            "elemento": "Ingreso e inserción",
+            "descripcion": "Muestra el ingreso promedio y la proporción de egresados que acceden a empleo formal, como aproximación al retorno de la formación."
+          },
+          {
+            "elemento": "Oferta formativa",
+            "descripcion": "Lista las instituciones donde se dicta la carrera, para comparar alternativas de formación."
+          },
+          {
+            "elemento": "Comparador",
+            "descripcion": "Coloca lado a lado dos o más carreras para contrastar ingresos, empleabilidad y costos."
+          }
+        ],
+        "como_usar": [
+          "Compara carreras del mismo nivel (técnica con técnica, universitaria con universitaria) para no mezclar trayectorias de duración y costo distintos.",
+          "Contrasta los ingresos con la demanda proyectada de la Encuesta de Demanda Ocupacional antes de concluir que una carrera tiene brecha de talento.",
+          "Usa los resultados como evidencia de formación y retornos; para informalidad y mercado laboral general recurre al observatorio correspondiente."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional sobre empleo formal registrado. Actualización según la disponibilidad de los registros administrativos del MTPE.",
+        "llaves_cruce": "Nombre o código de carrera, institución formadora, nivel formativo y año de egreso.",
+        "precauciones": [
+          "Los ingresos provienen de empleo formal: subestiman a quienes trabajan en la informalidad o por cuenta propia.",
+          "Un ingreso promedio alto no implica causalidad de la carrera; influyen la selección de estudiantes, la región y la experiencia."
+        ]
+      }
+    },
+    {
+      "id": "concytec_renacyt",
+      "entidad": "CONCYTEC — Consejo Nacional de Ciencia, Tecnología e Innovación",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "RENACYT y CTI Vitae — registro de investigadores y producción científica",
+      "descripcion": "Plataforma de servicios del Registro Nacional de Ciencia, Tecnología e Innovación (RENACYT) y directorio CTI Vitae con los perfiles de investigadores peruanos, su categoría y su producción. Es la base para dimensionar el talento científico nacional.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/concytec_renacyt",
+      "metricas": [
+        "Investigadores RENACYT",
+        "Nivel y categoría",
+        "Perfil CTI Vitae",
+        "Producción científica"
+      ],
+      "url": "https://servicio-renacyt.concytec.gob.pe/",
+      "btn": "Abrir RENACYT",
+      "enlaces_secundarios": [
+        {
+          "label": "Directorio CTI Vitae",
+          "url": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/"
+        },
+        {
+          "label": "Servicio RENACYT en gob.pe",
+          "url": "https://www.gob.pe/27088-acceder-a-los-servicios-registro-nacional-de-ciencia-tecnologia-e-innovacion-tecnologica-renacyt"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Registro oficial de personas que realizan actividades de ciencia, tecnología e innovación, calificadas por CONCYTEC según su trayectoria y producción. CTI Vitae es el directorio público de hojas de vida asociado.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Grupo y nivel RENACYT",
+            "descripcion": "Clasifica a los investigadores en grupos y niveles según su producción y trayectoria verificadas."
+          },
+          {
+            "elemento": "Perfil CTI Vitae",
+            "descripcion": "Hoja de vida normalizada con formación, experiencia, proyectos, publicaciones y propiedad intelectual."
+          },
+          {
+            "elemento": "Búsqueda por área y región",
+            "descripcion": "Permite filtrar investigadores por disciplina, institución y ubicación para mapear capacidades."
+          },
+          {
+            "elemento": "Servicios en línea",
+            "descripcion": "Trámites de inscripción, actualización y calificación de investigadores."
+          }
+        ],
+        "como_usar": [
+          "Usa el directorio CTI Vitae para dimensionar el talento científico por disciplina o institución antes de comparar con otros países.",
+          "Cruza el nivel RENACYT con proyectos financiados en PerúCRIS para distinguir investigadores activos de perfiles inscritos.",
+          "Para tasas por habitante convierte los conteos con la población regional del INEI."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de investigadores inscritos y calificados. Actualización continua según los procesos de calificación de CONCYTEC.",
+        "llaves_cruce": "ORCID y código CTI Vitae del investigador, institución de afiliación y área OCDE de conocimiento.",
+        "precauciones": [
+          "El registro mide investigadores calificados, no la totalidad de personas con formación científica ni la inversión efectiva en I+D.",
+          "Los perfiles dependen de la actualización voluntaria de cada investigador."
+        ]
+      }
+    },
+    {
+      "id": "concytec_perucris",
+      "entidad": "CONCYTEC — Consejo Nacional de Ciencia, Tecnología e Innovación",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "PerúCRIS — proyectos, financiamiento e instituciones de I+D",
+      "descripcion": "Sistema nacional de información de investigación (CRIS) que integra proyectos financiados, instituciones, publicaciones, patentes e infraestructura científica del país, con tableros públicos para consultar la actividad de I+D.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/concytec_perucris",
+      "metricas": [
+        "Proyectos de I+D",
+        "Financiamiento por entidad",
+        "Publicaciones y patentes",
+        "Instituciones y equipamiento"
+      ],
+      "url": "https://perucris.concytec.gob.pe/",
+      "btn": "Abrir PerúCRIS",
+      "enlaces_secundarios": [
+        {
+          "label": "PerúCRIS en gob.pe",
+          "url": "https://www.gob.pe/10746-acceder-a-informacion-de-ciencia-tecnologia-e-innovacion-tecnologica-cti-plataforma-perucris"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Plataforma de información de ciencia, tecnología e innovación administrada por CONCYTEC que interopera con repositorios y registros nacionales para ofrecer una visión integrada de la investigación en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Proyectos",
+            "descripcion": "Registro de proyectos de investigación con entidad ejecutora, financiador, montos y estado."
+          },
+          {
+            "elemento": "Organizaciones",
+            "descripcion": "Universidades, institutos y centros de investigación con su producción asociada."
+          },
+          {
+            "elemento": "Personas",
+            "descripcion": "Perfiles de investigadores vinculados a RENACYT y CTI Vitae."
+          },
+          {
+            "elemento": "Productos y equipamiento",
+            "descripcion": "Publicaciones, patentes y equipos científicos disponibles para uso compartido."
+          }
+        ],
+        "como_usar": [
+          "Filtra proyectos por financiador (por ejemplo, PROCIENCIA) y por año para analizar la evolución del apoyo a la I+D.",
+          "Combina entidad ejecutora y región para detectar concentración territorial del financiamiento.",
+          "Contrasta los montos con el gasto en CTI de Consulta Amigable para validar consistencia."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de entidades que reportan a CONCYTEC. Actualización periódica según la carga de información de las instituciones.",
+        "llaves_cruce": "Código de proyecto, RUC de la institución, ORCID de los investigadores y DOI de las publicaciones.",
+        "precauciones": [
+          "La completitud depende de los reportes institucionales: un vacío no implica ausencia de actividad.",
+          "Los montos de proyectos no equivalen al gasto total en I+D del país, que incluye al sector privado."
+        ]
+      }
+    },
+    {
+      "id": "midis_primera_infancia",
+      "entidad": "MIDIS — Ministerio de Desarrollo e Inclusión Social",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "Primero la Infancia — productos e indicadores del Desarrollo Infantil Temprano",
+      "descripcion": "Portal del MIDIS con los productos e indicadores que miden el paquete integrado de servicios para gestantes y niñas y niños menores de 6 años, base del distintivo «Apuesta por la Primera Infancia» para gobiernos locales.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/midis_primera_infancia",
+      "metricas": [
+        "Resultados de DIT",
+        "Paquete integrado de servicios",
+        "Indicadores por producto",
+        "Gestión territorial"
+      ],
+      "url": "https://www.gob.pe/49962-ministerio-de-desarrollo-e-inclusion-social-productos-e-indicadores",
+      "btn": "Abrir productos e indicadores",
+      "enlaces_secundarios": [
+        {
+          "label": "Estrategia de Gestión Territorial «Primero la Infancia»",
+          "url": "https://www.gob.pe/institucion/midis/campa%C3%B1as/288-estrategia-de-gestion-territorial-primero-la-infancia-talleres-descentralizados-por-mancomunidades-y-grupos-de-regiones"
+        },
+        {
+          "label": "Material de consulta del distintivo",
+          "url": "https://www.gob.pe/49964-ministerio-de-desarrollo-e-inclusion-social-material-de-consulta"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Documentación oficial de los productos y los indicadores con que el MIDIS monitorea los resultados de desarrollo infantil temprano en el marco de «Primero la Infancia», y con que reconoce a los gobiernos locales.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Resultados de DIT",
+            "descripcion": "Peso adecuado al nacer, apego seguro, estado nutricional adecuado, comunicación verbal efectiva, caminar solo, regulación de emociones y función simbólica."
+          },
+          {
+            "elemento": "Productos",
+            "descripcion": "Servicios que recibe la gestante o la niña y el niño: controles prenatales, CRED, vacunas, suplementación, DNI, educación inicial y agua segura."
+          },
+          {
+            "elemento": "Indicadores",
+            "descripcion": "Medidas de cobertura y de resultado que permiten evaluar el avance de cada producto por ámbito."
+          },
+          {
+            "elemento": "Resultados preliminares y finales",
+            "descripcion": "Reportes de evaluación del distintivo por gobierno local, con las brechas identificadas."
+          }
+        ],
+        "como_usar": [
+          "Identifica el producto o resultado que quieres analizar y verifica su definición operativa antes de comparar territorios.",
+          "Complementa con ENDES (INEI) para medir los resultados en población y con registros administrativos para cobertura de servicios.",
+          "Revisa la fecha del reporte y el año de evaluación del distintivo antes de citar cifras."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional por gobiernos locales participantes. Actualización según los ciclos de evaluación del distintivo.",
+        "llaves_cruce": "Ubigeo del distrito, código de producto o indicador y año de evaluación.",
+        "precauciones": [
+          "El portal documenta indicadores y evaluaciones del distintivo; no sustituye a los tableros de seguimiento nominal ni a las encuestas poblacionales.",
+          "Los resultados administrativos y los de encuesta pueden diferir por definiciones y cobertura."
+        ]
+      }
+    },
+    {
+      "id": "wb_hci",
+      "entidad": "Banco Mundial",
+      "estado": "Activo",
+      "ambito": "global",
+      "titulo": "Human Capital Index — Índice de Capital Humano",
+      "descripcion": "Índice que estima cuánto capital humano acumulará en promedio una niña o un niño nacido hoy hasta los 18 años, según supervivencia, años de escolaridad ajustados por aprendizaje, y salud (retraso en el crecimiento y supervivencia adulta). Permite comparar a Perú con la región.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/wb_hci",
+      "metricas": [
+        "Valor del HCI por país",
+        "Supervivencia hasta los 5 años",
+        "Años de escolaridad ajustados por aprendizaje",
+        "Salud: retraso en el crecimiento"
+      ],
+      "url": "https://www.worldbank.org/en/publication/human-capital",
+      "btn": "Abrir Human Capital Index",
+      "enlaces_secundarios": [
+        {
+          "label": "Datos del HCI — World Bank Data Catalog",
+          "url": "https://datacatalog.worldbank.org/search/dataset/0038030/human-capital-index"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Medida comparable entre países del capital humano que un niño nacido hoy espera alcanzar, expresada de 0 a 1 respecto del potencial con educación completa y plena salud.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Valor del índice (0–1)",
+            "descripcion": "Un valor de 0,6 indica que un niño será 60 % de productivo de lo que podría serlo con educación completa y salud plena."
+          },
+          {
+            "elemento": "Supervivencia",
+            "descripcion": "Probabilidad de llegar a los cinco años de edad."
+          },
+          {
+            "elemento": "Escuela",
+            "descripcion": "Años esperados de escolaridad y años ajustados por aprendizaje, a partir de pruebas armonizadas."
+          },
+          {
+            "elemento": "Salud",
+            "descripcion": "Supervivencia de adultos y proporción de niños sin retraso en el crecimiento."
+          }
+        ],
+        "como_usar": [
+          "Compara Perú con países de ingreso similar de la región para ubicar si el rezago está en salud, en aprendizajes o en supervivencia.",
+          "Revisa el desglose por sexo y por componente antes de extraer conclusiones de política.",
+          "Verifica la edición del índice y el año de los datos, porque las actualizaciones no siempre son comparables."
+        ],
+        "cobertura_frecuencia": "Más de 170 países. Actualización periódica (ediciones 2018, 2020 y posteriores).",
+        "llaves_cruce": "Código ISO del país, año del índice y componente.",
+        "precauciones": [
+          "Es un índice de resultados esperados, no mide la calidad de las instituciones ni el capital humano de adultos de hoy.",
+          "Los datos de aprendizaje y de salud proceden de fuentes con rezago respecto del año de publicación."
+        ]
+      }
+    },
+    {
+      "id": "wipo_gii_peru",
+      "entidad": "OMPI — Organización Mundial de la Propiedad Intelectual",
+      "estado": "Activo",
+      "ambito": "global",
+      "titulo": "Global Innovation Index — perfil de Perú",
+      "descripcion": "Ranking anual de capacidades y resultados de innovación de más de 130 economías. El perfil de Perú muestra su posición global, regional y por pilares: instituciones, capital humano e investigación, infraestructura, sofisticación de mercados y de negocios, y productos de conocimiento y creatividad.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/wipo_gii_peru",
+      "metricas": [
+        "Posición global y regional",
+        "Pilar de capital humano e investigación",
+        "Insumos frente a resultados de innovación",
+        "Comparación por nivel de ingreso"
+      ],
+      "url": "https://www.wipo.int/gii-ranking/en/peru",
+      "btn": "Abrir perfil GII de Perú",
+      "enlaces_secundarios": [
+        {
+          "label": "Informe Global Innovation Index",
+          "url": "https://www.wipo.int/en/web/global-innovation-index"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Índice compuesto elaborado por la OMPI que clasifica a las economías según sus insumos y resultados de innovación, con indicadores desagregados para cada país.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Sub-índice de insumos",
+            "descripcion": "Instituciones, capital humano e investigación, infraestructura, sofisticación de mercado y de negocios."
+          },
+          {
+            "elemento": "Sub-índice de resultados",
+            "descripcion": "Producción de conocimiento y tecnología y producción creativa."
+          },
+          {
+            "elemento": "Fortalezas y debilidades",
+            "descripcion": "Indicadores en los que el país se ubica por encima o por debajo de su nivel de ingreso."
+          },
+          {
+            "elemento": "Ranking por grupo de ingreso",
+            "descripcion": "Posición respecto de economías de ingreso medio alto y de América Latina y el Caribe."
+          }
+        ],
+        "como_usar": [
+          "Revisa el pilar de capital humano e investigación para ubicar la brecha frente a economías de ingreso similar.",
+          "Compara insumos frente a resultados para distinguir un problema de inversión de uno de eficiencia.",
+          "Contrasta con los datos nacionales de PerúCRIS e INDECOPI para validar los indicadores de patentes y de investigadores."
+        ],
+        "cobertura_frecuencia": "Más de 130 economías. Edición anual.",
+        "llaves_cruce": "Código ISO del país, año de edición y código de indicador del GII.",
+        "precauciones": [
+          "Los cambios de posición mezclan variaciones reales con cambios de metodología y de cobertura entre ediciones.",
+          "Varios indicadores usan datos de años anteriores a la edición."
+        ]
+      }
+    },
+    {
+      "id": "undp_hdr_peru",
+      "entidad": "PNUD — Programa de las Naciones Unidas para el Desarrollo",
+      "estado": "Activo",
+      "ambito": "global",
+      "titulo": "Human Development Reports — Índice de Desarrollo Humano de Perú",
+      "descripcion": "Centro de datos del Informe sobre Desarrollo Humano con el IDH de Perú y sus componentes (salud, educación e ingreso), tendencias desde 1990 e índices ajustados por desigualdad y género, comparables con el resto del mundo.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/undp_hdr_peru",
+      "metricas": [
+        "IDH y posición",
+        "Esperanza de vida",
+        "Años de escolaridad",
+        "IDH ajustado por desigualdad"
+      ],
+      "url": "https://hdr.undp.org/data-center/specific-country-data#/countries/PER",
+      "btn": "Abrir datos del IDH de Perú",
+      "guia_leyenda": {
+        "que_es": "Serie oficial del Índice de Desarrollo Humano y de sus índices complementarios, publicada por la Oficina del Informe sobre Desarrollo Humano del PNUD.",
+        "leyenda_secciones": [
+          {
+            "elemento": "IDH",
+            "descripcion": "Promedio geométrico de salud (esperanza de vida), educación (años de escolaridad) e ingreso nacional bruto per cápita."
+          },
+          {
+            "elemento": "IDH ajustado por desigualdad",
+            "descripcion": "Descuenta el IDH según la desigualdad en cada dimensión."
+          },
+          {
+            "elemento": "Índice de desigualdad de género",
+            "descripcion": "Mide las brechas de género en salud reproductiva, empoderamiento y mercado laboral."
+          },
+          {
+            "elemento": "Series históricas",
+            "descripcion": "Tendencias comparables desde 1990."
+          }
+        ],
+        "como_usar": [
+          "Descarga la serie de Perú y compara con países de la región para identificar qué dimensión explica la brecha.",
+          "Usa el IDH ajustado por desigualdad para medir cuánto capital humano se pierde por inequidad.",
+          "Para análisis subnacional del Perú complementa con los informes de desarrollo humano del PNUD Perú."
+        ],
+        "cobertura_frecuencia": "Más de 190 países. Actualización anual de la base de datos.",
+        "llaves_cruce": "Código ISO del país, año e indicador.",
+        "precauciones": [
+          "El IDH revisa su serie con cada informe: no mezclar valores de ediciones distintas en una misma comparación.",
+          "No incluye calidad de los aprendizajes ni de los servicios de salud."
+        ]
+      }
+    },
+    {
+      "id": "prociencia_fondos",
+      "entidad": "PROCIENCIA — CONCYTEC",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "PROCIENCIA — convocatorias, becas de posgrado y financiamiento de I+D",
+      "descripcion": "Portal institucional del Programa Nacional de Investigación Científica y Estudios Avanzados (PROCIENCIA), brazo ejecutor de fondos concursables de CONCYTEC para proyectos de investigación aplicada, equipamiento científico, redes y becas de posgrado.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/prociencia_fondos",
+      "metricas": [
+        "Subvenciones de I+D",
+        "Becas de posgrado e investigación",
+        "Equipamiento científico",
+        "Convocatorias vigentes"
+      ],
+      "url": "https://www.gob.pe/prociencia",
+      "btn": "Abrir PROCIENCIA",
+      "guia_leyenda": {
+        "que_es": "Unidad ejecutora del CONCYTEC encargada de gestionar el financiamiento público concursable de proyectos científicos, movilidad de investigadores y formación avanzada en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Convocatorias",
+            "descripcion": "Llamados abiertos y cerrados para financiar investigación básica y aplicada, equipamiento y formación doctoral."
+          },
+          {
+            "elemento": "Bases y resultados",
+            "descripcion": "Documentos de elegibilidad, criterios de evaluación y listas de proyectos seleccionados."
+          },
+          {
+            "elemento": "Transparencia",
+            "descripcion": "Informes, normas y ejecución institucional de los fondos administrados."
+          }
+        ],
+        "como_usar": [
+          "Revisa las convocatorias y listas de seleccionados para seguir qué temas y regiones concentran el financiamiento público de I+D.",
+          "Contrasta los proyectos financiados con su registro de resultados en PerúCRIS.",
+          "Complementa con Consulta Amigable del MEF para analizar el presupuesto anual asignado y ejecutado."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Convocatorias y publicaciones periódicas a lo largo del año fiscal.",
+        "llaves_cruce": "Código de convocatoria, contrato, entidad ejecutora y año fiscal.",
+        "precauciones": [
+          "Las subvenciones concursables representan una parte del gasto público en CTI y no incluyen la inversión privada en I+D.",
+          "Los resultados adjudicados difieren del monto efectivamente desembolsado o rendido."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "ipa_peru",
+      "organizacion": "Innovations for Poverty Action (IPA) Perú",
+      "entidad": "Innovations for Poverty Action",
+      "tipo": "Evidencia experimental",
+      "estado": "Activo",
+      "titulo": "IPA Perú — evaluaciones aleatorizadas en habilidades, primera infancia y empleo",
+      "descripcion": "Oficina país de IPA que diseña y evalúa con métodos experimentales programas sociales y de desarrollo humano junto con el Estado, universidades y organizaciones, incluyendo evidencia sobre inversión en la primera infancia y formación de habilidades.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/ipa_peru",
+      "metricas": [
+        "Evaluaciones aleatorizadas",
+        "Habilidades y primera infancia",
+        "Alianzas con el Estado",
+        "Estudios y resúmenes de política"
+      ],
+      "url": "https://poverty-action.org/peru-overview",
+      "btn": "Abrir IPA Perú",
+      "guia_leyenda": {
+        "que_es": "Presencia en el Perú de una organización de investigación que genera evidencia rigurosa sobre qué intervenciones reducen la pobreza y desarrollan capacidades.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Proyectos",
+            "descripcion": "Evaluaciones en curso y concluidas, con socios y temas."
+          },
+          {
+            "elemento": "Resúmenes de política",
+            "descripcion": "Síntesis breves de resultados para decisores."
+          },
+          {
+            "elemento": "Alianzas",
+            "descripcion": "Instituciones públicas, académicas y de cooperación con las que se evalúa."
+          }
+        ],
+        "como_usar": [
+          "Busca la evidencia de impacto antes de recomendar la ampliación de una intervención en DIT o habilidades.",
+          "Distingue resultados de eficacia en un piloto de resultados de escalamiento nacional.",
+          "Cita el diseño de evaluación (aleatorizado) y el tamaño de muestra al reportar cada resultado."
+        ],
+        "cobertura_frecuencia": "Proyectos en el Perú según convocatorias y alianzas. Actualización irregular.",
+        "llaves_cruce": "Nombre del programa evaluado, año, población objetivo y socio implementador.",
+        "precauciones": [
+          "Los resultados valen para el contexto y la población evaluados; extrapolar exige cautela.",
+          "No toda la producción del sitio es específica de Perú."
+        ]
+      }
+    },
+    {
+      "id": "grupo_impulsor_infancia",
+      "organizacion": "Grupo Impulsor Inversión en la Infancia",
+      "entidad": "Grupo Impulsor Inversión en la Infancia",
+      "tipo": "Sociedad civil",
+      "estado": "Activo",
+      "titulo": "Grupo Impulsor Inversión en la Infancia — incidencia para financiar la primera infancia",
+      "descripcion": "Plataforma de organizaciones de la sociedad civil que promueve mayor inversión pública y mejores resultados para niñas y niños, con propuestas, estudios y seguimiento de las políticas de primera infancia.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/grupo_impulsor_infancia",
+      "metricas": [
+        "Propuestas de inversión",
+        "Estudios sobre primera infancia",
+        "Seguimiento de políticas",
+        "Organizaciones aliadas"
+      ],
+      "url": "https://inversionenlainfancia.net/",
+      "btn": "Abrir Grupo Impulsor",
+      "guia_leyenda": {
+        "que_es": "Espacio de articulación de instituciones que monitorea y hace incidencia sobre la inversión pública en la primera infancia en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Publicaciones",
+            "descripcion": "Informes, notas y propuestas sobre el financiamiento y la calidad de los servicios para la niñez."
+          },
+          {
+            "elemento": "Incidencia",
+            "descripcion": "Campañas y posicionamientos sobre presupuesto y políticas de infancia."
+          },
+          {
+            "elemento": "Organizaciones",
+            "descripcion": "Instituciones que integran la plataforma."
+          }
+        ],
+        "como_usar": [
+          "Úsalo como fuente de análisis independiente sobre gasto en infancia y contrástalo con la ejecución oficial en Consulta Amigable.",
+          "Identifica propuestas concretas de política para contrastarlas con la Estrategia «Primero la Infancia».",
+          "Verifica la fecha de cada documento antes de citar cifras presupuestales."
+        ],
+        "cobertura_frecuencia": "Publicaciones y pronunciamientos periódicos, no necesariamente anuales.",
+        "llaves_cruce": "Año fiscal, programa presupuestal y nivel de gobierno.",
+        "precauciones": [
+          "Es una fuente de incidencia: sus posiciones deben contrastarse con datos oficiales.",
+          "Parte del contenido está formulado como propuesta, no como medición."
+        ]
+      }
+    },
+    {
+      "id": "pulso_pucp",
+      "organizacion": "Pulso PUCP — Instituto de Analítica Social e Inteligencia Estratégica",
+      "entidad": "Pontificia Universidad Católica del Perú",
+      "tipo": "Universidad e investigación",
+      "estado": "Activo",
+      "titulo": "Pulso PUCP — analítica social y datos para políticas públicas",
+      "descripcion": "Instituto de la PUCP que aplica analítica de datos y ciencias sociales a problemas públicos del país, con estudios, tableros y alianzas que informan el diseño de políticas sociales y de desarrollo de capacidades.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/pulso_pucp",
+      "metricas": [
+        "Estudios de analítica social",
+        "Tableros de datos",
+        "Alianzas con el sector público",
+        "Formación en análisis de datos"
+      ],
+      "url": "https://pulso.pucp.edu.pe/",
+      "btn": "Abrir Pulso PUCP",
+      "guia_leyenda": {
+        "que_es": "Unidad académica de la PUCP dedicada a transformar datos sociales en evidencia utilizable por decisores públicos y organizaciones.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Líneas de trabajo",
+            "descripcion": "Áreas temáticas de investigación y analítica aplicada."
+          },
+          {
+            "elemento": "Publicaciones y productos",
+            "descripcion": "Informes, tableros y herramientas de acceso abierto."
+          },
+          {
+            "elemento": "Alianzas",
+            "descripcion": "Entidades públicas y privadas con las que se desarrollan estudios."
+          }
+        ],
+        "como_usar": [
+          "Explora las líneas de trabajo para identificar estudios sobre capacidades, juventud y capital humano.",
+          "Revisa la metodología y la fuente de datos de cada producto antes de reutilizar sus cifras.",
+          "Úsalo como referencia metodológica de analítica social peruana."
+        ],
+        "cobertura_frecuencia": "Producción académica con actualización variable.",
+        "llaves_cruce": "Tema, año del estudio y fuente de datos utilizada.",
+        "precauciones": [
+          "Es una iniciativa académica: los productos no reemplazan estadísticas oficiales.",
+          "El alcance temático es amplio y no todo corresponde a capital humano."
+        ]
+      }
+    },
+    {
+      "id": "grade_ninos_milenio",
+      "organizacion": "GRADE — Grupo de Análisis para el Desarrollo",
+      "entidad": "GRADE",
+      "tipo": "Estudio longitudinal",
+      "estado": "Activo",
+      "titulo": "Niños del Milenio (Young Lives Perú) — estudio longitudinal de infancia y juventud",
+      "descripcion": "Estudio longitudinal liderado por GRADE que sigue a más de 2 000 niñas y niños peruanos desde 2002, con datos sobre salud, nutrición, aprendizajes, trabajo y bienestar a lo largo del ciclo de vida. Es una de las bases de evidencia más relevantes sobre el desarrollo de habilidades en el país.",
+      "previewBase": "/assets/observatorios_previews/capital_humano/grade_ninos_milenio",
+      "metricas": [
+        "Seguimiento desde 2002",
+        "Nutrición y salud",
+        "Aprendizajes y habilidades",
+        "Trayectorias de juventud"
+      ],
+      "url": "https://grade.org.pe/proyectos/ninos-del-milenio/",
+      "btn": "Abrir Niños del Milenio",
+      "enlaces_secundarios": [
+        {
+          "label": "Young Lives (Universidad de Oxford)",
+          "url": "https://www.younglives.org.uk/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Componente peruano del estudio internacional Young Lives, que sigue a dos cohortes de niños y niñas para entender las causas y consecuencias de la pobreza infantil.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Cohortes",
+            "descripcion": "Dos grupos de edad seguidos en rondas sucesivas de encuestas."
+          },
+          {
+            "elemento": "Rondas de encuesta",
+            "descripcion": "Mediciones repetidas de salud, educación, trabajo y bienestar."
+          },
+          {
+            "elemento": "Publicaciones",
+            "descripcion": "Informes y documentos de investigación basados en los datos."
+          },
+          {
+            "elemento": "Datos",
+            "descripcion": "Bases disponibles para investigadores a través de repositorios de datos."
+          }
+        ],
+        "como_usar": [
+          "Úsalo para estudiar cómo las condiciones en la primera infancia predicen aprendizajes y trayectorias posteriores.",
+          "Revisa la ronda y la cohorte antes de comparar resultados entre estudios.",
+          "Cita la muestra: no es representativa a nivel nacional."
+        ],
+        "cobertura_frecuencia": "Rondas de seguimiento desde 2002. Publicaciones continuas.",
+        "llaves_cruce": "Cohorte, ronda de encuesta y departamento de residencia.",
+        "precauciones": [
+          "La muestra proviene de sitios centinela y no representa al conjunto del país.",
+          "Los datos más recientes dependen de la ronda disponible."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "alicia_concytec",
+      "nombre": "ALICIA — Repositorio Nacional Digital de Ciencia, Tecnología e Innovación",
+      "institucion": "CONCYTEC",
+      "ambito": "peru",
+      "categoria": "Investigación y repositorios",
+      "frecuencia": "Continua",
+      "utilidad": "Acceso abierto a tesis, artículos, libros y reportes de universidades e institutos del Perú agregados desde la Red Nacional de Repositorios. Útil para ubicar literatura peruana sobre DIT, habilidades e innovación.",
+      "url": "https://alicia.concytec.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/capital_humano/alicia_concytec",
+      "guia_leyenda": {
+        "que_es": "Portal que cosecha los metadatos de los repositorios institucionales del país y los ofrece en un único buscador de producción científica nacional en acceso abierto.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Búsqueda simple y avanzada",
+            "descripcion": "Permite buscar por palabra clave, autor, institución y tipo de documento."
+          },
+          {
+            "elemento": "Tipo de documento",
+            "descripcion": "Tesis, artículos, libros, informes y otros productos."
+          },
+          {
+            "elemento": "Institución de origen",
+            "descripcion": "Enlaza al repositorio institucional donde se aloja el documento completo."
+          }
+        ],
+        "como_usar": [
+          "Busca literatura peruana con términos como desarrollo infantil temprano, habilidades socioemocionales o formación técnica.",
+          "Filtra por tipo de documento para separar tesis de artículos revisados por pares.",
+          "Accede al documento completo desde el repositorio de origen."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de repositorios adheridos. Actualización continua.",
+        "llaves_cruce": "DOI, handle del repositorio, ORCID del autor y RUC de la institución.",
+        "precauciones": [
+          "Las tesis no tienen revisión por pares comparable a la de las revistas.",
+          "La cobertura depende de que cada institución cumpla con sus depósitos."
+        ]
+      }
+    },
+    {
+      "id": "sineace_certificacion",
+      "nombre": "SINEACE — Informes y publicaciones de certificación de competencias",
+      "institucion": "SINEACE",
+      "ambito": "peru",
+      "categoria": "Certificación y formación técnica",
+      "frecuencia": "Periódica",
+      "utilidad": "Repositorio institucional de informes y publicaciones del SINEACE sobre certificación de competencias laborales, estándares ocupacionales y evaluación de capacidades adquiridas en el trabajo.",
+      "url": "https://www.gob.pe/institucion/sineace/informes-publicaciones",
+      "previewBase": "/assets/observatorios_previews/capital_humano/sineace_certificacion",
+      "guia_leyenda": {
+        "que_es": "Sección de informes y publicaciones oficiales del SINEACE en gob.pe, con reportes técnicos, normas de competencia laboral y estudios sobre certificación.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Informes de certificación",
+            "descripcion": "Balances y estudios sobre personas certificadas y perfiles ocupacionales evaluados."
+          },
+          {
+            "elemento": "Estándares de competencia",
+            "descripcion": "Documentos técnicos que definen las capacidades exigidas por ocupación."
+          },
+          {
+            "elemento": "Filtros por tema y año",
+            "descripcion": "Permite ubicar reportes vigentes y compararlos con años previos."
+          }
+        ],
+        "como_usar": [
+          "Consulta los reportes más recientes para dimensionar cuántas personas han certificado competencias por sector económico.",
+          "Distingue la certificación de personas de la acreditación de instituciones.",
+          "Cruza con la demanda ocupacional del MTPE para identificar sectores con alta demanda y baja certificación."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización según publicación de informes y estándares.",
+        "llaves_cruce": "Código de perfil ocupacional, sector económico y año del informe.",
+        "precauciones": [
+          "La certificación de competencias es distinta de la acreditación escolar y universitaria, que cubre el observatorio de educación.",
+          "Revisa el periodo cubierto por cada informe antes de comparar series."
+        ]
+      }
+    },
+    {
+      "id": "indecopi_patentes",
+      "nombre": "INDECOPI — Registro de patentes y marcas",
+      "institucion": "INDECOPI",
+      "ambito": "peru",
+      "categoria": "Propiedad intelectual",
+      "frecuencia": "Continua",
+      "utilidad": "Servicio oficial para consultar y solicitar registros de patentes de invención y modelos de utilidad ante la Dirección de Invenciones y Nuevas Tecnologías. Permite medir la protección de la propiedad intelectual como resultado de la I+D.",
+      "url": "https://www.gob.pe/10513-acceder-a-solicitudes-de-registros-de-marcas-y-patentes-en-indecopi",
+      "previewBase": "/assets/observatorios_previews/capital_humano/indecopi_patentes",
+      "guia_leyenda": {
+        "que_es": "Página oficial del servicio de INDECOPI para acceder a las solicitudes de registro de patentes, modelos de utilidad y marcas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Patente de invención",
+            "descripcion": "Derecho exclusivo temporal sobre un producto o procedimiento nuevo, con nivel inventivo y aplicación industrial."
+          },
+          {
+            "elemento": "Modelo de utilidad",
+            "descripcion": "Protección para mejoras funcionales a objetos o procedimientos existentes."
+          },
+          {
+            "elemento": "Búsqueda de antecedentes",
+            "descripcion": "Consulta de solicitudes previas para evaluar la novedad."
+          }
+        ],
+        "como_usar": [
+          "Usa el servicio para ubicar solicitudes por titular y comparar universidades, empresas e inventores independientes.",
+          "Cruza los titulares con PerúCRIS para vincular patentes con proyectos de investigación.",
+          "Contrasta con las estadísticas internacionales de la OMPI."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización continua de solicitudes y registros.",
+        "llaves_cruce": "Número de solicitud o de registro, titular, clasificación internacional de patentes (CIP) y año.",
+        "precauciones": [
+          "Las solicitudes no equivalen a patentes concedidas.",
+          "Una gran proporción de las solicitudes en el país corresponde a no residentes."
+        ]
+      }
+    },
+    {
+      "id": "wipo_ipstats",
+      "nombre": "WIPO IP Statistics Data Center",
+      "institucion": "OMPI",
+      "ambito": "global",
+      "categoria": "Propiedad intelectual",
+      "frecuencia": "Anual",
+      "utilidad": "Centro de datos de la OMPI con series de solicitudes de patentes, marcas y diseños por país, oficina y tecnología. Permite comparar la actividad inventiva del Perú con la región.",
+      "url": "https://www3.wipo.int/ipstats/",
+      "previewBase": "/assets/observatorios_previews/capital_humano/wipo_ipstats",
+      "guia_leyenda": {
+        "que_es": "Base de datos estadística de la OMPI que recopila los datos de las oficinas nacionales y regionales de propiedad intelectual.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Indicador",
+            "descripcion": "Tipo de solicitud o registro (patentes, marcas, diseños industriales, modelos de utilidad)."
+          },
+          {
+            "elemento": "Oficina y origen",
+            "descripcion": "Oficina receptora y país del solicitante, para distinguir residentes y no residentes."
+          },
+          {
+            "elemento": "Campo tecnológico",
+            "descripcion": "Clasificación de la tecnología patentada."
+          }
+        ],
+        "como_usar": [
+          "Compara solicitudes de residentes por millón de habitantes entre Perú y países de la región.",
+          "Distingue solicitudes de residentes de las de no residentes.",
+          "Cita el año de cierre de los datos de cada oficina."
+        ],
+        "cobertura_frecuencia": "Más de 150 oficinas. Actualización anual con rezago.",
+        "llaves_cruce": "Código ISO de la oficina, año, tipo de derecho y campo tecnológico.",
+        "precauciones": [
+          "Los datos dependen del reporte de las oficinas y pueden tener faltantes.",
+          "La propensión a patentar varía por sector y no mide toda la innovación."
+        ]
+      }
+    },
+    {
+      "id": "ricyt_indicadores",
+      "nombre": "RICYT — Red de Indicadores de Ciencia y Tecnología Iberoamericana",
+      "institucion": "RICYT (OEI / CTS)",
+      "ambito": "regional",
+      "categoria": "Ciencia y tecnología",
+      "frecuencia": "Anual",
+      "utilidad": "Red regional de referencia con series comparables de gasto en I+D (% del PBI), investigadores por cada mil integrantes de la PEA, patentes y publicaciones científicas para América Latina, España y Portugal.",
+      "url": "https://www.ricyt.org/",
+      "previewBase": "/assets/observatorios_previews/capital_humano/ricyt_indicadores",
+      "guia_leyenda": {
+        "que_es": "Plataforma de la Red de Indicadores de Ciencia y Tecnología Iberoamericana e Interamericana que compila y armoniza estadísticas oficiales de I+D y educación superior de la región.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Indicadores comparativos",
+            "descripcion": "Series de gasto en I+D, recursos humanos en ciencia y tecnología, patentes y producción bibliográfica por país."
+          },
+          {
+            "elemento": "Manuales metodológicos",
+            "descripcion": "Adaptaciones regionales del Manual de Frascati y de Oslo (Manual de Bogotá, Manual de Santiago)."
+          },
+          {
+            "elemento": "Informes El Estado de la Ciencia",
+            "descripcion": "Publicación anual con análisis comparado de la evolución de la CTI en Iberoamérica."
+          }
+        ],
+        "como_usar": [
+          "Compara el gasto en I+D (% del PBI) y el número de investigadores de Perú frente a Chile, Colombia, Brasil y el promedio regional.",
+          "Consulta el informe anual para contextualizar las brechas de financiamiento público y privado.",
+          "Contrasta los datos reportados para Perú con las cifras nacionales de CONCYTEC."
+        ],
+        "cobertura_frecuencia": "Países de América Latina, Caribe, España y Portugal. Actualización anual con rezago de uno a dos años.",
+        "llaves_cruce": "País, año, indicador de insumo/producto y sector de ejecución.",
+        "precauciones": [
+          "Algunos países reportan series discontinuas según la periodicidad de sus encuestas de I+D.",
+          "Verifica si el indicador de personal está expresado en personas físicas o en equivalente a jornada completa (EJC)."
+        ]
+      }
+    },
+    {
+      "id": "owid_rd",
+      "nombre": "Our World in Data — Research and Development",
+      "institucion": "Our World in Data",
+      "ambito": "global",
+      "categoria": "Ciencia y tecnología",
+      "frecuencia": "Periódica",
+      "utilidad": "Visualizaciones interactivas y datos descargables sobre gasto en I+D, investigadores, publicaciones científicas y patentes en el mundo, con explicaciones metodológicas claras para comparar países.",
+      "url": "https://ourworldindata.org/research-and-development",
+      "previewBase": "/assets/observatorios_previews/capital_humano/owid_rd",
+      "guia_leyenda": {
+        "que_es": "Entrada temática de Our World in Data que reúne gráficos y datos sobre inversión en investigación y desarrollo a escala global.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Gráficos interactivos",
+            "descripcion": "Mapas y series temporales con selección de países."
+          },
+          {
+            "elemento": "Datos y fuentes",
+            "descripcion": "Cada gráfico indica su fuente (UNESCO, Banco Mundial, OCDE) y permite descargar la serie."
+          },
+          {
+            "elemento": "Texto explicativo",
+            "descripcion": "Contexto sobre definiciones y limitaciones de los indicadores."
+          }
+        ],
+        "como_usar": [
+          "Agrega Perú y países de la región en los gráficos para ver la brecha de inversión en I+D.",
+          "Descarga la serie para cruzar con indicadores de capital humano.",
+          "Lee las notas de definición antes de interpretar diferencias entre países."
+        ],
+        "cobertura_frecuencia": "Cobertura global. Actualización según las fuentes originales.",
+        "llaves_cruce": "Código ISO del país y año.",
+        "precauciones": [
+          "Es un agregador: los datos dependen de las fuentes originales y su rezago.",
+          "Las series pueden presentar interrupciones para algunos países."
+        ]
+      }
+    },
+    {
+      "id": "owid_hdi",
+      "nombre": "Our World in Data — Human Development Index",
+      "institucion": "Our World in Data",
+      "ambito": "global",
+      "categoria": "Desarrollo humano",
+      "frecuencia": "Anual",
+      "utilidad": "Explicación visual del Índice de Desarrollo Humano y de los indicadores relacionados, con gráficos para comparar la trayectoria de Perú con la de otros países.",
+      "url": "https://ourworldindata.org/human-development-index",
+      "previewBase": "/assets/observatorios_previews/capital_humano/owid_hdi",
+      "guia_leyenda": {
+        "que_es": "Artículo de datos que describe el IDH, sus componentes, sus limitaciones y sus índices complementarios, con gráficos reproducibles.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Evolución del IDH",
+            "descripcion": "Series temporales del índice por país."
+          },
+          {
+            "elemento": "Componentes",
+            "descripcion": "Esperanza de vida, educación e ingreso."
+          },
+          {
+            "elemento": "Índices relacionados",
+            "descripcion": "IDH ajustado por desigualdad y por presión planetaria."
+          }
+        ],
+        "como_usar": [
+          "Compara la evolución del IDH de Perú con países de ingreso similar.",
+          "Lee las secciones metodológicas para evitar interpretaciones erróneas.",
+          "Para cifras oficiales usa la base del PNUD enlazada en este observatorio."
+        ],
+        "cobertura_frecuencia": "Cobertura global. Actualización anual.",
+        "llaves_cruce": "Código ISO del país y año.",
+        "precauciones": [
+          "Es una visualización secundaria: la fuente oficial es el PNUD.",
+          "El IDH no incluye indicadores de calidad de los servicios."
+        ]
+      }
+    },
+    {
+      "id": "concytec_indicadores_cti",
+      "nombre": "CONCYTEC — Principales indicadores de ciencia, tecnología e innovación",
+      "institucion": "CONCYTEC",
+      "ambito": "peru",
+      "categoria": "Indicadores de CTI",
+      "frecuencia": "Anual",
+      "utilidad": "Servicio de gob.pe que reúne los principales indicadores nacionales de CTI: gasto en I+D, personal investigador, producción científica y resultados de innovación, para dar seguimiento a la Política Nacional de CTI.",
+      "url": "https://www.gob.pe/13928-conocer-principales-indicadores-en-ciencia-tecnologia-e-innovacion",
+      "previewBase": "/assets/observatorios_previews/capital_humano/concytec_indicadores_cti",
+      "guia_leyenda": {
+        "que_es": "Página oficial del Estado que orienta el acceso a los indicadores nacionales de ciencia, tecnología e innovación publicados por CONCYTEC.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Indicadores de CTI",
+            "descripcion": "Gasto, personal y producción en ciencia y tecnología."
+          },
+          {
+            "elemento": "Informes y censos",
+            "descripcion": "Documentos de resultados de encuestas y censos de I+D."
+          },
+          {
+            "elemento": "Enlaces a plataformas",
+            "descripcion": "Acceso a PerúCRIS, RENACYT y otros sistemas del SINACTI."
+          }
+        ],
+        "como_usar": [
+          "Consulta la serie más reciente de gasto en I+D antes de citar cifras nacionales.",
+          "Contrasta con RICYT para comparaciones regionales en América Latina.",
+          "Revisa los informes técnicos para conocer definiciones y cobertura."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional. Actualización según las encuestas y censos de I+D.",
+        "llaves_cruce": "Año, sector de ejecución (empresas, gobierno, universidades) y área OCDE.",
+        "precauciones": [
+          "Las encuestas de I+D no son anuales: verifica la fecha del último levantamiento.",
+          "Las cifras del sector empresarial tienen menor cobertura."
+        ]
+      }
+    },
+    {
+      "id": "midis_datos_abiertos",
+      "nombre": "Datos Abiertos MIDIS — conjuntos de datos sociales y de infancia",
+      "institucion": "MIDIS",
+      "ambito": "peru",
+      "categoria": "Datos abiertos sociales",
+      "frecuencia": "Periódica",
+      "utilidad": "Conjuntos de datos publicados por el MIDIS en la Plataforma Nacional de Datos Abiertos, incluidos padrones y registros de programas de primera infancia, nutrición y protección social, en formatos reutilizables.",
+      "url": "https://www.datosabiertos.gob.pe/group/ministerio-de-desarrollo-e-inclusi%C3%B3n-social-midis",
+      "previewBase": "/assets/observatorios_previews/capital_humano/midis_datos_abiertos",
+      "guia_leyenda": {
+        "que_es": "Grupo institucional del MIDIS en el portal nacional de datos abiertos, con los conjuntos de datos que la entidad y sus programas publican.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Conjuntos de datos",
+            "descripcion": "Tablas con descripción, frecuencia, formato y fecha de actualización."
+          },
+          {
+            "elemento": "Recursos",
+            "descripcion": "Archivos descargables (CSV, XLSX) y diccionarios de variables."
+          },
+          {
+            "elemento": "Etiquetas",
+            "descripcion": "Palabras clave para ubicar conjuntos sobre infancia, nutrición y programas sociales."
+          }
+        ],
+        "como_usar": [
+          "Busca conjuntos relacionados con primera infancia y programas de cuidado y estimulación.",
+          "Revisa el diccionario de variables antes de hacer cruces.",
+          "Cruza por ubigeo con ENDES para contrastar cobertura y resultados."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional según el conjunto. Actualización variable.",
+        "llaves_cruce": "Ubigeo, código de programa y año.",
+        "precauciones": [
+          "La frecuencia y el detalle varían por conjunto.",
+          "Los registros administrativos miden cobertura de servicios, no resultados de desarrollo."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_polcti_2030",
+      "titulo": "Política Nacional de Ciencia, Tecnología e Innovación al 2030",
+      "institucion": "CONCYTEC — PCM",
+      "tipo": "Política Nacional",
+      "anio": 2025,
+      "norma_o_codigo": "Decreto Supremo N.° 093-2025-PCM",
+      "descripcion": "Marco rector de la ciencia, la tecnología y la innovación en el Perú. Establece objetivos para fortalecer el talento, la inversión en I+D, la articulación del ecosistema y la apropiación social del conocimiento.",
+      "url": "https://www.gob.pe/institucion/concytec/informes-publicaciones/6963950-politica-nacional-de-ciencia-tecnologia-e-innovacion-al-2030"
+    },
+    {
+      "id": "doc_primero_infancia_2019",
+      "titulo": "Estrategia de Gestión Territorial «Primero la Infancia»",
+      "institucion": "MIDIS",
+      "tipo": "Decreto Supremo",
+      "anio": 2019,
+      "norma_o_codigo": "Decreto Supremo N.° 003-2019-MIDIS",
+      "descripcion": "Aprueba la estrategia que articula los tres niveles de gobierno para que gestantes, niñas y niños menores de 6 años reciban un paquete integrado de servicios y alcancen los resultados de desarrollo infantil temprano.",
+      "url": "https://www.gob.pe/institucion/midis/normas-legales/285219-003-2019-midis"
+    },
+    {
+      "id": "doc_lineamientos_primero_infancia",
+      "titulo": "Lineamientos «Primero la Infancia»",
+      "institucion": "MIDIS",
+      "tipo": "Decreto Supremo",
+      "anio": 2016,
+      "norma_o_codigo": "Decreto Supremo N.° 010-2016-MIDIS",
+      "descripcion": "Establece los lineamientos para la gestión articulada intersectorial e intergubernamental orientada a resultados de desarrollo infantil temprano, base de la estrategia territorial posterior.",
+      "url": "https://www.gob.pe/institucion/midis/normas-legales/9682-010-2016-midis"
+    },
+    {
+      "id": "doc_censo_id_2016",
+      "titulo": "I Censo Nacional de Investigación y Desarrollo a Centros de Investigación 2016",
+      "institucion": "CONCYTEC — INEI",
+      "tipo": "Censo",
+      "anio": 2016,
+      "norma_o_codigo": "Censo de I+D",
+      "descripcion": "Primer censo nacional a centros de investigación: caracteriza personal, gasto, infraestructura y líneas de investigación. Referencia de base para dimensionar la capacidad nacional de I+D.",
+      "url": "https://www.gob.pe/institucion/concytec/informes-publicaciones/1326766-i-censo-nacional-de-investigacion-y-desarrollo-a-centros-de-investigacion-2016"
+    },
+    {
+      "id": "doc_edo_2025",
+      "titulo": "Encuesta de Demanda Ocupacional (EDO) con proyecciones al 2025",
+      "institucion": "MTPE",
+      "tipo": "Informe técnico",
+      "anio": 2024,
+      "norma_o_codigo": "EDO MTPE",
+      "descripcion": "Estimación de las ocupaciones y los perfiles que demandarán las empresas formales, con proyecciones de contratación. Insumo para identificar brechas de talento y orientar la formación técnica.",
+      "url": "https://www.gob.pe/institucion/mtpe/informes-publicaciones/6312746-encuesta-de-demanda-ocupacional-edo-con-proyecciones-al-2025"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "capital_humano_impact_presupuesto",
+      "institucion": "MINISTERIO DE ECONOMÍA Y FINANZAS (MEF)",
+      "eje": "PRESUPUESTO • DIT Y CIENCIA Y TECNOLOGÍA",
+      "titulo": "Presupuesto de Desarrollo Infantil Temprano y de ciencia y tecnología en Consulta Amigable",
+      "descripcion": "Sigue el presupuesto institucional modificado y el devengado de los programas presupuestales vinculados a primera infancia y a ciencia, tecnología e innovación, por nivel de gobierno, pliego y región, para evaluar si el gasto acompaña a las metas de política.",
+      "indicadores": [
+        "PIA, PIM y devengado",
+        "Programas presupuestales de DIT",
+        "Gasto de CONCYTEC y PROCIENCIA",
+        "Ejecución por región"
+      ],
+      "url": "https://apps5.mineco.gob.pe/transparencia/Mensual/default.aspx",
+      "btn_label": "Abrir Consulta Amigable mensual",
+      "ficha_ref_id": "mef_consulta_amigable"
+    },
+    {
+      "id": "capital_humano_impact_endes_dit",
+      "institucion": "INEI",
+      "eje": "RESULTADOS DE DESARROLLO INFANTIL TEMPRANO (ENDES)",
+      "titulo": "Desarrollo Infantil Temprano en niños menores de 6 años, ENDES 2025",
+      "descripcion": "Informe oficial del INEI con los indicadores de DIT de la ENDES: nacimiento saludable, apego seguro, estado nutricional, comunicación verbal, caminar solo y regulación de emociones, con desagregación por ámbito.",
+      "indicadores": [
+        "Resultados de DIT en menores de 6 años",
+        "Desagregación urbana y rural",
+        "Series anuales de ENDES",
+        "Microdatos para análisis propio"
+      ],
+      "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8284124-desarrollo-infantil-temprano-en-ninos-menores-de-6-anos-de-edad-endes-2025",
+      "btn_label": "Abrir informe ENDES 2025",
+      "ficha_ref_id": "inei_microdatos_enaho_endes"
+    },
+    {
+      "id": "capital_humano_impact_incore",
+      "institucion": "IPE — INCORE",
+      "eje": "COMPETITIVIDAD REGIONAL: SALUD, EDUCACIÓN Y TALENTO",
+      "titulo": "Índice de Competitividad Regional (INCORE) — salud, educación e instituciones por región",
+      "descripcion": "Índice del Instituto Peruano de Economía que compara a las regiones del país en pilares como salud y educación, y que permite ubicar territorios donde el rezago de capital humano coincide con baja competitividad.",
+      "indicadores": [
+        "Ranking regional general",
+        "Pilar de Salud",
+        "Pilar de Educación",
+        "Pilar Laboral"
+      ],
+      "url": "https://incoreperu.pe/indices/incore",
+      "btn_label": "Abrir INCORE",
+      "ficha_ref_id": "ipe_incore"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "pn_cti",
+      "pn_inclusion_social_2030",
+      "pedn_2050"
+    ],
+    "lope_ids": [
+      "apunte_003",
+      "apunte_001",
+      "apunte_006"
+    ],
+    "ficha_ids": [
+      "inei_microdatos_enaho_endes",
+      "unicef_peru",
+      "pnud_peru",
+      "mef_consulta_amigable"
+    ],
+    "norma_entidades": [
+      "DESARROLLO E INCLUSIÓN SOCIAL",
+      "PRESIDENCIA DEL CONSEJO DE MINISTROS"
+    ],
+    "radar_keywords": [
+      "capital humano",
+      "desarrollo infantil",
+      "primera infancia",
+      "primero la infancia",
+      "estimulación temprana",
+      "midis",
+      "cuna más",
+      "concytec",
+      "renacyt",
+      "procienci",
+      "cienciactiva",
+      "ciencia",
+      "tecnolog",
+      "innovaci",
+      "investigaci",
+      "i+d",
+      "patente",
+      "indecopi",
+      "propiedad intelectual",
+      "habilidades",
+      "competencias",
+      "certificación de competencias",
+      "sineace",
+      "formación técnica",
+      "técnico-productiv",
+      "cetpro",
+      "senati",
+      "talento",
+      "productividad"
+    ]
+  }
+}

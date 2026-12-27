@@ -3,16 +3,17 @@
 Pensado para ejecutarse tanto localmente (con GOOGLE_APPLICATION_CREDENTIALS o ADC)
 como desde GitHub Actions (usando el secreto FIREBASE_SERVICE_ACCOUNT).
 
-Estructura en Firestore (optimizada para Plan Spark gratuito: ~6 lecturas por visita):
-  - apocuna_bundles/meta          -> conteos y timestamps de sincronización
-  - apocuna_bundles/catalog       -> fuentes, evaluaciones, CEPLAN, FEN, observatorios, revistas, escuela
-  - apocuna_bundles/fichas_bundle -> 41 fichas técnicas completas
-  - apocuna_bundles/live_feeds    -> noticias, normas prensa, alertas polity, OpenAlex, eventos, observatorios_top_papers
-  - apocuna_bundles/normas_bundle -> últimas 150 fichas oficiales de El Peruano
-  - apocuna_bundles/notas         -> ensayos metodológicos propios con maquetas
-  - normas_oficiales/{id}         -> fichas individuales verificadas de El Peruano (últimas 150)
-  - fuentes/{id}                  -> índice individual de fuentes verificadas (listo para RAG)
-  - fichas_tecnicas/{id}          -> índice individual de fichas técnicas (listo para RAG)
+Estructura en Firestore (optimizada para Plan Spark gratuito: ~7-9 lecturas por visita):
+  - apocuna_bundles/meta                  -> conteos y timestamps de sincronización
+  - apocuna_bundles/catalog               -> fuentes, evaluaciones, CEPLAN, FEN, observatorios_meta, revistas, escuela
+  - apocuna_bundles/observatorios_chunk_N -> chunks de máx. 4 observatorios temáticos ({"items": [...]})
+  - apocuna_bundles/fichas_bundle         -> fichas técnicas completas
+  - apocuna_bundles/live_feeds            -> noticias, normas prensa, alertas polity, OpenAlex, eventos, observatorios_top_papers
+  - apocuna_bundles/normas_bundle         -> últimas 150 fichas oficiales de El Peruano
+  - apocuna_bundles/notas                 -> ensayos metodológicos propios con maquetas
+  - normas_oficiales/{id}                 -> fichas individuales verificadas de El Peruano (últimas 150)
+  - fuentes/{id}                          -> índice individual de fuentes verificadas (listo para RAG)
+  - fichas_tecnicas/{id}                  -> índice individual de fichas técnicas (listo para RAG)
 """
 
 from __future__ import annotations
@@ -50,19 +51,25 @@ def _init_firestore():
     return firestore.client()
 
 
-def _commit_in_batches(db, items: list[tuple[str, str, dict]], batch_size: int = 350) -> int:
+def _commit_in_batches(
+    db,
+    items: list[tuple[str, str, dict]],
+    batch_size: int = 350,
+    merge: bool = True,
+) -> int:
     written = 0
     for i in range(0, len(items), batch_size):
         batch = db.batch()
         for col, doc_id, data in items[i : i + batch_size]:
             ref = db.collection(col).document(doc_id)
-            batch.set(ref, data, merge=True)
+            batch.set(ref, data, merge=merge)
             written += 1
         batch.commit()
     return written
 
 
 MAX_FIRESTORE_DOC_BYTES = 900 * 1024  # margen seguro bajo el límite estricto de 1 MiB de Firestore
+OBSERVATORIOS_CHUNK_SIZE = 4
 
 
 def _json_size_bytes(data: dict) -> int:
@@ -82,18 +89,33 @@ def _validate_doc_sizes(docs: list[tuple[str, str, dict]]) -> None:
             )
 
 
+def _chunk_observatorios(observatorios: list[dict], chunk_size: int = OBSERVATORIOS_CHUNK_SIZE) -> list[list[dict]]:
+    return [observatorios[i : i + chunk_size] for i in range(0, len(observatorios), chunk_size)]
+
+
 def sync_all() -> None:
     bundle = build_bundle()
     db = _init_firestore()
 
-    catalog_no_fichas = {k: v for k, v in bundle["catalog"].items() if k != "fichas_tecnicas"}
+    observatorios = bundle["catalog"].get("observatorios", [])
+    obs_chunks = _chunk_observatorios(observatorios, OBSERVATORIOS_CHUNK_SIZE)
+
+    catalog_no_fichas = {
+        k: v
+        for k, v in bundle["catalog"].items()
+        if k not in ("fichas_tecnicas", "observatorios")
+    }
+    catalog_no_fichas["observatorios_meta"] = {
+        "chunks": len(obs_chunks),
+        "total": len(observatorios),
+    }
     live_no_oficiales = {k: v for k, v in bundle["live_feeds"].items() if k != "normas_oficiales"}
 
     normas_oficiales = bundle["live_feeds"]["normas_oficiales"][:150]
     fichas_tecnicas = bundle["catalog"]["fichas_tecnicas"]
     fuentes = bundle["catalog"]["fuentes"]
 
-    bundle_docs = [
+    bundle_docs: list[tuple[str, str, dict]] = [
         ("apocuna_bundles", "meta", bundle["meta"]),
         ("apocuna_bundles", "catalog", catalog_no_fichas),
         ("apocuna_bundles", "fichas_bundle", {"items": fichas_tecnicas}),
@@ -101,8 +123,12 @@ def sync_all() -> None:
         ("apocuna_bundles", "normas_bundle", {"items": normas_oficiales}),
         ("apocuna_bundles", "notas", {"items": bundle["notas"]}),
     ]
+    for idx, chunk in enumerate(obs_chunks, start=1):
+        bundle_docs.append(("apocuna_bundles", f"observatorios_chunk_{idx}", {"items": chunk}))
+
     _validate_doc_sizes(bundle_docs)
-    n_bundles = _commit_in_batches(db, bundle_docs)
+    # merge=False reemplaza el documento completo para eliminar el campo legacy `observatorios` de catalog
+    n_bundles = _commit_in_batches(db, bundle_docs, merge=False)
 
     individual_docs: list[tuple[str, str, dict]] = []
     for f in fuentes:

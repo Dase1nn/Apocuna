@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bookmark,
   BookOpen,
+  Briefcase,
   Building2,
   Compass,
   Database,
@@ -12,12 +13,16 @@ import {
   Flame,
   GraduationCap,
   HeartPulse,
+  Landmark,
   Layers,
+  Microscope,
   Radar,
   Scale,
   Settings2,
   ShieldAlert,
   Sparkles,
+  Sprout,
+  Vote,
   Waves,
   Wrench,
 } from "lucide-react";
@@ -187,6 +192,42 @@ const OBS_HOME_META: Record<
     subtitulo: "INFOBRAS, SSI Invierte.pe, OSITRAN, PUNKU-OSIPTEL, ONSV, APN y World Bank LPI.",
     badge: "Infraestructura · Conectividad",
     accentClass: "accent-gold",
+  },
+  educacion: {
+    titulo: "Observatorio de Educación",
+    subtitulo: "SICRECE/UMC, SUNEDU, Identicole, SINEACE, OECD PISA, UNESCO UIS y PP 0090.",
+    badge: "Educación · Aprendizajes",
+    accentClass: "accent-green",
+  },
+  capital_humano: {
+    titulo: "Observatorio de Capital Humano, Habilidades e I+D",
+    subtitulo: "Mi Carrera, RENACYT/CTI Vitae, InfoMIDIS DIT, PROCIENCIA, World Bank HCI y GII.",
+    badge: "Capital Humano · I+D",
+    accentClass: "accent-blue",
+  },
+  electoral: {
+    titulo: "Observatorio Electoral y de Partidos Políticos",
+    subtitulo: "ONPE, ROP, financiamiento partidario, resultados electorales e IDEA Internacional.",
+    badge: "Sistema Electoral · Partidos",
+    accentClass: "accent-gold",
+  },
+  democracia: {
+    titulo: "Observatorio de Calidad Democrática y Derechos",
+    subtitulo: "Estado de derecho, libertad de prensa, IPYS, LAPOP, Latinobarómetro e índices globales.",
+    badge: "Democracia · Derechos",
+    accentClass: "accent-blue",
+  },
+  trabajo: {
+    titulo: "Observatorio de Trabajo, Informalidad y Previsión",
+    subtitulo: "MTPE, SUNAFIL, OSEL, empleo formal e informal, salarios, AFP/ONP y SST.",
+    badge: "Trabajo · Previsión Social",
+    accentClass: "accent-green",
+  },
+  agro_alimentaria: {
+    titulo: "Observatorio Agro, Pesca y Seguridad Alimentaria",
+    subtitulo: "MIDAGRI, SIEA, SISAP, CENAGRO, IMARPE, FAOSTAT y alertas alimentarias WFP.",
+    badge: "Agro · Pesca · Alimentación",
+    accentClass: "accent-green",
   },
 };
 
@@ -470,16 +511,20 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
 
             <div className="obs-home-promoted-grid">
               {promotedNonFenObservatorios.map((item) => {
-                const IconComp =
-                  item.slug === "seguridad"
-                    ? ShieldAlert
-                    : item.slug === "salud"
-                      ? HeartPulse
-                      : item.slug === "conflictividad"
-                        ? Flame
-                        : item.slug === "integridad"
-                          ? Scale
-                          : Building2;
+                const OBS_ICON_MAP = {
+                  seguridad: ShieldAlert,
+                  salud: HeartPulse,
+                  conflictividad: Flame,
+                  integridad: Scale,
+                  infraestructura: Building2,
+                  educacion: GraduationCap,
+                  capital_humano: Microscope,
+                  electoral: Vote,
+                  democracia: Landmark,
+                  trabajo: Briefcase,
+                  agro_alimentaria: Sprout,
+                } as const;
+                const IconComp = OBS_ICON_MAP[item.slug] || Radar;
                 return (
                   <article
                     key={item.slug}
@@ -1016,7 +1061,8 @@ export const HomePage: React.FC<Props> = ({ bundle }) => {
                 <span>
                   <span className="task-link-title">Explorar Observatorios Temáticos</span>
                   <span className="task-link-sub">
-                    El Niño/GRD, Seguridad, Salud, Conflictividad, Integridad e Infraestructura
+                    {1 + (bundle.catalog?.observatorios?.length || 0)} salas: Clima/GRD, Seguridad,
+                    Salud, Educación, Democracia, Trabajo y Agro
                   </span>
                 </span>
               </span>

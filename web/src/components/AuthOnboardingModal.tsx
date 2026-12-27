@@ -20,13 +20,16 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Sprout,
   Users,
+  Vote,
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import {
   ALL_LOPE_OPTIONS,
   THEMATIC_AREAS_CATALOG,
+  THEMATIC_AREA_GROUPS,
   USER_ROLES_CATALOG,
   buildInteresesForAreas,
   detectAreasFromIntereses,
@@ -34,6 +37,7 @@ import {
   getObservatorioSlugsForIntereses,
   getRoleLabel,
   type FrecuenciaResumen,
+  type ObservatorioAreaSlug,
   type PerfilRol,
   type TemaPreferido,
   type ThematicAreaId,
@@ -55,10 +59,31 @@ const AREA_ICONS: Record<ThematicAreaId, React.ReactNode> = {
   conflictividad: <Flame size={18} aria-hidden="true" />,
   integridad: <Scale size={18} aria-hidden="true" />,
   infraestructura: <Building2 size={18} aria-hidden="true" />,
+  educacion: <GraduationCap size={18} aria-hidden="true" />,
+  capital_humano: <Microscope size={18} aria-hidden="true" />,
+  electoral: <Vote size={18} aria-hidden="true" />,
+  democracia: <Landmark size={18} aria-hidden="true" />,
+  trabajo: <Briefcase size={18} aria-hidden="true" />,
+  agro_alimentaria: <Sprout size={18} aria-hidden="true" />,
   economia: <BarChart3 size={18} aria-hidden="true" />,
   sociales: <Users size={18} aria-hidden="true" />,
   instituciones: <Landmark size={18} aria-hidden="true" />,
   metodologia: <Compass size={18} aria-hidden="true" />,
+};
+
+const OBS_PREVIEW_LABELS: Record<ObservatorioAreaSlug, string> = {
+  fen: "El Niño y GRD",
+  seguridad: "Seguridad",
+  salud: "Salud Pública",
+  conflictividad: "Conflictividad",
+  integridad: "Integridad",
+  infraestructura: "Infraestructura",
+  educacion: "Educación",
+  capital_humano: "Capital Humano e I+D",
+  electoral: "Electoral",
+  democracia: "Calidad Democrática",
+  trabajo: "Trabajo e Informalidad",
+  agro_alimentaria: "Agro y Pesca",
 };
 
 export const AuthOnboardingModal: React.FC = () => {
@@ -415,29 +440,42 @@ export const AuthOnboardingModal: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="onb-card-grid">
-                  {THEMATIC_AREAS_CATALOG.map((area) => {
-                    const selected = selectedAreas.includes(area.id);
+                <div className="onb-areas-scroll" aria-label="Áreas temáticas agrupadas por eje">
+                  {THEMATIC_AREA_GROUPS.map((group) => {
+                    const groupAreas = THEMATIC_AREAS_CATALOG.filter(
+                      (area) => area.axisGroup === group.id
+                    );
+                    if (groupAreas.length === 0) return null;
                     return (
-                      <button
-                        key={area.id}
-                        type="button"
-                        className={`onb-option-card ${selected ? "is-selected" : ""}`}
-                        aria-pressed={selected}
-                        onClick={() => toggleArea(area.id)}
-                      >
-                        <div className="onb-option-top">
-                          <span className="onb-option-icon">{AREA_ICONS[area.id]}</span>
-                          <div className="badge-group">
-                            {area.observatorioSlug && !selected && (
-                              <span className="badge badge-gold">Observatorio</span>
-                            )}
-                            {selected && <span className="badge badge-blue">Incluida</span>}
-                          </div>
+                      <div key={group.id} className="onb-area-group">
+                        <h4 className="onb-area-group-title">{group.label}</h4>
+                        <div className="onb-card-grid">
+                          {groupAreas.map((area) => {
+                            const selected = selectedAreas.includes(area.id);
+                            return (
+                              <button
+                                key={area.id}
+                                type="button"
+                                className={`onb-option-card ${selected ? "is-selected" : ""}`}
+                                aria-pressed={selected}
+                                onClick={() => toggleArea(area.id)}
+                              >
+                                <div className="onb-option-top">
+                                  <span className="onb-option-icon">{AREA_ICONS[area.id]}</span>
+                                  <div className="badge-group">
+                                    {area.observatorioSlug && !selected && (
+                                      <span className="badge badge-gold">Observatorio</span>
+                                    )}
+                                    {selected && <span className="badge badge-blue">Incluida</span>}
+                                  </div>
+                                </div>
+                                <span className="onb-option-title">{area.label}</span>
+                                <span className="onb-option-desc">{area.shortDesc}</span>
+                              </button>
+                            );
+                          })}
                         </div>
-                        <span className="onb-option-title">{area.label}</span>
-                        <span className="onb-option-desc">{area.shortDesc}</span>
-                      </button>
+                      </div>
                     );
                   })}
                 </div>
@@ -497,24 +535,11 @@ export const AuthOnboardingModal: React.FC = () => {
                       <span>Normas y noticias filtradas por tus áreas</span>
                       <span>Accesos rápidos a tus sistemas LOPE</span>
                       <span>Carpetas y Guardados en 1 clic</span>
-                      {previewObsSlugs.includes("fen") && (
-                        <span>Observatorio El Niño y GRD promovido</span>
-                      )}
-                      {previewObsSlugs.includes("seguridad") && (
-                        <span>Observatorio de Seguridad promovido</span>
-                      )}
-                      {previewObsSlugs.includes("salud") && (
-                        <span>Observatorio de Salud Pública promovido</span>
-                      )}
-                      {previewObsSlugs.includes("conflictividad") && (
-                        <span>Observatorio de Conflictividad promovido</span>
-                      )}
-                      {previewObsSlugs.includes("integridad") && (
-                        <span>Observatorio de Integridad promovido</span>
-                      )}
-                      {previewObsSlugs.includes("infraestructura") && (
-                        <span>Observatorio de Infraestructura promovido</span>
-                      )}
+                      {previewObsSlugs.map((slug) => (
+                        <span key={slug}>
+                          Observatorio de {OBS_PREVIEW_LABELS[slug]} promovido
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>

@@ -5,6 +5,12 @@ export type ObservatorioSlug =
   | "conflictividad"
   | "integridad"
   | "infraestructura"
+  | "educacion"
+  | "capital_humano"
+  | "electoral"
+  | "democracia"
+  | "trabajo"
+  | "agro_alimentaria"
   | string;
 
 export interface ObservatorioLeyendaSeccion {

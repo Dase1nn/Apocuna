@@ -20,7 +20,19 @@ DATA_DIR = ROOT / "data"
 GEN_DIR = DATA_DIR / "generated"
 NOTAS_DIR = DATA_DIR / "notas"
 OBSERVATORIOS_DIR = DATA_DIR / "observatorios"
-OBSERVATORIOS_ORDER = ("seguridad", "salud", "conflictividad", "integridad", "infraestructura")
+OBSERVATORIOS_ORDER = (
+    "seguridad",
+    "salud",
+    "conflictividad",
+    "integridad",
+    "infraestructura",
+    "educacion",
+    "capital_humano",
+    "electoral",
+    "democracia",
+    "trabajo",
+    "agro_alimentaria",
+)
 ASSETS_DIR = ROOT / "assets"
 WEB_PUBLIC = ROOT / "web" / "public"
 OUT_DATA_DIR = WEB_PUBLIC / "data"

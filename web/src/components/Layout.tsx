@@ -4,6 +4,7 @@ import {
   BookMarked,
   BookOpen,
   Bookmark,
+  Briefcase,
   Building2,
   ChevronDown,
   ChevronRight,
@@ -16,6 +17,7 @@ import {
   Landmark,
   Menu,
   MessageSquareText,
+  Microscope,
   Monitor,
   Moon,
   Radar,
@@ -23,8 +25,10 @@ import {
   Search,
   ShieldAlert,
   Sparkles,
+  Sprout,
   Sun,
   User,
+  Vote,
   Waves,
   X,
   type LucideIcon,
@@ -288,6 +292,81 @@ const NAV_GRD_MAIN: NavSectionItem[] = [
   },
 ];
 
+const SIDEBAR_OBS_LABELS: Record<string, string> = {
+  fen: "El Niño y GRD",
+  seguridad: "Seguridad Ciudadana",
+  salud: "Salud Pública y Sanidad",
+  conflictividad: "Conflictividad y Territorio",
+  integridad: "Integridad y Justicia",
+  infraestructura: "Infraestructura y Transporte",
+  educacion: "Educación",
+  capital_humano: "Capital Humano e I+D",
+  electoral: "Electoral",
+  democracia: "Calidad Democrática",
+  trabajo: "Trabajo e Informalidad",
+  agro_alimentaria: "Agro y Alimentación",
+};
+
+const SIDEBAR_OBS_PRIORITY = [
+  "fen",
+  "seguridad",
+  "salud",
+  "conflictividad",
+  "integridad",
+  "infraestructura",
+  "educacion",
+  "capital_humano",
+  "electoral",
+  "democracia",
+  "trabajo",
+  "agro_alimentaria",
+];
+
+function buildObservatoriosSubItems(
+  catalogObs: ApocunaBundle["catalog"]["observatorios"] = []
+): NavSubItem[] {
+  const bySlug = new Map<string, string>();
+  for (const obs of catalogObs) {
+    if (obs?.slug) {
+      bySlug.set(obs.slug, SIDEBAR_OBS_LABELS[obs.slug] || obs.nombre_corto || obs.slug);
+    }
+  }
+
+  const ordered: NavSubItem[] = [
+    { to: "/fen", label: "El Niño y GRD", matchPath: "/fen" },
+  ];
+  const seen = new Set<string>(["fen"]);
+
+  for (const slug of SIDEBAR_OBS_PRIORITY) {
+    if (slug === "fen") continue;
+    const label = bySlug.get(slug);
+    if (label) {
+      ordered.push({ to: `/observatorio/${slug}`, label, matchPath: `/observatorio/${slug}` });
+      seen.add(slug);
+    }
+  }
+  for (const [slug, label] of bySlug.entries()) {
+    if (!seen.has(slug)) {
+      ordered.push({ to: `/observatorio/${slug}`, label, matchPath: `/observatorio/${slug}` });
+      seen.add(slug);
+    }
+  }
+
+  const total = ordered.length;
+  if (total <= 6) {
+    return ordered;
+  }
+
+  return [
+    ...ordered.slice(0, 6),
+    {
+      to: "/observatorios",
+      label: `Ver todos (${total}) →`,
+      matchPath: "/observatorios",
+    },
+  ];
+}
+
 const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
   fen: {
     id: "obs-fen",
@@ -367,13 +446,85 @@ const PERSONALIZED_OBS_NAV: Record<ObservatorioAreaSlug, NavSectionItem> = {
       { to: "/observatorio/infraestructura?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
     ],
   },
+  educacion: {
+    id: "obs-educacion",
+    to: "/observatorio/educacion",
+    label: "Educación",
+    icon: GraduationCap,
+    prefixes: ["/observatorio/educacion"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/educacion?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/educacion?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/educacion?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+    ],
+  },
+  capital_humano: {
+    id: "obs-capital-humano",
+    to: "/observatorio/capital_humano",
+    label: "Capital Humano",
+    icon: Microscope,
+    prefixes: ["/observatorio/capital_humano"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/capital_humano?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/capital_humano?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/capital_humano?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+    ],
+  },
+  electoral: {
+    id: "obs-electoral",
+    to: "/observatorio/electoral",
+    label: "Electoral",
+    icon: Vote,
+    prefixes: ["/observatorio/electoral"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/electoral?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/electoral?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/electoral?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+    ],
+  },
+  democracia: {
+    id: "obs-democracia",
+    to: "/observatorio/democracia",
+    label: "Democracia",
+    icon: Landmark,
+    prefixes: ["/observatorio/democracia"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/democracia?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/democracia?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/democracia?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+    ],
+  },
+  trabajo: {
+    id: "obs-trabajo",
+    to: "/observatorio/trabajo",
+    label: "Trabajo",
+    icon: Briefcase,
+    prefixes: ["/observatorio/trabajo"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/trabajo?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/trabajo?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/trabajo?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+    ],
+  },
+  agro_alimentaria: {
+    id: "obs-agro-alimentaria",
+    to: "/observatorio/agro_alimentaria",
+    label: "Agro y Pesca",
+    icon: Sprout,
+    prefixes: ["/observatorio/agro_alimentaria"],
+    badge: "Clave",
+    subItems: [
+      { to: "/observatorio/agro_alimentaria?tab=visores", label: "Visores en Vivo", matchTab: "visores", isDefault: true },
+      { to: "/observatorio/agro_alimentaria?tab=radar", label: "Radar Legal y Papers", matchTab: "radar" },
+      { to: "/observatorio/agro_alimentaria?tab=catalogo", label: "Presupuesto y Catálogo", matchTab: "catalogo" },
+    ],
+  },
 };
-
-const NAV_GRD_OTHER: NavSectionItem[] = [
-  NAV_OBSERVATORIO[3],
-  NAV_CONOCIMIENTO[0],
-  NAV_SOBRE,
-];
 
 function isRouteActive(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
@@ -470,6 +621,24 @@ export const Layout: React.FC<LayoutProps> = ({
     setDrawerOpen(false);
   }, [location.pathname, location.search, location.hash]);
 
+  const dynamicObservatoriosNav = useMemo<NavSectionItem>(
+    () => ({
+      ...NAV_OBSERVATORIO[3],
+      subItems: buildObservatoriosSubItems(bundle.catalog?.observatorios),
+    }),
+    [bundle.catalog?.observatorios]
+  );
+
+  const navObservatorioDynamic = useMemo<NavSectionItem[]>(
+    () => [NAV_OBSERVATORIO[0], NAV_OBSERVATORIO[1], NAV_OBSERVATORIO[2], dynamicObservatoriosNav],
+    [dynamicObservatoriosNav]
+  );
+
+  const navGrdOtherDynamic = useMemo<NavSectionItem[]>(
+    () => [dynamicObservatoriosNav, NAV_CONOCIMIENTO[0], NAV_SOBRE],
+    [dynamicObservatoriosNav]
+  );
+
   const personalizedObsSlugs = useMemo(
     () => getObservatorioSlugsForIntereses(profile?.intereses),
     [profile?.intereses]
@@ -525,8 +694,8 @@ export const Layout: React.FC<LayoutProps> = ({
 
   useEffect(() => {
     const all = isPersonalizedActive
-      ? [...personalizedMainNav, ...NAV_GRD_OTHER]
-      : [...NAV_OBSERVATORIO, ...NAV_CONOCIMIENTO, NAV_SOBRE];
+      ? [...personalizedMainNav, ...navGrdOtherDynamic]
+      : [...navObservatorioDynamic, ...NAV_CONOCIMIENTO, NAV_SOBRE];
     const activeSec = all.find((item) => isRouteActive(location.pathname, item.prefixes));
     if (activeSec) {
       setExpandedSections((prev) => (prev[activeSec.id] ? prev : { ...prev, [activeSec.id]: true }));
@@ -534,11 +703,11 @@ export const Layout: React.FC<LayoutProps> = ({
     if (
       isPersonalizedActive &&
       !personalizedMainNav.some((item) => isRouteActive(location.pathname, item.prefixes)) &&
-      NAV_GRD_OTHER.some((item) => isRouteActive(location.pathname, item.prefixes))
+      navGrdOtherDynamic.some((item) => isRouteActive(location.pathname, item.prefixes))
     ) {
       setOtherSectionsOpen(true);
     }
-  }, [location.pathname, isPersonalizedActive, personalizedMainNav]);
+  }, [location.pathname, isPersonalizedActive, personalizedMainNav, navGrdOtherDynamic, navObservatorioDynamic]);
 
   useEffect(() => {
     if (location.hash) {
@@ -1029,7 +1198,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 </button>
                 {otherSectionsOpen && (
                   <div id="nav-grd-other-sections" className="nav-collapse-body">
-                    {NAV_GRD_OTHER.map(renderNavSection)}
+                    {navGrdOtherDynamic.map(renderNavSection)}
                   </div>
                 )}
               </div>
@@ -1038,7 +1207,7 @@ export const Layout: React.FC<LayoutProps> = ({
             <>
               <div className="nav-group">
                 <div className="nav-group-label">Observatorio</div>
-                {NAV_OBSERVATORIO.map(renderNavSection)}
+                {navObservatorioDynamic.map(renderNavSection)}
               </div>
 
               <div className="nav-group">

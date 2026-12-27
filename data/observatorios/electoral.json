@@ -1,0 +1,1109 @@
+{
+  "slug": "electoral",
+  "nombre": "Observatorio Electoral y de Partidos",
+  "nombre_corto": "Electoral",
+  "subtitulo": "Sistemas electorales, registro y organización de partidos políticos, financiamiento de campañas (ONPE Claridad), padrón electoral, jurisprudencia del JNE, resultados históricos y estándares comparados en Perú y América Latina.",
+  "enfoque_experto": "El análisis electoral riguroso en el Perú exige articular cuatro capas institucionales distintas pero interdependientes: (1) administración y cómputo del sufragio (resultados de ONPE, estadísticas del padrón de RENIEC y datos abiertos por mesa de votación); (2) partidos políticos, afiliación y financiamiento de campañas (Registro de Organizaciones Políticas del JNE, rendiciones en ONPE Claridad y fiscalización de la GSFP); (3) marco normativo y justicia electoral (Ley N° 28094, compendios del JNE y jurisprudencia vinculante del Pleno); y (4) comparación internacional y escrutinio abierto (International IDEA, IFES ElectionGuide, ParlGov, ACE, Electoral Integrity Project, Manifesto Project, QoG e iniciativas cívicas y de periodismo de datos peruanas). Este observatorio mantiene una frontera estricta respecto de la calidad democrática, la relación Ejecutivo-Legislativo y la libertad de prensa, que corresponden al observatorio temático de Democracia.",
+  "pilar_analitico": {
+    "titulo": "Cómo auditar un proceso electoral, un partido político o una rendición de campaña",
+    "resumen": "Ruta metodológica para evaluar reglas de juego, competitividad partidaria, trazabilidad del dinero en política y desempeño de la administración electoral combinando fuentes oficiales del sistema electoral peruano y bases comparadas.",
+    "pasos_rastreo": [
+      "Estado organizacional y reglas vigentes: verifica la inscripción, padrones de afiliados y directivos en el ROP (JNE) y revisa la normativa aplicable al proceso en el Compendio de Legislación Electoral.",
+      "Estructura del padrón y participación territorial: contrasta electores hábiles por grupo etario, sexo y circunscripción en las estadísticas de RENIEC con reportes oficiales de participación y ausentismo.",
+      "Resultados oficiales y microdatos por mesa: consulta los cómputos desagregados en la Presentación de Resultados de ONPE y descarga archivos CSV/XLSX desde el catálogo de Datos Abiertos para calcular fragmentación, volatilidad y votos blancos o nulos.",
+      "Trazabilidad del financiamiento político: revisa los aportes, ingresos y gastos declarados por organizaciones políticas y candidatos en ONPE Claridad y crúzalos con las directivas y sanciones de la GSFP.",
+      "Jurisprudencia, observación técnica y contraste comparado: consulta criterios resolutivos en el Buscador de Jurisprudencia del JNE, evalúa la integridad de cada etapa en International IDEA, IFES ElectionGuide, EIP y Manifesto Project, y contrasta con análisis abiertos comunitarios."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Reforma electoral, bicameralidad y financiamiento partidario en el Perú: guía para analizar incentivos y desempeño institucional",
+      "resumen": "Nota técnica en preparación sobre las modificaciones a la Ley de Organizaciones Políticas (Ley N° 28094), las reglas de inscripción y democracia interna, el control del financiamiento público y privado y los retos de administración electoral en ciclos generales y subnacionales.",
+      "nota_slug": "sistema_electoral_partidos_peru"
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "onpe_claridad",
+      "entidad": "ONPE — GSFP",
+      "estado": "OFICIAL · EN VIVO",
+      "ambito": "peru",
+      "titulo": "Portal de Claridad — Financiamiento de Organizaciones Políticas y Campañas",
+      "descripcion": "Plataforma oficial de transparencia financiera administrada por la Gerencia de Supervisión de Fondos Partidarios (GSFP) de la ONPE. Publica los reportes de ingresos, aportes privados, financiamiento público directo y gastos de campaña presentados por partidos políticos, movimientos regionales y candidatos.",
+      "previewBase": "/assets/observatorios_previews/electoral/onpe_claridad",
+      "metricas": [
+        "Aportes y gastos",
+        "Financiamiento público",
+        "Rendiciones de campaña",
+        "Por organización y candidato"
+      ],
+      "url": "https://claridadportal.onpe.gob.pe/",
+      "btn": "Abrir Portal Claridad",
+      "guia_leyenda": {
+        "que_es": "Ventanilla oficial de rendición de cuentas financiera de la ONPE donde se transparentan los flujos económicos declarados por organizaciones políticas y candidatos durante campañas electorales y ejercicios anuales.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Consultas de financiamiento",
+            "descripcion": "Acceso por proceso electoral, partido político o candidato para revisar entregas obligatorias de información financiera."
+          },
+          {
+            "elemento": "Financiamiento público directo",
+            "descripcion": "Detalle de rendiciones sobre el uso de recursos del Estado asignados a partidos con representación parlamentaria."
+          },
+          {
+            "elemento": "Guía del usuario y formatos",
+            "descripcion": "Documentación normativa sobre topes de aporte, bancarización y reportes de ingresos y egresos."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el proceso electoral o año fiscal y filtra por organización política o nombre del candidato.",
+          "Distingue entre la primera y la segunda entrega de información financiera de campaña para detectar vacíos o retrasos.",
+          "Contrasta los montos declarados con las normas y procedimientos sancionadores publicados en la colección de la GSFP."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional para partidos políticos, movimientos regionales y candidaturas obligadas a rendir cuentas. Actualización continua según cronograma de entregas.",
+        "llaves_cruce": "Nombre o código de organización política, DNI o nombre de candidato, proceso electoral, rubro de ingreso/gasto y periodo.",
+        "precauciones": [
+          "Las cifras reflejan lo declarado por los propios obligados y están sujetas a verificación y fiscalización posterior de la ONPE.",
+          "La omisión de entrega no equivale a ausencia de gasto de campaña; revisa también resoluciones de procedimientos administrativos sancionadores."
+        ]
+      }
+    },
+    {
+      "id": "jne_rop",
+      "entidad": "JNE — DNROP",
+      "estado": "OFICIAL · REGISTRO",
+      "ambito": "peru",
+      "titulo": "Registro de Organizaciones Políticas (ROP) — Consulta Pública",
+      "descripcion": "Sistema oficial del Jurado Nacional de Elecciones que permite consultar el estado de inscripción, estatutos, directivos, comités provinciales, símbolos, alianzas, cancelaciones y estadísticas de afiliación de partidos políticos y movimientos regionales del Perú.",
+      "previewBase": "/assets/observatorios_previews/electoral/jne_rop",
+      "metricas": [
+        "Partidos inscritos",
+        "Movimientos regionales",
+        "Padrones y comités",
+        "Estado legal vigente"
+      ],
+      "url": "https://sroppublico.jne.gob.pe/",
+      "btn": "Abrir consulta ROP",
+      "guia_leyenda": {
+        "que_es": "Módulo de acceso público del Registro de Organizaciones Políticas (ROP) administrado por la Dirección Nacional del ROP del JNE para verificar la personería jurídica y vida orgánica de cada agrupación política.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Organizaciones Políticas",
+            "descripcion": "Listado y buscador de partidos de alcance nacional, movimientos regionales y agrupaciones en proceso de inscripción o canceladas."
+          },
+          {
+            "elemento": "Consulta Ciudadana",
+            "descripcion": "Verificación de historial de afiliación política y padrones presentados ante el organismo electoral."
+          },
+          {
+            "elemento": "Estadísticas ROP",
+            "descripcion": "Resúmenes agregados por estado registral, alcance territorial y distribución de organizaciones vigentes."
+          }
+        ],
+        "como_usar": [
+          "Ingresa al módulo Organizaciones Políticas para confirmar si una agrupación cuenta con inscripción vigente o en trámite.",
+          "Revisa sus directivos, estatutos y cambios de denominación antes de construir series históricas de continuidad partidaria.",
+          "Cruza la lista de partidos vigentes con sus rendiciones de financiamiento en ONPE Claridad."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (partidos políticos y movimientos regionales inscritos y cancelados). Actualización continua conforme a resoluciones de inscripción o cancelación.",
+        "llaves_cruce": "Nombre de organización política, tipo de organización (partido / movimiento), estado registral y resolución ROP.",
+        "precauciones": [
+          "Un movimiento o partido en proceso de inscripción no tiene aún habilitación definitiva para presentar candidaturas.",
+          "Las variaciones en el número de afiliados pueden responder a depuraciones del padrón o renuncias en trámite."
+        ]
+      }
+    },
+    {
+      "id": "onpe_resultados_electorales",
+      "entidad": "ONPE",
+      "estado": "OFICIAL · RESULTADOS",
+      "ambito": "peru",
+      "titulo": "ONPE — Presentación Oficial de Resultados Electorales",
+      "descripcion": "Plataforma interactiva de presentación de cómputos electorales de la Oficina Nacional de Procesos Electorales. Permite explorar votos válidos, blancos, nulos, actas contabilizadas, participación y ausentismo desagregados por alcance regional, provincial, distrital y en el extranjero.",
+      "previewBase": "/assets/observatorios_previews/electoral/onpe_resultados_electorales",
+      "metricas": [
+        "Alcance subnacional",
+        "Actas contabilizadas",
+        "Participación y nulos",
+        "Cómputo oficial"
+      ],
+      "url": "https://resultadoelectoral.onpe.gob.pe/main/alcance-electoral",
+      "btn": "Abrir Resultados ONPE",
+      "guia_leyenda": {
+        "que_es": "Interfaz oficial de visualización de resultados de la ONPE diseñada para consultar el avance y cierre del escrutinio electoral en distintas escalas geográficas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Selector de alcance electoral",
+            "descripcion": "Navegación jerárquica por región, provincia, distrito o circunscripción del exterior para inspeccionar resultados locales."
+          },
+          {
+            "elemento": "Resumen de actas y participación",
+            "descripcion": "Proporción de actas procesadas, contabilizadas, observadas, además de electores hábiles y emitidos."
+          },
+          {
+            "elemento": "Desglose por organización y tipo de voto",
+            "descripcion": "Distribución de votos emitidos, válidos, en blanco y nulos para cada lista o candidatura."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el nivel geográfico de análisis (región, provincia o distrito) antes de comparar porcentajes de votación.",
+          "Verifica siempre que el porcentaje de actas contabilizadas esté al 100 % antes de reportar resultados definitivos.",
+          "Para modelado estadístico o series largas por mesa, descarga los CSV desde el catálogo de Datos Abiertos de la ONPE."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y circunscripciones en el exterior. Actualización continua durante jornadas electorales y cierre oficial del cómputo.",
+        "llaves_cruce": "UBIGEO, circunscripción electoral, tipo de elección, organización política y número de mesa.",
+        "precauciones": [
+          "Durante el conteo en curso, las actas observadas o pendientes pueden modificar márgenes estrechos.",
+          "Los resultados oficiales definitivos solo quedan proclamados tras la resolución de actas y nulidades por el JNE."
+        ]
+      }
+    },
+    {
+      "id": "reniec_estadisticas_padron",
+      "entidad": "RENIEC",
+      "estado": "OFICIAL · ESTADÍSTICAS",
+      "ambito": "peru",
+      "titulo": "RENIEC — Estadísticas de Población Identificada y Padrón Electoral",
+      "descripcion": "Portal estadístico oficial del Registro Nacional de Identificación y Estado Civil con reportes y tableros demográficos sobre la población identificada y el padrón electoral por departamento, sexo, grupos etarios, instrucción y residentes en el exterior.",
+      "previewBase": "/assets/observatorios_previews/electoral/reniec_estadisticas_padron",
+      "metricas": [
+        "Padrón electoral",
+        "Grupos etarios y sexo",
+        "Peruanos en el exterior",
+        "Series por proceso"
+      ],
+      "url": "https://identidad.reniec.gob.pe/estadisticas",
+      "btn": "Abrir Estadísticas RENIEC",
+      "guia_leyenda": {
+        "que_es": "Sección de estadística oficial del RENIEC que sistematiza las características sociodemográficas de la población con DNI y de los electores habilitados en cada proceso electoral.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Reportes de población y padrón",
+            "descripcion": "Cuadros y tableros interactivos sobre electores hábiles por ámbito territorial, edad y sexo."
+          },
+          {
+            "elemento": "Indicadores de identificación",
+            "descripcion": "Cifras sobre vigencia de DNI, distribución urbana/rural y población electoral en el extranjero."
+          },
+          {
+            "elemento": "Cortes por proceso electoral",
+            "descripcion": "Histórico comparativo de cierres de padrón remitidos al JNE para su fiscalización y aprobación."
+          }
+        ],
+        "como_usar": [
+          "Consulta el cierre del padrón electoral correspondiente al proceso que estés analizando para fijar el denominador exacto de participación.",
+          "Compara la estructura etaria y territorial entre procesos generales y subnacionales para evaluar cambios en voto joven y voto exterior.",
+          "Cruza los datos de población electoral con los reportes de ausentismo publicados por el JNE."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y consulados en el exterior. Actualización periódica y en cada cierre oficial de padrón electoral.",
+        "llaves_cruce": "UBIGEO, grupo etario, sexo, ámbito (nacional / extranjero) y código de proceso electoral.",
+        "precauciones": [
+          "No confundir población total identificada con electores hábiles: los menores de edad y excluidos legalmente no integran el padrón.",
+          "Los cierres de padrón ocurren meses antes de la votación; verifica siempre la resolución de aprobación del JNE."
+        ]
+      }
+    },
+    {
+      "id": "idea_voter_turnout",
+      "entidad": "International IDEA",
+      "estado": "GLOBAL · BASE DE DATOS",
+      "ambito": "global",
+      "titulo": "International IDEA — Voter Turnout Database",
+      "descripcion": "Base de datos global de referencia sobre participación electoral administrada por International IDEA. Consolida series históricas de participación sobre electores inscritos y población en edad de votar, voto obligatorio, votos nulos y blancos desde 1945 en más de 200 países y territorios, incluido el Perú.",
+      "previewBase": "/assets/observatorios_previews/electoral/idea_voter_turnout",
+      "metricas": [
+        "Series desde 1945",
+        "Turnout vs. VAP",
+        "Voto obligatorio",
+        "Descargas CSV/XLSX"
+      ],
+      "url": "https://www.idea.int/data-tools/data/voter-turnout-database",
+      "btn": "Abrir Voter Turnout IDEA",
+      "guia_leyenda": {
+        "que_es": "Repositorio internacional comparado de indicadores de participación electoral en comicios presidenciales, parlamentarios y referendos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador por país y tipo de elección",
+            "descripcion": "Filtra series de Perú y pares latinoamericanos separando elecciones presidenciales y parlamentarias."
+          },
+          {
+            "elemento": "Indicadores de denominador",
+            "descripcion": "Distingue participación sobre inscritos (Voter Turnout) frente a población en edad de votar (VAP Turnout)."
+          },
+          {
+            "elemento": "Contexto institucional",
+            "descripcion": "Registra si existe voto obligatorio y proporción de votos inválidos o en blanco."
+          }
+        ],
+        "como_usar": [
+          "Filtra por Peru para revisar la trayectoria de participación desde mediados del siglo XX y los efectos del voto obligatorio.",
+          "Compara Perú con países de voto obligatorio y voluntario en América Latina usando el indicador VAP Turnout.",
+          "Descarga la tabla completa para replicar gráficos comparados en investigaciones propias."
+        ],
+        "cobertura_frecuencia": "Cobertura global (más de 200 países y territorios). Actualización continua tras elecciones nacionales oficiales.",
+        "llaves_cruce": "Código ISO3 (PER), año electoral, tipo de elección (presidencial / parlamentaria) y ronda.",
+        "precauciones": [
+          "La participación sobre inscritos suele resultar más alta en países con voto obligatorio como Perú; revisa siempre la tasa de votos blancos y nulos.",
+          "Las estimaciones de población en edad de votar (VAP) dependen de proyecciones demográficas internacionales."
+        ]
+      }
+    },
+    {
+      "id": "ifes_electionguide_peru",
+      "entidad": "IFES",
+      "estado": "GLOBAL · PERFIL PERÚ",
+      "ambito": "global",
+      "titulo": "IFES ElectionGuide — Perfil Electoral de la República del Perú",
+      "descripcion": "Ficha estructurada de la International Foundation for Electoral Systems (IFES) sobre el Perú. Resume el calendario de elecciones nacionales, resultados oficiales agregados, composición del sistema de gobierno, reglas básicas de votación y tasas de participación registradas en procesos recientes.",
+      "previewBase": "/assets/observatorios_previews/electoral/ifes_electionguide_peru",
+      "metricas": [
+        "Calendario electoral",
+        "Resultados nacionales",
+        "Sistema de gobierno",
+        "Ficha estandarizada"
+      ],
+      "url": "https://www.electionguide.org/countries/id/170/",
+      "btn": "Abrir ElectionGuide Perú",
+      "guia_leyenda": {
+        "que_es": "Perfil estandarizado de referencia rápida mantenido por IFES que consolida hechos clave, fechas y resultados agregados de las elecciones nacionales peruanas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Resumen institucional del país",
+            "descripcion": "Datos estructurales sobre sistema político, elegibilidad y calendario electoral nacional."
+          },
+          {
+            "elemento": "Historial de elecciones",
+            "descripcion": "Listado cronológico de comicios presidenciales, parlamentarios y referendos con acceso a cada ficha."
+          },
+          {
+            "elemento": "Indicadores de resultado",
+            "descripcion": "Total de electores inscritos, votos emitidos, participación y distribución básica entre listas o candidatos."
+          }
+        ],
+        "como_usar": [
+          "Usa la ficha de Perú como consulta rápida para verificar fechas y resultados agregados antes de citarlos en comparativos internacionales.",
+          "Navega a cada elección específica para comparar primera y segunda vuelta presidencial.",
+          "Contrasta siempre los detalles finos por circunscripción directamente con los datos oficiales de ONPE y JNE."
+        ],
+        "cobertura_frecuencia": "Cobertura global con ficha específica para Perú. Actualización por ciclo electoral nacional.",
+        "llaves_cruce": "País (Peru), fecha de elección, tipo de votación y ronda.",
+        "precauciones": [
+          "No incluye resultados subnacionales (regionales ni municipales) ni desagregación por mesa de votación.",
+          "Los cambios normativos recientes pueden tardar en reflejarse completamente en la ficha resumida."
+        ]
+      }
+    },
+    {
+      "id": "parlgov_database",
+      "entidad": "ParlGov",
+      "estado": "GLOBAL · INFRAESTRUCTURA",
+      "ambito": "global",
+      "titulo": "ParlGov — Base de Datos de Partidos, Elecciones y Gabinetes",
+      "descripcion": "Infraestructura académica de referencia para ciencia política comparada que integra datos armonizados de partidos políticos, resultados electorales y conformación de gabinetes en democracias de la OCDE y la Unión Europea, ampliamente utilizada como estándar metodológico para estudios de sistemas de partidos.",
+      "previewBase": "/assets/observatorios_previews/electoral/parlgov_database",
+      "metricas": [
+        "Familias partidarias",
+        "Resultados y escaños",
+        "Gabinetes comparados",
+        "Descargas en Dataverse"
+      ],
+      "url": "https://www.parlgov.org/",
+      "btn": "Abrir ParlGov",
+      "guia_leyenda": {
+        "que_es": "Base relacional abierta que vincula elecciones, partidos políticos, ubicación ideológica y composición de gobiernos para análisis comparado de representación y fragmentación.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Estructura de tablas",
+            "descripcion": "Modelos normalizados de partidos, elecciones y gabinetes con identificadores estables para cruces entre bases internacionales."
+          },
+          {
+            "elemento": "Posición ideológica y familias",
+            "descripcion": "Clasificación comparada de agrupaciones en ejes izquierda-derecha y pertenencia a familias políticas."
+          },
+          {
+            "elemento": "Repositorio Dataverse y GitHub",
+            "descripcion": "Acceso directo a archivos abiertos, documentación técnica y versiones históricas reproducibles."
+          }
+        ],
+        "como_usar": [
+          "Emplea ParlGov como marco de referencia y esquema de datos al analizar fragmentación, volatilidad y desproporcionalidad electoral frente a países OCDE.",
+          "Descarga los archivos desde Dataverse si trabajas en R o Python con llaves estandarizadas.",
+          "Combínalo con datos nacionales del JNE y ONPE para aplicar las mismas métricas al caso peruano."
+        ],
+        "cobertura_frecuencia": "Cobertura comparada de democracias de la UE y OCDE. Actualizaciones periódicas versionadas.",
+        "llaves_cruce": "party_id, election_id, country_name_short y enlaces cruzados a otras bases comparadas.",
+        "precauciones": [
+          "ParlGov no incluye series nativas de Perú; su valor principal en este observatorio es de referencia comparada OCDE y estandarización metodológica.",
+          "Verifica la versión del release antes de comparar indicadores entre distintos estudios."
+        ]
+      }
+    },
+    {
+      "id": "ace_electoral_network",
+      "entidad": "ACE Project (IDEA / ONU / IFES / EISA / INE)",
+      "estado": "GLOBAL · ENCICLOPEDIA",
+      "ambito": "global",
+      "titulo": "Red de Conocimientos Electorales ACE",
+      "descripcion": "Mayor repositorio enciclopédico y comparativo del mundo en administración electoral, diseño de sistemas electorales, delimitación de circunscripciones, padrón, financiamiento político, tecnología del voto y resolución de disputas electorales, disponible en español.",
+      "previewBase": "/assets/observatorios_previews/electoral/ace_electoral_network",
+      "metricas": [
+        "Enciclopedia en español",
+        "Datos comparados",
+        "Sistemas electorales",
+        "Administración electoral"
+      ],
+      "url": "https://aceproject.org/",
+      "btn": "Abrir Red ACE",
+      "guia_leyenda": {
+        "que_es": "Plataforma colaborativa impulsada por organismos internacionales electorales que reúne manuales técnicos, datos comparativos por país y buenas prácticas sobre el ciclo electoral completo.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Enciclopedia ACE",
+            "descripcion": "Guías temáticas exhaustivas sobre sistemas electorales, partidos y candidatos, registro de votantes, votación, conteo y justicia electoral."
+          },
+          {
+            "elemento": "Datos Comparados",
+            "descripcion": "Mapas y tablas globales que permiten comparar fórmulas de asignación de escaños, cuotas de género, voto en el exterior y tipos de autoridad electoral."
+          },
+          {
+            "elemento": "Centro de recursos y biblioteca",
+            "descripcion": "Documentación técnica, legislación y estudios de caso actualizados por especialistas electorales."
+          }
+        ],
+        "como_usar": [
+          "Utiliza la sección de Datos Comparados para contrastar reglas peruanas (cifra repartidora, voto preferencial, valla electoral) con otras jurisdicciones.",
+          "Consulta los módulos de la Enciclopedia al diseñar evaluaciones técnicas sobre voto digital, padrón o financiamiento de campañas.",
+          "Revisa el glosario en español para estandarizar terminología electoral en informes técnicos."
+        ],
+        "cobertura_frecuencia": "Cobertura global con interfaz en español. Actualización editorial continua por red de especialistas.",
+        "llaves_cruce": "Tema del ciclo electoral, país, tipo de sistema electoral y categoría normativa.",
+        "precauciones": [
+          "Al ser una fuente enciclopédica comparada, las fichas de país pueden no reflejar de inmediato reformas legales muy recientes.",
+          "Verifica siempre la vigencia normativa exacta en la legislación peruana oficial (JNE y ONPE)."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "openpolitica_portal",
+      "autor_colectivo": "Open Política",
+      "organizacion": "Open Política",
+      "entidad": "Colectivo cívico Perú",
+      "tipo": "Tecnología cívica y datos abiertos",
+      "estado": "ACTIVO · COMUNIDAD",
+      "titulo": "Open Política — Plataformas Abiertas para Transparentar Información Política en el Perú",
+      "descripcion": "Colectivo ciudadano peruano de tecnología cívica que desarrolla aplicaciones web y APIs abiertas orientadas a procesar información electoral, hojas de vida de candidatos, perfiles de congresistas y datos públicos del Estado para facilitar decisiones informadas de la ciudadanía.",
+      "previewBase": "/assets/observatorios_previews/electoral/openpolitica_portal",
+      "metricas": [
+        "Tecnología cívica",
+        "Código abierto",
+        "Datos de candidatos",
+        "Transparencia electoral"
+      ],
+      "url": "https://openpolitica.com/",
+      "btn": "Abrir Open Política",
+      "enlaces_secundarios": [
+        {
+          "label": "Organización Open Política en GitHub",
+          "url": "https://github.com/openpolitica"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Iniciativa ciudadana colaborativa dedicada a transformar datos públicos fragmentados del sistema electoral peruano en herramientas digitales accesibles y reutilizables.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Proyectos y herramientas",
+            "descripcion": "Resumen de aplicaciones desarrolladas para comparar candidaturas, propuestas y trayectorias políticas."
+          },
+          {
+            "elemento": "Repositorios abiertos",
+            "descripcion": "Enlace directo a su organización en GitHub con pipelines, APIs y frontends de licencia abierta."
+          },
+          {
+            "elemento": "Enfoque colaborativo",
+            "descripcion": "Documentación para voluntarios de programación, diseño, ciencia de datos y periodismo cívico."
+          }
+        ],
+        "como_usar": [
+          "Explora sus proyectos vigentes para conocer estándares comunitarios de estructuración de datos electorales en el Perú.",
+          "Revisa el enlace secundario de GitHub para inspeccionar repositorios y esquemas reutilizables.",
+          "Contrasta siempre cualquier perfil agregado con las hojas de vida y resoluciones oficiales del JNE."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional en procesos electorales peruanos. Actividad más intensa en ciclos electorales.",
+        "llaves_cruce": "DNI o nombre de candidato, organización política, proceso electoral y circunscripción.",
+        "precauciones": [
+          "Al tratarse de un colectivo voluntario independiente, verifica la fecha de última actualización de cada herramienta.",
+          "No sustituye las publicaciones oficiales del JNE ni de la ONPE."
+        ]
+      }
+    },
+    {
+      "id": "ecdata_elcomercio",
+      "autor_colectivo": "Unidad ECData — El Comercio",
+      "organizacion": "El Comercio",
+      "entidad": "Periodismo de datos Perú",
+      "tipo": "Visualizaciones e investigaciones",
+      "estado": "ACTIVO · MEDIO",
+      "titulo": "ECData — Periodismo de Datos, Mapas y Análisis Electoral",
+      "descripcion": "Sección especializada de periodismo de datos de El Comercio que publica investigaciones cuantitativas, mapas interactivos y especiales sobre partidos políticos, fragmentación electoral, perfiles de candidatos, padrones subnacionales y dinámicas de votación en el Perú.",
+      "previewBase": "/assets/observatorios_previews/electoral/ecdata_elcomercio",
+      "metricas": [
+        "Mapas interactivos",
+        "Perfiles de candidatos",
+        "Análisis de partidos",
+        "Cobertura continua"
+      ],
+      "url": "https://elcomercio.pe/ecdata/",
+      "btn": "Abrir ECData",
+      "guia_leyenda": {
+        "que_es": "Archivo vivo de reportajes basados en datos elaborados por la unidad ECData, con foco recurrente en procesos electorales generales y subnacionales del Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Listado cronológico de investigaciones",
+            "descripcion": "Notas recientes con gráficos interactivos, hallazgos de minería de datos y metodología explicada."
+          },
+          {
+            "elemento": "Cobertura electoral y política",
+            "descripcion": "Cruces de declaraciones juradas, cambio de partido (transfuguismo), domicilio legal y evolución del voto territorial."
+          },
+          {
+            "elemento": "Recursos visuales",
+            "descripcion": "Gráficos y mapas explicativos útiles como referencia analítica y de comunicación pública."
+          }
+        ],
+        "como_usar": [
+          "Revisa las entregas más recientes para identificar patrones emergentes en inscripción de listas, alianzas y comportamiento del voto.",
+          "Usa sus metodologías de cruce como referencia y replica los cálculos sobre fuentes primarias de ONPE y JNE.",
+          "Verifica el corte temporal citado en cada artículo antes de incorporar estadísticas a informes vigentes."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de coyuntura electoral y política peruana. Publicación continua.",
+        "llaves_cruce": "Organización política, circunscripción electoral, año de proceso y fecha de publicación.",
+        "precauciones": [
+          "Algunos artículos pueden requerir suscripción digital para lectura completa; el índice temático es de acceso abierto.",
+          "Cita siempre el dataset oficial subyacente (JNE/ONPE/RENIEC) al reutilizar hallazgos periodísticos."
+        ]
+      }
+    },
+    {
+      "id": "github_ojopublico",
+      "autor_colectivo": "OjoPúblico — Equipo de Datos",
+      "organizacion": "OjoPúblico",
+      "entidad": "GitHub · Periodismo de datos",
+      "tipo": "Repositorios y datasets abiertos",
+      "estado": "ABIERTO · GITHUB",
+      "titulo": "OjoPúblico · GitHub — Datasets y Código Abierto de Investigación Electoral",
+      "descripcion": "Cuenta oficial en GitHub de la unidad de datos de OjoPúblico. Aloja datasets abiertos, scripts y documentación técnica de investigaciones periodísticas sobre candidatos subnacionales, financiamiento, campañas y monitoreo de procesos electorales en el Perú.",
+      "previewBase": "/assets/observatorios_previews/electoral/github_ojopublico",
+      "metricas": [
+        "Datasets CSV/JSON",
+        "Código reproducible",
+        "Candidatos y regiones",
+        "Periodismo investigativo"
+      ],
+      "url": "https://github.com/OjoPublico",
+      "btn": "Abrir GitHub OjoPúblico",
+      "guia_leyenda": {
+        "que_es": "Espacio de transparencia metodológica donde OjoPúblico comparte código fuente y bases estructuradas utilizadas en sus coberturas e investigaciones de datos.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Repositorios públicos",
+            "descripcion": "Catálogo de proyectos temáticos con código, tablas limpias y notas de origen de los datos."
+          },
+          {
+            "elemento": "Documentación metodológica",
+            "descripcion": "Archivos README que describen fuentes oficiales consultadas, limpieza aplicada y alcance de cada entrega."
+          },
+          {
+            "elemento": "Historial de actualizaciones",
+            "descripcion": "Registro público de commits para auditar versiones y fechas exactas de publicación."
+          }
+        ],
+        "como_usar": [
+          "Navega por la pestaña Repositories para ubicar bases históricas de candidatos, planes de gobierno y procesos electorales.",
+          "Inspecciona la licencia y cita adecuadamente tanto al medio como a las entidades estatales fuente.",
+          "Reutiliza las estructuras de limpieza para procesar cortes recientes del JNE y ONPE."
+        ],
+        "cobertura_frecuencia": "Repositorios temáticos publicados por proyecto. Consulta abierta permanente.",
+        "llaves_cruce": "Nombre de repositorio, UBIGEO, DNI/nombre de candidato (cuando es público) y año electoral.",
+        "precauciones": [
+          "Cada repositorio corresponde al corte temporal de la investigación original; no implica actualización automática.",
+          "Verifica compatibilidad de dependencias antes de ejecutar scripts antiguos."
+        ]
+      }
+    },
+    {
+      "id": "github_elections_peru_2026",
+      "autor_colectivo": "Comunidad cívica (RayverAimar)",
+      "organizacion": "GitHub · Código abierto",
+      "entidad": "Proyecto abierto Perú",
+      "tipo": "Pipeline de datos electorales",
+      "estado": "ABIERTO · 2026",
+      "titulo": "elections-peru-2026 — Pipeline y Datasets Públicos de Elecciones Generales",
+      "descripcion": "Repositorio comunitario de código abierto orientado a recopilar, estructurar y documentar datos públicos de las Elecciones Generales 2026 en el Perú (candidatos, organizaciones políticas, planes de gobierno y referencias a fuentes oficiales) mediante un pipeline reproducible.",
+      "previewBase": "/assets/observatorios_previews/electoral/github_elections_peru_2026",
+      "metricas": [
+        "Pipeline abierto",
+        "Elecciones 2026",
+        "Planes de gobierno",
+        "Datos estructurados"
+      ],
+      "url": "https://github.com/RayverAimar/elections-peru-2026",
+      "btn": "Abrir repositorio GitHub",
+      "guia_leyenda": {
+        "que_es": "Proyecto independiente en GitHub que organiza un flujo técnico abierto para consolidar datasets de candidaturas y propuestas de las Elecciones Generales del Perú 2026.",
+        "leyenda_secciones": [
+          {
+            "elemento": "README y arquitectura",
+            "descripcion": "Descripción del pipeline de ingesta, estructura de carpetas y herramientas construidas sobre los datos."
+          },
+          {
+            "elemento": "Conjuntos de datos",
+            "descripcion": "Archivos procesados sobre organizaciones políticas, candidaturas y documentos programáticos públicos."
+          },
+          {
+            "elemento": "Código de extracción",
+            "descripcion": "Scripts para reproducir la recolección y normalización de información desde portales públicos."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero el README para identificar las fuentes oficiales de origen y la fecha del último corte.",
+          "Inspecciona los esquemas de datos si necesitas acelerar análisis exploratorios sobre candidaturas o planes de gobierno.",
+          "Audita siempre una muestra de registros contra el ROP y los documentos oficiales del JNE."
+        ],
+        "cobertura_frecuencia": "Elecciones Generales Perú 2026. Mantenimiento comunitario en GitHub.",
+        "llaves_cruce": "Código de organización política, nombre de candidato, plan de gobierno y fecha de commit.",
+        "precauciones": [
+          "Es una iniciativa comunitaria independiente sin aval oficial de JNE ni ONPE.",
+          "Verifica posibles exclusiones, tachas o cambios de lista posteriores a la fecha de extracción del dataset."
+        ]
+      }
+    },
+    {
+      "id": "github_peruvoto2026",
+      "autor_colectivo": "Comunidad analítica (oscarzamora)",
+      "organizacion": "GitHub · Código abierto",
+      "entidad": "Proyecto abierto Perú",
+      "tipo": "Análisis de resultados electorales",
+      "estado": "ABIERTO · 2026",
+      "titulo": "peruvoto2026 — Análisis Abierto de Resultados de Votaciones Presidenciales",
+      "descripcion": "Repositorio comunitario enfocado en sistematizar y analizar los resultados de votación presidencial en el Perú (ciclo 2026) con modelos reproducibles y reportes analíticos construidos a partir de datos abiertos de la ONPE.",
+      "previewBase": "/assets/observatorios_previews/electoral/github_peruvoto2026",
+      "metricas": [
+        "Resultados 2026",
+        "Reportes analíticos",
+        "Basado en ONPE",
+        "Código abierto"
+      ],
+      "url": "https://github.com/oscarzamora/peruvoto2026",
+      "btn": "Abrir repositorio GitHub",
+      "guia_leyenda": {
+        "que_es": "Iniciativa abierta de análisis de datos que transforma resultados electorales públicos en tablas limpias y visualizaciones exploratorias del voto presidencial 2026.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Documentación del análisis",
+            "descripcion": "Explicación del proceso de obtención de datos, estructura de tablas y métricas de votación."
+          },
+          {
+            "elemento": "Archivos de reporte y datos",
+            "descripcion": "Recursos analíticos y libros descargables para explorar distribución geográfica y por candidato."
+          },
+          {
+            "elemento": "Trazabilidad de versiones",
+            "descripcion": "Commits y cambios que permiten verificar en qué momento del conteo se generó cada salida."
+          }
+        ],
+        "como_usar": [
+          "Revisa el historial de commits para confirmar si el corte corresponde a resultados preliminares o al cierre del cómputo.",
+          "Contrasta los totales nacionales y regionales contra la plataforma oficial de Resultados de la ONPE.",
+          "Usa el flujo como ejemplo práctico para estructurar tableros propios de análisis territorial del voto."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de votación presidencial 2026 según corte documentado en el repositorio.",
+        "llaves_cruce": "UBIGEO, candidato, organización política y conteo de votos.",
+        "precauciones": [
+          "Proyecto comunitario independiente: valida siempre cifras oficiales en ONPE antes de su publicación o cita formal.",
+          "Los porcentajes sobre votos válidos difieren de los porcentajes sobre votos emitidos; confirma el denominador empleado."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "jne_jurisprudencia",
+      "nombre": "Buscador de Jurisprudencia Electoral del JNE",
+      "institucion": "JNE",
+      "ambito": "peru",
+      "categoria": "Justicia y jurisprudencia electoral",
+      "frecuencia": "Continua",
+      "utilidad": "Consulta oficial de resoluciones, autos y criterios jurisprudenciales emitidos por el Pleno del Jurado Nacional de Elecciones y los Jurados Electorales Especiales por palabra clave, tipo de expediente, sede y número.",
+      "url": "https://jurisprudencia.jne.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/electoral/jne_jurisprudencia",
+      "guia_leyenda": {
+        "que_es": "Motor de búsqueda oficial del JNE para localizar precedentes y resoluciones vinculantes en materia de inscripción de listas, tachas, exclusiones, publicidad estatal, neutralidad y vacancias.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Búsqueda rápida por palabra clave",
+            "descripcion": "Permite consultar términos jurídicos o hechos concretos filtrando por tipo de expediente."
+          },
+          {
+            "elemento": "Búsqueda por número y sede",
+            "descripcion": "Localización directa de resoluciones emitidas por el Pleno del JNE o un JEE específico."
+          },
+          {
+            "elemento": "Ficha y texto resolutivo",
+            "descripcion": "Descarga y visualización de fundamentos jurídicos, fallo y fecha de emisión."
+          }
+        ],
+        "como_usar": [
+          "Emplea frases exactas o el número de artículo de la Ley N° 28094 para ubicar criterios uniformes recientes.",
+          "Filtra por tipo de expediente (por ejemplo, apelación o exclusión) cuando evalúes tendencias sancionadoras.",
+          "Registra siempre el número de resolución y la fecha para verificar si el criterio sigue vigente frente a reformas posteriores."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de resoluciones electorales y jurisdiccionales del JNE. Actualización continua.",
+        "llaves_cruce": "Número de resolución, código de expediente, sede/JEE, tipo de expediente y año.",
+        "precauciones": [
+          "Verifica si un criterio jurisprudencial fue superado por una reforma legislativa o un nuevo pronunciamiento del Pleno.",
+          "Distingue entre resoluciones de primera instancia (JEE) y fallos definitivos de última instancia (Pleno del JNE)."
+        ]
+      }
+    },
+    {
+      "id": "jne_compendio_normas",
+      "nombre": "Compendio de Legislación Electoral (JNE)",
+      "institucion": "JNE",
+      "ambito": "peru",
+      "categoria": "Normativa electoral",
+      "frecuencia": "Por reforma legal",
+      "utilidad": "Colección oficial de normas fundamentales del sistema electoral peruano agrupada por el Jurado Nacional de Elecciones, que integra leyes orgánicas, reglamentos y disposiciones vigentes aplicables a procesos electorales.",
+      "url": "https://www.gob.pe/institucion/jne/colecciones/96386-compendio-de-legislacion-electoral",
+      "previewBase": "/assets/observatorios_previews/electoral/jne_compendio_normas",
+      "guia_leyenda": {
+        "que_es": "Compendio oficial mantenido por el JNE en Gob.pe que reúne la legislación electoral estructurada para consulta jurídica y seguimiento de reformas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Índice de normas compiladas",
+            "descripcion": "Acceso directo a leyes orgánicas y disposiciones electorales clave con fecha de publicación y descripción."
+          },
+          {
+            "elemento": "Descargas oficiales",
+            "descripcion": "Enlaces a textos íntegros y versiones actualizadas publicadas por la institución."
+          },
+          {
+            "elemento": "Navegación por colecciones",
+            "descripcion": "Vínculos complementarios a compilaciones específicas de Elecciones Generales y ERM."
+          }
+        ],
+        "como_usar": [
+          "Usa este compendio como punto de partida antes de analizar reglas de candidatura, valla, democracia interna o financiamiento.",
+          "Confirma la fecha de la última modificatoria de cada ley antes de citar artículos en informes técnicos.",
+          "Cruza cada regla legal con la jurisprudencia aplicada en el buscador del JNE."
+        ],
+        "cobertura_frecuencia": "Marco normativo nacional del sistema electoral peruano. Actualización conforme a publicación de nuevas normas o modificatorias.",
+        "llaves_cruce": "Número de ley/resolución, fecha de publicación y materia electoral.",
+        "precauciones": [
+          "Las modificaciones publicadas muy recientemente en El Peruano pueden tardar días en consolidarse en el compendio compilado.",
+          "Verifica las disposiciones transitorias aplicables a cada proceso electoral concreto."
+        ]
+      }
+    },
+    {
+      "id": "onpe_datos_abiertos",
+      "nombre": "Catálogo de Datos Abiertos de la ONPE",
+      "institucion": "ONPE",
+      "ambito": "peru",
+      "categoria": "Datos abiertos y microdatos",
+      "frecuencia": "Por proceso electoral",
+      "utilidad": "Repositorio oficial de la ONPE en la Plataforma Nacional de Datos Abiertos con archivos CSV, XLSX y diccionarios de resultados por mesa de sufragio para elecciones generales, regionales, municipales, complementarias y revocatorias.",
+      "url": "https://www.datosabiertos.gob.pe/group/oficina-nacional-de-procesos-electorales-onpe",
+      "previewBase": "/assets/observatorios_previews/electoral/onpe_datos_abiertos",
+      "guia_leyenda": {
+        "que_es": "Grupo institucional oficial de la ONPE en datosabiertos.gob.pe que permite descargar microdatos electorales desagregados a nivel de mesa de votación.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Listado de conjuntos de datos",
+            "descripcion": "Tarjetas por proceso electoral y tipo de consulta con indicación de formatos disponibles (CSV, XLSX, ZIP)."
+          },
+          {
+            "elemento": "Diccionarios de datos",
+            "descripcion": "Documentos técnicos que definen cada columna, código de organización política y estados de acta."
+          },
+          {
+            "elemento": "Filtros de búsqueda",
+            "descripcion": "Permite acotar datasets por palabra clave, formato de archivo y año de publicación."
+          }
+        ],
+        "como_usar": [
+          "Descarga siempre el diccionario de datos junto con el CSV de resultados por mesa para evitar errores de codificación.",
+          "Agrega por UBIGEO para cruzar resultados electorales con indicadores censales, presupuestales o sociales.",
+          "Calcula el número efectivo de partidos (Laakso-Taagepera) o índices de volatilidad directamente sobre los archivos oficiales."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y extranjero a nivel de mesa para procesos publicados por ONPE. Actualización por proceso cerrado.",
+        "llaves_cruce": "UBIGEO (6 dígitos), código de local de votación, número de mesa y nombre de agrupación política.",
+        "precauciones": [
+          "Los archivos de resultados por mesa son extensos; procesa preferentemente con Python/pandas, Polars o R en lugar de hojas de cálculo convencionales.",
+          "Revisa la codificación de caracteres (UTF-8 vs. Latin-1) y el separador de columnas al importar CSV."
+        ]
+      }
+    },
+    {
+      "id": "jne_repositorio_cedie",
+      "nombre": "Repositorio Institucional del JNE (CEDIE)",
+      "institucion": "JNE — ESEG",
+      "ambito": "peru",
+      "categoria": "Publicaciones y archivos técnicos",
+      "frecuencia": "Continua",
+      "utilidad": "Repositorio digital académico del Jurado Nacional de Elecciones que preserva compendios estadísticos, libros, revistas especializadas, estudios sobre reforma electoral, participación ciudadana y memorias de procesos electorales.",
+      "url": "https://repositorio.jne.gob.pe/",
+      "previewBase": "/assets/observatorios_previews/electoral/jne_repositorio_cedie",
+      "guia_leyenda": {
+        "que_es": "Biblioteca digital institucional del Centro de Documentación e Investigación Electoral (CEDIE) del JNE en acceso abierto.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Colecciones temáticas",
+            "descripcion": "Agrupaciones de publicaciones institucionales, estadística electoral, investigaciones académicas y revistas jurídicas."
+          },
+          {
+            "elemento": "Buscador por autor, título y materia",
+            "descripcion": "Localización de informes técnicos históricos y estudios sobre partidos, voto preferencial y cuotas."
+          },
+          {
+            "elemento": "Descargas en PDF",
+            "descripcion": "Acceso abierto a documentos completos con metadatos bibliográficos estandarizados."
+          }
+        ],
+        "como_usar": [
+          "Busca compendios de estadística electoral para reconstruir indicadores históricos anteriores a los portales interactivos recientes.",
+          "Consulta investigaciones sobre comportamiento electoral, participación de jóvenes y mujeres o reformas de distritos electorales.",
+          "Registra el handle o URL permanente al citar estudios en informes técnicos."
+        ],
+        "cobertura_frecuencia": "Acervo histórico y contemporáneo del sistema electoral peruano. Incorporación continua de publicaciones.",
+        "llaves_cruce": "Autor, año de publicación, proceso electoral, materia y código handle.",
+        "precauciones": [
+          "Revisa la fecha de edición: los estudios normativos anteriores a reformas recientes deben contrastarse con la legislación vigente.",
+          "Los compendios estadísticos no reemplazan los microdatos tabulares para cálculos agregados reproducibles."
+        ]
+      }
+    },
+    {
+      "id": "idea_political_finance",
+      "nombre": "International IDEA — Political Finance Database",
+      "institucion": "International IDEA",
+      "ambito": "global",
+      "categoria": "Financiamiento político comparado",
+      "frecuencia": "Actualización continua",
+      "utilidad": "Base comparada mundial sobre regulación del financiamiento de partidos políticos y campañas electorales en más de 180 países: prohibiciones de aportes, límites de gasto, financiamiento público directo, reporte público y sanciones.",
+      "url": "https://www.idea.int/data-tools/data/political-finance-database",
+      "previewBase": "/assets/observatorios_previews/electoral/idea_political_finance",
+      "guia_leyenda": {
+        "que_es": "Herramienta global que codifica más de 40 preguntas legales comparadas sobre regulación, transparencia y supervisión del dinero en la política.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Filtros por región y pregunta regulatoria",
+            "descripcion": "Permite comparar países latinoamericanos respecto a aportes extranjeros, corporativos, anónimos o límites de campaña."
+          },
+          {
+            "elemento": "Financiamiento público y rendición",
+            "descripcion": "Variables sobre subvenciones directas e indirectas (franja electoral) y publicidad obligatoria de balances."
+          },
+          {
+            "elemento": "Mecanismos de control y sanciones",
+            "descripcion": "Identifica qué entidad supervisa el gasto y qué sanciones existen (multas, pérdida de fondos, cancelación)."
+          }
+        ],
+        "como_usar": [
+          "Selecciona Peru junto con pares de América Latina y OCDE para contrastar el diseño regulatorio formal.",
+          "Descarga el dataset completo si estás evaluando reformas a la Ley N° 28094 o al reglamento de la ONPE.",
+          "Distingue siempre entre regulación escrita (de jure) y cumplimiento efectivo (de facto) observado en ONPE Claridad."
+        ],
+        "cobertura_frecuencia": "Más de 180 países. Revisión y actualización periódica por cambios legales.",
+        "llaves_cruce": "Código ISO3 (PER), pregunta de regulación, categoría temática y fecha de verificación.",
+        "precauciones": [
+          "La base codifica el marco legal formal; no mide el volumen real de dinero no declarado o ilícito en campaña.",
+          "Verifica la fecha de última actualización legal de cada respuesta de país."
+        ]
+      }
+    },
+    {
+      "id": "electoral_integrity_project",
+      "nombre": "The Electoral Integrity Project (EIP) — Índice PEI",
+      "institucion": "Electoral Integrity Project",
+      "ambito": "global",
+      "categoria": "Integridad electoral comparada",
+      "frecuencia": "Anual",
+      "utilidad": "Iniciativa académica independiente que evalúa la calidad e integridad de las elecciones nacionales en todo el mundo mediante encuestas a expertos a lo largo de once etapas del ciclo electoral, desde las leyes y el padrón hasta el conteo y la resolución de disputas.",
+      "url": "https://www.electoralintegrityproject.com/",
+      "previewBase": "/assets/observatorios_previews/electoral/electoral_integrity_project",
+      "guia_leyenda": {
+        "que_es": "Proyecto de investigación comparada que produce el índice Perceptions of Electoral Integrity (PEI) y publicaciones especializadas sobre administración y equidad electoral.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Índice global y subdimensiones PEI",
+            "descripcion": "Calificaciones por etapa electoral: leyes, procedimientos, límites de distrito, padrón, registro partidario, medios, financiamiento, votación, conteo, resultados y autoridades."
+          },
+          {
+            "elemento": "Reportes y datos abiertos",
+            "descripcion": "Acceso a informes anuales, libros y descargas de bases PEI alojadas en repositorios académicos."
+          },
+          {
+            "elemento": "Publicaciones temáticas",
+            "descripcion": "Análisis comparados sobre tecnología electoral, confianza en las elecciones y reforma de organismos electorales."
+          }
+        ],
+        "como_usar": [
+          "Identifica qué etapas específicas del ciclo electoral peruano concentran mejores o peores puntajes (p. ej., financiamiento frente a conteo).",
+          "Contrasta la evaluación experta con indicadores objetivos de participación y actas observadas.",
+          "Emplea sus descargas para ubicar a Perú frente a pares de la región en procesos recientes."
+        ],
+        "cobertura_frecuencia": "Cobertura global de elecciones nacionales. Actualizaciones anuales y por ciclo electoral.",
+        "llaves_cruce": "País, fecha de elección, código de subdimensión PEI y ola del reporte.",
+        "precauciones": [
+          "El índice PEI se basa en percepción de expertos convocados por el proyecto; revisa el tamaño de muestra y márgenes de error.",
+          "No evalúa comicios regionales ni municipales."
+        ]
+      }
+    },
+    {
+      "id": "manifesto_project",
+      "nombre": "The Manifesto Project (WZB)",
+      "institucion": "WZB Berlin Social Science Center",
+      "ambito": "global",
+      "categoria": "Programas y plataformas partidarias",
+      "frecuencia": "Periódica",
+      "utilidad": "Referencia internacional para la codificación cuantitativa de programas electorales y manifiestos de partidos políticos. Permite medir posicionamiento programático, saliencia temática y evolución ideológica en elecciones comparadas.",
+      "url": "https://wzb.eu/en/research/dynamics-of-political-systems/center-for-civil-society-research/projects/the-manifesto-project",
+      "previewBase": "/assets/observatorios_previews/electoral/manifesto_project",
+      "guia_leyenda": {
+        "que_es": "Proyecto de largo plazo del WZB que estandariza el análisis de contenido de planes de gobierno y manifiestos electorales en decenas de democracias.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Descripción metodológica y esquema",
+            "descripcion": "Manual de codificación de frases y categorías temáticas (economía, bienestar, Estado, institucionalidad) en manifiestos."
+          },
+          {
+            "elemento": "Acceso a datos y API",
+            "descripcion": "Enlaces al portal de descarga de corpus y datasets cuantitativos reproducibles para investigación."
+          },
+          {
+            "elemento": "Publicaciones y comparativas",
+            "descripcion": "Estudios sobre polarización programática, cumplimiento de promesas y cambios de agenda partidaria."
+          }
+        ],
+        "como_usar": [
+          "Adopta su taxonomía temática al analizar y comparar planes de gobierno presentados ante el JNE en Perú.",
+          "Consulta sus escalas de posición programática para contrastar consistencia entre discursos de campaña y programas escritos.",
+          "Reutiliza su documentación de codificación para proyectos de análisis de texto automatizado."
+        ],
+        "cobertura_frecuencia": "Más de 50 democracias principalmente de OCDE y Europa. Actualizaciones periódicas.",
+        "llaves_cruce": "Código de partido, fecha de elección, categoría de política y versión del dataset.",
+        "precauciones": [
+          "El corpus principal cubre países OCDE/Europa y no incluye de forma sistemática todos los partidos peruanos.",
+          "Úsalo como estándar metodológico para análisis programático y referencia comparada."
+        ]
+      }
+    },
+    {
+      "id": "qog_data_gothenburg",
+      "nombre": "Quality of Government (QoG) — Datasets Comparados",
+      "institucion": "University of Gothenburg",
+      "ambito": "global",
+      "categoria": "Bases comparadas de instituciones",
+      "frecuencia": "Anual",
+      "utilidad": "Repositorio académico del Instituto QoG que consolida en un solo panel cientos de variables comparadas de sistemas electorales, fragmentación partidaria, representación, gobernanza y desempeño estatal para series de tiempo y cortes transversales.",
+      "url": "https://www.gu.se/en/quality-government/qog-data",
+      "previewBase": "/assets/observatorios_previews/electoral/qog_data_gothenburg",
+      "guia_leyenda": {
+        "que_es": "Plataforma de descarga de datasets armonizados (Standard, Basic y Expert Survey) diseñados para cruzar variables electorales con indicadores económicos, sociales e institucionales.",
+        "leyenda_secciones": [
+          {
+            "elemento": "QoG Standard Dataset",
+            "descripcion": "Panel país-año y corte transversal que integra fuentes como IDEA, V-Dem, DPI y Banco Mundial."
+          },
+          {
+            "elemento": "Codebooks y documentación",
+            "descripcion": "Diccionarios detallados con definición exacta, polaridad, periodo cubierto y fuente primaria de cada variable."
+          },
+          {
+            "elemento": "Formatos de descarga",
+            "descripcion": "Bases listas para CSV, Stata, R y SPSS con llaves estandarizadas de país y año."
+          }
+        ],
+        "como_usar": [
+          "Descarga el Standard Time-Series para construir paneles rápidos de América Latina sin fusionar manualmente decenas de archivos.",
+          "Consulta el codebook para identificar variables de reglas electorales, número efectivo de partidos y tipo de régimen.",
+          "Cita siempre tanto al Instituto QoG como a la fuente original de cada variable seleccionada."
+        ],
+        "cobertura_frecuencia": "Cobertura global (más de 190 países, incluido Perú). Actualización anual (ediciones January).",
+        "llaves_cruce": "ccodealp (PER), ccode, year y nombre técnico de variable.",
+        "precauciones": [
+          "Los valores incorporados de fuentes externas mantienen el rezago original de cada proveedor.",
+          "No ofrece desagregación subnacional para departamentos o distritos peruanos."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_ley_28094_lop",
+      "titulo": "Ley de Organizaciones Políticas (Ley N° 28094)",
+      "institucion": "Jurado Nacional de Elecciones (JNE) / Congreso",
+      "tipo": "Ley",
+      "anio": 2003,
+      "norma_o_codigo": "Ley N° 28094",
+      "descripcion": "Marco legal rector de la constitución, inscripción en el ROP, democracia interna, alianzas, financiamiento público y privado, franja electoral y supervisión de partidos políticos y movimientos regionales en el Perú.",
+      "url": "https://www.gob.pe/institucion/jne/normas-legales/8133256-ley-de-organizaciones-politicas-n-28094"
+    },
+    {
+      "id": "doc_compendio_electoral_onpe",
+      "titulo": "Compendio Electoral Peruano",
+      "institucion": "Oficina Nacional de Procesos Electorales (ONPE)",
+      "tipo": "Compendio Normativo",
+      "anio": 2023,
+      "norma_o_codigo": "Compendio ONPE",
+      "descripcion": "Recopilación oficial publicada por la ONPE que integra las leyes orgánicas y disposiciones esenciales que estructuran la administración electoral, la votación, las consultas populares y el sistema de organizaciones políticas.",
+      "url": "https://www.gob.pe/institucion/onpe/informes-publicaciones/3957320-compendio-electoral-peruano"
+    },
+    {
+      "id": "doc_gsfp_normas_onpe",
+      "titulo": "Colección de Normas y Supervisión de Fondos Partidarios (GSFP)",
+      "institucion": "ONPE — GSFP",
+      "tipo": "Colección Normativa",
+      "anio": 2026,
+      "norma_o_codigo": "GSFP — ONPE",
+      "descripcion": "Compilación oficial de resoluciones, reglamentos y disposiciones emitidas por la Gerencia de Supervisión de Fondos Partidarios sobre financiamiento público directo, aportes privados, gastos de campaña y fiscalización contable.",
+      "url": "https://www.gob.pe/institucion/onpe/colecciones/1709-gerencia-de-supervision-de-fondos-partidarios-gsfp"
+    },
+    {
+      "id": "doc_reporte_participacion_jne_2026",
+      "titulo": "Reporte N° 09: Análisis de la participación y ausentismo en la primera vuelta de las Elecciones Generales 2026",
+      "institucion": "Jurado Nacional de Elecciones (JNE)",
+      "tipo": "Informe Analítico",
+      "anio": 2026,
+      "norma_o_codigo": "Reporte N° 09-2026-JNE",
+      "descripcion": "Análisis técnico oficial del JNE sobre el comportamiento de la participación electoral y el ausentismo en la primera vuelta de las Elecciones Generales 2026, desagregado por perfil demográfico y territorio.",
+      "url": "https://www.gob.pe/institucion/jne/informes-publicaciones/8768562-reporte-n-09-analisis-de-la-participacion-y-ausentismo-en-la-primera-vuelta-de-las-elecciones-generales-2026"
+    },
+    {
+      "id": "doc_auditoria_voto_digital_onpe",
+      "titulo": "Informe de Resultados de la Auditoría de Voto Digital",
+      "institucion": "Oficina Nacional de Procesos Electorales (ONPE)",
+      "tipo": "Informe Técnico de Auditoría",
+      "anio": 2026,
+      "norma_o_codigo": "Auditoría Voto Digital",
+      "descripcion": "Publicación oficial con los hallazgos y resultados de la auditoría técnica practicada sobre la implementación del voto digital, relevante para evaluar seguridad, trazabilidad y confianza en la administración electoral.",
+      "url": "https://www.gob.pe/institucion/onpe/informes-publicaciones/8078929-informe-de-resultados-de-la-auditoria-de-voto-digital"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "elec_impact_infogob",
+      "institucion": "JNE — INFOGOB",
+      "eje": "HISTÓRICO ELECTORAL • VACANCIAS",
+      "titulo": "Base histórica electoral, estadísticas oficiales y vacancias",
+      "descripcion": "Explora la colección de Estadística Electoral del JNE y crúzala con la ficha de Infogob en Apocuna para reconstruir resultados desde 1931, autoridades electas, procesos de revocatoria y vacancias subnacionales.",
+      "indicadores": [
+        "Series históricas",
+        "Autoridades electas",
+        "Vacancias y revocatorias",
+        "Compendios JNE"
+      ],
+      "url": "https://www.gob.pe/institucion/jne/colecciones/96784-estadistica-electoral",
+      "btn_label": "Abrir Estadística Electoral",
+      "ficha_ref_id": "jne_infogob"
+    },
+    {
+      "id": "elec_impact_hojas_vida",
+      "institucion": "JNE — VOTO INFORMADO",
+      "eje": "TRANSPARENCIA • PROCESOS 2026",
+      "titulo": "Transparencia electoral, hojas de vida y marco ERM 2026",
+      "descripcion": "Accede a la compilación normativa de las Elecciones Regionales y Municipales 2026 y enlázala con la ficha del observatorio de candidaturas y hojas de vida del JNE para contrastar requisitos, impedimentos y perfil de postulantes.",
+      "indicadores": [
+        "Hojas de vida",
+        "Normativa ERM 2026",
+        "Planes de gobierno",
+        "Requisitos legales"
+      ],
+      "url": "https://www.gob.pe/institucion/jne/colecciones/95072-normas-legales-sobre-las-elecciones-regionales-y-municipales-2026",
+      "btn_label": "Abrir colección ERM 2026",
+      "ficha_ref_id": "jne_observatorio_electoral"
+    },
+    {
+      "id": "elec_impact_opinion",
+      "institucion": "LATINOBARÓMETRO / IEP",
+      "eje": "OPINIÓN PÚBLICA • PREFERENCIAS",
+      "titulo": "Opinión pública, cultura electoral y preferencias ciudadanas",
+      "descripcion": "Complementa el análisis de resultados con series regionales de actitudes políticas en Latinobarómetro y crúzalas con la ficha del repositorio de encuestas de opinión del IEP para contextualizar desafección partidaria y volatilidad.",
+      "indicadores": [
+        "Series América Latina",
+        "Identificación partidaria",
+        "Preferencias electorales",
+        "Desafección política"
+      ],
+      "url": "https://www.latinobarometro.org/",
+      "btn_label": "Abrir Latinobarómetro",
+      "ficha_ref_id": "iep_opinion_repositorio"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "acuerdo_nacional",
+      "pgg_2026_2031"
+    ],
+    "lope_ids": [
+      "apunte_002",
+      "apunte_005",
+      "apunte_011"
+    ],
+    "ficha_ids": [
+      "jne_infogob",
+      "jne_observatorio_electoral",
+      "iep_opinion_repositorio",
+      "pcm_datos_abiertos"
+    ],
+    "norma_entidades": [
+      "JURADO NACIONAL DE ELECCIONES",
+      "OFICINA NACIONAL DE PROCESOS ELECTORALES",
+      "REGISTRO NACIONAL DE IDENTIFICACIÓN Y ESTADO CIVIL"
+    ],
+    "radar_keywords": [
+      "electoral",
+      "elecciones",
+      "elección",
+      "jne",
+      "onpe",
+      "reniec",
+      "rop",
+      "registro de organizaciones políticas",
+      "partido político",
+      "partidos políticos",
+      "movimiento regional",
+      "movimientos regionales",
+      "organización política",
+      "financiamiento público directo",
+      "financiamiento de campaña",
+      "franja electoral",
+      "claridad",
+      "gsfp",
+      "padrón electoral",
+      "padron electoral",
+      "ley 28094",
+      "28094",
+      "ley 26859",
+      "26859",
+      "candidaturas",
+      "primarias",
+      "democracia interna",
+      "valla electoral",
+      "cifra repartidora",
+      "voto preferencial",
+      "voto digital",
+      "ausentismo",
+      "revocatoria",
+      "erm 2026",
+      "elecciones generales",
+      "jurisprudencia electoral",
+      "jee",
+      "actas observadas",
+      "cronograma electoral",
+      "alianza electoral"
+    ]
+  }
+}

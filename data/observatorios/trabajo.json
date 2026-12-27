@@ -1,0 +1,1123 @@
+{
+  "slug": "trabajo",
+  "nombre": "Observatorio de Trabajo, Informalidad y Previsión Social",
+  "nombre_corto": "Trabajo",
+  "subtitulo": "Empleo formal e informal, remuneraciones, inspección laboral (SUNAFIL), tejido empresarial MYPE y cobertura previsional (ONP y SPP) en el Perú, América Latina y el mundo.",
+  "enfoque_experto": "El diagnóstico del mercado laboral peruano requiere articular cuatro capas complementarias y evitar confundir empleo con empleo formal o protección social: (1) registros administrativos del sector formal privado y tributario (Anuario y Boletín Estadístico del MTPE basados en la Planilla Electrónica, Estadísticas de SUNAT y consulta REMYPE); (2) encuestas continuas de hogares y fuerza de trabajo (Encuesta Permanente de Empleo Nacional — EPEN e Informe de Empleo del INEI, además de los microdatos ENAHO y series de BCRPData referenciados en Apocuna); (3) fiscalización laboral y estructura empresarial (datos abiertos y Gaceta de SUNAFIL con criterios del Tribunal de Fiscalización Laboral, y estadísticas MIPYME del Observatorio PRODUCEmpresarial); y (4) previsión social y comparación internacional (datos abiertos del SNP en ONP, estadísticas del SPP en ASEAF, base global de informalidad y diagnósticos de empleo del Banco Mundial, Enterprise Surveys Perú, B-READY, CEPALSTAT, Panorama Laboral de la OIT y socialprotection.org). Este observatorio mantiene una frontera estricta respecto de educación, formación técnico-productiva, retornos por carrera (`Mi Carrera`) e I+D, que corresponden a los observatorios de Educación y Capital Humano.",
+  "pilar_analitico": {
+    "titulo": "Cómo auditar el mercado laboral, la informalidad y la cobertura previsional en el Perú",
+    "resumen": "Ruta metodológica para evaluar la calidad del empleo, la brecha de informalidad laboral y productiva, la efectividad inspectiva y la suficiencia del sistema de pensiones combinando registros administrativos, encuestas de hogares y benchmarks comparados.",
+    "pasos_rastreo": [
+      "Coyuntura de ocupación, desempleo e ingresos: parte de los informes trimestrales de la EPEN (nacional y 28 ciudades) y el Informe de Empleo de Lima Metropolitana del INEI, y contrástalos con las series macroeconómicas de empleo y salarios reales en BCRPData.",
+      "Estructura del empleo formal y tejido empresarial: revisa los tabulados de Planilla Electrónica del Anuario Estadístico Sectorial del MTPE, verifica el registro de micro y pequeñas empresas en REMYPE y complementa con la distribución MIPYME en PRODUCEmpresarial y SUNAT.",
+      "Fiscalización laboral y criterios vinculantes: inspecciona los conjuntos de datos abiertos de SUNAFIL sobre actuaciones inspectivas y contrasta los estándares jurídicos vigentes con la Gaceta SUNAFIL y las resoluciones de Sala Plena del Tribunal de Fiscalización Laboral (TFL).",
+      "Cobertura y sostenibilidad previsional: cruza el número de aportantes y pensionistas del Sistema Nacional de Pensiones (Datos Abiertos de la ONP) con las estadísticas de afiliados activos y cotizantes del Sistema Privado de Pensiones (ASEAF) bajo el marco multipilar de la Ley N° 32123 y su reglamento.",
+      "Contraste comparado y evidencia reproducible: ubica al Perú en la Informal Economy Database, Enterprise Surveys y Jobs Diagnostics del Banco Mundial, el Panorama Laboral de la OIT y CEPALSTAT, y replica el cálculo de informalidad sobre microdatos ENAHO con herramientas abiertas de investigación y repositorios de la comunidad."
+    ],
+    "ensayo_destacado": {
+      "estado": "en_preparacion",
+      "titulo": "Informalidad laboral, segmentación MYPE y reforma previsional en el Perú: guía para analizar incentivos y cobertura",
+      "resumen": "Nota técnica en preparación sobre la persistencia estructural del empleo informal en el Perú, las brechas de productividad e ingresos entre el segmento formal e informal, el rol de la fiscalización laboral y los retos de implementación del sistema previsional multipilar (Ley N° 32123).",
+      "nota_slug": "informalidad_laboral_prevision_peru"
+    }
+  },
+  "visores_principales": [
+    {
+      "id": "mtpe_anuario_sectorial",
+      "entidad": "MTPE — OGETIC",
+      "estado": "OFICIAL · ANUARIO",
+      "ambito": "peru",
+      "titulo": "Anuario Estadístico Sectorial del MTPE — Planilla Electrónica y Mercado Laboral",
+      "descripcion": "Compendio anual oficial del Ministerio de Trabajo y Promoción del Empleo con series históricas de la Planilla Electrónica (T-Registro y PLAME), remuneraciones promedio, tipos de contrato, regímenes laborales, tamaño de empresa, teletrabajo, sindicalización y negociación colectiva.",
+      "previewBase": "/assets/observatorios_previews/trabajo/mtpe_anuario_sectorial",
+      "metricas": [
+        "Planilla Electrónica",
+        "Remuneraciones formales",
+        "Contratos y regímenes",
+        "PDF y anexos ZIP"
+      ],
+      "url": "https://www.gob.pe/institucion/mtpe/informes-publicaciones/8420738-anuario-estadistico-sectorial-2025",
+      "btn": "Abrir Anuario MTPE",
+      "guia_leyenda": {
+        "que_es": "Publicación anual oficial de la Oficina General de Estadística y Tecnologías de la Información y Comunicaciones (OGETIC) del MTPE que consolida las estadísticas administrativas del empleo formal privado y las relaciones laborales en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Anuario Estadístico Sectorial (PDF)",
+            "descripcion": "Informe consolidado con cuadros y series sobre empleo en Planilla Electrónica, remuneraciones, seguridad y salud en el trabajo, sindicalización y intermediación laboral."
+          },
+          {
+            "elemento": "Anexos estadísticos (ZIP)",
+            "descripcion": "Paquete comprimido con hojas de cálculo descargables para análisis propio por departamento, rama económica y tamaño de empresa."
+          },
+          {
+            "elemento": "Cortes sectoriales y demográficos",
+            "descripcion": "Desagregación por sexo, grupos etarios, categoría ocupacional, modalidad contractual y régimen laboral especial."
+          }
+        ],
+        "como_usar": [
+          "Descarga el paquete ZIP de anexos si necesitas construir series históricas de puestos de trabajo y remuneraciones formales en Python, R o Excel.",
+          "Distingue entre puestos de trabajo reportados en Planilla Electrónica y personas ocupadas totales de la EPEN o ENAHO.",
+          "Complementa las cifras anuales con el Boletín Estadístico Sectorial semestral para seguir la coyuntura reciente."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional del sector formal registrado ante el MTPE/SUNAT. Publicación anual.",
+        "llaves_cruce": "Departamento, rama de actividad económica (CIIU), tamaño de empresa, tipo de contrato, sexo y año.",
+        "precauciones": [
+          "La Planilla Electrónica solo captura empleo formal declarado; no refleja la magnitud del empleo informal ni del autoempleo no registrado.",
+          "Un mismo trabajador puede registrar más de un puesto si labora en dos empresas simultáneamente."
+        ]
+      }
+    },
+    {
+      "id": "sunafil_datos_abiertos",
+      "entidad": "SUNAFIL",
+      "estado": "OFICIAL · DATOS ABIERTOS",
+      "ambito": "peru",
+      "titulo": "SUNAFIL — Datos Abiertos del Sistema Inspectivo Laboral",
+      "descripcion": "Grupo institucional de la Superintendencia Nacional de Fiscalización Laboral en la Plataforma Nacional de Datos Abiertos. Publica registros estructurados sobre resoluciones, actuaciones e instrumentos del sistema de inspección del trabajo para escrutinio ciudadano y análisis jurídico-estadístico.",
+      "previewBase": "/assets/observatorios_previews/trabajo/sunafil_datos_abiertos",
+      "metricas": [
+        "Resoluciones inspectivas",
+        "Descargas abiertas",
+        "Fiscalización laboral",
+        "Metadatos PNDA"
+      ],
+      "url": "https://www.datosabiertos.gob.pe/group/superintendencia-nacional-de-fiscalizaci%C3%B3n-laboral-sunafil",
+      "btn": "Abrir datos de SUNAFIL",
+      "guia_leyenda": {
+        "que_es": "Catálogo oficial de conjuntos de datos abiertos de la SUNAFIL alojado en datosabiertos.gob.pe, orientado a transparentar la actividad del sistema inspectivo y sus resoluciones.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Listado de conjuntos de datos",
+            "descripcion": "Fichas descargables con descripción técnica, fecha de actualización, etiquetas temáticas y formatos reutilizables."
+          },
+          {
+            "elemento": "Filtros por fecha y etiqueta",
+            "descripcion": "Panel lateral que permite acotar los registros por año de publicación y materia de transparencia."
+          },
+          {
+            "elemento": "Recursos y diccionario",
+            "descripcion": "Enlace directo a cada tabla estructurada y sus metadatos para procesamiento automatizado."
+          }
+        ],
+        "como_usar": [
+          "Ingresa al conjunto de datos para inspeccionar su diccionario de variables y la fecha exacta del último corte.",
+          "Descarga los archivos tabulares para cruzar tendencias de resolución inspectiva con normas sectoriales y criterios del TFL.",
+          "Complementa con los boletines y la Gaceta SUNAFIL para contextualizar los hallazgos cualitativos."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional según los registros publicados por SUNAFIL en la PNDA. Actualización periódica.",
+        "llaves_cruce": "Fecha de emisión, número de resolución o expediente, materia laboral e intendencia regional.",
+        "precauciones": [
+          "El número de datasets disponibles en la PNDA es acotado frente al volumen total de operativos inspectivos reportados en memorias institucionales.",
+          "Una resolución inspectiva registrada no implica necesariamente que la sanción haya quedado firme en última instancia administrativa."
+        ]
+      }
+    },
+    {
+      "id": "onp_datos_abiertos",
+      "entidad": "ONP",
+      "estado": "OFICIAL · DATOS ABIERTOS",
+      "ambito": "peru",
+      "titulo": "ONP — Datos Abiertos del Sistema Nacional de Pensiones (SNP)",
+      "descripcion": "Portal oficial de la Oficina de Normalización Previsional en la Plataforma Nacional de Datos Abiertos. Reúne alrededor de 100 conjuntos de datos históricos y recientes sobre asegurados, aportantes, pensionistas del D.L. N° 19990, SCTR y regímenes especiales administrados por la entidad.",
+      "previewBase": "/assets/observatorios_previews/trabajo/onp_datos_abiertos",
+      "metricas": [
+        "100 datasets abiertos",
+        "Asegurados y pensionistas",
+        "SCTR y D.L. 19990",
+        "Series históricas"
+      ],
+      "url": "https://www.datosabiertos.gob.pe/group/oficina-de-normalizaci%C3%B3n-previsional-onp",
+      "btn": "Abrir datos de la ONP",
+      "guia_leyenda": {
+        "que_es": "Repositorio abierto de la ONP en datosabiertos.gob.pe que ofrece microdatos agregados y series tabulares del Sistema Nacional de Pensiones y coberturas asociadas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Catálogo de datasets",
+            "descripcion": "Colección de conjuntos de datos ordenables por fecha o relevancia sobre asegurados, pensiones por jubilación, invalidez, viudez, orfandad y SCTR."
+          },
+          {
+            "elemento": "Filtro temporal (Date Changed)",
+            "descripcion": "Permite aislar las entregas más recientes y verificar la vigencia de cada serie publicada."
+          },
+          {
+            "elemento": "Descargas CSV/XLSX",
+            "descripcion": "Archivos tabulares listos para analizar composición demográfica, distribución geográfica y evolución de planillas previsionales."
+          }
+        ],
+        "como_usar": [
+          "Filtra por año de actualización y palabra clave (por ejemplo, pensionistas, asegurados o SCTR) para ubicar la serie más reciente.",
+          "Distingue entre el número de afiliados históricos al SNP y los aportantes efectivos del periodo analizado.",
+          "Contrasta los datos del SNP con los boletines del SPP en ASEAF para estimar la cobertura previsional total."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de regímenes administrados por la ONP. Actualización continua por entregas anuales y periódicas.",
+        "llaves_cruce": "Año, mes, departamento, régimen previsional (D.L. 19990 / SCTR / pesquero), sexo y grupo etario.",
+        "precauciones": [
+          "Las cifras de afiliados no equivalen a cotizantes activos ni garantizan el derecho futuro a pensión sin cumplir los años de aporte exigidos.",
+          "Verifica si el dataset incluye pensiones proporcionales (Ley N° 31301) al comparar series anteriores y posteriores a 2021."
+        ]
+      }
+    },
+    {
+      "id": "aseaf_estadisticas_spp",
+      "entidad": "ASEAF (Asociación de AFP)",
+      "estado": "SECTORIAL · SPP",
+      "ambito": "peru",
+      "titulo": "Estadísticas del Sistema Privado de Pensiones (SPP / AFP)",
+      "descripcion": "Sección estadística del gremio de administradoras de fondos de pensiones (ASEAF) que sistematiza boletines mensuales sobre afiliados activos, nuevos afiliados por tipo de trabajador, cotizantes, pensionistas y cartera administrada. Se incorpora como acceso abierto alternativo ante el bloqueo de acceso automatizado del portal web de la SBS.",
+      "previewBase": "/assets/observatorios_previews/trabajo/aseaf_estadisticas_spp",
+      "metricas": [
+        "Afiliados activos SPP",
+        "Nuevos afiliados",
+        "Boletines mensuales",
+        "Cobertura previsional"
+      ],
+      "url": "https://aseaf.pe/estadisticas-del-sistema-de-pensiones/",
+      "btn": "Abrir Estadísticas SPP",
+      "enlaces_secundarios": [
+        {
+          "label": "Informes y publicaciones oficiales de la SBS (gob.pe)",
+          "url": "https://www.gob.pe/institucion/sbs/informes-publicaciones"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Portal de consolidación estadística del Sistema Privado de Pensiones (SPP) basado en reportes mensuales del sistema AFP sobre afiliación, cotización y prestaciones.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Afiliados activos",
+            "descripcion": "Acceso al boletín informativo mensual con la evolución histórica y composición de afiliados del SPP."
+          },
+          {
+            "elemento": "Nuevos afiliados por tipo de trabajador",
+            "descripcion": "Desglose entre trabajadores dependientes e independientes incorporados al sistema privado."
+          },
+          {
+            "elemento": "Fuentes de información",
+            "descripcion": "Listado ordenado de boletines descargables para seguimiento periódico del mercado previsional."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero los boletines de afiliados activos y contrasta la brecha entre afiliación nominal y cotizantes efectivos.",
+          "Distingue entre dependientes e independientes al analizar el impacto de la informalidad sobre el ahorro previsional.",
+          "Complementa con los informes oficiales de la SBS en gob.pe (enlace secundario) para fines regulatorios y de supervisión."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional del Sistema Privado de Pensiones. Actualización mensual.",
+        "llaves_cruce": "Mes, año, tipo de trabajador (dependiente / independiente), AFP y modalidad de prestación.",
+        "precauciones": [
+          "Al ser un portal gremial sectorial, contrasta siempre las cifras normativas o regulatorias con las publicaciones oficiales de la SBS en gob.pe.",
+          "Los retiros extraordinarios de fondos de pensiones alteran la interpretación de series de saldo administrado y densidad de cotización."
+        ]
+      }
+    },
+    {
+      "id": "produce_mype_observatorio",
+      "entidad": "PRODUCE — OGEIEE",
+      "estado": "OFICIAL · MIPYME",
+      "ambito": "peru",
+      "titulo": "Observatorio PRODUCEmpresarial — Estadísticas MIPYME y Tejido Productivo",
+      "descripcion": "Plataforma oficial de la Oficina General de Evaluación de Impacto y Estudios Económicos (OGEIEE) del Ministerio de la Producción. Centraliza tableros, boletines y compendios sobre micro, pequeñas y medianas empresas (MIPYME), manufactura, comercio interno, financiamiento y empleo empresarial por región.",
+      "previewBase": "/assets/observatorios_previews/trabajo/produce_mype_observatorio",
+      "metricas": [
+        "Tejido empresarial",
+        "MIPYME en cifras",
+        "Manufactura y comercio",
+        "Información regional"
+      ],
+      "url": "https://www.producempresarial.pe/",
+      "btn": "Abrir PRODUCEmpresarial",
+      "guia_leyenda": {
+        "que_es": "Observatorio estadístico y analítico de PRODUCE dedicado a monitorear la estructura, dinámica, financiamiento y distribución territorial de las empresas formales peruanas, con énfasis en MIPYME.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Tejido Empresarial",
+            "descripcion": "Indicadores y publicaciones anuales (como Las MIPYME en Cifras) sobre número de unidades formales, tamaño, sector económico y generación de empleo."
+          },
+          {
+            "elemento": "Manufactura, Pesca y Comercio",
+            "descripcion": "Reportes sectoriales de producción, desempeño y evolución coyuntural del aparato productivo."
+          },
+          {
+            "elemento": "Financiamiento e Información Regional",
+            "descripcion": "Acceso a fichas departamentales y análisis sobre acceso al crédito para pequeñas unidades productivas."
+          }
+        ],
+        "como_usar": [
+          "Navega al menú Tejido Empresarial para ubicar los cortes anuales más recientes de MIPYME formales por departamento y sector.",
+          "Contrasta la proporción de MYPE formales registradas por PRODUCE con la tasa de informalidad laboral medida en ENAHO para dimensionar la brecha de formalización.",
+          "Usa Información Regional para comparar concentración empresarial entre Lima Metropolitana y el interior."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y regional del sector empresarial formal. Actualización mensual y anual según módulo.",
+        "llaves_cruce": "Departamento, estrato empresarial (micro / pequeña / mediana / gran empresa), sector económico y año.",
+        "precauciones": [
+          "Las series de empresas formales del observatorio se basan en registros administrativos tributarios (SUNAT) y excluyen unidades económicas informales.",
+          "La plataforma carga contenido dinámico en el navegador; espera unos segundos tras ingresar para visualizar los menús y tableros completos."
+        ]
+      }
+    },
+    {
+      "id": "wb_informal_economy",
+      "entidad": "Banco Mundial",
+      "estado": "GLOBAL · BASE DE DATOS",
+      "ambito": "global",
+      "titulo": "World Bank — Informal Economy Database",
+      "descripcion": "Base de datos global de referencia elaborada por el Prospects Group del Banco Mundial que compila hasta 12 medidas comparables de economía informal para 196 economías entre 1990 y 2020, incluyendo estimaciones basadas en modelos (DGE y MIMIC), empleo informal, autoempleo y fuerza laboral sin pensión.",
+      "previewBase": "/assets/observatorios_previews/trabajo/wb_informal_economy",
+      "metricas": [
+        "196 economías",
+        "Series 1990–2020",
+        "12 medidas de informalidad",
+        "Descargas Excel"
+      ],
+      "url": "https://www.worldbank.org/en/brief/2024/01/09/informal-economy-database",
+      "btn": "Abrir Informal Economy DB",
+      "guia_leyenda": {
+        "que_es": "Compendio internacional armonizado que permite comparar la escala y evolución de la informalidad en el producto y en el mercado laboral entre economías desarrolladas y en desarrollo.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Medidas de producto (DGE y MIMIC)",
+            "descripcion": "Estimaciones basadas en modelos macroeconómicos de equilibrio general dinámico y variables latentes del tamaño del sector informal respecto al PBI."
+          },
+          {
+            "elemento": "Medidas de empleo",
+            "descripcion": "Indicadores de autoempleo, empleo informal, empleo fuera del sector formal y trabajadores sin seguro de pensiones."
+          },
+          {
+            "elemento": "Descarga y documentación",
+            "descripcion": "Enlaces al archivo Excel consolidado y a los estudios técnicos metodológicos del Banco Mundial."
+          }
+        ],
+        "como_usar": [
+          "Descarga el archivo consolidado y filtra el código ISO3 PER junto con pares latinoamericanos para contrastar tendencias de tres décadas.",
+          "Distingue siempre entre informalidad del producto (% del PBI estimado por modelo) e informalidad del empleo (% de ocupados observado en encuestas).",
+          "Cita el indicador exacto y la edición del compendio al comparar con estadísticas nacionales de INEI."
+        ],
+        "cobertura_frecuencia": "Cobertura global (196 economías, incluido el Perú). Actualización bienal.",
+        "llaves_cruce": "Código ISO3 (PER), año, tipo de medida (DGE / MIMIC / empleo informal / sin pensión).",
+        "precauciones": [
+          "Las estimaciones de economía informal basadas en modelos son aproximaciones sensibles a supuestos macroeconómicos y no reemplazan encuestas nacionales.",
+          "La ventana histórica armonizada presenta rezago frente a la coyuntura trimestral de la EPEN."
+        ]
+      }
+    },
+    {
+      "id": "wb_enterprise_surveys_peru",
+      "entidad": "Banco Mundial — Enterprise Surveys",
+      "estado": "GLOBAL · PERFIL PERÚ",
+      "ambito": "global",
+      "titulo": "World Bank Enterprise Surveys — Perfil Empresarial de Perú (2023)",
+      "descripcion": "Resultados estandarizados de la encuesta mundial a empresas formales (WBES) para el Perú. Permite inspeccionar indicadores de empleo, crecimiento de plantilla, participación femenina, capacitación, competencia del sector informal y obstáculos regulatorios reportados por las propias firmas.",
+      "previewBase": "/assets/observatorios_previews/trabajo/wb_enterprise_surveys_peru",
+      "metricas": [
+        "Encuesta formal 2023",
+        "Empleo y género",
+        "Competencia informal",
+        "Perfil descargable"
+      ],
+      "url": "https://www.enterprisesurveys.org/en/data/exploreeconomies/2023/peru",
+      "btn": "Abrir Enterprise Surveys",
+      "guia_leyenda": {
+        "que_es": "Tablero interactivo de economía del Banco Mundial con indicadores comparables a nivel de firma recogidos mediante encuestas representativas al sector privado formal en más de 160 países.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Download Economy Profile",
+            "descripcion": "Informe resumido en PDF con indicadores clave de entorno empresarial, desempeño, financiamiento y fuerza laboral para el Perú."
+          },
+          {
+            "elemento": "Table view y Data visualization",
+            "descripcion": "Tablas y gráficos comparativos que incluyen fuerza laboral, regulación laboral, capacitación e impacto de competidores informales."
+          },
+          {
+            "elemento": "Selector de economía",
+            "descripcion": "Permite alternar rápidamente entre Perú y pares regionales para evaluar brechas de productividad y formalidad."
+          }
+        ],
+        "como_usar": [
+          "Revisa las secciones de Workforce e Informality para contrastar la percepción empresarial sobre regulaciones laborales y competencia informal.",
+          "Usa Data visualization para comparar el perfil peruano con promedios de América Latina y el Caribe.",
+          "Descarga el perfil PDF como referencia rápida en diagnósticos sectoriales de empleo privado."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional para firmas formales privadas en el Perú (ola 2023). Actualización por rondas plurianuales.",
+        "llaves_cruce": "País (Peru), año de encuesta (2023), tamaño de empresa y tema del indicador.",
+        "precauciones": [
+          "La muestra abarca únicamente empresas formales registradas de 5 o más trabajadores; no representa microempresas informales.",
+          "Algunas métricas reflejan percepciones gerenciales en el momento del levantamiento de datos."
+        ]
+      }
+    },
+    {
+      "id": "cepalstat_economicos",
+      "entidad": "CEPAL — División de Estadísticas",
+      "estado": "REGIONAL · CEPALSTAT",
+      "ambito": "global",
+      "titulo": "CEPALSTAT — Tablero de Indicadores Económicos (América Latina y el Caribe)",
+      "descripcion": "Módulo económico del portal estadístico CEPALSTAT que integra series armonizadas para los países de América Latina y el Caribe sobre actividad productiva, cuentas nacionales, precios, comercio exterior y estructura macroeconómica, base para analizar productividad laboral, salarios reales y ciclo económico.",
+      "previewBase": "/assets/observatorios_previews/trabajo/cepalstat_economicos",
+      "metricas": [
+        "Series armonizadas ALC",
+        "Producto y productividad",
+        "Gráficos y tablas",
+        "Acceso abierto"
+      ],
+      "url": "https://statistics.cepal.org/portal/cepalstat/dashboard.html?theme=2&lang=es",
+      "btn": "Abrir CEPALSTAT Económicos",
+      "guia_leyenda": {
+        "que_es": "Interfaz temática de indicadores económicos de CEPALSTAT distinta de la ficha raíz y del módulo educativo, diseñada para explorar series regionales comparables.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Árbol de Estadísticas e Indicadores",
+            "descripcion": "Panel izquierdo jerárquico para navegar por cuentas nacionales, precios, sector externo y coyuntura económica."
+          },
+          {
+            "elemento": "Visualizador de gráficos y mapas",
+            "descripcion": "Área principal con gráfico interactivo, selección de países y exportación directa de series y metadatos."
+          },
+          {
+            "elemento": "API y Perfiles Nacionales",
+            "descripcion": "Barra superior con acceso a perfiles por país, notas metodológicas y consulta programática de datos."
+          }
+        ],
+        "como_usar": [
+          "Expande las ramas del menú Económicos y selecciona Perú junto con economías comparables de la región para contextualizar productividad y ciclo.",
+          "Combina estas series macroeconómicas con los indicadores laborales armonizados de OIT/ILOSTAT referenciados en Apocuna.",
+          "Exporta los metadatos junto con la tabla para documentar año base, moneda y definiciones."
+        ],
+        "cobertura_frecuencia": "Cobertura regional de América Latina y el Caribe (incluido el Perú). Actualización periódica.",
+        "llaves_cruce": "País, código de indicador CEPALSTAT, frecuencia (anual / trimestral) y periodo.",
+        "precauciones": [
+          "Los indicadores directos de empleo y género se distribuyen en distintas ramas del árbol de CEPALSTAT; verifica la nota técnica de cada serie antes de cruzarla con el INEI.",
+          "Revisa si las series monetarias están expresadas en precios corrientes o constantes."
+        ]
+      }
+    }
+  ],
+  "proyectos_comunidad": [
+    {
+      "id": "grade_empleo_productividad",
+      "autor_colectivo": "GRADE — Área de Empleo, Productividad e Innovación",
+      "organizacion": "GRADE",
+      "entidad": "Centro de investigación Perú",
+      "tipo": "Investigación aplicada y evidencia",
+      "estado": "ACTIVO · ACADEMIA",
+      "titulo": "GRADE — Investigaciones sobre Empleo, Productividad e Innovación en el Perú",
+      "descripcion": "Área temática especializada del Grupo de Análisis para el Desarrollo (GRADE) que reúne estudios empíricos, documentos de trabajo y notas de política sobre informalidad laboral, subempleo, salario mínimo, contratación temporal, intermediación laboral e inserción de jóvenes y mujeres en el mercado de trabajo peruano.",
+      "previewBase": "/assets/observatorios_previews/trabajo/grade_empleo_productividad",
+      "metricas": [
+        "Informalidad y contratos",
+        "Salario mínimo",
+        "Evaluación de impacto",
+        "Publicaciones abiertas"
+      ],
+      "url": "https://grade.org.pe/areas-de-investigacion/empleo-productividad-e-innovacion/",
+      "btn": "Abrir área GRADE",
+      "guia_leyenda": {
+        "que_es": "Página oficial del área de investigación laboral de GRADE, uno de los principales centros de análisis económico aplicado del Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Síntesis de línea de investigación",
+            "descripcion": "Resumen del enfoque analítico sobre calidad del empleo, dualidad contractual, productividad y regulación laboral."
+          },
+          {
+            "elemento": "Menú de Publicaciones y Proyectos",
+            "descripcion": "Acceso a libros, documentos de investigación, policy briefs y proyectos en curso vinculados al mercado laboral."
+          },
+          {
+            "elemento": "Investigadores",
+            "descripcion": "Directorio de especialistas en economía laboral, protección social y desarrollo productivo."
+          }
+        ],
+        "como_usar": [
+          "Revisa el catálogo de publicaciones para identificar evaluaciones empíricas antes de analizar reformas sobre salario mínimo o costos laborales.",
+          "Distingue entre documentos de trabajo académicos y resúmenes ejecutivos de política pública.",
+          "Contrasta la fecha de los datos usados en cada estudio con la coyuntura reciente de la EPEN."
+        ],
+        "cobertura_frecuencia": "Investigaciones enfocadas en el Perú y comparaciones regionales. Publicación continua.",
+        "llaves_cruce": "Tema laboral, año de publicación, autor y fuente estadística subyacente (ENAHO / Planilla Electrónica).",
+        "precauciones": [
+          "Los estudios empíricos responden a periodos y diseños metodológicos específicos; evita generalizar resultados sin revisar sus supuestos.",
+          "La página general del área complementa —pero no reemplaza— el repositorio global de GRADE referenciado en la ficha de Apocuna."
+        ]
+      }
+    },
+    {
+      "id": "redes_empleo_juvenil",
+      "autor_colectivo": "REDES — Red de Estudios para el Desarrollo",
+      "organizacion": "REDES",
+      "entidad": "Think tank Perú",
+      "tipo": "Informes especiales de política",
+      "estado": "ACTIVO · INFORME",
+      "titulo": "REDES — Informe Especial sobre Empleo Juvenil, Informalidad y Ninis en el Perú",
+      "descripcion": "Análisis aplicado publicado por la Red de Estudios para el Desarrollo (REDES) sobre la transición de los jóvenes peruanos al mercado laboral, las barreras de empleabilidad, la incidencia de la informalidad en los primeros empleos y la situación de quienes no estudian ni trabajan.",
+      "previewBase": "/assets/observatorios_previews/trabajo/redes_empleo_juvenil",
+      "metricas": [
+        "Empleo juvenil",
+        "Informalidad inicial",
+        "Población nini",
+        "Política pública Perú"
+      ],
+      "url": "https://www.redesarrollo.pe/publicacion/informe-especial-3-empleo-juvenil-y-ninis/",
+      "btn": "Abrir informe REDES",
+      "guia_leyenda": {
+        "que_es": "Informe especial divulgativo y cuantitativo de REDES centrado en los desafíos estructurales del empleo juvenil en el Perú.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Hallazgos principales",
+            "descripcion": "Diagnóstico sobre bono demográfico, inserción laboral precaria y brechas de ingreso y formalidad entre jóvenes."
+          },
+          {
+            "elemento": "Sección de Publicaciones",
+            "descripcion": "Navegación hacia otros informes económicos y de desarrollo social elaborados por la red."
+          },
+          {
+            "elemento": "Recomendaciones de política",
+            "descripcion": "Propuestas orientadas a mejorar la empleabilidad y reducir las barreras de formalización temprana."
+          }
+        ],
+        "como_usar": [
+          "Utiliza el informe para dimensionar los retos de inserción juvenil más allá de la tasa general de desempleo.",
+          "Contrasta los porcentajes citados con los microdatos recientes de ENAHO o EPEN desagregados por grupo etario.",
+          "Explora el menú de Publicaciones para seguir entregas posteriores sobre mercado laboral y costo de vida."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional enfocada en población joven del Perú. Publicaciones por entregas especiales.",
+        "llaves_cruce": "Grupo etario, sexo, condición de actividad (ocupado / desocupado / nini) y año.",
+        "precauciones": [
+          "Corresponde a un informe de análisis de coyuntura y política elaborado por un centro privado; verifica las fuentes primarias oficiales (INEI/MTPE).",
+          "Los cortes estadísticos reflejan el año de publicación del documento."
+        ]
+      }
+    },
+    {
+      "id": "comexperu_empleo",
+      "autor_colectivo": "ComexPerú — Estudios Económicos",
+      "organizacion": "ComexPerú",
+      "entidad": "Gremio e investigación Perú",
+      "tipo": "Boletines laborales e informalidad MYPE",
+      "estado": "ACTIVO · BOLETÍN",
+      "titulo": "ComexPerú — Boletín Laboral y Análisis de Empleo e Informalidad",
+      "descripcion": "Archivo temático de ComexPerú dedicado a seguimiento trimestral del empleo, participación laboral, subempleo, vulnerabilidad y situación de las micro y pequeñas empresas (MYPE), con resúmenes visuales basados en EPEN y ENAHO del INEI.",
+      "previewBase": "/assets/observatorios_previews/trabajo/comexperu_empleo",
+      "metricas": [
+        "Boletín trimestral",
+        "Participación y desempleo",
+        "Empleo vulnerable",
+        "Enfoque MYPE"
+      ],
+      "url": "https://www.comexperu.org.pe/categoria/empleo",
+      "btn": "Abrir ComexPerú Empleo",
+      "guia_leyenda": {
+        "que_es": "Sección de publicaciones laborales de ComexPerú que recopila boletines trimestrales y artículos de análisis sobre empleo, informalidad y desempeño de pequeñas empresas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Buscador y filtros por edición/tag",
+            "descripcion": "Permite filtrar entre entregas del Boletín Laboral, informes sobre empleo vulnerable y análisis por fecha."
+          },
+          {
+            "elemento": "Boletines trimestrales",
+            "descripcion": "Síntesis periódicas de indicadores EPEN sobre ocupación, desempleo, ingresos promedio y brechas regionales."
+          },
+          {
+            "elemento": "Acceso a reportes descargables",
+            "descripcion": "Enlaces a cada publicación con gráficos, cuadros comparativos y metodología de cálculo."
+          }
+        ],
+        "como_usar": [
+          "Usa el filtro por fecha para consultar el Boletín Laboral más reciente y revisar la evolución interanual del empleo.",
+          "Contrasta las conclusiones sobre costos laborales y formalización MYPE con los estudios de GRADE y la evidencia del MTPE.",
+          "Verifica la fuente primaria citada al pie de cada gráfico antes de incorporar cifras a reportes propios."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional y regional del Perú. Publicación trimestral continua.",
+        "llaves_cruce": "Trimestre, año, departamento, categoría de ocupación y tamaño de empresa.",
+        "precauciones": [
+          "Al provenir de una asociación gremial empresarial, separa claramente las estadísticas oficiales citadas de las interpretaciones y recomendaciones de política.",
+          "Algunos documentos mantienen cortes de ENAHO anual y otros de EPEN trimestral; no mezcles ambas series sin advertencia."
+        ]
+      }
+    },
+    {
+      "id": "github_enahodata_py",
+      "autor_colectivo": "Comunidad analítica (MaykolMedrano)",
+      "organizacion": "GitHub · Código abierto",
+      "entidad": "Librería Python Perú",
+      "tipo": "Herramienta abierta para microdatos ENAHO",
+      "estado": "ABIERTO · GITHUB",
+      "titulo": "enahodata_py — Descarga y Estructuración Automatizada de ENAHO en Python",
+      "descripcion": "Repositorio comunitario de código abierto en Python que automatiza la descarga, descompresión y lectura de los módulos anuales y trimestrales de la Encuesta Nacional de Hogares (ENAHO) del INEI, facilitando flujos reproducibles para medir empleo, ingresos e informalidad laboral. Incorporado como reemplazo abierto ante la verificación Cloudflare de plades.org.pe.",
+      "previewBase": "/assets/observatorios_previews/trabajo/github_enahodata_py",
+      "metricas": [
+        "Python reproducible",
+        "Módulos ENAHO",
+        "Descarga automatizada",
+        "Código abierto"
+      ],
+      "url": "https://github.com/MaykolMedrano/enahodata_py",
+      "btn": "Abrir enahodata_py",
+      "guia_leyenda": {
+        "que_es": "Librería abierta mantenida en GitHub para simplificar el acceso programático a los archivos públicos de microdatos de la ENAHO publicados por el INEI.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Código fuente y módulos",
+            "descripcion": "Implementación de descarga, verificación y lectura de archivos SPSS/Stata/CSV provenientes del portal del INEI."
+          },
+          {
+            "elemento": "README y ejemplos de uso",
+            "descripcion": "Guía paso a paso para seleccionar años, periodos y módulos temáticos (como el Módulo 500 de Empleo e Ingresos)."
+          },
+          {
+            "elemento": "Historial de commits e issues",
+            "descripcion": "Registro público de mantenimiento, compatibilidad con años recientes y correcciones reportadas por usuarios."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero el README para confirmar qué años y módulos del INEI soporta la versión actual del paquete.",
+          "Descarga el Módulo 500 (enaho01a-500) y el Módulo Sumaria para calcular tasas de empleo informal, subempleo e ingresos expandidos con el factor de ponderación correcto.",
+          "Valida siempre los resultados reproducidos contra los cuadros oficiales de resultados publicados por el INEI."
+        ],
+        "cobertura_frecuencia": "Cobertura de microdatos anuales/trimestrales ENAHO publicados por el INEI. Mantenimiento comunitario en GitHub.",
+        "llaves_cruce": "Código de encuesta, año, módulo (ej. 500), conglome, vivienda, hogar y codperso.",
+        "precauciones": [
+          "Es una herramienta comunitaria independiente sin respaldo oficial del INEI; revisa siempre la licencia y los cambios en rutas de descarga del portal estatal.",
+          "La librería facilita la descarga pero no sustituye la aplicación metodológica correcta de factores de expansión y diseño muestral."
+        ]
+      }
+    },
+    {
+      "id": "github_enaho_indicadores",
+      "autor_colectivo": "Comunidad analítica (ljporras)",
+      "organizacion": "GitHub · Código abierto",
+      "entidad": "Repositorio Stata Perú",
+      "tipo": "Sintaxis reproducible de indicadores",
+      "estado": "ABIERTO · GITHUB",
+      "titulo": "ENAHO-INDICADORES-STATA — Sintaxis Abierta para Empleo Formal e Informal",
+      "descripcion": "Repositorio colaborativo en GitHub con archivos do-file de Stata orientados a replicar indicadores oficiales del INEI con microdatos ENAHO, incluyendo la rutina específica de cálculo de la tasa de empleo formal e informal de la PEA ocupada, pobreza monetaria e ingresos reales.",
+      "previewBase": "/assets/observatorios_previews/trabajo/github_enaho_indicadores",
+      "metricas": [
+        "Empleo formal/informal",
+        "Scripts en Stata",
+        "Variables ENAHO",
+        "Licencia abierta"
+      ],
+      "url": "https://github.com/ljporras/ENAHO-INDICADORES-STATA",
+      "btn": "Abrir repositorio Stata",
+      "guia_leyenda": {
+        "que_es": "Colección abierta de rutinas estadísticas documentadas en Stata para reproducir indicadores socioeconómicos y laborales del Perú a partir de microdatos públicos de la ENAHO.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Listado de indicadores (#100–#109)",
+            "descripcion": "Scripts numerados por indicador; destaca el #100 para estimar la tasa de empleo formal e informal sobre la PEA ocupada."
+          },
+          {
+            "elemento": "README y metadatos",
+            "descripcion": "Descripción general del propósito del repositorio y organización de los archivos de sintaxis."
+          },
+          {
+            "elemento": "Historial de actualización",
+            "descripcion": "Registro de commits que permite verificar qué años de la ENAHO contempla cada archivo."
+          }
+        ],
+        "como_usar": [
+          "Inspecciona el script #100 para identificar el uso de las variables del Módulo 500 (ocu500, ocupinf, factores de expansión).",
+          "Adapta las rutas de carpeta locales y valida que los nombres de variables coincidan con la edición ENAHO que estés analizando.",
+          "Compara tus estimaciones replicadas con los boletines oficiales del INEI antes de publicar conclusiones."
+        ],
+        "cobertura_frecuencia": "Series históricas basadas en cortes anuales ENAHO. Mantenimiento comunitario en GitHub.",
+        "llaves_cruce": "Código de indicador, año ENAHO, variables ocu500 / ocupinf y ubigeo.",
+        "precauciones": [
+          "Iniciativa académica/comunitaria independiente; los cambios de cuestionario o factor de expansión del INEI pueden exigir ajustes en sintaxis antiguas.",
+          "Verifica el año exacto de los archivos antes de comparar con series de la nueva Encuesta Permanente de Empleo Nacional (EPEN)."
+        ]
+      }
+    }
+  ],
+  "caja_herramientas": [
+    {
+      "id": "inei_epen_trimestral",
+      "nombre": "INEI — EPEN: Indicadores del Mercado Laboral a Nivel Nacional y en 28 Ciudades",
+      "institucion": "INEI",
+      "ambito": "peru",
+      "categoria": "Encuestas de fuerza de trabajo",
+      "frecuencia": "Trimestral",
+      "utilidad": "Informe técnico oficial elaborado con la Encuesta Permanente de Empleo Nacional (EPEN). Entrega indicadores de corto plazo sobre población ocupada, desempleo, subempleo, ingresos promedio e informalidad a nivel nacional, urbano, rural y en 28 principales ciudades del país.",
+      "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8827883-peru-comportamiento-de-los-indicadores-del-mercado-laboral-a-nivel-nacional-y-en-28-ciudades-iii-trimestre-2026",
+      "previewBase": "/assets/observatorios_previews/trabajo/inei_epen_trimestral",
+      "guia_leyenda": {
+        "que_es": "Publicación trimestral insignia del INEI basada en la EPEN —la mayor encuesta continua especializada en empleo del Sistema Estadístico Nacional.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Resumen ejecutivo y fecha de corte",
+            "descripcion": "Identifica el trimestre evaluado y el enlace de pertenencia al compendio Empleo a Nivel Nacional y Ciudades."
+          },
+          {
+            "elemento": "Documento técnico descargable",
+            "descripcion": "Informe con evolución interanual de PEA ocupada, desocupación, empleo adecuado, subempleo, ingresos y ramas de actividad."
+          },
+          {
+            "elemento": "Desagregación por ciudades",
+            "descripcion": "Cuadros comparativos para Lima Metropolitana y 27 ciudades capitales y principales centros urbanos."
+          }
+        ],
+        "como_usar": [
+          "Revisa primero la nota de metodología para diferenciar indicadores de empleo nacional frente a resultados urbanos de 28 ciudades.",
+          "Compara siempre trimestres homólogos (ej. III trim. 2026 vs. III trim. 2025) para evitar distorsiones por estacionalidad agrícola o comercial.",
+          "Para microdatos a nivel de persona, acude al portal de Microdatos del INEI referenciado en Apocuna."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (urbana/rural) y 28 ciudades principales. Publicación trimestral.",
+        "llaves_cruce": "Trimestre calendario, ciudad/departamento, rama económica, categoría ocupacional y grupo etario.",
+        "precauciones": [
+          "Las variaciones interanuales en ciudades pequeñas pueden tener márgenes de error muestral mayores que el total nacional.",
+          "No mezcles directamente indicadores de la EPEN con cortes históricos ENAHO sin revisar equivalencias de definición y periodo."
+        ]
+      }
+    },
+    {
+      "id": "inei_informe_empleo_lima",
+      "nombre": "INEI — Informe Técnico de Empleo (Lima Metropolitana)",
+      "institucion": "INEI",
+      "ambito": "peru",
+      "titulo_corto": "Informe de Empleo Lima",
+      "categoria": "Coyuntura laboral mensual",
+      "frecuencia": "Mensual (trimestre móvil)",
+      "utilidad": "Seguimiento mensual de trimestre móvil sobre la situación del mercado laboral en Lima Metropolitana y el Callao (ocupación, desempleo, empleo adecuado, subempleo e ingresos laborales), elaborado a partir de la EPEN.",
+      "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8936069-informe-de-empleo-n-12-trimestre-set-oct-nov-2026",
+      "previewBase": "/assets/observatorios_previews/trabajo/inei_informe_empleo_lima",
+      "guia_leyenda": {
+        "que_es": "Reporte mensual oficial de coyuntura laboral (basado en promedios de trimestre móvil) para Lima Metropolitana, insumo central para el análisis macroeconómico de corto plazo.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Identificación del trimestre móvil",
+            "descripcion": "Número de informe y ventana exacta de tres meses consecutivos cubierta por la medición."
+          },
+          {
+            "elemento": "Compendio Informe de Empleo",
+            "descripcion": "Vínculo a la serie completa de ediciones anteriores para reconstruir tendencias de corto plazo."
+          },
+          {
+            "elemento": "PDF descargable",
+            "descripcion": "Cuadros de población en edad de trabajar, tasa de desempleo, empleo según tamaño de empresa y remuneración promedio."
+          }
+        ],
+        "como_usar": [
+          "Verifica el trimestre móvil exacto y compáralo con el mismo trimestre móvil del año previo.",
+          "Distingue entre el ingreso nominal y el ingreso real ajustado por inflación de Lima Metropolitana.",
+          "Complementa con el informe nacional EPEN para evitar extrapolar tendencias capitalinas al resto del país."
+        ],
+        "cobertura_frecuencia": "Lima Metropolitana y Callao. Publicación mensual con resultados de trimestre móvil.",
+        "llaves_cruce": "Trimestre móvil, sexo, edad, nivel educativo, rama de actividad y tamaño de empresa.",
+        "precauciones": [
+          "No representa la realidad laboral rural ni de las demás regiones del país.",
+          "Los trimestres móviles consecutivos se traslapan en dos meses; interpreta cambios mes a mes con cautela."
+        ]
+      }
+    },
+    {
+      "id": "remype_consulta",
+      "nombre": "MTPE — Consulta Pública REMYPE (Registro de la Micro y Pequeña Empresa)",
+      "institucion": "MTPE",
+      "ambito": "peru",
+      "categoria": "Registro administrativo MYPE",
+      "frecuencia": "Continua",
+      "utilidad": "Módulo público oficial del Ministerio de Trabajo y Promoción del Empleo que permite verificar por RUC o razón social si una empresa está inscrita y acreditada en el REMYPE y conocer el régimen laboral especial (micro o pequeña empresa) aplicable.",
+      "url": "https://apps.trabajo.gob.pe/consultas-remype/app/index.html",
+      "previewBase": "/assets/observatorios_previews/trabajo/remype_consulta",
+      "guia_leyenda": {
+        "que_es": "Herramienta pública de consulta directa al Registro Nacional de la Micro y Pequeña Empresa (REMYPE) administrado por el MTPE.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Búsqueda por RUC",
+            "descripcion": "Campo principal para consultar el estado de acreditación laboral de una empresa específica."
+          },
+          {
+            "elemento": "Búsqueda por razón social",
+            "descripcion": "Alternativa para ubicar empresas inscritas cuando no se dispone del número de RUC."
+          },
+          {
+            "elemento": "Estado y fecha de acreditación",
+            "descripcion": "Indica si la solicitud fue aprobada y la fecha exacta desde la que rige el régimen laboral especial."
+          }
+        ],
+        "como_usar": [
+          "Ingresa el RUC de 11 dígitos para confirmar si la firma goza del régimen laboral especial de micro o pequeña empresa.",
+          "Verifica la fecha de acreditación: los beneficios y derechos laborales especiales solo aplican a los trabajadores contratados bajo ese marco.",
+          "Contrasta la información con el padrón tributario y las estadísticas agregadas de PRODUCEmpresarial."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de empresas inscritas en el REMYPE. Actualización continua.",
+        "llaves_cruce": "RUC, razón social, estado de acreditación y fecha de solicitud.",
+        "precauciones": [
+          "Es una herramienta de consulta puntual por empresa, no un repositorio de descarga masiva.",
+          "Estar registrado en el REMYPE no exime del cumplimiento de obligaciones de seguridad y salud en el trabajo ni de inscripción en planilla."
+        ]
+      }
+    },
+    {
+      "id": "sunafil_gaceta_tfl",
+      "nombre": "SUNAFIL — Gaceta SUNAFIL y Criterios del Tribunal de Fiscalización Laboral (TFL)",
+      "institucion": "SUNAFIL — TFL",
+      "ambito": "peru",
+      "categoria": "Jurisprudencia e inspección laboral",
+      "frecuencia": "Por resolución / edición",
+      "utilidad": "Publicación oficial que compila resoluciones del Tribunal de Fiscalización Laboral (TFL) que establecen precedentes administrativos de observancia obligatoria para todo el sistema de inspección del trabajo en el Perú.",
+      "url": "https://www.gob.pe/institucion/sunafil/informes-publicaciones/2825556-gaceta-sunafil",
+      "previewBase": "/assets/observatorios_previews/trabajo/sunafil_gaceta_tfl",
+      "enlaces_secundarios": [
+        {
+          "label": "Resolución de Sala Plena N° 006-2023-SUNAFIL/TFL",
+          "url": "https://www.gob.pe/institucion/sunafil/normas-legales/3914807-006-2023-sunafil-tfl"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Compendio oficial de jurisprudencia administrativa en última instancia laboral emitido por SUNAFIL para unificar criterios interpretativos de los inspectores y salas.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Gaceta SUNAFIL (PDF)",
+            "descripcion": "Edición descargable con selección comentada y texto de resoluciones del TFL con carácter de precedente vinculante."
+          },
+          {
+            "elemento": "Enlace a Resoluciones de Sala Plena",
+            "descripcion": "Acceso directo a pronunciamientos normativos publicados en la sección de normas legales de SUNAFIL."
+          },
+          {
+            "elemento": "Materias cubiertas",
+            "descripcion": "Relaciones laborales, beneficios sociales, seguridad y salud en el trabajo, derechos colectivos y labor inspectiva."
+          }
+        ],
+        "como_usar": [
+          "Consulta la Gaceta antes de evaluar procedimientos sancionadores o controversias frecuentes en inspección laboral.",
+          "Verifica la fecha de cada resolución de Sala Plena para confirmar si mantiene vigencia o ha sido precisada por acuerdos posteriores.",
+          "Complementa con el texto de la Ley N° 28806 y las normas sectoriales del MTPE."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional vinculante para el Sistema de Inspección del Trabajo. Emisión por acuerdos de Sala Plena.",
+        "llaves_cruce": "Número de resolución TFL, fecha de publicación, expediente y materia sancionada.",
+        "precauciones": [
+          "Esta edición de la Gaceta corresponde a un corte específico; revisa siempre la sección de normas legales de SUNAFIL para localizar precedentes más recientes.",
+          "No sustituye la revisión de jurisprudencia judicial emitida por la Corte Suprema o el Tribunal Constitucional."
+        ]
+      }
+    },
+    {
+      "id": "sunat_estadisticas_tributarias",
+      "nombre": "SUNAT — Estadísticas y Estudios (Contribuyentes, Recaudación y Tributación Laboral)",
+      "institucion": "SUNAT",
+      "ambito": "peru",
+      "categoria": "Registros tributarios y formalización",
+      "frecuencia": "Mensual",
+      "utilidad": "Portal estadístico de la Superintendencia Nacional de Aduanas y de Administración Tributaria con notas tributarias, series de ingresos del gobierno central, contribuyentes registrados, impuesto a la renta de cuarta y quinta categoría y contribuciones sociales.",
+      "url": "https://www.sunat.gob.pe/estadisticasestudios/",
+      "previewBase": "/assets/observatorios_previews/trabajo/sunat_estadisticas_tributarias",
+      "guia_leyenda": {
+        "que_es": "Ventanilla oficial de series estadísticas fiscales y tributarias administrada por SUNAT, esencial para contrastar evolución del empleo formal vía recaudación y planilla declarada.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Nota Tributaria y Aduanera",
+            "descripcion": "Boletín mensual con cuadros descargables de ingresos tributarios, contribuyentes inscritos y aportes administrados."
+          },
+          {
+            "elemento": "Índice temático lateral",
+            "descripcion": "Acceso rápido a Ingresos Recaudados, Devoluciones, Registro y Base Tributaria, Información Tributaria y Guía Metodológica."
+          },
+          {
+            "elemento": "Informes de estudios",
+            "descripcion": "Publicaciones técnicas sobre evasión, incumplimiento, formalización y estructura del padrón RUC."
+          }
+        ],
+        "como_usar": [
+          "Explora las secciones Registro y Base Tributaria e Ingresos Recaudados para rastrear contribuyentes de quinta (dependientes) y cuarta categoría (independientes).",
+          "Cruza la variación de aportes a EsSalud y ONP recaudados por SUNAT con las series de empleo formal de la Planilla Electrónica.",
+          "Consulta la Guía Metodológica antes de comparar variaciones reales y nominales."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional de tributos internos y aduaneros. Actualización mensual.",
+        "llaves_cruce": "Mes, año, tipo de tributo/contribución, régimen tributario y región.",
+        "precauciones": [
+          "La recaudación por renta de quinta categoría refleja tanto empleo formal como variaciones en remuneraciones, bonificaciones y tramos UIT.",
+          "No captura ingresos ni transacciones de la economía informal."
+        ]
+      }
+    },
+    {
+      "id": "wb_jobs_diagnostics",
+      "nombre": "World Bank — Jobs Diagnostics: Data, Tools and Guidance",
+      "institucion": "Banco Mundial",
+      "ambito": "global",
+      "categoria": "Herramientas de diagnóstico laboral",
+      "frecuencia": "Periódica",
+      "utilidad": "Plataforma técnica del Grupo de Empleos del Banco Mundial con indicadores laborales armonizados de encuestas de hogares para todos los países, herramientas analíticas de diagnóstico laboral (oferta, demanda y calidad del empleo) y reportes estandarizados.",
+      "url": "https://datatopics.worldbank.org/jobsdiagnostics/",
+      "previewBase": "/assets/observatorios_previews/trabajo/wb_jobs_diagnostics",
+      "guia_leyenda": {
+        "que_es": "Portal especializado que agrupa datos desagregados, metodologías y guías prácticas para evaluar restricciones estructurales de creación y calidad de empleo a nivel país.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Explore data and tools",
+            "descripcion": "Acceso a herramientas de diagnóstico, tablas estandarizadas de empleo e indicadores por sexo, edad y sector."
+          },
+          {
+            "elemento": "Guías metodológicas",
+            "descripcion": "Documentación técnica para replicar diagnósticos de oferta laboral, demanda empresarial y transición estructural."
+          },
+          {
+            "elemento": "Reportes por país",
+            "descripcion": "Estudios aplicados que ilustran brechas de productividad y formalización en economías en desarrollo."
+          }
+        ],
+        "como_usar": [
+          "Utiliza los marcos metodológicos para estructurar diagnósticos territoriales de empleo en el Perú más allá del desempleo abierto.",
+          "Revisa las variables estandarizadas de calidad del empleo (salario, contrato, seguridad social) para comparaciones internacionales.",
+          "Contrasta los indicadores armonizados con los microdatos oficiales de la EPEN y ENAHO."
+        ],
+        "cobertura_frecuencia": "Cobertura global con énfasis en economías en desarrollo. Actualizaciones periódicas.",
+        "llaves_cruce": "Código ISO de país, indicador armonizado, sexo, grupo etario y sector económico.",
+        "precauciones": [
+          "Los indicadores armonizados sacrifican detalle normativo propio de cada país (como regímenes MYPE peruanos) para priorizar comparabilidad internacional.",
+          "Algunas series reflejan rezagos respecto de las encuestas nacionales vigentes."
+        ]
+      }
+    },
+    {
+      "id": "wb_business_ready",
+      "nombre": "World Bank — Business Ready (B-READY)",
+      "institucion": "Banco Mundial",
+      "ambito": "global",
+      "categoria": "Regulación laboral comparada",
+      "frecuencia": "Anual",
+      "utilidad": "Iniciativa global del Banco Mundial sucesora de Doing Business que evalúa el entorno de negocios y la regulación en diez pilares, incluido el pilar de Trabajo (calidad de las regulaciones laborales, derechos de los trabajadores, servicios públicos de empleo y eficiencia operativa).",
+      "url": "https://www.worldbank.org/en/businessready",
+      "previewBase": "/assets/observatorios_previews/trabajo/wb_business_ready",
+      "guia_leyenda": {
+        "que_es": "Proyecto anual de evaluación regulatoria e institucional del clima empresarial que incorpora explícitamente la perspectiva de protección laboral junto con la eficiencia operativa.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Latest Report (B-READY 2025)",
+            "descripcion": "Informe global anual con metodología, hallazgos agregados y calificaciones por economía evaluada."
+          },
+          {
+            "elemento": "Tres pilares de evaluación",
+            "descripcion": "Marco regulatorio (reglas escritas), servicios públicos (inspección, intermediación, seguridad social) y eficiencia operativa."
+          },
+          {
+            "elemento": "Data y Methodology",
+            "descripcion": "Secciones de descarga de indicadores desagregados y fichas técnicas por tema, incluido Labor."
+          }
+        ],
+        "como_usar": [
+          "Revisa el tema Labor para diferenciar el desempeño del marco legal formal frente a los servicios públicos y la carga operativa real.",
+          "Utiliza el manual metodológico para comparar costos y procedimientos de contratación y despido entre economías.",
+          "Verifica el alcance de las ediciones antes de citar puntajes específicos para el Perú."
+        ],
+        "cobertura_frecuencia": "Cobertura global en expansión progresiva por oleadas anuales.",
+        "llaves_cruce": "Economía, tema (Labor), pilar (Regulatory Framework / Public Services / Operational Efficiency) y edición.",
+        "precauciones": [
+          "B-READY reemplaza a Doing Business con un enfoque metodológico distinto; sus puntajes no son comparables con ediciones antiguas de Doing Business.",
+          "La cobertura de países se expande gradualmente en cada edición anual."
+        ]
+      }
+    },
+    {
+      "id": "socialprotection_org",
+      "nombre": "socialprotection.org — Plataforma Global de Protección Social y Pensiones",
+      "institucion": "socialprotection.org (IPC-IG / GIZ / red global)",
+      "ambito": "global",
+      "categoria": "Protección social y previsión",
+      "frecuencia": "Continua",
+      "utilidad": "Comunidad global y repositorio temático en español sobre sistemas de protección social, pisos de protección, pensiones contributivas y no contributivas, cobertura de trabajadores informales y seguridad social en América Latina y el mundo.",
+      "url": "https://socialprotection.org/",
+      "previewBase": "/assets/observatorios_previews/trabajo/socialprotection_org",
+      "guia_leyenda": {
+        "que_es": "Plataforma abierta de conocimiento especializada en políticas de protección social, previsión para la vejez e inclusión de trabajadores informales, con interfaz en español.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Recursos y Políticas y programas",
+            "descripcion": "Biblioteca curada de informes, evaluaciones y fichas de programas de pensiones, transferencias y seguros sociales."
+          },
+          {
+            "elemento": "Explorar perfiles de países",
+            "descripcion": "Fichas comparativas por país con indicadores básicos, programas vigentes y literatura reciente."
+          },
+          {
+            "elemento": "Seminarios web y boletines",
+            "descripcion": "Síntesis técnicas sobre tendencias globales en reforma de pensiones y extensión de la seguridad social."
+          }
+        ],
+        "como_usar": [
+          "Busca términos como pensiones no contributivas, trabajadores independientes o reforma previsional para comparar opciones de diseño.",
+          "Usa los perfiles de países latinoamericanos como contraste al analizar los pilares contributivo y semicontributivo de la Ley N° 32123.",
+          "Revisa siempre la fecha y la institución autora de cada recurso citado."
+        ],
+        "cobertura_frecuencia": "Cobertura global con amplia documentación de América Latina en español. Actualización continua.",
+        "llaves_cruce": "País, tipo de programa (contributivo / no contributivo / laboral), tema y año de publicación.",
+        "precauciones": [
+          "Funciona como biblioteca curada y red de aprendizaje; no constituye una base primaria de series estadísticas oficiales.",
+          "Ciertos espacios interactivos requieren registro gratuito de usuario."
+        ]
+      }
+    }
+  ],
+  "documentos_gestion": [
+    {
+      "id": "doc_ds_013_2021_pned",
+      "titulo": "Política Nacional de Empleo Decente (D.S. N° 013-2021-TR)",
+      "institucion": "Ministerio de Trabajo y Promoción del Empleo (MTPE)",
+      "tipo": "Política Nacional",
+      "anio": 2021,
+      "norma_o_codigo": "D.S. N° 013-2021-TR",
+      "descripcion": "Instrumento rector intersectorial al 2030 que define seis objetivos prioritarios para reducir el déficit de empleo decente en el Perú: competencias laborales, vinculación oferta-demanda, generación de empleo formal, protección social, igualdad y entorno institucional.",
+      "url": "https://www.gob.pe/institucion/mtpe/normas-legales/1966218-013-2021-tr"
+    },
+    {
+      "id": "doc_dl_728_lpcl",
+      "titulo": "Decreto Legislativo N° 728 — Ley de Fomento del Empleo (base del TUO D.S. N° 003-97-TR)",
+      "institucion": "Congreso de la República / Archivo Digital de la Legislación",
+      "tipo": "Decreto Legislativo",
+      "anio": 1991,
+      "norma_o_codigo": "D.L. N° 728",
+      "descripcion": "Norma estructural que sentó las bases del régimen laboral de la actividad privada en el Perú (posteriormente ordenado en el TUO de la Ley de Productividad y Competitividad Laboral, D.S. N° 003-97-TR), regulando contratación, modalidades, suspensión y extinción del vínculo laboral.",
+      "url": "https://www.leyes.congreso.gob.pe/Documentos/DecretosLegislativos/00728.pdf"
+    },
+    {
+      "id": "doc_ley_28806_inspeccion",
+      "titulo": "Ley General de Inspección del Trabajo (Ley N° 28806)",
+      "institucion": "Congreso de la República / Archivo Digital de la Legislación",
+      "tipo": "Ley",
+      "anio": 2006,
+      "norma_o_codigo": "Ley N° 28806",
+      "descripcion": "Marco legal que regula la composición, principios, facultades inspectivas, medidas de requerimiento y régimen de infracciones y sanciones del Sistema de Inspección del Trabajo en el Perú.",
+      "url": "https://www.leyes.congreso.gob.pe/Documentos/Leyes/28806.pdf"
+    },
+    {
+      "id": "doc_ds_189_2025_previsional",
+      "titulo": "Reglamento de la Ley N° 32123 — Ley de Modernización del Sistema Previsional Peruano (D.S. N° 189-2025-EF)",
+      "institucion": "Ministerio de Economía y Finanzas (MEF)",
+      "tipo": "Decreto Supremo / Reglamento",
+      "anio": 2025,
+      "norma_o_codigo": "D.S. N° 189-2025-EF (Ley N° 32123)",
+      "descripcion": "Disposición reglamentaria oficial que viabiliza la implementación del Sistema Integral Previsional Peruano multipilar (pilares no contributivo, semicontributivo, contributivo y voluntario), la afiliación universal y la incorporación gradual de trabajadores independientes.",
+      "url": "https://www.gob.pe/institucion/mef/normas-legales/7124901-189-2025-ef"
+    },
+    {
+      "id": "doc_oit_panorama_laboral_2025",
+      "titulo": "Panorama Laboral 2025 de América Latina y el Caribe",
+      "institucion": "Organización Internacional del Trabajo (OIT)",
+      "tipo": "Informe Insignia Regional",
+      "anio": 2025,
+      "norma_o_codigo": "OIT — Panorama Laboral 2025",
+      "descripcion": "Informe anual de referencia de la Oficina Regional de la OIT que evalúa evolución del empleo, informalidad, salarios reales, brechas de género, inserción juvenil y perspectivas de trabajo decente en América Latina y el Caribe.",
+      "url": "https://www.ilo.org/es/publications/panorama-laboral-2025-de-america-latina-y-el-caribe"
+    }
+  ],
+  "impact_cards": [
+    {
+      "id": "trab_impact_ilostat",
+      "institucion": "OIT — ILOSTAT",
+      "eje": "ESTÁNDAR REGIONAL • INFORMALIDAD",
+      "titulo": "Benchmark comparado de empleo, desocupación e informalidad en ALC",
+      "descripcion": "Consulta el informe Panorama Laboral 2024 de la OIT y crúzalo con la ficha de OIT Países Andinos e ILOSTAT en Apocuna para ubicar la tasa de informalidad, salarios reales y desempleo juvenil del Perú frente a sus pares regionales.",
+      "indicadores": [
+        "Informalidad comparada",
+        "Salarios reales",
+        "Brechas de género",
+        "Series ILOSTAT"
+      ],
+      "url": "https://www.ilo.org/es/publications/panorama-laboral-2024-de-america-latina-y-el-caribe",
+      "btn_label": "Abrir Panorama Laboral 2024",
+      "ficha_ref_id": "oit_ilostat"
+    },
+    {
+      "id": "trab_impact_enaho_ocupacion",
+      "institucion": "INEI — ENAHO / EPEN",
+      "eje": "HOGARES • OCUPACIÓN Y BRECHAS",
+      "titulo": "Indicadores temáticos de ocupación, fuerza de trabajo y vivienda",
+      "descripcion": "Accede a las series oficiales del INEI sobre ocupación y condiciones de vida y enlázalas con la ficha del Portal Integrado de Microdatos (ENAHO) en Apocuna para desagregar informalidad laboral, subempleo e ingresos por región y área.",
+      "indicadores": [
+        "Series de ocupación",
+        "Subempleo e ingresos",
+        "Microdatos ENAHO",
+        "Desglose regional"
+      ],
+      "url": "https://www.inei.gob.pe/estadisticas/indice-tematico/ocupacion-y-vivienda/",
+      "btn_label": "Abrir series INEI",
+      "ficha_ref_id": "inei_microdatos_enaho_endes"
+    },
+    {
+      "id": "trab_impact_mtpe_bcrp",
+      "institucion": "MTPE — BCRPData",
+      "eje": "EMPLEO FORMAL • COYUNTURA MACRO",
+      "titulo": "Seguimiento semestral de Planilla Electrónica y contraste macroeconómico",
+      "descripcion": "Revisa el Boletín Estadístico Sectorial del I Semestre 2026 del MTPE y contrástalo con la ficha de series estadísticas de BCRPData en Apocuna para vincular empleo formal privado, remuneraciones y ciclo económico.",
+      "indicadores": [
+        "Boletín semestral 2026",
+        "Empleo formal privado",
+        "Remuneraciones reales",
+        "Cruce con BCRPData"
+      ],
+      "url": "https://www.gob.pe/institucion/mtpe/informes-publicaciones/8754218-boletin-estadistico-sectorial-i-semestre-2026",
+      "btn_label": "Abrir Boletín MTPE 2026",
+      "ficha_ref_id": "bcrp_series"
+    }
+  ],
+  "referencias_apocuna": {
+    "ceplan_ids": [
+      "acuerdo_nacional",
+      "pgg_2026_2031",
+      "pedn_2050",
+      "pn_sst_2030",
+      "pn_inclusion_social_2030"
+    ],
+    "lope_ids": [
+      "apunte_002",
+      "apunte_003",
+      "apunte_006"
+    ],
+    "ficha_ids": [
+      "oit_ilostat",
+      "inei_microdatos_enaho_endes",
+      "bcrp_series",
+      "cepal_cepalstat",
+      "ipe_incore",
+      "grade_evidencia",
+      "pcm_datos_abiertos"
+    ],
+    "norma_entidades": [
+      "TRABAJO Y PROMOCIÓN DEL EMPLEO",
+      "SUPERINTENDENCIA NACIONAL DE FISCALIZACIÓN LABORAL",
+      "OFICINA DE NORMALIZACIÓN PREVISIONAL",
+      "SUPERINTENDENCIA DE BANCA, SEGUROS Y AFP",
+      "PRODUCCIÓN"
+    ],
+    "radar_keywords": [
+      "empleo",
+      "trabajo",
+      "informalidad laboral",
+      "empleo informal",
+      "empleo decente",
+      "mtpe",
+      "sunafil",
+      "inspección laboral",
+      "inspeccion del trabajo",
+      "planilla electrónica",
+      "t-registro",
+      "plame",
+      "remuneración mínima",
+      "rmv",
+      "salario mínimo",
+      "onp",
+      "snp",
+      "spp",
+      "afp",
+      "sistema previsional",
+      "pensiones",
+      "ley 32123",
+      "32123",
+      "ley 28806",
+      "28806",
+      "d.l. 728",
+      "003-97-tr",
+      "013-2021-tr",
+      "remype",
+      "mype",
+      "mipyme",
+      "epen",
+      "desempleo",
+      "subempleo",
+      "cts",
+      "seguridad y salud en el trabajo",
+      "tribunal de fiscalización laboral",
+      "tfl",
+      "sctr"
+    ]
+  }
+}

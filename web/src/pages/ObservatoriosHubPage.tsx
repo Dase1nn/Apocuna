@@ -1,27 +1,36 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BookOpen,
+  Briefcase,
   Building2,
   Flame,
+  GraduationCap,
   HeartPulse,
+  Landmark,
+  Microscope,
   Radar,
   Scale,
   ShieldAlert,
   Sparkles,
+  Sprout,
   Users,
+  Vote,
   Waves,
   Wrench,
 } from "lucide-react";
 import type { ApocunaBundle, ObservatorioCatalogo } from "../types/apocuna";
 import { resolveTopPapersBucket } from "../types/observatorio";
+import { OBSERVATORIO_AXES, type ObservatorioAxisId } from "../types/user";
 import { normalizeText } from "../lib/searchEngine";
 import { formatHumanDate } from "../lib/formatters";
 
 interface Props {
   bundle: ApocunaBundle;
 }
+
+type AxisFilter = "todos" | ObservatorioAxisId;
 
 const FEN_KEYWORDS = [
   "nino",
@@ -81,6 +90,7 @@ function countRadarMatches(
 
 interface HubCardDescriptor {
   slug: string;
+  axis: ObservatorioAxisId;
   to: string;
   badge: string;
   accentClass: string;
@@ -98,26 +108,36 @@ interface HubCardDescriptor {
   radarTabUrl: string;
 }
 
-type CoreObservatorioSlug =
-  | "seguridad"
-  | "salud"
-  | "conflictividad"
-  | "integridad"
-  | "infraestructura";
+interface ObsDescriptorMeta {
+  axis: ObservatorioAxisId;
+  badge: string;
+  accentClass: string;
+  icon: React.ReactNode;
+  nombre: string;
+  subtitulo: string;
+  enfoque: string;
+}
 
-const FALLBACK_META: Record<
-  CoreObservatorioSlug,
-  {
-    badge: string;
-    accentClass: string;
-    nombre: string;
-    subtitulo: string;
-    enfoque: string;
-  }
-> = {
+const ORDERED_NON_FEN_SLUGS = [
+  "seguridad",
+  "salud",
+  "conflictividad",
+  "integridad",
+  "infraestructura",
+  "educacion",
+  "capital_humano",
+  "electoral",
+  "democracia",
+  "trabajo",
+  "agro_alimentaria",
+] as const;
+
+const OBS_META_MAP: Record<string, ObsDescriptorMeta> = {
   seguridad: {
+    axis: "estado",
     badge: "Seguridad · Orden Interno",
     accentClass: "accent-blue",
+    icon: <ShieldAlert size={20} aria-hidden="true" />,
     nombre: "Observatorio de Seguridad Ciudadana y Criminalidad",
     subtitulo:
       "DATA-CRIM, SIDPOL, estadísticas penitenciarias INPE, proyectos ciudadanos y PP 0030.",
@@ -125,8 +145,10 @@ const FALLBACK_META: Record<
       "Integra victimización, registros policiales y penitenciarios, observatorios regionales de crimen organizado e iniciativas abiertas de la comunidad peruana.",
   },
   salud: {
+    axis: "sociedad",
     badge: "Salud Pública · Sanidad",
     accentClass: "accent-green",
+    icon: <HeartPulse size={20} aria-hidden="true" />,
     nombre: "Observatorio de Salud Pública, Vigilancia y Sanidad",
     subtitulo:
       "SUSALUD, DIGEMID, INS, vigilancia epidemiológica, sanidad agropecuaria/pesquera y OMS/OPS.",
@@ -134,8 +156,10 @@ const FALLBACK_META: Record<
       "Combina monitoreo de servicios sanitarios, precios y stock de medicamentos, carga de enfermedad global y sub-bloque diferenciado de sanidad agropecuaria y pesquera.",
   },
   conflictividad: {
+    axis: "territorio",
     badge: "Conflictividad · Zonas Calientes",
     accentClass: "accent-gold",
+    icon: <Flame size={20} aria-hidden="true" />,
     nombre: "Observatorio de Conflictividad, Infraestructura y Macro",
     subtitulo:
       "Planes de Infraestructura + Marco Macroeconómico para anticipar zonas calientes territoriales.",
@@ -143,8 +167,10 @@ const FALLBACK_META: Record<
       "Cruza cartera de infraestructura (PNISC/APP/OxI), Marco Macroeconómico Multianual, canon/regalías y fiscalización ambiental (OEFA/SENACE/GEOCATMIN) con mapas de la sociedad civil.",
   },
   integridad: {
+    axis: "estado",
     badge: "Integridad · Justicia · OECE",
     accentClass: "accent-blue",
+    icon: <Scale size={20} aria-hidden="true" />,
     nombre: "Observatorio de Integridad, Justicia y Contrataciones",
     subtitulo:
       "CONOSCE/OECE, SEACE, Índice de Capacidad Preventiva (ICP), RNSSC, UIF-Perú, CPI y V-Dem.",
@@ -152,17 +178,86 @@ const FALLBACK_META: Record<
       "Articula contratación pública, integridad preventiva, sanciones administrativas, transparencia judicial e iniciativas ciudadanas de control en el Perú.",
   },
   infraestructura: {
+    axis: "territorio",
     badge: "Infraestructura · Conectividad",
     accentClass: "accent-gold",
+    icon: <Building2 size={20} aria-hidden="true" />,
     nombre: "Observatorio de Infraestructura, Transporte y Conectividad",
     subtitulo:
       "INFOBRAS, SSI Invierte.pe, OSITRAN, PUNKU-OSIPTEL, ONSV, APN y World Bank LPI.",
     enfoque:
       "Monitorea obras paralizadas, ejecución físico-financiera por CUI, concesiones de transporte, movimiento portuario y brechas de conectividad digital.",
   },
+  educacion: {
+    axis: "sociedad",
+    badge: "Educación · Aprendizajes",
+    accentClass: "accent-green",
+    icon: <GraduationCap size={20} aria-hidden="true" />,
+    nombre: "Observatorio de Educación",
+    subtitulo:
+      "SICRECE/UMC, SUNEDU, Identicole, SINEACE, OECD PISA, UNESCO UIS y PP 0090.",
+    enfoque:
+      "Articula resultados de aprendizaje, calidad universitaria, acreditación, infraestructura escolar y evidencia comparada de educación básica, técnica y superior.",
+  },
+  capital_humano: {
+    axis: "sociedad",
+    badge: "Capital Humano · I+D",
+    accentClass: "accent-blue",
+    icon: <Microscope size={20} aria-hidden="true" />,
+    nombre: "Observatorio de Capital Humano, Habilidades e I+D",
+    subtitulo:
+      "Mi Carrera, RENACYT/CTI Vitae, InfoMIDIS DIT, PROCIENCIA, World Bank HCI y GII.",
+    enfoque:
+      "Reúne evidencia sobre desarrollo infantil temprano, retorno de habilidades, producción científica, financiamiento I+D y brechas de talento.",
+  },
+  electoral: {
+    axis: "estado",
+    badge: "Sistema Electoral · Partidos",
+    accentClass: "accent-gold",
+    icon: <Vote size={20} aria-hidden="true" />,
+    nombre: "Observatorio Electoral y de Partidos Políticos",
+    subtitulo:
+      "ONPE, ROP, resultados electorales, financiamiento partidario, padrón e IDEA Internacional.",
+    enfoque:
+      "Sigue procesos electorales, organizaciones políticas, fiscalización de campañas, participación ciudadana y estándares comparados.",
+  },
+  democracia: {
+    axis: "estado",
+    badge: "Democracia · Derechos",
+    accentClass: "accent-blue",
+    icon: <Landmark size={20} aria-hidden="true" />,
+    nombre: "Observatorio de Calidad Democrática y Derechos",
+    subtitulo:
+      "Estado de derecho, libertad de prensa, IPYS, LAPOP, Latinobarómetro e índices globales.",
+    enfoque:
+      "Analiza institucionalidad democrática, garantías ciudadanas, opinión pública, pluralismo informativo y controles constitucionales.",
+  },
+  trabajo: {
+    axis: "sociedad",
+    badge: "Trabajo · Previsión Social",
+    accentClass: "accent-green",
+    icon: <Briefcase size={20} aria-hidden="true" />,
+    nombre: "Observatorio de Trabajo, Informalidad y Previsión",
+    subtitulo:
+      "MTPE, SUNAFIL, OSEL, empleo formal e informal, remuneraciones, AFP/ONP y SST.",
+    enfoque:
+      "Monitorea dinámica laboral, inspección de trabajo, brechas de formalización, cobertura previsional y seguridad y salud ocupacional.",
+  },
+  agro_alimentaria: {
+    axis: "territorio",
+    badge: "Agro · Pesca · Alimentación",
+    accentClass: "accent-green",
+    icon: <Sprout size={20} aria-hidden="true" />,
+    nombre: "Observatorio Agro, Pesca y Seguridad Alimentaria",
+    subtitulo:
+      "MIDAGRI, SIEA, SISAP, CENAGRO, IMARPE, FAOSTAT y alertas alimentarias WFP.",
+    enfoque:
+      "Conecta producción agropecuaria y pesquera, precios mayoristas, vulnerabilidad alimentaria y sostenibilidad de cadenas rurales.",
+  },
 };
 
 export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
+  const [selectedAxis, setSelectedAxis] = useState<AxisFilter>("todos");
   const observatorios = bundle.catalog?.observatorios || [];
   const topPapersMap = bundle.live_feeds?.observatorios_top_papers?.observatorios || {};
   const papersUpdated =
@@ -181,6 +276,7 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
 
     const fenCard: HubCardDescriptor = {
       slug: "fen",
+      axis: "territorio",
       to: "/fen",
       badge: "GRD · SINAGERD · El Niño",
       accentClass: "accent-blue",
@@ -200,82 +296,75 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
       radarTabUrl: "/fen?tab=radar",
     };
 
-    const buildSlugCard = (
-      slug: CoreObservatorioSlug,
-      icon: React.ReactNode
-    ): HubCardDescriptor => {
-      const obs = obsBySlug.get(slug);
-      const fb = FALLBACK_META[slug];
-      const refs = obs?.referencias_apocuna;
+    const list: HubCardDescriptor[] = [fenCard];
+    const addedSlugs = new Set<string>(["fen"]);
+
+    const buildCatalogCard = (obs: ObservatorioCatalogo): HubCardDescriptor => {
+      const meta = OBS_META_MAP[obs.slug];
+      const refs = obs.referencias_apocuna;
       const radarCount = countRadarMatches(
         bundle,
         refs?.norma_entidades || [],
         refs?.radar_keywords || []
       );
       return {
-        slug,
-        to: `/observatorio/${slug}`,
-        badge: fb.badge,
-        accentClass: fb.accentClass,
-        icon,
-        nombre: obs?.nombre || fb.nombre,
-        subtitulo: obs?.subtitulo || fb.subtitulo,
-        enfoque: obs?.enfoque_experto || fb.enfoque,
-        visoresCount: (obs?.visores_principales || []).length,
-        comunidadCount: (obs?.proyectos_comunidad || []).length,
-        herramientasCount: (obs?.caja_herramientas || []).length,
+        slug: obs.slug,
+        axis: meta?.axis || "estado",
+        to: `/observatorio/${obs.slug}`,
+        badge: meta?.badge || obs.nombre_corto,
+        accentClass: meta?.accentClass || "accent-blue",
+        icon: meta?.icon || <Radar size={20} aria-hidden="true" />,
+        nombre: obs.nombre || meta?.nombre || obs.nombre_corto,
+        subtitulo: obs.subtitulo || meta?.subtitulo || "",
+        enfoque: obs.enfoque_experto || meta?.enfoque || obs.subtitulo,
+        visoresCount: (obs.visores_principales || []).length,
+        comunidadCount: (obs.proyectos_comunidad || []).length,
+        herramientasCount: (obs.caja_herramientas || []).length,
         radarCount,
-        papersCount: resolveTopPapersBucket(topPapersMap[slug]).total,
-        visoresTabUrl: `/observatorio/${slug}?tab=visores`,
-        herramientasTabUrl: `/observatorio/${slug}?tab=catalogo`,
-        radarTabUrl: `/observatorio/${slug}?tab=radar`,
+        papersCount: resolveTopPapersBucket(topPapersMap[obs.slug]).total,
+        visoresTabUrl: `/observatorio/${obs.slug}?tab=visores`,
+        herramientasTabUrl: `/observatorio/${obs.slug}?tab=catalogo`,
+        radarTabUrl: `/observatorio/${obs.slug}?tab=radar`,
       };
     };
 
-    const list: HubCardDescriptor[] = [
-      fenCard,
-      buildSlugCard("seguridad", <ShieldAlert size={20} aria-hidden="true" />),
-      buildSlugCard("salud", <HeartPulse size={20} aria-hidden="true" />),
-      buildSlugCard("conflictividad", <Flame size={20} aria-hidden="true" />),
-      buildSlugCard("integridad", <Scale size={20} aria-hidden="true" />),
-      buildSlugCard("infraestructura", <Building2 size={20} aria-hidden="true" />),
-    ];
+    // Show ONLY observatorios that actually exist in bundle.catalog.observatorios (no empty placeholders)
+    for (const slug of ORDERED_NON_FEN_SLUGS) {
+      const obs = obsBySlug.get(slug);
+      if (obs) {
+        list.push(buildCatalogCard(obs));
+        addedSlugs.add(slug);
+      }
+    }
 
     // Any additional future observatorios automatically surface here
     for (const extra of observatorios) {
-      if (
-        !["fen", "seguridad", "salud", "conflictividad", "integridad", "infraestructura"].includes(
-          extra.slug
-        )
-      ) {
-        const refs = extra.referencias_apocuna;
-        list.push({
-          slug: extra.slug,
-          to: `/observatorio/${extra.slug}`,
-          badge: extra.nombre_corto,
-          accentClass: "accent-blue",
-          icon: <Radar size={20} aria-hidden="true" />,
-          nombre: extra.nombre,
-          subtitulo: extra.subtitulo,
-          enfoque: extra.enfoque_experto || extra.subtitulo,
-          visoresCount: (extra.visores_principales || []).length,
-          comunidadCount: (extra.proyectos_comunidad || []).length,
-          herramientasCount: (extra.caja_herramientas || []).length,
-          radarCount: countRadarMatches(
-            bundle,
-            refs?.norma_entidades || [],
-            refs?.radar_keywords || []
-          ),
-          papersCount: resolveTopPapersBucket(topPapersMap[extra.slug]).total,
-          visoresTabUrl: `/observatorio/${extra.slug}?tab=visores`,
-          herramientasTabUrl: `/observatorio/${extra.slug}?tab=catalogo`,
-          radarTabUrl: `/observatorio/${extra.slug}?tab=radar`,
-        });
+      if (extra?.slug && !addedSlugs.has(extra.slug)) {
+        list.push(buildCatalogCard(extra));
+        addedSlugs.add(extra.slug);
       }
     }
 
     return list;
   }, [bundle, observatorios, topPapersMap]);
+
+  const axisCounts = useMemo(() => {
+    const counts: Record<AxisFilter, number> = {
+      todos: cards.length,
+      territorio: 0,
+      estado: 0,
+      sociedad: 0,
+    };
+    for (const card of cards) {
+      counts[card.axis] += 1;
+    }
+    return counts;
+  }, [cards]);
+
+  const visibleCards = useMemo(() => {
+    if (selectedAxis === "todos") return cards;
+    return cards.filter((c) => c.axis === selectedAxis);
+  }, [cards, selectedAxis]);
 
   const totals = useMemo(() => {
     return cards.reduce(
@@ -298,10 +387,35 @@ export const ObservatoriosHubPage: React.FC<Props> = ({ bundle }) => {
           herramientas, {totals.comunidad} proyectos comunitarios y {totals.papers} papers Top 5
           Perú y Global) con la misma estructura editorial que Monitoreo El Niño.
         </p>
+
+        <div className="obs-axis-filters" role="group" aria-label="Filtrar observatorios por eje temático">
+          <button
+            type="button"
+            className={`chip-btn obs-axis-chip ${selectedAxis === "todos" ? "active" : ""}`}
+            aria-pressed={selectedAxis === "todos"}
+            onClick={() => setSelectedAxis("todos")}
+          >
+            <span>Todos</span>
+            <span className="obs-axis-count">{axisCounts.todos}</span>
+          </button>
+          {OBSERVATORIO_AXES.map((axis) => (
+            <button
+              key={axis.id}
+              type="button"
+              className={`chip-btn obs-axis-chip ${selectedAxis === axis.id ? "active" : ""}`}
+              aria-pressed={selectedAxis === axis.id}
+              title={axis.label}
+              onClick={() => setSelectedAxis(axis.id)}
+            >
+              <span>{axis.chipLabel}</span>
+              <span className="obs-axis-count">{axisCounts[axis.id]}</span>
+            </button>
+          ))}
+        </div>
       </header>
 
       <section className="obs-hub-grid" aria-label="Catálogo de observatorios">
-        {cards.map((card) => (
+        {visibleCards.map((card) => (
           <article
             key={card.slug}
             className={`apoc-card apoc-card--interactive obs-hub-card ${card.accentClass}`}

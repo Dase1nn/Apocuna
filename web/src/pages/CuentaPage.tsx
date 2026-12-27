@@ -18,6 +18,7 @@ import { useBookmarks } from "../context/BookmarksContext";
 import {
   ALL_LOPE_OPTIONS,
   THEMATIC_AREAS_CATALOG,
+  THEMATIC_AREA_GROUPS,
   USER_ROLES_CATALOG,
   buildInteresesForAreas,
   detectAreasFromIntereses,
@@ -310,25 +311,43 @@ export const CuentaPage: React.FC = () => {
                 Áreas temáticas activas ({areasDraft.length} de {THEMATIC_AREAS_CATALOG.length})
               </span>
               <p className="card-footnote" style={{ margin: "0.2rem 0 0.45rem 0" }}>
-                Las áreas con observatorio dedicado (GRD/El Niño, Seguridad, Salud, Conflictividad,
-                Integridad e Infraestructura) se promueven directamente en tu barra lateral y en tu
-                Inicio personalizado.
+                Las 12 áreas con observatorio dedicado se promueven directamente en tu barra lateral
+                y en tu Inicio personalizado.
               </p>
-              <div className="onb-chips-wrap" style={{ marginTop: "0.4rem" }}>
-                {THEMATIC_AREAS_CATALOG.map((area) => {
-                  const active = areasDraft.includes(area.id);
+              <div className="onb-areas-scroll onb-areas-scroll--compact">
+                {THEMATIC_AREA_GROUPS.map((group) => {
+                  const groupAreas = THEMATIC_AREAS_CATALOG.filter(
+                    (area) => area.axisGroup === group.id
+                  );
+                  if (groupAreas.length === 0) return null;
                   return (
-                    <button
-                      key={area.id}
-                      type="button"
-                      className={`chip-btn ${active ? "active" : ""}`}
-                      aria-pressed={active}
-                      title={area.shortDesc}
-                      onClick={() => toggleArea(area.id)}
-                    >
-                      {active && <Check size={12} aria-hidden="true" style={{ marginRight: "0.25rem" }} />}
-                      {area.shortLabel}
-                    </button>
+                    <div key={group.id} className="onb-area-group">
+                      <span className="onb-area-group-title">{group.label}</span>
+                      <div className="onb-chips-wrap">
+                        {groupAreas.map((area) => {
+                          const active = areasDraft.includes(area.id);
+                          return (
+                            <button
+                              key={area.id}
+                              type="button"
+                              className={`chip-btn ${active ? "active" : ""}`}
+                              aria-pressed={active}
+                              title={area.shortDesc}
+                              onClick={() => toggleArea(area.id)}
+                            >
+                              {active && (
+                                <Check
+                                  size={12}
+                                  aria-hidden="true"
+                                  style={{ marginRight: "0.25rem" }}
+                                />
+                              )}
+                              {area.shortLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   );
                 })}
               </div>
