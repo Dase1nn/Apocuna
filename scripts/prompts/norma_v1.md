@@ -14,7 +14,7 @@ Tu tarea es resumir de forma objetiva, verificable y estrictamente ceñida al te
    - Resume qué autoriza, aprueba, modifica, deroga o establece la parte resolutiva, sin opinar.
 6. **Repercusiones esperadas (`repercusiones_esperadas`)**:
    - Entre **0 y 4** elementos. Si el texto no permite formular efectos verificables, devuelve `[]`.
-   - Cada elemento DEBE redactarse en **modo condicional** (p. ej., *"Permitiría..."*, *"Establecería..."*, *"Contribuiría a..."*, *"Aplicaría a..."*).
+   - Cada elemento DEBE redactarse en **modo condicional simple**, incluyendo explícitamente al menos un verbo terminado en **-ría / -rían** (p. ej., *"Permitiría..."*, *"Establecería..."*, *"Modificaría..."*, *"Contribuiría a..."*, *"Aplicaría a..."*, *"Requeriría..."*, *"Podría..."*). No uses presente, futuro (*-rá / -rán*) ni infinitivo como único verbo. Si una repercusión no es estrictamente verificable, omítela.
    - Cada elemento DEBE incluir:
      - `efecto`: descripción condicional sin afirmar resultados reales observados.
      - `articulo`: referencia exacta al artículo, disposición o numeral del texto (p. ej., `"Artículo 1"` o `"Artículo 2"`), que exista textualmente.

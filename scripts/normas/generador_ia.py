@@ -196,8 +196,13 @@ def generar_y_verificar_ia(
                 "CORRECCIÓN OBLIGATORIA TRAS RECHAZO DEL VERIFICADOR AUTOMÁTICO:\n"
                 + "\n".join(f"- {err}" for err in errores_ultimos[:4])
                 + "\nReglas clave: toda 'cita' debe ser un fragmento literal EXACTO no vacío "
-                "copiado del texto (idealmente entre 6 y 18 palabras, máximo 25), 'efecto' "
-                "en modo condicional, y artículos/números existentes en el texto fuente."
+                "copiado del texto (idealmente entre 6 y 18 palabras, máximo 25); en "
+                "'repercusiones_esperadas', CADA 'efecto' debe contener explícitamente un verbo "
+                "en condicional simple terminado en -ría o -rían (p. ej. 'Permitiría…', "
+                "'Establecería…', 'Modificaría…', 'Aplicaría…', 'Implicaría…', 'Requeriría…', "
+                "'Podría…'), sin usar presente, futuro (-rá/-rán) ni infinitivo (si alguna "
+                "repercusión no es necesaria, omítela); y todos los artículos/números deben "
+                "existir en el texto fuente."
             )
         gestor.llamadas_realizadas += 1
         try:
