@@ -16,6 +16,61 @@
   },
   "visores_principales": [
     {
+      "id": "dge_sala_metaxenicas",
+      "entidad": "CDC Perú — MINSA",
+      "estado": "Activo",
+      "ambito": "peru",
+      "titulo": "Sala Situacional de Enfermedades Metaxénicas (Dengue y vigilancia semanal)",
+      "descripcion": "Tablero interactivo oficial del Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (CDC Perú) con vigilancia semanal por Semana Epidemiológica (SE): casos, defunciones, tasa de incidencia, letalidad, mapas, tablas y establecimientos de salud (EESS) a nivel nacional, DIRIS, departamental, provincial y distrital.",
+      "previewBase": "/assets/observatorios_previews/salud/dge_sala_metaxenicas",
+      "metricas": [
+        "Casos y defunciones (SE)",
+        "Tasa de incidencia y letalidad",
+        "Tendencia nacional y DIRIS",
+        "Mapas, tablas y EESS"
+      ],
+      "url": "https://app7.dge.gob.pe/maps2/shiny_metaxenicas_web/",
+      "btn": "Abrir Sala Metaxénicas ↗",
+      "enlaces_secundarios": [
+        {
+          "label": "Portal CDC Perú (dge.gob.pe)",
+          "url": "https://www.dge.gob.pe/portalnuevo/"
+        }
+      ],
+      "guia_leyenda": {
+        "que_es": "Aplicación oficial en R Shiny del Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (CDC Perú — MINSA) para el seguimiento semanal de enfermedades metaxénicas (incluyendo dengue) en el Perú, con comparación interanual respecto al mismo periodo del año previo.",
+        "leyenda_secciones": [
+          {
+            "elemento": "Tendencia nacional / Tendencia DIRIS",
+            "descripcion": "Vistas superiores para alternar entre el análisis nacional (por departamento, provincia y distrito) y el seguimiento específico por Dirección de Redes Integradas de Salud (DIRIS) de Lima Metropolitana."
+          },
+          {
+            "elemento": "Pestañas Tendencias · Tablas · Mapas · EESS",
+            "descripcion": "Organiza los gráficos por departamento y evolución semanal, las tablas descargables (casos según años, casos y defunciones, casos según diagnóstico), la cartografía territorial y el desglose por establecimientos de salud (EESS)."
+          },
+          {
+            "elemento": "Indicadores y desagregaciones",
+            "descripcion": "Permite graficar Casos, Defunciones, Tasa de Incidencia y Letalidad; además de cruzar por tipo de diagnóstico, forma clínica, modo acumulado o semanal, quinquenios de edad y curso de vida."
+          },
+          {
+            "elemento": "Filtros laterales y fecha de corte",
+            "descripcion": "Panel izquierdo con Año de análisis, Enfermedad, Departamento, Provincia y Distrito (requiere pulsar «Procesar» tras cambiar filtros) y ficha de fecha de corte por Semana Epidemiológica (SE) y fecha de actualización."
+          }
+        ],
+        "como_usar": [
+          "Selecciona el año, la enfermedad y el ámbito geográfico (nacional, departamento, provincia o distrito) en el panel izquierdo y pulsa «Procesar» para actualizar los gráficos.",
+          "Alterna entre Casos, Defunciones, Tasa de Incidencia y Letalidad para no confundir volumen bruto en regiones pobladas con riesgo poblacional.",
+          "Revisa las pestañas «Tablas» y el botón «Descargar» para exportar cuadros de casos por año, defunciones y tipo de diagnóstico, y usa «EESS» para ubicar la carga por establecimiento."
+        ],
+        "cobertura_frecuencia": "Cobertura nacional (y desagregación DIRIS). Actualización semanal por Semana Epidemiológica (SE); la fecha exacta de corte y actualización figura al pie del panel lateral.",
+        "llaves_cruce": "Semana Epidemiológica (SE), Año, Departamento / Provincia / Distrito (ubigeo), DIRIS y establecimiento de salud (EESS / IPRESS).",
+        "precauciones": [
+          "Las defunciones acumuladas incluyen tanto fallecimientos confirmados por la enfermedad como casos en investigación, según la nota metodológica del propio tablero.",
+          "Al ser una aplicación R Shiny en vivo, puede tardar unos segundos en inicializar o recalcular al pulsar «Procesar»; prioriza las tasas de incidencia y letalidad para comparaciones territoriales."
+        ]
+      }
+    },
+    {
       "id": "susalud_renipress",
       "entidad": "SUSALUD — Superintendencia Nacional de Salud",
       "estado": "Activo",
