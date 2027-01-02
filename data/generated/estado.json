@@ -1,0 +1,87 @@
+{
+  "fuentes": {
+    "noticias": {
+      "last_success": "2027-01-02T05:08:22.599354Z",
+      "items": 30,
+      "errores": []
+    },
+    "normas": {
+      "last_success": "2027-01-02T05:08:23.126231Z",
+      "items": 10,
+      "errores": []
+    },
+    "ckan": {
+      "items": 0,
+      "portales": {
+        "PCM": {
+          "codigo": "deshabilitado",
+          "causa": "deshabilitado: el portal bloquea clientes automáticos (HTTP 418 de un WAF, verificado 2026-10-02)"
+        },
+        "MINSA": {
+          "codigo": "sin conexión",
+          "causa": "sin conexión: portal deshabilitado en config.py (no disponible, verificado 2026-10-02)"
+        }
+      },
+      "errores_recientes": [
+        "PCM: deshabilitado: el portal bloquea clientes automáticos (HTTP 418 de un WAF, verificado 2026-10-02)",
+        "MINSA: sin conexión: portal deshabilitado en config.py (no disponible, verificado 2026-10-02)"
+      ]
+    },
+    "academico": {
+      "last_success": "2027-01-01T21:37:12.342556Z",
+      "items": 21,
+      "errores": [
+        "CLACSO: HTTP 520"
+      ]
+    },
+    "polity": {
+      "last_success": "2027-01-02T05:08:25.508606Z",
+      "items": 20,
+      "errores": []
+    },
+    "eventos": {
+      "last_success": "2027-01-01T21:37:20.071162Z",
+      "items": 9,
+      "errores": [
+        "ALACIP: HTTP 403"
+      ]
+    },
+    "normas_diario": {
+      "last_success": "2027-01-02T07:10:33Z",
+      "ultimo_intento": "2027-01-02T07:10:33Z",
+      "ultimo_estado": "ok",
+      "publicado": true,
+      "fecha_objetivo": "2027-01-02",
+      "archivo_indice": "data/generated/normas_oficiales/2027-01.json",
+      "listado": {
+        "fecha": "20270102",
+        "tipo_publicacion": "NL",
+        "total_reportado": 27,
+        "recibidos": 27,
+        "paginas_consultadas": 2
+      },
+      "conteo": {
+        "total_listado": 27,
+        "excluidas_reglas": 7,
+        "incluidas_radar": 20,
+        "omitidas_idempotentes": 0,
+        "rechazadas_verificacion": 0,
+        "revisadas_por_persona": 0,
+        "publicadas_nuevas": 20,
+        "total_mes": 55
+      },
+      "ia": {
+        "habilitada": true,
+        "modelo": "gemini-3.5-flash-lite",
+        "version_instrucciones": "norma_v1",
+        "normas_ia_procesadas": 13,
+        "llamadas_ia_realizadas": 25,
+        "tokens_entrada": 94763,
+        "tokens_salida": 16447
+      },
+      "duracion_seg": 320.66,
+      "errores": []
+    }
+  },
+  "last_run": "2027-01-02T07:10:33Z"
+}
